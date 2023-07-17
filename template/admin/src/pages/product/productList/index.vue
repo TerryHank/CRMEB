@@ -1,7 +1,34 @@
 <template>
   <div class="article-manager">
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-tabs class="mb20" v-model="artFrom.type" @tab-click="onClickTab">
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form ref="artFrom" :model="artFrom" label-width="80px" label-position="right" inline @submit.native.prevent>
+          <el-form-item label="商品分类：" label-for="pid">
+            <el-cascader
+                v-model="artFrom.cate_id"
+                size="small"
+                :options="treeSelect"
+                :props="{ multiple: false, emitPath: false, checkStrictly: true }"
+                clearable
+                class="form_content_width"
+            ></el-cascader>
+          </el-form-item>
+          <el-form-item label="商品搜索：" label-for="store_name">
+            <el-input
+                clearable
+                placeholder="请输入商品名称/关键字/ID"
+                v-model="artFrom.store_name"
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="userSearchs">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
+      <el-tabs  v-model="artFrom.type" @tab-click="onClickTab">
         <el-tab-pane
           :label="item.name + '(' + item.count + ')'"
           :name="item.type.toString()"
@@ -9,32 +36,6 @@
           :key="index"
         />
       </el-tabs>
-      <el-form ref="artFrom" :model="artFrom" label-width="75px" label-position="right" @submit.native.prevent>
-        <el-row :gutter="24">
-          <el-col v-bind="grid">
-            <el-form-item label="商品分类：" label-for="pid">
-              <el-cascader
-                v-model="artFrom.cate_id"
-                size="small"
-                :options="treeSelect"
-                :props="{ multiple: false, emitPath: false, checkStrictly: true }"
-                clearable
-              ></el-cascader>
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="商品搜索：" label-for="store_name">
-              <el-input
-                search
-                enter-button
-                placeholder="请输入商品名称/关键字/ID"
-                v-model="artFrom.store_name"
-                @on-search="userSearchs"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </el-form>
       <div class="Button">
         <router-link v-auth="['product-product-save']" :to="$routeProStr + '/product/add_product'"
           ><el-button type="primary" class="bnt mr15" icon="md-add">添加商品</el-button></router-link
@@ -73,7 +74,7 @@
       <el-table
         ref="table"
         :data="tableList"
-        class="ivu-mt mt25"
+        class="ivu-mt mt16"
         v-loading="loading"
         highlight-current-row
         :row-key="getRowKey"

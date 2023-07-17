@@ -8,22 +8,21 @@
         <span class="ivu-page-header-title mr20">商品评论管理</span>
       </div>
     </div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form ref="formValidate" :model="formValidate" label-width="75px" label-position="left" @submit.native.prevent>
-        <el-row :gutter="24">
-          <el-col :span="24">
-            <el-form-item label="评论时间：">
-              <el-radio-group
-                v-model="formValidate.data"
-                type="button"
-                @change="selectChange(formValidate.data)"
-                class="mr"
-              >
-                <el-radio-button :label="item.val" v-for="(item, i) in fromList.fromTxt" :key="i">{{
-                  item.text
-                }}</el-radio-button>
-              </el-radio-group>
-              <el-date-picker
+    <el-card :bordered="false" shadow="never" class="ivu-mt mt16" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form ref="formValidate" :model="formValidate" inline label-width="80px" label-position="left" @submit.native.prevent>
+          <el-form-item label="评论时间：">
+<!--            <el-radio-group-->
+<!--                v-model="formValidate.data"-->
+<!--                type="button"-->
+<!--                @change="selectChange(formValidate.data)"-->
+<!--                class="mr"-->
+<!--            >-->
+<!--              <el-radio-button :label="item.val" v-for="(item, i) in fromList.fromTxt" :key="i">{{-->
+<!--                  item.text-->
+<!--                }}</el-radio-button>-->
+<!--            </el-radio-group>-->
+            <el-date-picker
                 :editable="false"
                 @change="onchangeTime"
                 v-model="timeVal"
@@ -32,41 +31,34 @@
                 range-separator="至"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
-                
-              ></el-date-picker>
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="评价状态：">
-              <el-select v-model="formValidate.is_reply" placeholder="请选择" clearable @change="userSearchs">
-                <el-option value="1" label="已回复"></el-option>
-                <el-option value="0" label="未回复"></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid" v-if="!$route.params.id">
-            <el-form-item label="商品信息：" label-for="store_name">
-              <el-input
-                size="default"
-                enter-button
+                style="width: 250px"
+            ></el-date-picker>
+          </el-form-item>
+          <el-form-item label="评价状态：">
+            <el-select v-model="formValidate.is_reply" placeholder="请选择" clearable @change="userSearchs" class="form_content_width">
+              <el-option value="1" label="已回复"></el-option>
+              <el-option value="0" label="未回复"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="商品信息：" label-for="store_name">
+            <el-input
                 placeholder="请输入商品ID或者商品信息"
                 clearable
                 v-model="formValidate.store_name"
-              />
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="用户名称：" label-for="account">
-              <el-input size="default" enter-button placeholder="请输入" clearable v-model="formValidate.account" />
-            </el-form-item>
-          </el-col>
-          <el-col :xl="3" :lg="3" :md="12" :sm="12" :xs="24" class="search">
-            <el-form-item>
-              <el-button type="primary" icon="ios-search" @click="userSearchs">搜索</el-button>
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </el-form>
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item label="用户名称：" label-for="account">
+            <el-input size="default" enter-button placeholder="请输入" clearable v-model="formValidate.account" class="form_content_width" />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" icon="ios-search" @click="userSearchs">搜索</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
+
       <!--            <div class="Button">-->
       <!--                <el-button type="primary" class="bnt" icon="md-add">添加评论</el-button>-->
       <!--            </div>-->

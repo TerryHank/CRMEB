@@ -1,57 +1,51 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form
-        ref="tableFrom"
-        :model="tableFrom"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24">
-          <el-col v-bind="grid">
-            <el-form-item label="是否有效：" label-for="status">
-              <el-select v-model="tableFrom.status" placeholder="请选择" clearable @change="userSearchs">
-                <el-option value="1" label="正常"></el-option>
-                <el-option value="0" label="未开启"></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="类型：" label-for="status">
-              <el-select v-model="receive_type" placeholder="请选择" clearable @change="userSearchs">
-                <el-option value="all" label="全部"></el-option>
-                <el-option value="1" label="手动领取"></el-option>
-                <el-option value="2" label="新用户自动发放"></el-option>
-                <el-option value="3" label="后台赠送"></el-option>
-                <el-option value="4" label="付费会员专享"></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="优惠券名称：" label-for="coupon_title">
-              <el-input
-                search
-                enter-button
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="tableFrom"
+            :model="tableFrom"
+            :label-width="labelWidth"
+            :label-position="labelPosition"
+            @submit.native.prevent
+            inline
+        >
+          <el-form-item label="是否有效：" label-for="status">
+            <el-select v-model="tableFrom.status" placeholder="请选择" clearable @change="userSearchs" class="form_content_width">
+              <el-option value="1" label="正常"></el-option>
+              <el-option value="0" label="未开启"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="类型：" label-for="status">
+            <el-select v-model="receive_type" placeholder="请选择" clearable @change="userSearchs" class="form_content_width">
+              <el-option value="all" label="全部"></el-option>
+              <el-option value="1" label="手动领取"></el-option>
+              <el-option value="2" label="新用户自动发放"></el-option>
+              <el-option value="3" label="后台赠送"></el-option>
+              <el-option value="4" label="付费会员专享"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="优惠券名称：" label-for="coupon_title">
+            <el-input
                 v-model="tableFrom.coupon_title"
                 placeholder="请输入优惠券名称"
-                @on-search="userSearchs"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col v-bind="grid">
-            <el-button v-auth="['admin-marketing-store_coupon-add']" type="primary" icon="md-add" @click="add"
-              >添加优惠券</el-button
-            >
-          </el-col>
-        </el-row>
-      </el-form>
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="userSearchs">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
+      <el-button v-auth="['admin-marketing-store_coupon-add']" type="primary" icon="md-add" @click="add"
+      >添加优惠券</el-button
+      >
       <el-table
         :data="tableList"
         ref="table"
-        class="mt25"
+        class="mt16"
         :loading="loading"
         highlight-current-row
         no-userFrom-text="暂无数据"

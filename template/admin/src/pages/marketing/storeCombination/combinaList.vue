@@ -1,52 +1,50 @@
 <template>
   <div class="article-manager">
-    <cards-data :cardLists="cardLists" v-if="cardLists.length >= 0"></cards-data>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form
-        ref="formValidate"
-        :model="formValidate"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24">
-          <el-col :span="24">
-            <el-form-item label="时间选择：">
-              <el-radio-group
-                v-model="formValidate.data"
-                type="button"
-                @change="selectChange(formValidate.data)"
-                class="mr"
-              >
-                <el-radio-button :label="item.val" v-for="(item, i) in fromList.fromTxt" :key="i">{{
-                  item.text
-                }}</el-radio-button>
-              </el-radio-group>
-              <el-date-picker
+    <el-card :bordered="false" shadow="never" class="ivu-mt ivu-mb-16" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="formValidate"
+            :model="formValidate"
+            :label-width="labelWidth"
+            :label-position="labelPosition"
+            @submit.native.prevent
+            inline
+        >
+          <el-form-item label="时间选择：">
+<!--            <el-radio-group-->
+<!--                v-model="formValidate.data"-->
+<!--                type="button"-->
+<!--                @change="selectChange(formValidate.data)"-->
+<!--                class="mr"-->
+<!--            >-->
+<!--              <el-radio-button :label="item.val" v-for="(item, i) in fromList.fromTxt" :key="i">{{-->
+<!--                  item.text-->
+<!--                }}</el-radio-button>-->
+<!--            </el-radio-group>-->
+            <el-date-picker
                 :editable="false"
                 @change="onchangeTime"
                 v-model="timeVal"
                 format="yyyy/MM/dd"
                 type="daterange"
                 value-format="yyyy/MM/dd"
-                range-separator="至"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
-                
-              ></el-date-picker>
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="拼团状态：">
-              <el-select v-model="formValidate.status" placeholder="请选择" clearable @change="userSearchs">
-                <el-option :value="1" label="进行中"></el-option>
-                <el-option :value="2" label="已完成"></el-option>
-                <el-option :value="3" label="未完成"></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </el-form>
+                style="width:250px;"
+            ></el-date-picker>
+          </el-form-item>
+          <el-form-item label="拼团状态：">
+            <el-select v-model="formValidate.status" placeholder="请选择" clearable @change="userSearchs" class="form_content_width">
+              <el-option :value="1" label="进行中"></el-option>
+              <el-option :value="2" label="已完成"></el-option>
+              <el-option :value="3" label="未完成"></el-option>
+            </el-select>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <cards-data :cardLists="cardLists" v-if="cardLists.length >= 0"></cards-data>
+    <el-card :bordered="false" shadow="never" class="ivu-mt">
       <el-table
         :data="tableList"
         :loading="loading"

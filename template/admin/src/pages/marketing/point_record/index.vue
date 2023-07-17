@@ -1,18 +1,17 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt mb10">
-      <el-form
-        ref="formValidate"
-        :model="formValidate"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24">
-          <el-col :span="6">
-            <el-form-item label="订单时间：">
-              <!-- <dateRadio @selectDate="onSelectDate"></dateRadio> -->
-              <el-date-picker
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="formValidate"
+            :model="formValidate"
+            :label-width="labelWidth"
+            :label-position="labelPosition"
+            @submit.native.prevent
+            inline
+        >
+          <el-form-item label="订单时间：">
+            <el-date-picker
                 :editable="false"
                 @change="onchangeTime"
                 v-model="timeVal"
@@ -22,34 +21,29 @@
                 range-separator="至"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
-                style="width: 100%"
-                class="mr20"
-              ></el-date-picker>
-            </el-form-item>
-          </el-col>
-          <el-col :span="6">
-            <el-form-item label="交易类型：">
-              <el-select
+                style="width: 250px"
+            ></el-date-picker>
+          </el-form-item>
+          <el-form-item label="交易类型：">
+            <el-select
                 type="button"
                 v-model="formValidate.trading_type"
-                class="mr15"
                 @change="selChange"
-                style="width: 100%"
+                class="form_content_width"
                 clearable
-              >
-                <el-option
+            >
+              <el-option
                   :label="item"
                   :value="Object.keys(withdrawal)[index]"
                   v-for="(item, index) in Object.values(withdrawal)"
                   :key="index"
-                ></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </el-form>
+              ></el-option>
+            </el-select>
+          </el-form-item>
+        </el-form>
+      </div>
     </el-card>
-    <el-card :bordered="false" shadow="never">
+    <el-card :bordered="false" shadow="never" class="mt16">
       <el-table ref="table" :data="tabList" class="ivu-mt" :loading="loading" empty-text="暂无数据">
         <el-table-column label="ID" min-width="50">
           <template slot-scope="scope">

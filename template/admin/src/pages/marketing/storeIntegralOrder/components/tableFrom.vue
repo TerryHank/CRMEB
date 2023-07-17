@@ -1,83 +1,64 @@
 <template>
   <div class="table_box">
     <el-form
-      ref="orderData"
-      :model="orderData"
-      :label-width="labelWidth"
-      :label-position="labelPosition"
-      class="tabform"
-      @submit.native.prevent
+        ref="orderData"
+        :model="orderData"
+        :label-width="labelWidth"
+        :label-position="labelPosition"
+        class="tabform"
+        @submit.native.prevent
+        inline
     >
-      <el-row :gutter="24">
-        <el-col :span="8" class="ivu-text-left">
-          <el-form-item label="订单状态：">
-            <el-radio-group
-              v-model="orderData.status"
-              type="button"
-              @change="selectChange2(orderData.status)"
-              style="width: 400px"
-            >
-              <el-radio-button label=""
-                >全部 {{ '(' + orderChartType.statusAll ? orderChartType.statusAll : 0 + ')' }}</el-radio-button
-              >
-              <el-radio-button label="1"
-                >未发货 {{ '(' + orderChartType.unshipped ? orderChartType.unshipped : 0 + ')' }}</el-radio-button
-              >
-              <el-radio-button label="2"
-                >待收货 {{ '(' + orderChartType.untake ? orderChartType.untake : 0 + ')' }}</el-radio-button
-              >
-              <el-radio-button label="3"
-                >交易完成 {{ '(' + orderChartType.complete ? orderChartType.complete : 0 + ')' }}</el-radio-button
-              >
-            </el-radio-group>
-          </el-form-item>
-        </el-col>
-        <el-col :span="8" class="ivu-text-left">
-          <el-form-item label="创建时间：">
-            <el-date-picker
-              :editable="false"
-              @change="onchangeTime"
-              v-model="timeVal"
-              format="yyyy/MM/dd HH:mm:ss"
-              type="datetimerange"
-              value-format="yyyy/MM/dd HH:mm:ss"
-              range-separator="至"
-              start-placeholder="开始日期"
-              end-placeholder="结束日期"
-              style="width: 380px"
-              class="mr20"
-              :options="options"
-            ></el-date-picker>
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-row :gutter="24">
-        <el-col :span="12">
-          <div class="df">
-            <el-form-item label="搜索：" prop="real_name" label-for="real_name">
-              <el-input
-                v-model="orderData.real_name"
-                search
-                enter-button
-                placeholder="请输入"
-                element-id="name"
-                style="width: 300px"
-                @on-search="orderSearch(orderData.real_name)"
-              >
-                <el-select v-model="orderData.field_key" slot="prepend" style="width: 80px">
-                  <el-option value="all" label="全部"></el-option>
-                  <el-option value="order_id" label="订单号"></el-option>
-                  <el-option value="uid" label="UID"></el-option>
-                  <el-option value="real_name" label="用户姓名"></el-option>
-                  <el-option value="user_phone" label="用户电话"></el-option>
-                  <el-option value="store_name" label="商品名称(模糊)"></el-option>
-                </el-select>
-              </el-input>
-            </el-form-item>
-            <!-- <el-button class="ml10" @click="exports">导出</el-button> -->
-          </div>
-        </el-col>
-      </el-row>
+      <el-form-item label="订单状态：">
+        <el-select
+            placeholder="请选择"
+            clearable
+            v-model="orderData.is_show"
+            @change="selectChange2"
+            class="form_content_width"
+        >
+          <el-option value="" label="全部"></el-option>
+          <el-option value="1" label="未发货"></el-option>
+          <el-option value="2" label="待收货"></el-option>
+          <el-option value="3" label="交易完成"></el-option>
+        </el-select>
+      </el-form-item>
+      <el-form-item label="创建时间：">
+        <el-date-picker
+            clearable
+            :editable="false"
+            @change="onchangeTime"
+            v-model="timeVal"
+            format="yyyy/MM/dd HH:mm:ss"
+            type="datetimerange"
+            value-format="yyyy/MM/dd HH:mm:ss"
+            range-separator="至"
+            start-placeholder="开始日期"
+            end-placeholder="结束日期"
+            style="width: 250px"
+            :options="options"
+        ></el-date-picker>
+      </el-form-item>
+      <el-form-item label="搜索：" prop="real_name" label-for="real_name">
+        <el-input
+            clearable
+            v-model="orderData.real_name"
+            placeholder="请输入"
+            class="form_content_width"
+        >
+          <el-select v-model="orderData.field_key" slot="prepend" style="width: 80px">
+            <el-option value="all" label="全部"></el-option>
+            <el-option value="order_id" label="订单号"></el-option>
+            <el-option value="uid" label="UID"></el-option>
+            <el-option value="real_name" label="用户姓名"></el-option>
+            <el-option value="user_phone" label="用户电话"></el-option>
+            <el-option value="store_name" label="商品名称(模糊)"></el-option>
+          </el-select>
+        </el-input>
+      </el-form-item>
+      <el-form-item>
+        <el-button type="primary" @click="orderSearch">查询</el-button>
+      </el-form-item>
     </el-form>
   </div>
 </template>
@@ -181,10 +162,10 @@ export default {
               const end = new Date();
               const start = new Date();
               start.setTime(
-                start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 1)),
+                  start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 1)),
               );
               end.setTime(
-                end.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 1)),
+                  end.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 1)),
               );
               return [start, end];
             },
@@ -195,7 +176,7 @@ export default {
               const end = new Date();
               const start = new Date();
               start.setTime(
-                start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 6)),
+                  start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 6)),
               );
               return [start, end];
             },
@@ -206,7 +187,7 @@ export default {
               const end = new Date();
               const start = new Date();
               start.setTime(
-                start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 29)),
+                  start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 29)),
               );
               return [start, end];
             },
@@ -308,10 +289,10 @@ export default {
     ...mapMutations('integralOrder', ['getOrderStatus', 'getOrderType', 'getOrderTime', 'getOrderNum', 'getfieldKey']),
     integralGetOrdes(searchData) {
       integralGetOrdes(searchData)
-        .then((res) => {
-          this.$set(this, 'orderChartType', res.data);
-        })
-        .catch((err) => {});
+          .then((res) => {
+            this.$set(this, 'orderChartType', res.data);
+          })
+          .catch((err) => {});
     },
     getPath() {
       this.orderData.status = this.$route.query.status.toString();
@@ -431,13 +412,13 @@ export default {
             ids: idss,
           };
           this.$modalSure(delfromData)
-            .then((res) => {
-              this.$message.success(res.msg);
-              this.tabList();
-            })
-            .catch((res) => {
-              this.$message.error(res.msg);
-            });
+              .then((res) => {
+                this.$message.success(res.msg);
+                this.tabList();
+              })
+              .catch((res) => {
+                this.$message.error(res.msg);
+              });
         } else {
           const title = '错误！';
           const content = '<p>您选择的的订单存在用户未删除的订单，无法删除用户未删除的订单！</p>';
@@ -511,14 +492,14 @@ export default {
       handBatchDelivery({
         file: this.file,
       })
-        .then((res) => {
-          this.$message.success(res.msg);
-          this.fileList = [];
-        })
-        .catch((err) => {
-          this.$message.error(err.msg);
-          this.fileList = [];
-        });
+          .then((res) => {
+            this.$message.success(res.msg);
+            this.fileList = [];
+          })
+          .catch((err) => {
+            this.$message.error(err.msg);
+            this.fileList = [];
+          });
     },
     // 手动批量发货-取消
     manualModalCancel() {
@@ -552,12 +533,12 @@ export default {
     // 下载物流公司对照表
     getExpressList() {
       exportExpressList()
-        .then((res) => {
-          window.open(res.data[0]);
-        })
-        .catch((err) => {
-          this.$message.error(err.msg);
-        });
+          .then((res) => {
+            window.open(res.data[0]);
+          })
+          .catch((err) => {
+            this.$message.error(err.msg);
+          });
     },
   },
 };

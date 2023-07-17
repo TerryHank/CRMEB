@@ -1,17 +1,17 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form
-        ref="tableFrom"
-        :model="tableFrom"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24">
-          <el-col>
-            <el-form-item label="创建时间：" label-for="user_time">
-              <el-date-picker
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="tableFrom"
+            :model="tableFrom"
+            :label-width="labelWidth"
+            label-position="right"
+            @submit.native.prevent
+            inline
+        >
+          <el-form-item label="创建时间：">
+            <el-date-picker
                 :editable="false"
                 @change="onchangeTime"
                 v-model="timeVal"
@@ -21,57 +21,49 @@
                 range-separator="至"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
-                
-                class="mr20"
-              ></el-date-picker>
-            </el-form-item>
-          </el-col>
-          <el-col>
-            <el-form-item label="上架状态：">
-              <el-select
+                style="width: 250px"
+            ></el-date-picker>
+          </el-form-item>
+          <el-form-item label="上架状态：">
+            <el-select
                 placeholder="请选择"
                 clearable
-                style="width: 200px"
                 v-model="tableFrom.is_show"
                 @change="userSearchs"
-              >
-                <el-option value="1" label="上架"></el-option>
-                <el-option value="0" label="下架"></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col>
-            <el-form-item label="商品搜索：" label-for="store_name">
-              <el-input
-                search
-                enter-button
-                style="width: 200px"
+                class="form_content_width"
+            >
+              <el-option value="1" label="上架"></el-option>
+              <el-option value="0" label="下架"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="商品搜索：" label-for="store_name">
+            <el-input
                 placeholder="请输入商品名称，ID"
                 v-model="tableFrom.store_name"
-                @on-search="userSearchs"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row class="mb20">
-          <el-col>
-            <el-button
-              v-auth="['marketing-store_integral-create']"
-              type="primary"
-              icon="md-add"
-              @click="add"
-              class="mr10"
-              >添加积分商品</el-button
-            >
-          </el-col>
-        </el-row>
-      </el-form>
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="userSearchs">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
+      <el-button
+          v-auth="['marketing-store_integral-create']"
+          type="primary"
+          icon="md-add"
+          @click="add"
+          class="mr10"
+      >添加积分商品</el-button>
       <el-table
         :data="tableList"
         :loading="loading"
         highlight-current-row
         no-userFrom-text="暂无数据"
         no-filtered-userFrom-text="暂无筛选结果"
+        class="mt16"
       >
         <el-table-column label="ID" min-width="50">
           <template slot-scope="scope">

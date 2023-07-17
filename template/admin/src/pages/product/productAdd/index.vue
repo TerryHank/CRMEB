@@ -445,10 +445,10 @@
                         <template v-else-if="item.slot === 'pic'">
                           <div
                             class="acea-row row-middle row-center-wrapper"
-                            @click="modalPicTap('dan', 'duoTable', index)"
+                            @click="modalPicTap('dan', 'duoTable', scope.$index)"
                           >
-                            <div class="pictrue pictrueTab" v-if="manyFormValidate[index].pic">
-                              <img v-lazy="manyFormValidate[index].pic" />
+                            <div class="pictrue pictrueTab" v-if="manyFormValidate[scope.$index].pic">
+                              <img v-lazy="manyFormValidate[scope.$index].pic" />
                             </div>
                             <div class="upLoad pictrueTab acea-row row-center-wrapper" v-else>
                               <Icon type="ios-camera-outline" size="21" class="iconfont" />

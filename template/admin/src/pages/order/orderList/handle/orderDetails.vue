@@ -1,7 +1,7 @@
 <template>
   <div>
     <el-drawer :visible.sync="modals" title="订单详情" :wrapperClosable="false" :size="700">
-      <el-card :bordered="false" shadow="never" class="i-table-no-border">
+      <el-card v-if="orderDatalist" :bordered="false" shadow="never" class="i-table-no-border">
         <div class="ivu-description-list-title">收货信息</div>
         <el-row class="mb10">
           <el-col :span="12">用户昵称：{{ orderDatalist.userInfo.nickname }}</el-col>
@@ -264,7 +264,7 @@
       </el-card>
     </el-drawer>
     <el-dialog :visible.sync="modal2" title="物流查询" width="350px" class="order_box2">
-      <div class="logistics acea-row row-top">
+      <div class="logistics acea-row row-top" v-if="orderDatalist">
         <div class="logistics_img">
           <img src="../../../../assets/images/expressi.jpg" />
         </div>
@@ -305,7 +305,12 @@ export default {
     };
   },
   props: {
-    orderDatalist: Object,
+    orderDatalist: {
+      type: Object,
+      default:()=>{
+        return undefined
+      }
+    },
     orderId: Number,
     is_refund: Number,
   },

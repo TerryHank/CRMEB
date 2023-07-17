@@ -122,8 +122,8 @@
 
 <script>
 import { mapState, mapMutations } from 'vuex';
-import { putWrite, storeOrderApi } from '@/api/order';
-import { exportOrderList, exportOrderDeliveryList } from '@/api/export';
+import { putWrite } from '@/api/order';
+import { exportOrderList } from '@/api/export';
 export default {
   name: 'table_from',
   data() {
@@ -301,34 +301,6 @@ export default {
     changeModal() {
       this.writeOffFrom.code = '';
     },
-    // 下载批量发货模版
-    async down_delivery() {
-      let [th, filekey, data, fileName] = [[], [], [], ''];
-      let deliveryData = { page: 1, limit: 200 };
-      for (let i = 0; i < deliveryData.page + 1; i++) {
-        let lebData = await this.getDeliveryData(deliveryData);
-        if (!fileName) fileName = lebData.filename;
-        if (!filekey.length) {
-          filekey = lebData.fileKey;
-        }
-        if (!th.length) th = lebData.header;
-        if (lebData.export.length) {
-          data = data.concat(lebData.export);
-          excelData.page++;
-        } else {
-          this.$exportExcel(th, filekey, fileName, data);
-          return;
-        }
-      }
-    },
-    getDeliveryData(excelData) {
-      return new Promise((resolve, reject) => {
-        exportOrderDeliveryList(excelData).then((res) => {
-          resolve(res.data);
-        });
-      });
-    },
-    batch_delivery() {},
     // 导出
     async exportList() {
       this.orderData.type = this.orderType === 0 ? '' : this.orderType;

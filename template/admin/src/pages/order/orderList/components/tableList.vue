@@ -1,21 +1,20 @@
 <template>
   <div>
     <el-tabs v-model="currentTab" @tab-click="onClickTab" v-if="tablists">
-      <el-tab-pane :label=" '全部订单（'+(tablists.all || 0)+'）'" name=""/>
-      <el-tab-pane :label=" '普通订单（'+(tablists.general || 0)+'）'" name="1"/>
-      <el-tab-pane :label=" '拼图订单（'+(tablists.pink || 0)+'）'" name="2"/>
-      <el-tab-pane :label=" '秒杀订单（'+(tablists.seckill || 0)+'）'" name="3"/>
-      <el-tab-pane :label=" '砍价订单（'+(tablists.bargain || 0)+'）'" name="4"/>
-      <el-tab-pane :label=" '预售订单（'+(tablists.advance || 0)+'）'" name="5"/>
+      <el-tab-pane :label="'全部订单（' + (tablists.all || 0) + '）'" name="" />
+      <el-tab-pane :label="'普通订单（' + (tablists.general || 0) + '）'" name="1" />
+      <el-tab-pane :label="'拼图订单（' + (tablists.pink || 0) + '）'" name="2" />
+      <el-tab-pane :label="'秒杀订单（' + (tablists.seckill || 0) + '）'" name="3" />
+      <el-tab-pane :label="'砍价订单（' + (tablists.bargain || 0) + '）'" name="4" />
+      <el-tab-pane :label="'预售订单（' + (tablists.advance || 0) + '）'" name="5" />
     </el-tabs>
-          <div>
-            <el-button v-auth="['order-write']" type="primary" class="mr10" @click="writeOff">
-              订单核销
-            </el-button>
-            <el-button v-auth="['order-dels']" class="mr10" @click="delAll">批量删除</el-button>
-            <el-button v-auth="['export-storeOrder']" class="export" @click="exportList"
-            >订单导出</el-button>
-          </div>
+    <div>
+      <el-button v-auth="['order-write']" type="primary" class="mr10" @click="writeOff"> 订单核销 </el-button>
+      <el-button v-auth="['order-dels']" class="mr10" @click="delAll">批量删除</el-button>
+      <el-button v-auth="['export-storeOrder']" class="export mr10" @click="exportList">订单导出</el-button>
+      <el-button class="export mr10" @click="exportDeliveryList">发货单导出</el-button>
+      <el-button class="export" type="primary" @click="batchDelivery">批量发货</el-button>
+    </div>
     <el-table
       :data="orderList"
       ref="table"
@@ -233,22 +232,22 @@
         }
       "
     ></order-send>
-<!--    -->
+    <!--    -->
     <el-dialog
-        :visible.sync="modals2"
-        title="订单核销"
-        class="paymentFooter"
-        :show-close="false"
-        width="400px"
-        @closed="changeModal"
+      :visible.sync="modals2"
+      title="订单核销"
+      class="paymentFooter"
+      :show-close="false"
+      width="400px"
+      @closed="changeModal"
     >
       <el-form
-          ref="writeOffFrom"
-          :model="writeOffFrom"
-          :rules="writeOffRules"
-          label-position="right"
-          class="tabform"
-          @submit.native.prevent
+        ref="writeOffFrom"
+        :model="writeOffFrom"
+        :rules="writeOffRules"
+        label-position="right"
+        class="tabform"
+        @submit.native.prevent
       >
         <el-form-item prop="code" label-for="code">
           <el-input style="width: 100%" type="text" placeholder="请输入12位核销码" v-model.number="writeOffFrom.code" />
@@ -274,7 +273,8 @@ import {
   refundIntegral,
   getDistribution,
   writeUpdate,
-  shipmentCancelOrder, putWrite,
+  shipmentCancelOrder,
+  putWrite,
 } from '@/api/order';
 import { mapState, mapMutations } from 'vuex';
 import editFrom from '../../../../components/from/from';
@@ -283,7 +283,7 @@ import orderRemark from '../handle/orderRemark';
 import orderRecord from '../handle/orderRecord';
 import orderSend from '../handle/orderSend';
 import orderShipment from '../handle/orderShipment';
-import {exportOrderList} from "@api/export";
+import { exportOrderList, exportOrderDeliveryList } from '@api/export';
 
 export default {
   name: 'table_list',
@@ -336,14 +336,14 @@ export default {
       // modalTitleSs: '',
       selectedIds: [], //选中合并项的id
       currentTab: '',
-      spinShow:false,
+      spinShow: false,
       tablists: {
-        all:"0",
-        general:"0",
-        pink:"0",
-        seckill:"0",
-        bargain:"0",
-        advance:"0"
+        all: '0',
+        general: '0',
+        pink: '0',
+        seckill: '0',
+        bargain: '0',
+        advance: '0',
       },
       writeOffRules: {
         code: [{ validator: codeNum, trigger: 'blur', required: true }],
@@ -356,11 +356,18 @@ export default {
     };
   },
   computed: {
-    ...mapState('order', ['orderPayType', 'orderStatus', 'orderTime', 'orderNum', 'fieldKey', 'orderType', 'delIdList', 'isDels']),
+    ...mapState('order', [
+      'orderPayType',
+      'orderStatus',
+      'orderTime',
+      'orderNum',
+      'fieldKey',
+      'orderType',
+      'delIdList',
+      'isDels',
+    ]),
   },
-  mounted() {
-
-  },
+  mounted() {},
   created() {
     this.getTabs();
     this.onChangeTabs('');
@@ -746,18 +753,18 @@ export default {
     getTabs() {
       this.spinShow = true;
       this.$store
-          .dispatch('order/getOrderTabs', {
-            data: '',
-          })
-          .then((res) => {
-            this.tablists = res.data;
-            // this.onChangeChart(this.tablists)
-            this.spinShow = false;
-          })
-          .catch((res) => {
-            this.spinShow = false;
-            this.$message.error(res.msg);
-          });
+        .dispatch('order/getOrderTabs', {
+          data: '',
+        })
+        .then((res) => {
+          this.tablists = res.data;
+          // this.onChangeChart(this.tablists)
+          this.spinShow = false;
+        })
+        .catch((res) => {
+          this.spinShow = false;
+          this.$message.error(res.msg);
+        });
     },
     onClickTab() {
       this.onChangeTabs(Number(this.currentTab));
@@ -779,13 +786,13 @@ export default {
             ids: idss,
           };
           this.$modalSure(delfromData)
-              .then((res) => {
-                this.$message.success(res.msg);
-                this.$emit('getList');
-              })
-              .catch((res) => {
-                this.$message.error(res.msg);
-              });
+            .then((res) => {
+              this.$message.success(res.msg);
+              this.$emit('getList');
+            })
+            .catch((res) => {
+              this.$message.error(res.msg);
+            });
         } else {
           const title = '错误！';
           const content = '<p>您选择的的订单存在用户未删除的订单，无法删除用户未删除的订单！</p>';
@@ -796,6 +803,34 @@ export default {
         }
       }
     },
+    // 下载批量发货模版
+    async exportDeliveryList() {
+      let [th, filekey, data, fileName] = [[], [], [], ''];
+      let deliveryData = { page: 1, limit: 200 };
+      for (let i = 0; i < deliveryData.page + 1; i++) {
+        let lebData = await this.getDeliveryData(deliveryData);
+        if (!fileName) fileName = lebData.filename;
+        if (!filekey.length) {
+          filekey = lebData.fileKey;
+        }
+        if (!th.length) th = lebData.header;
+        if (lebData.export.length) {
+          data = data.concat(lebData.export);
+          excelData.page++;
+        } else {
+          this.$exportExcel(th, filekey, fileName, data);
+          return;
+        }
+      }
+    },
+    getDeliveryData(excelData) {
+      return new Promise((resolve, reject) => {
+        exportOrderDeliveryList(excelData).then((res) => {
+          resolve(res.data);
+        });
+      });
+    },
+    batchDelivery() {},
     // 导出
     async exportList() {
       let [th, filekey, data, fileName] = [[], [], [], ''];
@@ -838,19 +873,19 @@ export default {
       } else {
         this.writeOffFrom.confirm = 1;
         putWrite(this.writeOffFrom)
-            .then(async (res) => {
-              if (res.status === 200) {
-                this.$message.success(res.msg);
-                this.modals2 = false;
-                this.$refs[name].resetFields();
-                this.$emit('getList', 1);
-              } else {
-                this.$message.error(res.msg);
-              }
-            })
-            .catch((res) => {
+          .then(async (res) => {
+            if (res.status === 200) {
+              this.$message.success(res.msg);
+              this.modals2 = false;
+              this.$refs[name].resetFields();
+              this.$emit('getList', 1);
+            } else {
               this.$message.error(res.msg);
-            });
+            }
+          })
+          .catch((res) => {
+            this.$message.error(res.msg);
+          });
       }
     },
     del(name) {

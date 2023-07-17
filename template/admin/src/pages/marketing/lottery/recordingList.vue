@@ -1,31 +1,35 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form
-        ref="tableFrom"
-        :model="tableFrom"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24">
-          <el-col>
-            <el-form-item label="活动类型：" clearable>
-              <el-radio-group v-model="tableFrom.factor" type="button" @change="selectChangeFactor()" class="mr">
-                <el-radio-button :label="1">积分抽取</el-radio-button>
-                <el-radio-button :label="3">订单支付</el-radio-button>
-                <el-radio-button :label="4">订单评价</el-radio-button>
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-          <el-col :span="24">
-            <el-form-item label="时间选择：">
-              <el-radio-group v-model="tableFrom.data" type="button" @change="selectChange(tableFrom.data)" class="mr">
-                <el-radio-button :label="item.val" v-for="(item, i) in fromList.fromTxt" :key="i">{{
-                  item.text
-                }}</el-radio-button>
-              </el-radio-group>
-              <el-date-picker
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="tableFrom"
+            :model="tableFrom"
+            :label-width="labelWidth"
+            label-position="right"
+            @submit.native.prevent
+            inline
+        >
+          <el-form-item label="活动类型：" clearable>
+            <el-select
+                type="button"
+                v-model="tableFrom.factor"
+                @change="selectChangeFactor"
+                class="form_content_width"
+                clearable
+            >
+              <el-option label="积分抽取" :value="1"></el-option>
+              <el-option label="订单支付" :value="3"></el-option>
+              <el-option label="订单评价" :value="4"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="时间选择：">
+            <!--                <el-radio-group v-model="tableFrom.data" type="button" @change="selectChange(tableFrom.data)" class="mr">-->
+            <!--                  <el-radio-button :label="item.val" v-for="(item, i) in fromList.fromTxt" :key="i">{{-->
+            <!--                      item.text-->
+            <!--                    }}</el-radio-button>-->
+            <!--                </el-radio-group>-->
+            <el-date-picker
                 :editable="false"
                 @change="onchangeTime"
                 v-model="timeVal"
@@ -35,58 +39,40 @@
                 range-separator="至"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
-                
-              ></el-date-picker>
-            </el-form-item>
-          </el-col>
-          <el-col :span="24">
-            <el-form-item label="奖品类型：">
-              <el-radio-group v-model="tableFrom.type" type="button" @change="selectType()" class="mr">
-                <el-radio-button :label="item.val" v-for="(item, i) in typeList" :key="i">{{
-                  item.text
-                }}</el-radio-button>
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-          <!-- <el-col v-bind="grid">
-            <el-form-item label="领取状态：" clearable>
-              <el-select
-                v-model="tableFrom.is_receive"
-                placeholder="请选择"
+                style="width:250px;"
+            ></el-date-picker>
+          </el-form-item>
+          <el-form-item label="奖品类型：">
+            <!--                <el-radio-group v-model="tableFrom.type" type="button" @change="selectType()" class="mr">-->
+            <!--                  <el-radio-button :label="item.val" v-for="(item, i) in typeList" :key="i">{{-->
+            <!--                      item.text-->
+            <!--                    }}</el-radio-button>-->
+            <!--                </el-radio-group>-->
+            <el-select
+                type="button"
+                v-model="tableFrom.type"
+                @change="selectType"
+                class="form_content_width"
                 clearable
-                @change="userSearchs"
-              >
-                <el-option value="0">待发货</el-option>
-                <el-option value="1">已发货</el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="处理状态：" clearable>
-              <el-select
-                v-model="tableFrom.is_deliver"
-                placeholder="请选择"
+            >
+              <el-option v-for="(item, i) in typeList" :key="i"  :label="item.text" :value="item.val"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="搜索用户：" label-for="store_name">
+            <el-input
                 clearable
-                @change="userSearchs"
-              >
-                <el-option value="0">未处理</el-option>
-                <el-option value="1">已处理</el-option>
-              </el-select>
-            </el-form-item>
-          </el-col> -->
-          <el-col v-bind="grid">
-            <el-form-item label="搜索用户：" label-for="store_name">
-              <el-input
-                search
-                enter-button
                 placeholder="请输入用户信息"
                 v-model="tableFrom.keyword"
-                @on-search="userSearchs"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </el-form>
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="userSearchs">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
       <el-table
         :data="tableList"
         v-loading="loading"

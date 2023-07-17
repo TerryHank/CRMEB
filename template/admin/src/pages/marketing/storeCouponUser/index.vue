@@ -1,41 +1,40 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form
-        ref="tableFrom"
-        :model="tableFrom"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24">
-          <el-col v-bind="grid">
-            <el-form-item label="是否有效：">
-              <el-select placeholder="请选择" clearable v-model="tableFrom.status" @change="userSearchs">
-                <el-option value="1" label="已使用"></el-option>
-                <el-option value="0" label="未使用"></el-option>
-                <el-option value="2" label="已过期"></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="领取人：" label-for="nickname">
-              <el-input placeholder="请输入领取人" v-model="tableFrom.nickname" clearable />
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="优惠券搜索：" label-for="coupon_title">
-              <el-input
-                search
-                enter-button
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="tableFrom"
+            :model="tableFrom"
+            :label-width="labelWidth"
+            :label-position="labelPosition"
+            @submit.native.prevent
+            inline
+        >
+          <el-form-item label="是否有效：">
+            <el-select placeholder="请选择" clearable v-model="tableFrom.status" @change="userSearchs" class="form_content_width">
+              <el-option value="1" label="已使用"></el-option>
+              <el-option value="0" label="未使用"></el-option>
+              <el-option value="2" label="已过期"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="领取人：" label-for="nickname">
+            <el-input placeholder="请输入领取人" v-model="tableFrom.nickname" clearable class="form_content_width" />
+          </el-form-item>
+          <el-form-item label="优惠券搜索：" label-for="coupon_title">
+            <el-input
+                clearable
                 placeholder="请输入优惠券名称"
                 v-model="tableFrom.coupon_title"
-                @on-search="userSearchs"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </el-form>
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="userSearchs">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
       <el-table :data="tableList">
         <el-table-column label="ID" width="80">
           <template slot-scope="scope">

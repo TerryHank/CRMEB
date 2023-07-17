@@ -58,10 +58,6 @@
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
-
-      <!--            <div class="Button">-->
-      <!--                <el-button type="primary" class="bnt" icon="md-add">添加评论</el-button>-->
-      <!--            </div>-->
       <el-row>
         <el-col v-bind="grid">
           <el-button v-auth="['product-reply-save_fictitious_reply']" type="primary" icon="md-add" @click="add"

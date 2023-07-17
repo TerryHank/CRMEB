@@ -1,29 +1,34 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form
-        ref="pagination"
-        :model="pagination"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24">
-          <el-col :span="24" class="ivu-text-left">
-            <el-form-item label="订单状态：">
-              <el-radio-group v-model="pagination.refund_type" type="button" @change="selectChange2()">
-                <el-radio-button v-for="(item, index) in num" :key="index" :label="index">{{
-                  item.name
-                }}</el-radio-button>
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-        </el-row>
-
-        <el-row :gutter="24">
-          <el-col v-bind="grid" class="ivu-text-left">
-            <el-form-item label="退款时间：">
-              <el-date-picker
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="pagination"
+            :model="pagination"
+            :label-width="labelWidth"
+            :label-position="labelPosition"
+            @submit.native.prevent
+            inline
+        >
+          <el-form-item label="订单状态：">
+            <el-select
+                v-model="pagination.refund_type"
+                clearable
+                class="form_content_width"
+                @change="selectChange2"
+                placeholder="全部"
+            >
+              <el-option
+                  v-for="(item,index) in num"
+                  :value="index"
+                  :key="index"
+                  :label="item.name"
+              >{{item.name}}</el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="退款时间：">
+            <el-date-picker
+                clearable
                 :editable="false"
                 @change="onchangeTime"
                 v-model="timeVal"
@@ -33,23 +38,24 @@
                 range-separator="至"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
-                class="mr20"
-              ></el-date-picker>
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="订单号：" label-for="title">
-              <el-input
-                search
-                enter-button
+                style="width:250px;"
+            ></el-date-picker>
+          </el-form-item>
+          <el-form-item label="订单号：" label-for="title">
+            <el-input
+                clearable
                 v-model="pagination.order_id"
                 placeholder="请输入订单号"
-                @on-search="orderSearch"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </el-form>
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="orderSearch">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
       <el-table
         :data="tbody"
         ref="table"

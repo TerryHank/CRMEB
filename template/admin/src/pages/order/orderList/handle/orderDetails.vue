@@ -305,7 +305,10 @@ export default {
     };
   },
   props: {
-    orderDatalist: Object,
+    orderDatalist: {
+      type:Object,
+      default: {}
+    },
     orderId: Number,
     is_refund: Number,
   },

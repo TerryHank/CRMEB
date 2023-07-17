@@ -1,21 +1,10 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form ref="formValidate" :model="formValidate" label-width="85px" @submit.native.prevent>
-        <el-row :gutter="24">
-          <el-col :span="24" class="ivu-text-left">
-            <el-form-item label="核销日期：">
-              <el-radio-group
-                v-model="formValidate.data"
-                type="button"
-                class="mr"
-                @change="selectChange(formValidate.data)"
-              >
-                <el-radio-button :label="item.val" v-for="(item, i) in fromList.fromTxt" :key="i">{{
-                  item.text
-                }}</el-radio-button>
-              </el-radio-group>
-              <el-date-picker
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form ref="formValidate" :model="formValidate" inline label-width="85px" @submit.native.prevent>
+          <el-form-item label="核销日期：">
+            <el-date-picker
                 :editable="false"
                 @change="onchangeTime"
                 v-model="timeVal"
@@ -25,49 +14,45 @@
                 range-separator="至"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
-              ></el-date-picker>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12" class="ivu-text-left">
-            <el-form-item label="筛选条件：">
-              <el-input enter-button placeholder="请输入搜索内容" v-model="formValidate.real_name" style="width: 430px">
-                <el-select v-model="field_key" slot="prepend" style="width: 80px">
-                  <el-option value="all" label="全部"></el-option>
-                  <el-option value="order_id" label="订单号"></el-option>
-                  <el-option value="uid" label="UID"></el-option>
-                  <el-option value="real_name" label="用户姓名"></el-option>
-                  <el-option value="user_phone" label="用户电话"></el-option>
-                  <el-option value="title" label="商品名称(模糊)"></el-option>
-                </el-select>
-              </el-input>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12" class="mr">
-            <el-form-item label="选择门店：" label-for="store_name">
-              <el-select
+                style="width:250px;"
+            ></el-date-picker>
+          </el-form-item>
+          <el-form-item label="筛选条件：">
+            <el-input enter-button placeholder="请输入搜索内容" v-model="formValidate.real_name"  class="form_content_width">
+              <el-select v-model="field_key" slot="prepend" style="width: 80px">
+                <el-option value="all" label="全部"></el-option>
+                <el-option value="order_id" label="订单号"></el-option>
+                <el-option value="uid" label="UID"></el-option>
+                <el-option value="real_name" label="用户姓名"></el-option>
+                <el-option value="user_phone" label="用户电话"></el-option>
+                <el-option value="title" label="商品名称(模糊)"></el-option>
+              </el-select>
+            </el-input>
+          </el-form-item>
+          <el-form-item label="选择门店：">
+            <el-select
                 v-model="formValidate.store_id"
                 element-id="store_id"
                 clearable
                 @change="userSearchs"
-                style="width: 430px"
-              >
-                <el-option
+                class="form_content_width"
+            >
+              <el-option
                   v-for="item in storeSelectList"
                   :value="item.id"
                   :key="item.id"
                   :label="item.name"
-                ></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="12" class="mr">
-            <el-form-item label="" label-for="store_name">
-              <el-button type="primary" class="mr15" @click="userSearchs">搜索</el-button>
-              <el-button class="mr15" @click="refresh">刷新</el-button>
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </el-form>
+              ></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="">
+            <el-button type="primary" class="mr15" @click="userSearchs">搜索</el-button>
+<!--            <el-button class="mr15" @click="refresh">刷新</el-button>-->
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
       <el-table
         :data="orderList"
         ref="table"

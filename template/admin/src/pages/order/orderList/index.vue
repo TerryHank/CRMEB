@@ -1,20 +1,9 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" v-loading="spinShow">
-      <el-tabs class="mb20" v-model="currentTab" @tab-click="onClickTab" v-if="tablists">
-        <el-tab-pane v-for="(item, index) in tabs" :name="item.type" :key="index">
-          <span slot="label">
-            <el-badge :hidden="!item.value" :value="item.value" :max="999999">
-              {{ item.label }}
-            </el-badge>
-          </span>
-        </el-tab-pane>
-      </el-tabs>
       <productlist-details
         v-if="currentTab === 'article' || 'project' || 'app'"
         ref="productlist"
       ></productlist-details>
-    </el-card>
   </div>
 </template>
 
@@ -78,7 +67,6 @@ export default {
     this.getOrderTime('');
     this.getOrderNum('');
     this.getfieldKey('');
-    this.onChangeTabs('');
     this.getisDelIdListl('');
     this.getIsDel(1);
   },
@@ -88,16 +76,14 @@ export default {
     this.getOrderTime('');
     this.getOrderNum('');
     this.getfieldKey('');
-    this.onChangeTabs('');
     this.getisDelIdListl('');
     this.getIsDel(1);
   },
   mounted() {
-    this.getTabs();
+
   },
   methods: {
     ...mapMutations('order', [
-      'onChangeTabs',
       'getOrderStatus',
       'getOrderTime',
       'getOrderNum',
@@ -107,32 +93,6 @@ export default {
       'getIsDel',
       // 'onChangeChart'
     ]),
-    // 订单类型  @on-changeTabs="getChangeTabs"
-    getTabs() {
-      this.spinShow = true;
-      this.$store
-        .dispatch('order/getOrderTabs', {
-          data: '',
-        })
-        .then((res) => {
-          this.tablists = res.data;
-          // this.onChangeChart(this.tablists)
-          this.spinShow = false;
-        })
-        .catch((res) => {
-          this.spinShow = false;
-          this.$message.error(res.msg);
-        });
-    },
-    onClickTab() {
-      this.onChangeTabs(Number(this.currentTab));
-      // this.$store.dispatch("order/getOrderTabs", {
-      //   data: "",
-      //   type: Number(this.currentTab),
-      // });
-      // this.$refs.productlist.getChangeTabs();
-      this.$store.dispatch('order/getOrderTabs', { type: this.currentTab });
-    },
   },
 };
 </script>

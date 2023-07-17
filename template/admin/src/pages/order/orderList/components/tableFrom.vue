@@ -1,100 +1,96 @@
 <template>
   <div class="table_box">
-    <el-form
-      ref="orderData"
-      :model="orderData"
-      label-width="100px"
-      label-position="right"
-      class="tabform"
-      @submit.native.prevent
-    >
-      <el-row :gutter="24" justify="end">
-        <el-col :span="24" class="ivu-text-left">
-          <el-form-item label="订单状态：">
-            <el-radio-group v-model="orderData.status" type="button" @change="selectChange2(orderData.status)">
-              <el-radio-button label="">全部</el-radio-button>
-              <el-radio-button label="0">未支付</el-radio-button>
-              <el-radio-button label="1">未发货</el-radio-button>
-              <el-radio-button label="2">待收货</el-radio-button>
-              <el-radio-button label="3">待评价</el-radio-button>
-              <el-radio-button label="4">交易完成</el-radio-button>
-              <el-radio-button label="5">待核销</el-radio-button>
-              <el-radio-button label="6">已核销</el-radio-button>
-              <!--                                <el-radio-button label="-1">退款中 {{  '(' +orderChartType.refunding?orderChartType.refunding:0+ ')' }}</el-radio-button>-->
-              <!--                                <el-radio-button label="-2">已退款 {{  '(' +orderChartType.refund?orderChartType.refund:0+ ')' }}</el-radio-button>-->
-              <el-radio-button label="-2">已退款</el-radio-button>
-              <el-radio-button label="-4">已删除</el-radio-button>
-            </el-radio-group>
-          </el-form-item>
-        </el-col>
-        <el-col :span="24" class="ivu-text-left">
-          <el-form-item label="支付方式：">
-            <el-radio-group v-model="orderData.pay_type" type="button" @change="userSearchs">
-              <el-radio-button v-for="item in payList" :label="item.val" :key="item.id">{{
-                item.label
-              }}</el-radio-button>
-            </el-radio-group>
-          </el-form-item>
-        </el-col>
-        <el-col :span="8" class="ivu-text-left">
-          <el-form-item label="创建时间：">
-            <el-date-picker
+    <div class="padding-add">
+      <el-form
+        ref="orderData"
+        :model="orderData"
+        label-width="100px"
+        label-position="right"
+        inline
+        class="tabform"
+        @submit.native.prevent
+      >
+        <el-form-item label="订单状态：">
+          <el-select
+              v-model="orderData.status"
+              clearable
+              @change="selectChange2"
+              placeholder="全部"
+              class="form_content_width"
+          >
+            <el-option value="" label="全部"></el-option>
+            <el-option value="0" label="未支付"></el-option>
+            <el-option value="1" label="未发货"></el-option>
+            <el-option value="2" label="待收货"></el-option>
+            <el-option value="3" label="待评价"></el-option>
+            <el-option value="4" label="已完成"></el-option>
+            <el-option value="5" label="待核销"></el-option>
+            <el-option value="6" label="已完成"></el-option>
+            <el-option value="-2" label="已退款"></el-option>
+            <el-option value="-4" label="已删除"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="支付方式：">
+          <el-select
+              v-model="orderData.pay_type"
+              clearable
+              @change="userSearchs"
+              placeholder="全部"
+              class="form_content_width"
+          >
+            <el-option
+                v-for="item in payList"
+                :value="item.val"
+                :label="item.label"
+                :key="item.id"
+            />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="创建时间：">
+          <el-date-picker
+              clearable
               v-model="timeVal"
               type="datetimerange"
               :editable="false"
               @change="onchangeTime"
               value-format="yyyy/MM/dd HH:mm:ss"
-              style="width: 380px"
+              style="width: 250px"
               class="mr20"
               range-separator="至"
               start-placeholder="开始日期"
               end-placeholder="结束日期"
-            ></el-date-picker>
-          </el-form-item>
-        </el-col>
-        <el-col :span="16">
-          <el-col :span="12" class="mr">
-            <el-form-item label="搜索：" prop="real_name" label-for="real_name">
-              <el-input
-                v-model="orderData.real_name"
-                search
-                enter-button
-                placeholder="请输入"
-                element-id="name"
-                @on-search="orderSearch(orderData.real_name)"
-              >
-                <el-select v-model="orderData.field_key" slot="prepend" style="width: 80px">
-                  <el-option value="all" label="全部"></el-option>
-                  <el-option value="order_id" label="订单号"></el-option>
-                  <el-option value="uid" label="UID"></el-option>
-                  <el-option value="real_name" label="用户姓名"></el-option>
-                  <el-option value="user_phone" label="用户电话"></el-option>
-                  <el-option value="title" label="商品名称(模糊)"></el-option>
-                </el-select>
-              </el-input>
-            </el-form-item>
-          </el-col>
-          <!--<el-col v-bind="grid">-->
-          <!--<el-button class="mr">导出</el-button>-->
-          <!--<span class="Refresh" @click="Refresh">刷新</span><Icon type="ios-refresh" />-->
-          <!--</el-col>-->
-        </el-col>
-        <el-col :span="24">
-          <div class="ml20">
-            <el-button v-auth="['order-dels']" class="mr10" type="primary" @click="delAll">批量删除订单</el-button>
-            <el-button v-auth="['order-write']" type="success" class="mr10 greens" @click="writeOff">
-              <Icon type="md-list"></Icon>
-              订单核销
-            </el-button>
-            <el-button v-auth="['export-storeOrder']" class="export mr10" icon="ios-share-outline" @click="exportList"
-              >导出</el-button
-            >
-            <el-button class="mr10" type="warring" @click="down_delivery">导出发货单</el-button>
-            <el-button class="mr10" type="primary" @click="batch_delivery">批量发货</el-button>
-          </div>
-        </el-col>
-      </el-row>
-    </el-form>
+          ></el-date-picker>
+        </el-form-item>
+        <el-form-item label="搜索：" prop="real_name" label-for="real_name">
+          <el-input
+              v-model="orderData.real_name"
+              placeholder="请输入"
+          >
+            <el-select v-model="orderData.field_key" slot="prepend" style="width: 80px">
+              <el-option value="all" label="全部"></el-option>
+              <el-option value="order_id" label="订单号"></el-option>
+              <el-option value="uid" label="UID"></el-option>
+              <el-option value="real_name" label="用户姓名"></el-option>
+              <el-option value="user_phone" label="用户电话"></el-option>
+              <el-option value="title" label="商品名称(模糊)"></el-option>
+            </el-select>
+          </el-input>
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" @click="orderSearch">查询</el-button>
+        </el-form-item>
+  <!--      <div class="ml20">-->
+  <!--        <el-button v-auth="['order-dels']" class="mr10" type="primary" @click="delAll">批量删除订单</el-button>-->
+  <!--        <el-button v-auth="['order-write']" type="success" class="mr10 greens" @click="writeOff">-->
+  <!--          <Icon type="md-list"></Icon>-->
+  <!--          订单核销-->
+  <!--        </el-button>-->
+  <!--        <el-button v-auth="['export-storeOrder']" class="export" icon="ios-share-outline" @click="exportList"-->
+  <!--        >导出</el-button-->
+  <!--        >-->
+  <!--      </div>-->
+      </el-form>
+    </div>
     <!--订单核销模态框-->
     <el-dialog
       :visible.sync="modals2"
@@ -284,6 +280,9 @@ export default {
         this.getPath();
       }
     },
+    'orderData.field_key':function(val,oval){
+      this.getfieldKey(val);
+    }
   },
   created() {
     // this.timeVal = this.today;

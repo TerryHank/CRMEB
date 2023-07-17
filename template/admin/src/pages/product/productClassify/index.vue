@@ -1,43 +1,36 @@
 <template>
   <div class="article-manager">
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form ref="artFrom" :model="artFrom" label-width="75px" label-position="right" @submit.native.prevent>
-        <el-row :gutter="24">
-          <el-col v-bind="grid">
-            <el-form-item label="商品分类：" prop="pid" label-for="pid">
-              <el-select v-model="artFrom.pid" placeholder="请选择商品分类" @change="userSearchs" clearable>
-                <el-option v-for="item in treeSelect" :value="item.id" :key="item.id">{{ item.cate_name }}</el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="分类状态：" label-for="is_show">
-              <el-select v-model="artFrom.is_show" placeholder="请选择分类状态" clearable @change="userSearchs">
-                <el-option value="1" label="显示"></el-option>
-                <el-option value="0" label="隐藏"></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="分类名称：" label-for="status2">
-              <el-input
-                search
-                enter-button
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form ref="artFrom" :model="artFrom" inline label-width="80px" label-position="right" @submit.native.prevent>
+          <el-form-item label="商品分类：" prop="pid" label-for="pid">
+            <el-select v-model="artFrom.pid" placeholder="请选择商品分类" @change="userSearchs" clearable class="form_content_width">
+              <el-option v-for="item in treeSelect" :value="item.id" :key="item.id">{{ item.cate_name }}</el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="分类状态：" label-for="is_show">
+            <el-select v-model="artFrom.is_show" placeholder="请选择分类状态" clearable @change="userSearchs" class="form_content_width">
+              <el-option value="1" label="显示"></el-option>
+              <el-option value="0" label="隐藏"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="分类名称：" label-for="status2">
+            <el-input
+                clearable
                 placeholder="请输入分类名称"
                 v-model="artFrom.cate_name"
-                @on-search="userSearchs"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col v-bind="grid">
-            <el-button v-auth="['product-save-cate']" type="primary" class="bnt" icon="md-add" @click="addClass"
-              >添加分类</el-button
-            >
-          </el-col>
-        </el-row>
-      </el-form>
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="userSearchs">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
+      <el-button v-auth="['product-save-cate']" type="primary" class="bnt" icon="md-add" @click="addClass"
+      >添加分类</el-button>
       <vxe-table
         class="mt25"
         highlight-hover-row

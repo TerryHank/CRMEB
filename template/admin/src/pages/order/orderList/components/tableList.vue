@@ -1,5 +1,21 @@
 <template>
   <div>
+    <el-tabs v-model="currentTab" @tab-click="onClickTab" v-if="tablists">
+      <el-tab-pane :label=" '全部订单（'+(tablists.all || 0)+'）'" name=""/>
+      <el-tab-pane :label=" '普通订单（'+(tablists.general || 0)+'）'" name="1"/>
+      <el-tab-pane :label=" '拼图订单（'+(tablists.pink || 0)+'）'" name="2"/>
+      <el-tab-pane :label=" '秒杀订单（'+(tablists.seckill || 0)+'）'" name="3"/>
+      <el-tab-pane :label=" '砍价订单（'+(tablists.bargain || 0)+'）'" name="4"/>
+      <el-tab-pane :label=" '预售订单（'+(tablists.advance || 0)+'）'" name="5"/>
+    </el-tabs>
+          <div>
+            <el-button v-auth="['order-write']" type="primary" class="mr10" @click="writeOff">
+              订单核销
+            </el-button>
+            <el-button v-auth="['order-dels']" class="mr10" @click="delAll">批量删除</el-button>
+            <el-button v-auth="['export-storeOrder']" class="export" @click="exportList"
+            >订单导出</el-button>
+          </div>
     <el-table
       :data="orderList"
       ref="table"
@@ -8,7 +24,7 @@
       empty-text="暂无数据"
       @select="handleSelectRow"
       @select-all="handleSelectAll"
-      class="orderData mt25"
+      class="orderData mt16"
     >
       <el-table-column type="expand">
         <template slot-scope="scope">
@@ -217,6 +233,32 @@
         }
       "
     ></order-send>
+<!--    -->
+    <el-dialog
+        :visible.sync="modals2"
+        title="订单核销"
+        class="paymentFooter"
+        :show-close="false"
+        width="400px"
+        @closed="changeModal"
+    >
+      <el-form
+          ref="writeOffFrom"
+          :model="writeOffFrom"
+          :rules="writeOffRules"
+          label-position="right"
+          class="tabform"
+          @submit.native.prevent
+      >
+        <el-form-item prop="code" label-for="code">
+          <el-input style="width: 100%" type="text" placeholder="请输入12位核销码" v-model.number="writeOffFrom.code" />
+        </el-form-item>
+      </el-form>
+      <div slot="footer">
+        <el-button type="primary" @click="ok('writeOffFrom')">立即核销</el-button>
+        <el-button @click="del('writeOffFrom')">取消</el-button>
+      </div>
+    </el-dialog>
   </div>
 </template>
 
@@ -232,7 +274,7 @@ import {
   refundIntegral,
   getDistribution,
   writeUpdate,
-  shipmentCancelOrder,
+  shipmentCancelOrder, putWrite,
 } from '@/api/order';
 import { mapState, mapMutations } from 'vuex';
 import editFrom from '../../../../components/from/from';
@@ -241,6 +283,7 @@ import orderRemark from '../handle/orderRemark';
 import orderRecord from '../handle/orderRecord';
 import orderSend from '../handle/orderSend';
 import orderShipment from '../handle/orderShipment';
+import {exportOrderList} from "@api/export";
 
 export default {
   name: 'table_list',
@@ -254,6 +297,22 @@ export default {
     orderShipment,
   },
   data() {
+    const codeNum = (rule, value, callback) => {
+      if (!value) {
+        return callback(new Error('请填写核销码'));
+      }
+      // 模拟异步验证效果
+      if (!Number.isInteger(value)) {
+        callback(new Error('请填写12位数字'));
+      } else {
+        const reg = /\b\d{12}\b/;
+        if (!reg.test(value)) {
+          callback(new Error('请填写12位数字'));
+        } else {
+          callback();
+        }
+      }
+    };
     return {
       delfromData: {},
       modal: false,
@@ -276,13 +335,35 @@ export default {
       orderDatalist: null,
       // modalTitleSs: '',
       selectedIds: [], //选中合并项的id
+      currentTab: '',
+      spinShow:false,
+      tablists: {
+        all:"0",
+        general:"0",
+        pink:"0",
+        seckill:"0",
+        bargain:"0",
+        advance:"0"
+      },
+      writeOffRules: {
+        code: [{ validator: codeNum, trigger: 'blur', required: true }],
+      },
+      writeOffFrom: {
+        code: '',
+        confirm: 0,
+      },
+      modals2: false,
     };
   },
   computed: {
-    ...mapState('order', ['orderPayType', 'orderStatus', 'orderTime', 'orderNum', 'fieldKey', 'orderType']),
+    ...mapState('order', ['orderPayType', 'orderStatus', 'orderTime', 'orderNum', 'fieldKey', 'orderType', 'delIdList', 'isDels']),
   },
-  mounted() {},
+  mounted() {
+
+  },
   created() {
+    this.getTabs();
+    this.onChangeTabs('');
     this.getList();
   },
   watch: {
@@ -292,7 +373,7 @@ export default {
     },
   },
   methods: {
-    ...mapMutations('order', ['getIsDel', 'getisDelIdListl']),
+    ...mapMutations('order', ['onChangeTabs', 'getIsDel', 'getisDelIdListl']),
     // 操作
     changeMenu(row, name) {
       console.log(row, name);
@@ -660,6 +741,125 @@ export default {
             });
         },
       });
+    },
+    // 订单类型  @on-changeTabs="getChangeTabs"
+    getTabs() {
+      this.spinShow = true;
+      this.$store
+          .dispatch('order/getOrderTabs', {
+            data: '',
+          })
+          .then((res) => {
+            this.tablists = res.data;
+            // this.onChangeChart(this.tablists)
+            this.spinShow = false;
+          })
+          .catch((res) => {
+            this.spinShow = false;
+            this.$message.error(res.msg);
+          });
+    },
+    onClickTab() {
+      this.onChangeTabs(Number(this.currentTab));
+      this.$store.dispatch('order/getOrderTabs', { type: this.currentTab });
+    },
+    // 批量删除
+    delAll() {
+      if (this.delIdList.length === 0) {
+        this.$message.error('请先选择删除的订单！');
+      } else {
+        if (this.isDels) {
+          let idss = {
+            ids: this.delIdList,
+          };
+          let delfromData = {
+            title: '删除订单',
+            url: `/order/dels`,
+            method: 'post',
+            ids: idss,
+          };
+          this.$modalSure(delfromData)
+              .then((res) => {
+                this.$message.success(res.msg);
+                this.$emit('getList');
+              })
+              .catch((res) => {
+                this.$message.error(res.msg);
+              });
+        } else {
+          const title = '错误！';
+          const content = '<p>您选择的的订单存在用户未删除的订单，无法删除用户未删除的订单！</p>';
+          this.$Modal.error({
+            title: title,
+            content: content,
+          });
+        }
+      }
+    },
+    // 导出
+    async exportList() {
+      let [th, filekey, data, fileName] = [[], [], [], ''];
+      let excelData = {};
+      excelData.page = 1;
+      excelData.limit = 200;
+      excelData.ids = this.delIdList;
+      excelData.type = this.orderType === 0 ? '' : this.orderType;
+      for (let i = 0; i < excelData.page + 1; i++) {
+        let lebData = await this.getExcelData(excelData);
+        if (!fileName) fileName = lebData.filename;
+        if (!filekey.length) {
+          filekey = lebData.fileKey;
+        }
+        if (!th.length) th = lebData.header;
+        if (lebData.export.length) {
+          data = data.concat(lebData.export);
+          excelData.page++;
+        } else {
+          this.$exportExcel(th, filekey, fileName, data);
+          return;
+        }
+      }
+    },
+    getExcelData(excelData) {
+      return new Promise((resolve, reject) => {
+        exportOrderList(excelData).then((res) => {
+          resolve(res.data);
+        });
+      });
+    },
+    // 订单核销
+    writeOff() {
+      this.modals2 = true;
+    },
+    // 订单核销
+    ok(name) {
+      if (!this.writeOffFrom.code) {
+        this.$message.warning('请先验证订单！');
+      } else {
+        this.writeOffFrom.confirm = 1;
+        putWrite(this.writeOffFrom)
+            .then(async (res) => {
+              if (res.status === 200) {
+                this.$message.success(res.msg);
+                this.modals2 = false;
+                this.$refs[name].resetFields();
+                this.$emit('getList', 1);
+              } else {
+                this.$message.error(res.msg);
+              }
+            })
+            .catch((res) => {
+              this.$message.error(res.msg);
+            });
+      }
+    },
+    del(name) {
+      this.modals2 = false;
+      this.writeOffFrom.code = '';
+      this.$refs[name].resetFields();
+    },
+    changeModal() {
+      this.writeOffFrom.code = '';
     },
   },
 };

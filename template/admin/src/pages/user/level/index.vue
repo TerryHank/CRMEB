@@ -1,52 +1,49 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form
-        ref="levelFrom"
-        :model="levelFrom"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24">
-          <el-col v-bind="grid">
-            <el-form-item label="状态：" label-for="status1">
-              <el-select
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="levelFrom"
+            :model="levelFrom"
+            :label-width="labelWidth"
+            :label-position="labelPosition"
+            inline
+            @submit.native.prevent
+        >
+          <el-form-item label="状态：" label-for="status1">
+            <el-select
                 v-model="levelFrom.is_show"
                 placeholder="请选择"
                 clearable
                 element-id="status1"
                 @change="userSearchs"
-              >
-                <el-option value="1" label="显示"></el-option>
-                <el-option value="0" label="不显示"></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="等级名称：" label-for="title">
-              <el-input
-                search
-                enter-button
+                class="form_content_width"
+            >
+              <el-option value="1" label="显示"></el-option>
+              <el-option value="0" label="不显示"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="等级名称：" label-for="title">
+            <el-input
+                clearable
                 v-model="levelFrom.title"
                 placeholder="请输入等级名称"
-                @on-search="userSearchs"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col v-bind="grid">
-            <el-button v-auth="['admin-user-level_add']" type="primary" icon="md-add" @click="add"
-              >添加用户等级</el-button
-            >
-          </el-col>
-        </el-row>
-      </el-form>
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="userSearchs">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
+      <el-button v-auth="['admin-user-level_add']" type="primary" icon="md-add" @click="add"
+      >添加用户等级</el-button>
       <el-table
         :data="levelLists"
         ref="table"
-        class="mt25"
+        class="mt20"
         :loading="loading"
         highlight-current-row
         no-userFrom-text="暂无数据"

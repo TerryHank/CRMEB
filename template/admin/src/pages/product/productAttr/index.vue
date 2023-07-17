@@ -1,37 +1,36 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form
-        ref="artFrom"
-        :model="artFrom"
-        label-width="85px"
-        label-position="right"
-        class="tabform"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24" justify="end">
-          <el-col :span="24" class="ivu-text-left">
-            <el-form-item label="规格搜索：">
-              <el-input
-                search
-                enter-button
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="artFrom"
+            :model="artFrom"
+            label-width="80px"
+            label-position="right"
+            class="tabform"
+            @submit.native.prevent
+            inline
+        >
+          <el-form-item label="规格搜索：">
+            <el-input
+                clearable
                 v-model="artFrom.rule_name"
                 placeholder="请输入规格名称"
-                style="width: 30%"
-                @on-search="userSearchs"
-              ></el-input>
-            </el-form-item>
-          </el-col>
-          <el-col :span="24">
-            <el-button v-auth="['product-rule-save']" class="mr20" type="primary" icon="md-add" @click="addAttr"
-              >添加商品规格</el-button
-            >
-            <el-button v-auth="['product-product-rule-delete']" @click="del(null, '批量删除规格')">批量删除</el-button>
-          </el-col>
-        </el-row>
-      </el-form>
+                class="form_content_width"
+            ></el-input>
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="userSearchs">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
+      <el-button v-auth="['product-rule-save']" class="mr20" type="primary" icon="md-add" @click="addAttr"
+      >添加商品规格</el-button
+      >
+      <el-button v-auth="['product-product-rule-delete']" @click="del(null, '批量删除规格')">批量删除</el-button>
       <el-table
-        class="mt25"
         ref="table"
         :data="tableList"
         :loading="loading"

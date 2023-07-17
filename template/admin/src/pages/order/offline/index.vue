@@ -1,17 +1,18 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form
-        ref="pagination"
-        :model="pagination"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24">
-          <el-col v-bind="grid" class="ivu-text-left">
-            <el-form-item label="创建时间：">
-              <el-date-picker
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="pagination"
+            :model="pagination"
+            :label-width="labelWidth"
+            :label-position="labelPosition"
+            @submit.native.prevent
+            inline
+        >
+          <el-form-item label="创建时间：">
+            <el-date-picker
+                clearable
                 :editable="false"
                 @change="onchangeTime"
                 v-model="timeVal"
@@ -21,44 +22,37 @@
                 range-separator="至"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
-                style="width: 380px"
-                class="mr20"
-              ></el-date-picker>
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="订单号：" label-for="title">
-              <el-input
-                search
-                enter-button
+                style="width: 250px"
+            ></el-date-picker>
+          </el-form-item>
+          <el-form-item label="订单号：" label-for="title">
+            <el-input
+                clearable
                 v-model="pagination.order_id"
                 placeholder="请输入订单号"
-                @on-search="orderSearch"
-              />
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="用户名：" label-for="title">
-              <el-input
-                search
-                enter-button
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item label="用户名：" label-for="title">
+            <el-input
+                clearable
                 v-model="pagination.name"
                 placeholder="请输入用户名"
-                @on-search="nameSearch"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col v-bind="grid">
-            <el-button type="primary" @click="qrcodeShow">查看收款二维码</el-button>
-          </el-col>
-        </el-row>
-      </el-form>
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="orderSearch">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
+      <el-button type="primary" @click="qrcodeShow">查看收款二维码</el-button>
       <el-table
         :data="tbody"
         ref="table"
-        class="mt25"
+        class="mt16"
         v-loading="loading"
         highlight-current-row
         no-userFrom-text="暂无数据"
@@ -101,7 +95,7 @@
       </div>
     </el-card>
     <el-dialog :visible.sync="modal" title="收款码">
-      <div v-viewer class="acea-row row-around code" v-loading="spinShow">
+      <div v-viewer class="acea-row row-around code">
         <div class="acea-row row-column-around row-between-wrapper">
           <div class="QRpic">
             <img v-lazy="qrcode && qrcode.wechat" />

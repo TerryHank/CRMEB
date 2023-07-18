@@ -12,23 +12,12 @@
       <div class="padding-add">
         <el-form ref="formValidate" :model="formValidate" inline label-width="80px" label-position="left" @submit.native.prevent>
           <el-form-item label="评论时间：">
-<!--            <el-radio-group-->
-<!--                v-model="formValidate.data"-->
-<!--                type="button"-->
-<!--                @change="selectChange(formValidate.data)"-->
-<!--                class="mr"-->
-<!--            >-->
-<!--              <el-radio-button :label="item.val" v-for="(item, i) in fromList.fromTxt" :key="i">{{-->
-<!--                  item.text-->
-<!--                }}</el-radio-button>-->
-<!--            </el-radio-group>-->
             <el-date-picker
                 :editable="false"
                 @change="onchangeTime"
                 v-model="timeVal"
                 type="daterange"
                 value-format="yyyy/MM/dd"
-                range-separator="至"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
                 style="width: 250px"

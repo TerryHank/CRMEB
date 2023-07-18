@@ -180,6 +180,7 @@ class SystemCityServices extends BaseServices
                 unset($menu['parent_id']);
                 unset($data[$k]);
                 $menu['children'] = $this->fullListTree($data, $menu['value']);
+                if(!count($menu['children'])) unset($menu['children']);
                 $navList[] = $menu;
             }
         }

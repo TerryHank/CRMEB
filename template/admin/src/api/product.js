@@ -402,8 +402,9 @@ export function uploadType() {
     method: 'get',
   });
 }
+
 /**
- * @description 商品添加编辑-- 用户标签
+ * @description 导入卡密
  */
 export function importCard(data) {
   return request({

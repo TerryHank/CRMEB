@@ -146,18 +146,23 @@
             </el-switch>
           </template>
         </el-table-column>
-        <el-table-column label="操作" fixed="right" minWidth="220">
+        <el-table-column label="操作" fixed="right" minWidth="150">
           <template slot-scope="scope">
             <a @click="look(scope.row)">查看</a>
-            <el-divider direction="vertical"></el-divider>
-            <a @click="edit(scope.row)">编辑</a>
-            <el-divider direction="vertical"></el-divider>
-            <router-link :to="{ path: $routeProStr + '/product/product_reply/' + scope.row.id }"
-              ><a>查看评论</a></router-link
-            >
-            <el-divider direction="vertical"></el-divider>
-            <a @click="del(scope.row, '恢复商品', scope.$index)" v-if="artFrom.type === '6'">恢复商品</a>
-            <a @click="del(scope.row, '移入回收站', scope.$index)" v-else>移到回收站</a>
+            <a @click="edit(scope.row)" class="ml10">编辑</a>
+            <el-dropdown size="small">
+              <span class="el-dropdown-link">更多<i class="el-icon-arrow-down el-icon--right"></i> </span>
+              <el-dropdown-menu slot="dropdown">
+                <el-dropdown-item>
+                  <router-link :to="{ path: $routeProStr + '/product/product_reply/' + scope.row.id }"
+                  ><a>查看评论</a></router-link>
+                </el-dropdown-item>
+                <el-dropdown-item v-if="artFrom.type === '6'" @click.native="del(scope.row, '恢复商品', scope.$index)"
+                >恢复商品</el-dropdown-item>
+                <el-dropdown-item v-else @click.native="del(scope.row, '移入回收站', scope.$index)"
+                >移到回收站</el-dropdown-item>
+              </el-dropdown-menu>
+            </el-dropdown>
           </template>
         </el-table-column>
       </el-table>
@@ -872,6 +877,21 @@ export default {
 
   .iconxiayi {
     font-size: 12px;
+  }
+}
+.el-dropdown-link {
+  cursor: pointer;
+  color: #409eff;
+  font-size: 12px;
+  margin-left: 6px;
+
+}
+.el-icon-arrow-down {
+  font-size: 12px;
+}
+.el-dropdown-menu__item{
+  a{
+    color:#606266;
   }
 }
 </style>

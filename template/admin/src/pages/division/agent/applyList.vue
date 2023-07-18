@@ -1,50 +1,47 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt mb10">
-      <el-form
-        ref="formValidate"
-        :model="formValidate"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24" align="middle">
-          <el-col>
-            <el-form-item label="状态：">
-              <el-select
-                style="width: 200px"
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+          ref="formValidate"
+          :model="formValidate"
+          :label-width="labelWidth"
+          :label-position="labelPosition"
+          @submit.native.prevent
+          inline
+        >
+          <el-form-item label="状态：">
+            <el-select
+                clearable
                 v-model="formValidate.status"
                 placeholder="请选择状态"
-                element-id="group_id"
-                clearable
                 @change="userSearchs"
-              >
-                <el-option value="all" label="全部"></el-option>
-                <el-option
+                class="form_content_width"
+            >
+              <el-option value="all" label="全部"></el-option>
+              <el-option
                   :value="item.id"
                   v-for="(item, index) in statusList"
                   :key="index"
                   :label="item.status_name"
-                ></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col>
-            <el-form-item label="搜索：">
-              <el-input
-                style="width: 250px"
-                search
-                enter-button
+              ></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="搜索：">
+            <el-input
+                clearable
                 placeholder="请输入姓名、UID"
                 v-model="formValidate.keyword"
-                @on-search="userSearchs"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </el-form>
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="userSearchs">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
     </el-card>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
+    <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
       <el-row class="ivu-mt box-wrapper">
         <el-col :xs="24" :sm="24" ref="rightBox">
           <el-table

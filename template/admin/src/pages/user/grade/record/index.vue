@@ -1,63 +1,55 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form
-        ref="formValidate"
-        :model="formValidate"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        class="tabform"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24" justify="end">
-          <el-col :span="24" class="ivu-text-left">
-            <el-col :span="7" class="ivu-text-left">
-              <el-form-item label="会员类型：">
-                <el-select v-model="formValidate.member_type" clearable @change="userSearchs">
-                  <el-option v-for="item in treeSelect" :value="item.id" :key="item.id" :label="item.label"></el-option>
-                </el-select>
-              </el-form-item>
-            </el-col>
-            <el-col :span="7" class="ivu-text-left ml20">
-              <el-form-item label="支付方式：">
-                <el-select v-model="formValidate.pay_type" clearable @change="paySearchs">
-                  <el-option v-for="item in payList" :value="item.val" :key="item.val" :label="item.label"></el-option>
-                </el-select>
-              </el-form-item>
-            </el-col>
-            <el-col :span="7" class="ivu-text-left ml20">
-              <el-form-item label="购买时间：">
-                <el-date-picker
-                  :editable="false"
-                  @change="onchangeTime"
-                  v-model="timeVal"
-                  format="yyyy/MM/dd"
-                  type="datetimerange"
-                  value-format="yyyy/MM/dd"
-                  range-separator="至"
-                  start-placeholder="开始日期"
-                  end-placeholder="结束日期"
-                  
-                ></el-date-picker>
-              </el-form-item>
-            </el-col>
-            <el-col :span="7" class="ivu-text-left">
-              <el-form-item label="搜索：">
-                <el-input
-                  search
-                  enter-button
-                  @on-search="selChange"
-                  placeholder="请输入用户名称搜索"
-                  element-id="name"
-                  v-model="formValidate.name"
-                  style="width: 90%; display: inline-table"
-                  class="mr"
-                />
-              </el-form-item>
-            </el-col>
-          </el-col>
-        </el-row>
-      </el-form>
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="formValidate"
+            :model="formValidate"
+            :label-width="labelWidth"
+            :label-position="labelPosition"
+            inline
+            @submit.native.prevent
+            class="tabform"
+        >
+          <el-form-item label="会员类型：">
+            <el-select v-model="formValidate.member_type" clearable @change="userSearchs" class="form_content_width">
+              <el-option v-for="item in treeSelect" :value="item.id" :key="item.id" :label="item.label"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="支付方式：">
+            <el-select v-model="formValidate.pay_type" clearable @change="paySearchs" class="form_content_width">
+              <el-option v-for="item in payList" :value="item.val" :key="item.val" :label="item.label"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="购买时间：">
+            <el-date-picker
+                clearable
+                :editable="false"
+                @change="onchangeTime"
+                v-model="timeVal"
+                format="yyyy/MM/dd"
+                type="datetimerange"
+                value-format="yyyy/MM/dd"
+                start-placeholder="开始日期"
+                end-placeholder="结束日期"
+                style="width:250px;"
+            ></el-date-picker>
+          </el-form-item>
+          <el-form-item label="搜索：">
+            <el-input
+                clearable
+                placeholder="请输入用户名称搜索"
+                v-model="formValidate.name"
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="userSearchs">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
       <el-table
         :data="tbody"
         ref="table"

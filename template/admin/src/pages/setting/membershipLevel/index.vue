@@ -1,27 +1,37 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <div class="headers">
-        <div class="search">
-          <div>
-            <span>是否显示：</span>
-            <el-select v-model="formValidate.status" style="width: 200px" clearable>
-              <!-- <el-option value="">全部</el-option> -->
+    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="formValidate"
+            :model="formValidate"
+            :label-width="labelWidth"
+            :label-position="labelPosition"
+            @submit.native.prevent
+            inline
+        >
+          <el-form-item label="是否显示：">
+            <el-select v-model="formValidate.status" clearable @change="search" class="form_content_width">
+               <el-option value="" label="全部"></el-option>
               <el-option :value="1" label="显示"></el-option>
               <el-option :value="0" label="不显示"></el-option>
             </el-select>
-          </div>
-          <div>
-            <span>等级名称：</span>
-            <el-input v-model="formValidate.keyword" placeholder="请输入等级名称" style="width: 200px" />
-          </div>
-          <el-button type="primary" @click="search">搜索</el-button>
-          <el-button type="success" icon="md-add" @click="groupAdd()" class="ml20">添加等级</el-button>
-        </div>
+          </el-form-item>
+          <el-form-item label="等级名称：">
+            <el-input
+                clearable
+                placeholder="请输入等级名称"
+                v-model="formValidate.keyword"
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="search">查询</el-button>
+          </el-form-item>
+        </el-form>
       </div>
-      <el-row>
-        <el-col v-bind="grid"> </el-col>
-      </el-row>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
       <el-table
         :data="tabList"
         ref="table"

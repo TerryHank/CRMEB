@@ -9,36 +9,31 @@
         <span class="ivu-page-header-title mr20" style="padding: 0" v-text="$route.meta.title"></span>
       </div>
     </div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-row class="ivu-mt box-wrapper">
-        <el-col :xs="24" :sm="24" :md="$route.params.id ? 24 : 17" :lg="$route.params.id ? 24 : 20" ref="rightBox">
-          <el-form
+    <el-card :bordered="false" shadow="never" class="ivu-mt mt16" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
             ref="formValidate"
             :model="formValidate"
             :label-width="labelWidth"
             :label-position="labelPosition"
             @submit.native.prevent
-          >
-            <el-row :gutter="24">
-              <el-col v-bind="grid">
-                <el-form-item label="是否显示：">
-                  <el-select v-model="formValidate.status" placeholder="请选择" clearable @change="userSearchs">
-                    <el-option value="1" label="显示"></el-option>
-                    <el-option value="0" label="不显示"></el-option>
-                  </el-select>
-                </el-form-item>
-              </el-col>
-            </el-row>
-            <el-row>
-              <el-col v-bind="grid">
-                <el-button type="primary" icon="md-add" @click="groupAdd('添加数据')" class="mr20">添加数据</el-button>
-              </el-col>
-            </el-row>
-          </el-form>
+            inline
+        >
+          <el-form-item label="是否显示：">
+            <el-select v-model="formValidate.status" placeholder="请选择" clearable @change="userSearchs" class="form_content_width">
+              <el-option value="1" label="显示"></el-option>
+              <el-option value="0" label="不显示"></el-option>
+            </el-select>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
+          <el-button type="primary" icon="md-add" @click="groupAdd('添加数据')" class="mr20">添加数据</el-button>
           <el-table
             :data="tabList"
             ref="table"
-            class="mt25"
+            class="mt16"
             :loading="loading"
             highlight-current-row
             no-userFrom-text="暂无数据"
@@ -89,8 +84,6 @@
               @pagination="getList"
             />
           </div>
-        </el-col>
-      </el-row>
     </el-card>
   </div>
 </template>

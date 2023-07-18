@@ -1,64 +1,51 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mb-16">
-      <el-form
-        ref="formValidate"
-        :model="formValidate"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24">
-          <el-col :span="24">
-            <el-form-item label="时间选择：">
-              <el-radio-group
-                v-model="formValidate.data"
-                type="button"
-                @change="selectChange(formValidate.data)"
-                class="mr"
-              >
-                <el-radio-button :label="item.val" v-for="(item, i) in fromList.fromTxt" :key="i">{{
-                  item.text
-                }}</el-radio-button>
-              </el-radio-group>
-              <el-date-picker
+    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="formValidate"
+            :model="formValidate"
+            :label-width="labelWidth"
+            :label-position="labelPosition"
+            @submit.native.prevent
+            inline
+        >
+          <el-form-item label="时间选择：">
+            <el-date-picker
+                clearable
                 v-model="timeVal"
                 :editable="false"
                 @change="onchangeTime"
                 value-format="yyyy/MM/dd"
                 type="daterange"
                 placement="bottom-end"
-                range-separator="至"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
-              ></el-date-picker>
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="搜索：" label-for="status">
-              <el-input
-                search
-                enter-button
+                style="width:250px;"
+            ></el-date-picker>
+          </el-form-item>
+          <el-form-item label="搜索：" label-for="status">
+            <el-input
+                clearable
                 placeholder="请输入姓名、电话、UID"
                 v-model="formValidate.nickname"
-                @on-search="userSearchs"
-              />
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-button v-auth="['export-userAgent']" class="export" icon="ios-share-outline" @click="exports"
-              >导出</el-button
-            >
-          </el-col>
-        </el-row>
-      </el-form>
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="userSearchs">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
     </el-card>
     <cards-data :cardLists="cardLists" v-if="cardLists.length >= 0"></cards-data>
     <el-card :bordered="false" shadow="never">
+      <el-button v-auth="['export-userAgent']" class="export" icon="ios-share-outline" @click="exports"
+      >导出</el-button>
       <el-table
         ref="selection"
         :data="tableList"
-        class="ivu-mt"
+        class="mt16"
         v-loading="loading"
         empty-text="暂无数据"
         highlight-current-row
@@ -75,7 +62,7 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column label="用户信息" min-width="120">
+        <el-table-column label="用户信息" width="150">
           <template slot-scope="scope">
             <div class="name">
               <div class="item">昵称:{{ scope.row.nickname }}</div>

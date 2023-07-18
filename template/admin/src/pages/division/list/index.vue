@@ -1,41 +1,37 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form
-        ref="formValidate"
-        :model="formValidate"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24" align="middle">
-          <el-col v-bind="grid">
-            <el-form-item label="搜索：" label-for="status">
-              <el-input
-                style="width: 300px"
-                search
-                enter-button
+    <el-card :bordered="false" shadow="never" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="formValidate"
+            :model="formValidate"
+            :label-width="labelWidth"
+            :label-position="labelPosition"
+            @submit.native.prevent
+            inline
+        >
+          <el-form-item label="搜索：">
+            <el-input
+                clearable
                 placeholder="请输入姓名、UID"
                 v-model="formValidate.keyword"
-                @on-search="userSearchs"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </el-form>
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="userSearchs">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
     </el-card>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
+    <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
       <el-row class="ivu-mt box-wrapper">
         <el-col :xs="24" :sm="24" ref="rightBox">
-          <el-row>
-            <el-col v-bind="grid">
-              <el-button type="primary" @click="groupAdd('0')" class="mr20">添加事业部</el-button>
-            </el-col>
-          </el-row>
+          <el-button type="primary" @click="groupAdd('0')" class="mr20">添加事业部</el-button>
           <el-table
             :data="userLists"
             ref="table"
-            class="mt25"
+            class="mt16"
             :loading="loading"
             highlight-current-row
             no-formValidate-text="暂无数据"

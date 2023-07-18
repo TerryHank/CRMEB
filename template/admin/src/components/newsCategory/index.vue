@@ -1,29 +1,24 @@
 <template>
   <div :style="{ height: scrollerHeight + 'px' || '' }">
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form ref="formValidate" :model="formValidate" label-width="85px" label-position="left" class="tabform">
-        <el-row :gutter="24"  justify="end">
-          <el-col :span="24">
-            <el-col v-bind="grid" class="mr">
-              <el-form-item label="图文搜索：" prop="cate_name" label-for="cate_name">
-                <el-input
-                  search
-                  enter-button
-                  placeholder="请输入"
-                  element-id="cate_name"
-                  v-model="formValidate.cate_name"
-                  @on-search="userSearchs"
-                />
-              </el-form-item>
-            </el-col>
-          </el-col>
-        </el-row>
-        <el-row  v-show="$route.path === routePre + '/app/wechat/news_category/index'">
-          <router-link :to="routePre + '/app/wechat/news_category/save/0'">
-            <el-button type="primary" class="bnt" icon="md-add">添加图文消息</el-button>
-          </router-link>
-        </el-row>
-      </el-form>
+    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form ref="formValidate" inline :model="formValidate" label-width="80px" label-position="right" class="tabform">
+          <el-form-item label="图文搜索：" prop="cate_name" label-for="cate_name">
+            <el-input
+                clearable
+                placeholder="请输入"
+                v-model="formValidate.cate_name"
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="userSearchs">查询</el-button>
+            <router-link :to="routePre + '/app/wechat/news_category/save/0'">
+              <el-button type="primary" class="bnt ml15">添加图文消息</el-button>
+            </router-link>
+          </el-form-item>
+        </el-form>
+      </div>
     </el-card>
     <div class="contentBox">
       <div id="content" :style="{ top: contentTop + 'px' || '', width: contentWidth }" ref="content">

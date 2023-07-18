@@ -1,46 +1,42 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt" v-loading="spinShow">
-      <el-form
-        ref="formValidate"
-        :model="formValidate"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24">
-          <el-col v-bind="grid">
-            <el-form-item label="状态：" label-for="status">
-              <el-select v-model="formValidate.status" placeholder="请选择" @change="userSearchs" clearable>
-                <el-option value="1" label="显示"></el-option>
-                <el-option value="0" label="不显示"></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="身份昵称：" label-for="role_name">
-              <el-input
-                search
-                enter-button
+    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="formValidate"
+            :model="formValidate"
+            :label-width="labelWidth"
+            :label-position="labelPosition"
+            @submit.native.prevent
+            inline
+        >
+          <el-form-item label="状态：" label-for="status">
+            <el-select v-model="formValidate.status" placeholder="请选择" @change="userSearchs" clearable class="form_content_width">
+              <el-option value="1" label="显示"></el-option>
+              <el-option value="0" label="不显示"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="身份昵称：" label-for="role_name">
+            <el-input
+                clearable
                 placeholder="请输入身份昵称"
                 v-model="formValidate.role_name"
-                @on-search="userSearchs"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col v-bind="grid">
-            <el-button v-auth="['setting-system_role-add']" type="primary" icon="md-add" @click="add('添加')"
-              >添加身份</el-button
-            >
-          </el-col>
-        </el-row>
-      </el-form>
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="userSearchs">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" v-loading="spinShow">
+      <el-button v-auth="['setting-system_role-add']" type="primary" icon="md-add" @click="add('添加')"
+      >添加身份</el-button>
       <el-table
         :data="tableList"
         ref="table"
-        class="mt25"
+        class="mt16"
         v-loading="loading"
         highlight-current-row
         no-userFrom-text="暂无数据"

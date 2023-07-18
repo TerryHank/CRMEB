@@ -1,7 +1,7 @@
 <template>
   <div class="message">
     <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <div class="mb20">
+      <div>
         <el-tabs v-model="currentTab" @tab-click="changeTab">
           <el-tab-pane
             :label="item.label"
@@ -15,18 +15,15 @@
         <el-col>
           <el-button
             v-auth="['app-wechat-template-sync']"
-            icon="md-list"
             type="success"
             @click="routineTemplate"
-            style="margin-left: 20px"
             >同步小程序订阅消息</el-button
           >
           <el-button
             v-auth="['app-wechat-template-sync']"
-            icon="md-list"
             type="success"
             @click="wechatTemplate"
-            style="margin-left: 20px"
+            class="ml15"
             >同步微信模版消息</el-button
           >
         </el-col>

@@ -386,7 +386,7 @@ class StoreProduct extends AuthController
         $file = public_path() . substr($data['file'], 1);
         /** @var FileService $readExcelService */
         $readExcelService = app()->make(FileService::class);
-        $cardData = $readExcelService->readExcel($file);
+        $cardData = $readExcelService->readExcel($file, 'card');
         return app('json')->success($cardData);
     }
 

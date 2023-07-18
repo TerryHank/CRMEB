@@ -13,7 +13,9 @@
       <el-button v-auth="['order-dels']" class="mr10" @click="delAll">批量删除</el-button>
       <el-button v-auth="['export-storeOrder']" class="export mr10" @click="exportList">订单导出</el-button>
       <el-button class="export mr10" @click="exportDeliveryList">发货单导出</el-button>
-      <el-button class="export" type="primary" @click="batchDelivery">批量发货</el-button>
+      <el-upload class="ml10" :action="expressUrl" :headers="header" :on-success="upExpress">
+        <el-button class="export" type="primary">批量发货</el-button>
+      </el-upload>
     </div>
     <el-table
       :data="orderList"
@@ -275,6 +277,7 @@ import {
   writeUpdate,
   shipmentCancelOrder,
   putWrite,
+  importExpress,
 } from '@/api/order';
 import { mapState, mapMutations } from 'vuex';
 import editFrom from '../../../../components/from/from';
@@ -284,6 +287,8 @@ import orderRecord from '../handle/orderRecord';
 import orderSend from '../handle/orderSend';
 import orderShipment from '../handle/orderShipment';
 import { exportOrderList, exportOrderDeliveryList } from '@api/export';
+import Setting from '@/setting';
+import { getCookies } from '@/libs/util';
 
 export default {
   name: 'table_list',
@@ -314,6 +319,8 @@ export default {
       }
     };
     return {
+      expressUrl: Setting.apiBaseURL + '/file/upload/1',
+      header: {},
       delfromData: {},
       modal: false,
       orderList: [],
@@ -372,6 +379,7 @@ export default {
     this.getTabs();
     this.onChangeTabs('');
     this.getList();
+    this.getToken();
   },
   watch: {
     orderType: function () {
@@ -808,29 +816,42 @@ export default {
       let [th, filekey, data, fileName] = [[], [], [], ''];
       let deliveryData = { page: 1, limit: 200 };
       for (let i = 0; i < deliveryData.page + 1; i++) {
-        let lebData = await this.getDeliveryData(deliveryData);
-        if (!fileName) fileName = lebData.filename;
+        let expressData = await this.getDeliveryData(deliveryData);
+        if (!fileName) fileName = expressData.filename;
         if (!filekey.length) {
-          filekey = lebData.fileKey;
+          filekey = expressData.fileKey;
         }
-        if (!th.length) th = lebData.header;
-        if (lebData.export.length) {
-          data = data.concat(lebData.export);
-          excelData.page++;
+        if (!th.length) th = expressData.header;
+        if (expressData.export.length) {
+          data = data.concat(expressData.export);
+          deliveryData.page++;
         } else {
           this.$exportExcel(th, filekey, fileName, data);
           return;
         }
       }
     },
-    getDeliveryData(excelData) {
+    getDeliveryData(deliveryData) {
       return new Promise((resolve, reject) => {
-        exportOrderDeliveryList(excelData).then((res) => {
+        exportOrderDeliveryList(deliveryData).then((res) => {
           resolve(res.data);
         });
       });
     },
-    batchDelivery() {},
+    // 上传头部token
+    getToken() {
+      this.header['Authori-zation'] = 'Bearer ' + getCookies('token');
+    },
+    upExpress(res) {
+      importExpress({ file: res.data.src })
+        .then((res) => {
+          this.$Message.success(res.msg);
+          this.getList();
+        })
+        .catch((res) => {
+          this.$Message.error(res.msg);
+        });
+    },
     // 导出
     async exportList() {
       let [th, filekey, data, fileName] = [[], [], [], ''];

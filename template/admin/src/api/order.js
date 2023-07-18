@@ -579,3 +579,14 @@ export function putRefundRemarkData(data) {
     data: data.remark,
   });
 }
+
+/**
+ * @description 导入发货单
+ */
+ export function importExpress(data) {
+  return request({
+    url: '/order/delivery/import_express',
+    method: 'get',
+    params: data,
+  });
+}

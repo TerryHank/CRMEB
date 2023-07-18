@@ -180,6 +180,64 @@ class ExportServices extends BaseServices
     }
 
     /**
+     * 订单导出
+     * @return array
+     * @throws \think\db\exception\DataNotFoundException
+     * @throws \think\db\exception\DbException
+     * @throws \think\db\exception\ModelNotFoundException
+     */
+    public function exportOrderDeliveryList()
+    {
+        $header = ['订单ID', '订单号', '快递名称', '快递编码', '快递单号', '收货人姓名', '收货人电话', '收货地址', '商品信息', '实际支付', '用户备注'];
+        $filename = '发货单_' . date('YmdHis', time());
+        $export = $fileKey = [];
+        /** @var StoreOrderServices $orderServices */
+        $orderServices = app()->make(StoreOrderServices::class);
+        $data = $orderServices->getOrderList(['status' => 1, 'shipping_type' => 1])['data'];
+        if (!empty($data)) {
+            $i = 0;
+            foreach ($data as $item) {
+                $goodsName = [];
+                foreach ($item['_info'] as $value) {
+                    $_info = $value['cart_info'];
+                    $sku = '';
+                    if (isset($_info['productInfo']['attrInfo'])) {
+                        if (isset($_info['productInfo']['attrInfo']['suk'])) {
+                            $sku = '(' . $_info['productInfo']['attrInfo']['suk'] . ')';
+                        }
+                    }
+                    if (isset($_info['productInfo']['store_name'])) {
+                        $goodsName[] = implode(' ',
+                            [$_info['productInfo']['store_name'],
+                                $sku,
+                                "[{$_info['cart_num']} * {$_info['truePrice']}]"
+                            ]);
+                    }
+                }
+                $one_data = [
+                    'id' => $item['id'],
+                    'order_id' => $item['order_id'],
+                    'delivery_name' => '',
+                    'delivery_code' => '',
+                    'delivery_id' => '',
+                    'real_name' => $item['real_name'],
+                    'user_phone' => $item['user_phone'],
+                    'user_address' => $item['user_address'],
+                    'goods_name' => $goodsName ? implode("\n", $goodsName) : '',
+                    'pay_price' => $item['pay_price'],
+                    'mark' => $item['mark'],
+                ];
+                $export[] = $one_data;
+                if ($i == 0) {
+                    $fileKey = array_keys($one_data);
+                }
+                $i++;
+            }
+        }
+        return compact('header', 'fileKey', 'export', 'filename');
+    }
+
+    /**
      * 商品导出
      * @param $where
      * @return array

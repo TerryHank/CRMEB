@@ -1,56 +1,52 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form
-        ref="tableFrom"
-        :model="tableFrom"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24">
-          <el-col v-bind="grid">
-            <el-form-item label="秒杀状态：">
-              <el-select placeholder="请选择" clearable v-model="tableFrom.status" @change="userSearchs">
-                <el-option value="1" label="开启"></el-option>
-                <el-option value="0" label="关闭"></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="商品搜索：" label-for="store_name">
-              <el-input
-                search
-                enter-button
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="tableFrom"
+            :model="tableFrom"
+            :label-width="labelWidth"
+            label-position="right"
+            @submit.native.prevent
+            inline
+        >
+          <el-form-item label="秒杀状态：">
+            <el-select placeholder="请选择" clearable v-model="tableFrom.status" @change="userSearchs" class="form_content_width">
+              <el-option value="1" label="开启"></el-option>
+              <el-option value="0" label="关闭"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="商品搜索：" label-for="store_name">
+            <el-input
                 placeholder="请输入商品名称，ID"
                 v-model="tableFrom.store_name"
-                @on-search="userSearchs"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row class="mb20">
-          <el-col v-bind="grid">
-            <el-button
-              v-auth="['marketing-store_seckill-create']"
-              type="primary"
-              icon="md-add"
-              @click="add"
-              class="mr10"
-              >添加秒杀商品</el-button
-            >
-            <el-button v-auth="['export-storeSeckill']" class="export" icon="ios-share-outline" @click="exports"
-              >导出</el-button
-            >
-          </el-col>
-        </el-row>
-      </el-form>
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="userSearchs">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
+      <el-button
+          v-auth="['marketing-store_seckill-create']"
+          type="primary"
+          icon="md-add"
+          @click="add"
+          class="mr10"
+      >添加秒杀商品</el-button
+      >
+      <el-button v-auth="['export-storeSeckill']" class="export" icon="ios-share-outline" @click="exports"
+      >导出</el-button>
       <el-table
         :data="tableList"
         v-loading="loading"
         highlight-current-row
         no-userFrom-text="暂无数据"
         no-filtered-userFrom-text="暂无筛选结果"
+        class="mt16"
       >
         <el-table-column label="ID" width="80">
           <template slot-scope="scope">

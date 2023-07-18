@@ -1,62 +1,55 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form
-        ref="formValidate"
-        :model="formValidate"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        class="tabform"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24">
-          <el-col :span="24">
-            <el-form-item label="审核状态：">
-              <el-radio-group type="button" v-model="formValidate.status" class="mr15" @change="selChange">
-                <el-radio :label="itemn.value" v-for="(itemn, indexn) in treeData.withdrawal" :key="indexn">
-                  {{ itemn.title }}
-                </el-radio>
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-          <el-col :span="24">
-            <el-form-item label="搜索：">
-              <el-input
-                search
-                enter-button
-                @on-search="selChange"
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="formValidate"
+            :model="formValidate"
+            :label-width="labelWidth"
+            label-position="right"
+            inline
+            class="tabform"
+            @submit.native.prevent
+        >
+          <el-form-item label="审核状态：">
+            <el-select v-model="formValidate.status" clearable @change="selChange" class="form_content_width">
+              <el-option v-for="(item,index) in treeData.withdrawal" :value="item.value" :key="index" :label="item.title"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="搜索：">
+            <el-input
+                clearable
                 placeholder="请输入商品名称/ID"
-                element-id="name"
                 v-model="formValidate.kerword"
-                style="width: 30%"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col v-bind="grid">
-            <el-button
-              v-auth="['setting-system_menus-add']"
-              type="primary"
-              @click="menusAdd('添加直播间')"
-              icon="md-add"
-              >添加商品
-            </el-button>
-            <!-- <el-button
-              v-auth="['setting-system_menus-add']"
-              icon="md-list"
-              type="success"
-              @click="syncGoods"
-              style="margin-left: 20px"
-              >同步商品
-            </el-button> -->
-          </el-col>
-        </el-row>
-      </el-form>
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="selChange">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
+      <el-button
+          v-auth="['setting-system_menus-add']"
+          type="primary"
+          @click="menusAdd('添加直播间')"
+          icon="md-add"
+      >添加商品
+      </el-button>
+      <!-- <el-button
+        v-auth="['setting-system_menus-add']"
+        icon="md-list"
+        type="success"
+        @click="syncGoods"
+        style="margin-left: 20px"
+        >同步商品
+      </el-button> -->
       <el-table
         :data="tabList"
         ref="table"
-        class="mt25"
+        class="mt16"
         v-loading="loading"
         highlight-current-row
         no-userFrom-text="暂无数据"

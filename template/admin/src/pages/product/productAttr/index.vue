@@ -38,6 +38,7 @@
         :row-key="getRowKey"
         @selection-change="handleSelectRow"
         empty-text="暂无数据"
+        class="mt16"
       >
         <el-table-column type="selection" width="60" :reserve-selection="true"> </el-table-column>
         <el-table-column label="ID" width="80">

@@ -1,29 +1,27 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form :model="gradeFrom" :label-width="labelWidth" :label-position="labelPosition" @submit.native.prevent>
-        <el-row :gutter="24">
-          <el-col v-bind="grid">
-            <el-form-item label="批次名称：" label-for="title">
-              <el-input
-                search
-                enter-button
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form :model="gradeFrom" inline :label-width="labelWidth" :label-position="labelPosition" @submit.native.prevent>
+          <el-form-item label="批次名称：" label-for="title">
+            <el-input
+                clearable
                 v-model="gradeFrom.title"
                 placeholder="请输入批次名称"
-                @on-search="userSearchs"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col v-bind="grid">
-            <el-button type="primary" icon="md-add" @click="addBatch" class="mr20">添加批次</el-button>
-            <el-button @click="getMemberScan">卡密使用页面二维码</el-button>
-          </el-col>
-        </el-row>
-      </el-form>
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="userSearchs">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
+      <el-button type="primary" icon="md-add" @click="addBatch" class="mr20">添加批次</el-button>
+      <el-button @click="getMemberScan">卡密使用页面二维码</el-button>
       <el-table
-        class="mt25"
+        class="mt16"
         :data="tbody"
         v-loading="loading"
         highlight-current-row

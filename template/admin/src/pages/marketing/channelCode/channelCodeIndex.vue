@@ -289,10 +289,6 @@ export default {
   },
   activated() {
     this.getUserLabelAll();
-    this.$nextTick(() => {
-      let scrollElem = document.querySelector('.content-wrapper');
-      scrollElem.scrollTo({ top: 0, behavior: 'smooth' });
-    });
   },
   mounted() {},
   methods: {

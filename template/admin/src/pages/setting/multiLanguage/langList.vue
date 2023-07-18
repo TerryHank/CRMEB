@@ -1,50 +1,48 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form
-        ref="formValidate"
-        :model="formValidate"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        class="tabform"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24">
-          <el-col :span="24">
-            <el-form-item label="语言分类：">
-              <el-radio-group type="button" v-model="formValidate.is_admin" class="mr15" @change="selChange">
-                <el-radio-button :label="item.value" v-for="(item, index) in langType.isAdmin" :key="index"
-                  >{{ item.title }}
-                </el-radio-button>
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-          <el-col :span="24">
-            <el-form-item label="语言类型：">
-              <el-radio-group type="button" v-model="formValidate.type_id" class="mr15" @change="selChange">
-                <el-radio-button :label="item.value" v-for="(item, index) in langType.langType" :key="index"
-                  >{{ item.title }}
-                </el-radio-button>
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-          <el-col :span="24">
-            <el-form-item label="搜索：">
-              <div class="acea-row row-middle">
-                <el-input
-                  search
-                  enter-button
-                  @on-search="selChange"
-                  placeholder="请输入语言备注"
-                  element-id="name"
-                  v-model="formValidate.remarks"
-                  style="width: 30%"
-                />
-              </div>
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </el-form>
+    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            :model="formValidate"
+            :label-width="labelWidth"
+            label-position="right"
+            @submit.native.prevent
+            inline
+            class="tabform"
+        >
+          <el-form-item label="语言分类：">
+            <el-select v-model="formValidate.is_admin" clearable @change="selChange" class="form_content_width">
+              <el-option
+                  v-for="(item, index) in langType.isAdmin"
+                  :key="index"
+                  :label="item.title"
+                  :value="item.value"
+              ></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="语言类型：">
+            <el-select v-model="formValidate.type_id" clearable @change="selChange" class="form_content_width">
+              <el-option
+                  v-for="(item, index) in langType.langType"
+                  :key="index"
+                  :label="item.title"
+                  :value="item.value"
+              ></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="搜索：">
+            <el-input
+                clearable
+                placeholder="请输入语言备注"
+                v-model="formValidate.remarks"
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" class="userSearch" @click="selChange">搜索</el-button >
+          </el-form-item>
+        </el-form>
+      </div>
     </el-card>
     <el-alert class="mt10" :closable="true">
       使用说明

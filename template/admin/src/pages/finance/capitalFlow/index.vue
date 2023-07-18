@@ -1,18 +1,18 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt mb10">
-      <el-form
-        ref="formValidate"
-        :model="formValidate"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        class="tabform"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24">
-          <el-col :span="24">
-            <el-form-item label="订单时间：">
-              <el-date-picker
+    <el-card :bordered="false" shadow="never" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="formValidate"
+            :model="formValidate"
+            :label-width="labelWidth"
+            label-position="right"
+            inline
+            @submit.native.prevent
+            class="tabform"
+        >
+          <el-form-item label="订单时间：">
+            <el-date-picker
                 :editable="false"
                 :clearable="false"
                 @change="onchangeTime"
@@ -21,46 +21,37 @@
                 value-format="yyyy/MM/dd"
                 type="daterange"
                 placement="bottom-start"
-                range-separator="至"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
-                
-                class="mr20"
-              ></el-date-picker>
-            </el-form-item>
-          </el-col>
-          <el-col :span="24">
-            <el-form-item label="交易类型：">
-              <el-select
-                type="button"
+                style="width:250px;"
+            ></el-date-picker>
+          </el-form-item>
+          <el-form-item label="交易类型：">
+            <el-select
                 v-model="formValidate.status"
-                class="mr15"
                 @change="selChange"
-                style="width: 30%"
-              >
-                <el-option :label="item" :value="index" v-for="(item, index) in withdrawal" :key="index"></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="24">
-            <el-form-item label="流水搜索：">
-              <div class="acea-row row-middle">
-                <el-input
-                  search
-                  enter-button
-                  @on-search="getList"
+                class="form_content_width"
+            >
+              <el-option :label="item" :value="index" v-for="(item, index) in withdrawal" :key="index"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="流水搜索：">
+            <div class="acea-row row-middle">
+              <el-input
+                  clearable
                   placeholder="订单号/昵称/电话/用户ID"
-                  element-id="name"
                   v-model="formValidate.keywords"
-                  style="width: 30%"
-                />
-              </div>
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </el-form>
+                  class="form_content_width"
+              />
+            </div>
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="selChange">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
     </el-card>
-    <el-card :bordered="false" shadow="never">
+    <el-card :bordered="false" shadow="never" class="mt16">
       <el-table ref="table" :data="tabList" class="ivu-mt" v-loading="loading" empty-text="暂无数据">
         <el-table-column label="交易单号" width="180">
           <template slot-scope="scope">

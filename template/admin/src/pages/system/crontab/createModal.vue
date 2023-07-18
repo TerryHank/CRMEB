@@ -6,7 +6,7 @@
       width="900px"
       @closed="initData"
     >
-      <el-form ref="formValidate" :model="formValidate" :label-width="97" label-colon>
+      <el-form ref="formValidate" :model="formValidate" label-width="97px" label-colon>
         <el-form-item label="任务名称" required>
           <el-row :gutter="16">
             <el-col :span="20">
@@ -30,7 +30,7 @@
             </el-col>
             <el-col v-if="formValidate.type == 6" :span="4">
               <el-select v-model="formValidate.week">
-                <el-option v-for="item in 7" :key="item" :value="item" :label="`${item | formatWeek}`"></el-option>
+                <el-option v-for="item in weekList" :key="item.value" v-bind="item"></el-option>
               </el-select>
             </el-col>
             <el-col v-if="[4, 7].includes(formValidate.type)" :span="4">
@@ -117,11 +117,6 @@
 import { mapMutations } from 'vuex';
 import { timerTask, timerInfo, saveTimer, updateTimer } from '@/api/system';
 export default {
-  filters: {
-    formatWeek(value) {
-      return ['周一', '周二', '周三', '周四', '周五', '周六', '周日'][value - 1];
-    },
-  },
   data() {
     return {
       modal: false,
@@ -169,6 +164,15 @@ export default {
         second: 0,
       },
       trip: '',
+      weekList:[
+        {label:'周一',value:1},
+        {label:'周二',value:2},
+        {label:'周三',value:3},
+        {label:'周四',value:4},
+        {label:'周五',value:5},
+        {label:'周六',value:6},
+        {label:'周日',value:7},
+      ]
     };
   },
   created() {

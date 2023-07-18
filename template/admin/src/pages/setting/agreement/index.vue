@@ -1,10 +1,10 @@
 <template>
   <div class="agreemant">
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <div class="new_card_pd">
-        <el-tabs v-model="currentTab" @tab-click="changeTab">
-          <el-tab-pane :label="item.label" :name="item.value.toString()" v-for="(item, index) in headerList" :key="index" />
-        </el-tabs>
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+      <div class="padding-add">
+          <el-tabs v-model="currentTab" @tab-click="changeTab">
+            <el-tab-pane :label="item.label" :name="item.value.toString()" v-for="(item, index) in headerList" :key="index" />
+          </el-tabs>
       </div>
     </el-card>
 

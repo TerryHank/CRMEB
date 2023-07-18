@@ -1,75 +1,62 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mb-16">
-      <el-form
-        ref="formValidate"
-        :model="formValidate"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        class="tabform"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24" justify="end">
-          <el-col :span="24" class="ivu-text-left">
-            <el-form-item label="时间选择：">
-              <el-radio-group
-                v-model="formValidate.data"
-                type="button"
-                @change="selectChange(formValidate.data)"
-                class="mr"
-              >
-                <el-radio-button :label="item.val" v-for="(item, i) in fromList.fromTxt" :key="i">{{
-                  item.text
-                }}</el-radio-button>
-              </el-radio-group>
-              <el-date-picker
+    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="formValidate"
+            :model="formValidate"
+            :label-width="labelWidth"
+            :label-position="labelPosition"
+            inline
+            @submit.native.prevent
+            class="tabform"
+        >
+          <el-form-item label="时间选择：">
+            <el-date-picker
                 :editable="false"
                 @change="onchangeTime"
                 v-model="timeVal"
                 format="yyyy/MM/dd"
                 type="daterange"
                 value-format="yyyy/MM/dd"
-                range-separator="至"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
-                
-              ></el-date-picker>
-            </el-form-item>
-          </el-col>
-          <el-col :span="24" class="ivu-text-left">
-            <el-form-item label="支付类型：">
-              <el-radio-group v-model="formValidate.paid" type="button" @change="selChange">
-                <el-radio-button label="">全部</el-radio-button>
-                <el-radio-button label="1">已支付</el-radio-button>
-                <el-radio-button label="0">未支付</el-radio-button>
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-          <el-col :span="24" class="ivu-text-left">
-            <el-form-item label="搜索：">
-              <el-input
-                search
-                enter-button
-                @on-search="selChange"
+                style="width:250px;"
+            ></el-date-picker>
+          </el-form-item>
+          <el-form-item label="支付类型：">
+            <el-select
+                clearable
+                v-model="formValidate.paid"
+                placeholder="请选择"
+                @change="selChange"
+                class="form_content_width"
+            >
+              <el-option value="" label="全部"></el-option>
+              <el-option value="1" label="已支付"></el-option>
+              <el-option value="0" label="未支付"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="搜索：">
+            <el-input
+                clearable
                 placeholder="请输入用户昵称、订单号"
-                element-id="name"
                 v-model="formValidate.nickname"
-                style="width: 30%; display: inline-table"
-                class="mr"
-              />
-              <el-button v-auth="['export-userRecharge']" class="mr" icon="ios-share-outline" @click="exports"
-                >导出</el-button
-              >
-              <!--                            <span class="Refresh">刷新</span><Icon type="ios-refresh" />-->
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </el-form>
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="selChange">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
     </el-card>
     <cards-data :cardLists="cardLists" v-if="cardLists.length >= 0"></cards-data>
     <el-card :bordered="false" shadow="never">
-      <div>充值记录列表</div>
-      <el-table ref="table" :data="tabList" class="ivu-mt" :loading="loading" empty-text="暂无数据"
+      <el-button v-auth="['export-userRecharge']" class="mr" icon="ios-share-outline" @click="exports"
+      >导出</el-button>
+      <!--  <span class="Refresh">刷新</span><Icon type="ios-refresh" />-->
+      <el-table ref="table" :data="tabList" class="mt16" :loading="loading" empty-text="暂无数据"
         ><el-table-column label="ID" width="80">
           <template slot-scope="scope">
             <span>{{ scope.row.id }}</span>

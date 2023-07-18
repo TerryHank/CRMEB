@@ -1,85 +1,60 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <div class="table_box">
+    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{padding:0}">
+      <div class="padding-add">
         <el-form
-          ref="formValidate"
-          :label-width="labelWidth"
-          :label-position="labelPosition"
-          class="tabform"
-          @submit.native.prevent
+            ref="formValidate"
+            :label-width="labelWidth"
+            :label-position="labelPosition"
+            @submit.native.prevent
+            inline
+            class="tabform"
         >
-          <el-row :gutter="24" justify="end">
-            <el-col :span="24" class="ivu-text-left">
-              <el-form-item :label="fromList.title + '：'">
-                <el-radio-group
-                  type="button"
-                  v-model="formValidate.data"
-                  class="mr15"
-                  @change="selectChange(formValidate.data)"
-                >
-                  <el-radio-button :label="itemn.val" v-for="(itemn, indexn) in fromList.fromTxt" :key="indexn">
-                    {{ itemn.text }}
-                  </el-radio-button>
-                </el-radio-group>
-                <el-date-picker
-                  :editable="false"
-                  @change="onchangeTime"
-                  v-model="timeVal"
-                  format="yyyy/MM/dd"
-                  type="daterange"
-                  value-format="yyyy/MM/dd"
-                  range-separator="至"
-                  start-placeholder="开始日期"
-                  end-placeholder="结束日期"
-                  
-                ></el-date-picker>
-              </el-form-item>
-            </el-col>
-            <el-col :span="24" class="ivu-text-left">
-              <el-col :xl="5" :lg="12" :md="12" :sm="24" :xs="24" class="sex_box">
-                <el-form-item label="名称：">
-                  <el-select v-model="formValidate.admin_id" style="width: 90%" clearable @change="userSearchs">
-                    <el-option
-                      :value="item.id"
-                      v-for="(item, index) in dataList"
-                      :key="index"
-                      :label="item.real_name"
-                    ></el-option>
-                  </el-select>
-                </el-form-item>
-              </el-col>
-              <!--<el-col :xl="5" :lg="12" :md="12" :sm="24" :xs="24">-->
-              <!--<el-form-item label="行为：">-->
-              <!--<el-input  placeholder="请输入行为" v-model="formValidate.pages" style="width: 90%;" clearable></el-input>-->
-              <!--</el-form-item>-->
-              <!--</el-col>-->
-              <el-col :xl="5" :lg="12" :md="12" :sm="24" :xs="24" class="subscribe_box">
-                <el-form-item label="链接：">
-                  <el-input
-                    placeholder="请输入链接"
-                    v-model="formValidate.path"
-                    style="width: 90%"
-                    clearable
-                  ></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :xl="5" :lg="12" :md="12" :sm="24" :xs="24" class="subscribe_box">
-                <el-form-item label="IP：">
-                  <el-input placeholder="请输入IP" v-model="formValidate.ip" style="width: 90%" clearable></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :xl="3" :lg="12" :md="3" :sm="24" :xs="24" class="btn_box">
-                <!--<el-form-item>-->
-                <el-button type="primary" icon="ios-search" label="default" class="userSearch" @click="userSearchs"
-                  >搜索</el-button
-                >
-                <!--</el-form-item>-->
-              </el-col>
-            </el-col>
-          </el-row>
+          <el-form-item :label="fromList.title + '：'">
+            <el-date-picker
+                :editable="false"
+                @change="onchangeTime"
+                v-model="timeVal"
+                format="yyyy/MM/dd"
+                type="daterange"
+                value-format="yyyy/MM/dd"
+                start-placeholder="开始日期"
+                end-placeholder="结束日期"
+                style="width:250px;"
+            ></el-date-picker>
+          </el-form-item>
+          <el-form-item label="名称：">
+            <el-select v-model="formValidate.admin_id" clearable @change="userSearchs" class="form_content_width">
+              <el-option
+                  :value="item.id"
+                  v-for="(item, index) in dataList"
+                  :key="index"
+                  :label="item.real_name"
+              ></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="链接：">
+            <el-input
+                placeholder="请输入链接"
+                v-model="formValidate.path"
+                class="form_content_width"
+                clearable
+            ></el-input>
+          </el-form-item>
+          <el-form-item label="IP：">
+            <el-input placeholder="请输入IP"
+              v-model="formValidate.ip"
+              clearable
+              class="form_content_width"
+              ></el-input>
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" class="userSearch" @click="userSearchs">搜索</el-button >
+          </el-form-item>
         </el-form>
       </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt">
       <el-table ref="selection" :data="tabList" :loading="loading" empty-text="暂无数据" highlight-current-row>
         <el-table-column label="ID" width="80">
           <template slot-scope="scope">

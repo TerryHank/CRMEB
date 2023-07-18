@@ -1,53 +1,49 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form
-        ref="artFrom"
-        :model="artFrom"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24">
-          <el-col v-bind="grid">
-            <el-form-item label="文章分类：" label-for="pid">
-              <el-cascader
+    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="artFrom"
+            :model="artFrom"
+            :label-width="labelWidth"
+            label-position="right"
+            @submit.native.prevent
+            inline
+        >
+          <el-form-item label="文章分类：" label-for="pid">
+            <el-cascader
                 v-model="artFrom.pid"
                 placeholder="请选择"
-                style="width: 80%"
                 class="treeSel"
                 @change="handleCheckChange"
                 :options="treeData"
                 :props="props"
-              >
-              </el-cascader>
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="文章搜索：" label-for="title">
-              <el-input
-                search
-                enter-button
+                style="width: 250px"
+            >
+            </el-cascader>
+          </el-form-item>
+          <el-form-item label="文章搜索：" label-for="title">
+            <el-input
+                clearable
                 placeholder="请输入"
                 v-model="artFrom.title"
-                style="width: 80%"
-                @on-search="userSearchs"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col v-bind="grid">
-            <router-link :to="$routeProStr + '/cms/article/add_article'" v-auth="['cms-article-creat']"
-              ><el-button type="primary" class="bnt" icon="md-add">添加文章</el-button></router-link
-            >
-          </el-col>
-        </el-row>
-      </el-form>
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="userSearchs">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt">
+      <router-link :to="$routeProStr + '/cms/article/add_article'" v-auth="['cms-article-creat']"
+      ><el-button type="primary" class="bnt" icon="md-add">添加文章</el-button></router-link
+      >
       <el-table
         :data="cmsList"
         ref="table"
-        class="mt25"
+        class="mt16"
         v-loading="loading"
         highlight-current-row
         no-userFrom-text="暂无数据"
@@ -127,14 +123,6 @@ export default {
   data() {
     return {
       modalTitleSs: '',
-      currentTab: '',
-      grid: {
-        xl: 8,
-        lg: 8,
-        md: 12,
-        sm: 24,
-        xs: 24,
-      },
       loading: false,
       artFrom: {
         pid: 0,
@@ -143,7 +131,6 @@ export default {
         limit: 20,
       },
       total: 0,
-
       cmsList: [],
       treeData: [],
       list: [],

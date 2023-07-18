@@ -1,45 +1,43 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form
-        ref="levelFrom"
-        :model="levelFrom"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24">
-          <el-col v-bind="grid">
-            <el-form-item label="是否显示：" label-for="keyword">
-              <el-radio-group v-model="levelFrom.is_show" type="button" @input="userSearchs">
-                <el-radio label="">全部</el-radio>
-                <el-radio label="1">显示</el-radio>
-                <el-radio label="0">隐藏</el-radio>
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="搜索：" label-for="keyword">
-              <el-input
-                search
-                enter-button
+    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="levelFrom"
+            :model="levelFrom"
+            :label-width="labelWidth"
+            label-position="right"
+            @submit.native.prevent
+            inline
+        >
+          <el-form-item label="是否显示：">
+            <el-select v-model="levelFrom.is_show"
+                       placeholder="请选择" clearable
+                       @change="userSearchs"
+                       class="form_content_width">
+              <el-option value="" label="全部"></el-option>
+              <el-option value="1" label="显示"></el-option>
+              <el-option value="0" label="不显示"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="搜索：" label-for="keyword">
+            <el-input
                 v-model="levelFrom.keyword"
                 placeholder="请输入物流公司名称或者编码"
-                @on-search="userSearchs"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col v-bind="grid">
-            <el-button type="primary" icon="md-add" @click="syncExpress">同步物流公司</el-button>
-          </el-col>
-        </el-row>
-      </el-form>
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="userSearchs">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt">
+      <el-button type="primary" icon="md-add" @click="syncExpress">同步物流公司</el-button>
       <el-table
         :data="levelLists"
         ref="table"
-        class="mt25"
+        class="mt16"
         :loading="loading"
         no-userFrom-text="暂无数据"
         no-filtered-userFrom-text="暂无筛选结果"

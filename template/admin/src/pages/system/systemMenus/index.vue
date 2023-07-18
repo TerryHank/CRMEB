@@ -1,43 +1,40 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form
-        ref="roleData"
-        :model="roleData"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24">
-          <el-col v-bind="grid">
-            <el-form-item label="规则状态：">
-              <el-select v-model="roleData.is_show" placeholder="请选择" clearable @change="getData">
-                <el-option value="1" label="显示"></el-option>
-                <el-option value="0" label="不显示"></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="按钮名称：" prop="status2" label-for="status2">
-              <el-input
+    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="roleData"
+            :model="roleData"
+            :label-width="labelWidth"
+            :label-position="labelPosition"
+            @submit.native.prevent
+            inline
+        >
+          <el-form-item label="规则状态：">
+            <el-select v-model="roleData.is_show" placeholder="请选择" clearable @change="getData" class="form_content_width">
+              <el-option value="1" label="显示"></el-option>
+              <el-option value="0" label="不显示"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="按钮名称：" prop="status2" label-for="status2">
+            <el-input
+                clearable
                 v-model="roleData.keyword"
-                search
-                enter-button
                 placeholder="请输入按钮名称"
-                @on-search="getData"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col v-bind="grid">
-            <el-button type="primary" @click="menusAdd('添加规则')" icon="md-add">添加规则 </el-button>
-          </el-col>
-        </el-row>
-      </el-form>
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="getData">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt">
+      <el-button type="primary" @click="menusAdd('添加规则')" icon="md-add">添加规则 </el-button>
       <vxe-table
         :border="false"
-        class="vxeTable mt25"
+        class="vxeTable mt16"
         highlight-hover-row
         highlight-current-row
         :loading="loading"
@@ -558,5 +555,14 @@ export default {
       padding-left: 14px !important;
     }
   }
+}
+.el-dropdown-link {
+  cursor: pointer;
+  color: #409eff;
+  font-size: 12px;
+  margin-left: 6px;
+}
+.el-icon-arrow-down {
+  font-size: 12px;
 }
 </style>

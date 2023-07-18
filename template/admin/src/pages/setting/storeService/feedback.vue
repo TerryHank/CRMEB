@@ -1,57 +1,45 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form
-        ref="formValidate"
-        :model="formValidate"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        class="tabform"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24" justify="end">
-          <el-col :span="24" class="ivu-text-left">
-            <el-form-item label="留言信息：">
-              <el-input
-                search
-                enter-button
-                @on-search="selChange"
-                placeholder="请输入用户昵称/电话/留言内容搜索"
-                element-id="name"
-                v-model="formValidate.title"
-                style="width: 30%; display: inline-table"
-                class="mr"
-              />
-            </el-form-item>
-          </el-col>
-          <el-col :span="24" class="ivu-text-left">
-            <el-form-item label="留言时间：">
-              <el-radio-group
-                v-model="formValidate.time"
-                type="button"
-                @change="selectChange(formValidate.time)"
-                class="mr"
-              >
-                <el-radio-button :label="item.val" v-for="(item, i) in fromList.fromTxt" :key="i">{{
-                  item.text
-                }}</el-radio-button>
-              </el-radio-group>
-              <el-date-picker
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="formValidate"
+            :model="formValidate"
+            :label-width="labelWidth"
+            :label-position="labelPosition"
+            class="tabform"
+            @submit.native.prevent
+            inline
+        >
+          <el-form-item label="留言时间：">
+            <el-date-picker
+                clearable
                 :editable="false"
                 @change="onchangeTime"
                 v-model="timeVal"
                 format="yyyy/MM/dd"
                 type="daterange"
                 value-format="yyyy/MM/dd"
-                range-separator="至"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
-                
-              ></el-date-picker>
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </el-form>
+                style="width:250px;"
+            ></el-date-picker>
+          </el-form-item>
+          <el-form-item label="留言信息：">
+            <el-input
+                clearable
+                placeholder="请输入用户昵称/电话/留言内容搜索"
+                v-model="formValidate.title"
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="selChange">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
       <el-table :data="list" :loading="loading" no-userFrom-text="暂无数据" no-filtered-userFrom-text="暂无筛选结果">
         <el-table-column label="ID" width="80">
           <template slot-scope="scope">

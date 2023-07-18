@@ -1,81 +1,81 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mb-16">
-      <el-form
-        ref="formValidate"
-        :model="formValidate"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        class="tabform"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24">
-          <el-col :span="24">
-            <el-form-item label="时间选择：">
-              <el-radio-group
-                v-model="formValidate.data"
-                type="button"
-                @change="selectChange(formValidate.data)"
-                class="mr"
-              >
-                <el-radio-button :label="item.val" v-for="(item, i) in fromList.fromTxt" :key="i">{{
-                  item.text
-                }}</el-radio-button>
-              </el-radio-group>
-              <el-date-picker
+    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="formValidate"
+            :model="formValidate"
+            :label-width="labelWidth"
+            label-position="right"
+            inline
+            @submit.native.prevent
+            class="tabform"
+        >
+          <el-form-item label="时间选择：">
+            <el-date-picker
                 :editable="false"
                 @change="onchangeTime"
                 v-model="timeVal"
                 format="yyyy/MM/dd"
                 type="daterange"
                 value-format="yyyy/MM/dd"
-                range-separator="至"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
-                style="width: 200px"
-              ></el-date-picker>
-            </el-form-item>
-          </el-col>
-          <el-col :span="24">
-            <el-form-item label="提现状态：">
-              <el-radio-group type="button" v-model="formValidate.status" class="mr15" @change="selChange">
-                <el-radio-button :label="itemn.value" v-for="(itemn, indexn) in treeData.withdrawal" :key="indexn">{{
-                  itemn.title
-                }}</el-radio-button>
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-          <el-col :span="24">
-            <el-form-item label="提现方式：">
-              <el-radio-group type="button" v-model="formValidate.extract_type" class="mr15" @change="selChange">
-                <el-radio-button :label="itemn.value" v-for="(itemn, indexn) in treeData.payment" :key="indexn">{{
-                  itemn.title
-                }}</el-radio-button>
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-          <el-col :span="24">
-            <el-form-item label="搜索：">
-              <div class="acea-row row-middle">
-                <el-input
-                  search
-                  enter-button
-                  @on-search="selChange"
-                  placeholder="微信昵称/姓名/支付宝账号/银行卡号"
-                  element-id="name"
-                  v-model="formValidate.nireid"
-                  style="width: 30%"
-                />
-                <router-link :to="$routeProStr + '/finance/finance/commission'" class="ml20">佣金记录</router-link>
-              </div>
-            </el-form-item>
-          </el-col>
-        </el-row>
-      </el-form>
+                style="width: 250px"
+            ></el-date-picker>
+          </el-form-item>
+          <el-form-item label="提现状态：">
+            <el-select
+                clearable
+                v-model="formValidate.status"
+                placeholder="请选择状态"
+                @change="selChange"
+                class="form_content_width"
+            >
+              <el-option
+                  v-for="(item, index) in treeData.withdrawal"
+                  :key="index"
+                  :value="item.value"
+                  :label="item.title"
+              ></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="提现方式：">
+            <el-select
+                clearable
+                v-model="formValidate.extract_type"
+                placeholder="请选择状态"
+                @change="selChange"
+                class="form_content_width"
+            >
+              <el-option
+                  v-for="(item, index) in treeData.payment"
+                  :key="index"
+                  :value="item.value"
+                  :label="item.title"
+              ></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="搜索：">
+            <el-input
+                clearable
+                placeholder="微信昵称/姓名/支付宝账号/银行卡号"
+                v-model="formValidate.nireid"
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="selChange">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
     </el-card>
     <cards-data :cardLists="cardLists" v-if="extractStatistics"></cards-data>
     <el-card :bordered="false" shadow="never">
-      <el-table ref="table" :data="tabList" class="ivu-mt" :loading="loading" empty-text="暂无数据">
+      <router-link :to="$routeProStr + '/finance/finance/commission'">
+        <el-button type="primary">佣金记录</el-button>
+      </router-link>
+      <el-table ref="table" :data="tabList" :loading="loading" empty-text="暂无数据" class="mt16">
         <el-table-column label="ID" width="80">
           <template slot-scope="scope">
             <span>{{ scope.row.id }}</span>

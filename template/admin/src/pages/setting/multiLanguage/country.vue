@@ -1,31 +1,30 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt mb10">
+    <el-card :bordered="false" shadow="never" class="ivu-mt mb10" :body-style="{padding:0}">
+      <div class="padding-add">
       <el-form
         ref="formValidate"
         :model="formValidate"
         :label-width="labelWidth"
-        :label-position="labelPosition"
+        label-position="right"
         @submit.native.prevent
+        inline
       >
-        <el-row :gutter="24">
-          <el-col :span="24">
-            <el-form-item label="搜索：">
-              <div class="acea-row row-middle">
-                <el-input
-                  search
-                  enter-button
-                  @on-search="selChange"
-                  placeholder="请输入语言Code"
-                  element-id="name"
-                  v-model="formValidate.keyword"
-                  style="width: 30%"
-                />
-              </div>
-            </el-form-item>
-          </el-col>
-        </el-row>
+        <el-form-item label="搜索：">
+          <div class="acea-row row-middle">
+            <el-input
+                clearable
+                placeholder="请输入语言Code"
+                v-model="formValidate.keyword"
+                class="form_content_width"
+            />
+          </div>
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" @click="selChange">搜索</el-button >
+        </el-form-item>
       </el-form>
+      </div>
     </el-card>
     <el-card :bordered="false" shadow="never">
       <el-row>

@@ -1,52 +1,49 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form
-        ref="levelFrom"
-        :model="formValidate"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24">
-          <el-col v-bind="grid">
-            <el-form-item label="回复类型：" prop="type" label-for="type">
-              <el-select
+    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="levelFrom"
+            :model="formValidate"
+            :label-width="labelWidth"
+            :label-position="labelPosition"
+            @submit.native.prevent
+            inline
+        >
+          <el-form-item label="回复类型：" prop="type" label-for="type">
+            <el-select
                 v-model="formValidate.type"
                 placeholder="请选择"
-                element-id="type"
                 clearable
                 @change="userSearchs"
-              >
-                <el-option value="text" label="文字消息"></el-option>
-                <el-option value="image" label="图片消息"></el-option>
-                <el-option value="news" label="图文消息"></el-option>
-                <el-option value="voice" label="声音消息"></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="关键字：" prop="key" label-for="key">
-              <el-input
-                search
-                enter-button
+                class="form_content_width"
+            >
+              <el-option value="text" label="文字消息"></el-option>
+              <el-option value="image" label="图片消息"></el-option>
+              <el-option value="news" label="图文消息"></el-option>
+              <el-option value="voice" label="声音消息"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="关键字：" prop="key" label-for="key">
+            <el-input
+                clearable
                 v-model="formValidate.key"
                 placeholder="请输入关键字"
-                @on-search="userSearchs"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col v-bind="grid">
-            <el-button type="primary" icon="md-add" @click="add">添加关键字</el-button>
-          </el-col>
-        </el-row>
-      </el-form>
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="userSearchs">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt">
+      <el-button type="primary" icon="md-add" @click="add">添加关键字</el-button>
       <el-table
         :data="tabList"
         ref="table"
-        class="mt25"
+        class="mt16"
         :loading="loading"
         highlight-current-row
         no-userFrom-text="暂无数据"

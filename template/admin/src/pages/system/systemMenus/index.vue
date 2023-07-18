@@ -74,7 +74,7 @@
           <template v-slot="{ row }">
             <span>
               <a @click="addRoute(row)" v-if="row.auth_type === 1 || row.auth_type === 3">选择权限</a>
-              <el-divider type="vertical" v-if="row.auth_type === 1 || row.auth_type === 3" />
+              <el-divider direction="vertical" v-if="row.auth_type === 1 || row.auth_type === 3" />
               <a @click="addE(row, '添加子菜单')" v-if="row.auth_type === 1 || row.auth_type === 3">添加下级</a>
               <!-- <a @click="addE(row, '添加规则')" v-else>添加规则</a> -->
             </span>

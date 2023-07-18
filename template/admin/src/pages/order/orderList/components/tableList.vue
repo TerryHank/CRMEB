@@ -8,14 +8,14 @@
       <el-tab-pane :label="'砍价订单（' + (tablists.bargain || 0) + '）'" name="4" />
       <el-tab-pane :label="'预售订单（' + (tablists.advance || 0) + '）'" name="5" />
     </el-tabs>
-    <div>
+    <div class="acea-row">
       <el-button v-auth="['order-write']" type="primary" class="mr10" @click="writeOff"> 订单核销 </el-button>
-      <el-button v-auth="['order-dels']" class="mr10" @click="delAll">批量删除</el-button>
-      <el-button v-auth="['export-storeOrder']" class="export mr10" @click="exportList">订单导出</el-button>
-      <el-button class="export mr10" @click="exportDeliveryList">发货单导出</el-button>
-      <el-upload class="ml10" :action="expressUrl" :headers="header" :on-success="upExpress">
+      <el-upload class="mr10" :action="expressUrl" :headers="header" :on-success="upExpress">
         <el-button class="export" type="primary">批量发货</el-button>
       </el-upload>
+      <el-button v-auth="['order-dels']" @click="delAll">批量删除</el-button>
+      <el-button v-auth="['export-storeOrder']" class="export" @click="exportList">订单导出</el-button>
+      <el-button class="export" @click="exportDeliveryList">发货单导出</el-button>
     </div>
     <el-table
       :data="orderList"

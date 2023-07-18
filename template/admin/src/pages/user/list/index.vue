@@ -90,33 +90,21 @@
                 </el-form-item>
               </el-col>
               <el-col v-bind="grid">
-                <el-form-item label="身份：" label-for="is_promoter">
-                  <el-radio-group v-model="userFrom.is_promoter" type="button">
-                    <el-radio-button label="">
-                      <span>全部</span>
-                    </el-radio-button>
-                    <el-radio-button label="1">
-                      <span>推广员</span>
-                    </el-radio-button>
-                    <el-radio-button label="0">
-                      <span>普通用户</span>
-                    </el-radio-button>
-                  </el-radio-group>
+                <el-form-item label="身份：">
+                  <el-select v-model="userFrom.is_promoter" placeholder="请选择" clearable>
+                    <el-option value="" label="全部"></el-option>
+                    <el-option value="1" label="推广员"></el-option>
+                    <el-option value="0" label="普通用户"></el-option>
+                  </el-select>
                 </el-form-item>
               </el-col>
               <el-col v-bind="grid">
                 <el-form-item label="付费会员：" label-for="isMember">
-                  <el-radio-group v-model="userFrom.isMember" type="button">
-                    <el-radio-button label="">
-                      <span>全部</span>
-                    </el-radio-button>
-                    <el-radio-button label="1">
-                      <span>是</span>
-                    </el-radio-button>
-                    <el-radio-button label="0">
-                      <span>否</span>
-                    </el-radio-button>
-                  </el-radio-group>
+                  <el-select v-model="userFrom.isMember" placeholder="请选择" clearable>
+                    <el-option value="" label="全部"></el-option>
+                    <el-option value="1" label="是"></el-option>
+                    <el-option value="0" label="否"></el-option>
+                  </el-select>
                 </el-form-item>
               </el-col>
               <el-col v-bind="grid">

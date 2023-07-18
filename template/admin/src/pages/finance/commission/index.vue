@@ -1,28 +1,25 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form
-        ref="formValidate"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        class="tabform"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24">
-          <el-col :xl="5" :lg="8" :md="10" :sm="11" :xs="24" class="mr10">
-            <el-form-item label="昵称/ID：">
-              <el-input
-                enter-button
+    <el-card :bordered="false" shadow="never" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="formValidate"
+            :label-width="labelWidth"
+            label-position="right"
+            inline
+            @submit.native.prevent
+            class="tabform"
+        >
+          <el-form-item label="昵称/ID：">
+            <el-input
                 placeholder="请输入"
-                element-id="nickname"
                 v-model="formValidate.nickname"
                 clearable
-              />
-            </el-form-item>
-          </el-col>
-          <el-col :xl="6" :lg="12" :md="13" :sm="12" :xs="24">
-            <el-form-item label="佣金范围：" class="tab_data">
-              <el-input-number
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item label="佣金范围：" class="tab_data">
+            <el-input-number
                 type="number"
                 :min="0"
                 enter-button
@@ -30,32 +27,33 @@
                 element-id="price_min"
                 class="mr10"
                 v-model="formValidate.price_min"
-              />
-              <span class="mr10">一</span>
-              <el-input-number
+            />
+            <span class="mr10">一</span>
+            <el-input-number
                 type="number"
                 :min="0"
                 enter-button
                 placeholder="￥"
                 element-id="price_max"
                 v-model="formValidate.price_max"
-              />
-            </el-form-item>
-          </el-col>
-          <el-col>
-            <el-button type="primary" icon="ios-search" @click="userSearchs">搜索</el-button>
-            <el-button v-auth="['export-userCommission']" class="export" icon="ios-share-outline" @click="exports"
-              >导出
-            </el-button>
-          </el-col>
-        </el-row>
-      </el-form>
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="userSearchs">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="mt16">
+      <el-button v-auth="['export-userCommission']" class="export" icon="ios-share-outline" @click="exports"
+      >导出</el-button>
       <el-table
         ref="table"
         :data="tabList"
         :loading="loading"
         empty-text="暂无数据"
         @on-sort-change="sortChanged"
+        class="mt16"
       >
         <el-table-column label="用户信息" min-width="100">
           <template slot-scope="scope">

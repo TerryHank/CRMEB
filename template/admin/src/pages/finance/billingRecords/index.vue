@@ -1,7 +1,7 @@
 <template>
   <div>
     <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <div class="ivu-mt tabbox">
+      <div class="ivu-mt">
         <el-tabs v-model="tab" @tab-click="onClickTab" class="mb20">
           <el-tab-pane label="日账单" name="day" />
           <el-tab-pane label="周账单" name="week" />

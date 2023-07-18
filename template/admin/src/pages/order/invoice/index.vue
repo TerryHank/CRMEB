@@ -1,77 +1,54 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mb-16">
-      <div class="table_box">
+    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{padding:0}">
+      <div class="padding-add">
         <el-form
-          ref="orderData"
-          :model="orderData"
-          label-width="85px"
-          label-position="right"
-          class="tabform"
-          @submit.native.prevent
+            ref="orderData"
+            :model="orderData"
+            label-width="80px"
+            label-position="right"
+            inline
+            @submit.native.prevent
+            class="tabform"
         >
-          <el-row :gutter="24" justify="end">
-            <!--                        <el-col :span="24" class="ivu-text-left">-->
-            <!--                            <el-form-item label="订单状态：">-->
-            <!--                                <el-radio-group v-model="orderData.status" type="button"  @change="selectChange()">-->
-            <!--                                    <el-radio-button label="">全部 {{  '(' +tablists.statusAll?tablists.statusAll:0 + ')' }}</el-radio-button>-->
-            <!--                                    <el-radio-button label="0">未支付 {{  '(' +tablists.unpaid?tablists.unpaid:0+ ')' }}</el-radio-button>-->
-            <!--                                    <el-radio-button label="1">未发货 {{  '(' +tablists.unshipped?tablists.unshipped:0+ ')' }}</el-radio-button>-->
-            <!--                                    <el-radio-button label="2">待收货 {{  '(' +tablists.untake?tablists.untake:0+ ')' }}</el-radio-button>-->
-            <!--                                    <el-radio-button label="3">待评价 {{  '(' +tablists.unevaluate?tablists.unevaluate:0+ ')' }}</el-radio-button>-->
-            <!--                                    <el-radio-button label="4">交易完成 {{  '(' +tablists.complete?tablists.complete:0+ ')' }}</el-radio-button>-->
-            <!--                                    <el-radio-button label="5">待核销 {{  '(' +tablists.write_off?tablists.write_off:0+ ')' }}</el-radio-button>-->
-            <!--                                    <el-radio-button label="-1">退款中 {{  '(' +tablists.refunding?tablists.refunding:0+ ')' }}</el-radio-button>-->
-            <!--                                    <el-radio-button label="-2">已退款 {{  '(' +tablists.refund?tablists.refund:0+ ')' }}</el-radio-button>-->
-            <!--                                    <el-radio-button label="-4">已删除 {{  '(' +tablists.del?tablists.del:0+ ')' }}</el-radio-button>-->
-            <!--                                </el-radio-group>-->
-            <!--                            </el-form-item>-->
-            <!--                        </el-col>-->
-            <el-col :span="24" class="ivu-text-left">
-              <el-form-item label="创建时间：">
-                <el-date-picker
-                  :editable="false"
-                  @change="onchangeTime"
-                  v-model="timeVal"
-                  format="yyyy/MM/dd"
-                  type="datetimerange"
-                  value-format="yyyy/MM/dd"
-                  range-separator="至"
-                  start-placeholder="开始日期"
-                  end-placeholder="结束日期"
-                  style="width: 380px"
-                  class="mr20"
-                ></el-date-picker>
-              </el-form-item>
-            </el-col>
-            <el-col :span="24">
-              <el-col v-bind="grid" class="mr">
-                <el-form-item label="搜索：" prop="real_name" label-for="real_name">
-                  <el-input
-                    v-model="orderData.real_name"
-                    search
-                    enter-button
-                    placeholder="请输入"
-                    element-id="name"
-                    @on-search="orderSearch()"
-                  >
-                    <el-select v-model="orderData.field_key" slot="prepend" style="width: 80px">
-                      <el-option value="all" label="全部"></el-option>
-                      <el-option value="order_id" label="订单号"></el-option>
-                      <el-option value="uid" label="UID"></el-option>
-                      <el-option value="real_name" label="用户姓名"></el-option>
-                      <el-option value="user_phone" label="用户电话"></el-option>
-                    </el-select>
-                  </el-input>
-                </el-form-item>
-              </el-col>
-            </el-col>
-          </el-row>
+          <el-form-item label="创建时间：">
+            <el-date-picker
+                clearable
+                :editable="false"
+                @change="onchangeTime"
+                v-model="timeVal"
+                format="yyyy/MM/dd"
+                type="datetimerange"
+                value-format="yyyy/MM/dd"
+                start-placeholder="开始日期"
+                end-placeholder="结束日期"
+                style="width: 250px"
+            ></el-date-picker>
+          </el-form-item>
+          <el-form-item label="搜索：" prop="real_name" label-for="real_name">
+            <el-input
+                clearable
+                v-model="orderData.real_name"
+                placeholder="请输入"
+                class="form_content_width"
+            >
+              <el-select v-model="orderData.field_key" slot="prepend" style="width: 80px">
+                <el-option value="all" label="全部"></el-option>
+                <el-option value="order_id" label="订单号"></el-option>
+                <el-option value="uid" label="UID"></el-option>
+                <el-option value="real_name" label="用户姓名"></el-option>
+                <el-option value="user_phone" label="用户电话"></el-option>
+              </el-select>
+            </el-input>
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="orderSearch">查询</el-button>
+          </el-form-item>
         </el-form>
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never">
-      <el-tabs v-model="currentTab" @tab-click="onClickTab" v-if="tablists" class="mb20">
+      <el-tabs v-model="currentTab" @tab-click="onClickTab" v-if="tablists" class="mt16">
         <el-tab-pane :label="'全部发票（' + tablists.all + '）'" name=" " />
         <el-tab-pane :label="'待开发票（' + tablists.noOpened + '）'" name="1" />
         <el-tab-pane :label="'已开发票（' + tablists.opened + '）'" name="2" />

@@ -1,38 +1,31 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form
-        ref="artFrom"
-        :model="artFrom"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24">
-          <el-col v-bind="grid" class="mr">
-            <el-form-item label="提货点名称：" label-for="store_name">
-              <el-select v-model="artFrom.store_id" element-id="store_id" clearable @change="userSearchs">
+    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="artFrom"
+            :model="artFrom"
+            :label-width="labelWidth"
+            :label-position="labelPosition"
+            @submit.native.prevent
+            inline
+        >
+          <el-form-item label="提货点名称：">
+              <el-select v-model="artFrom.store_id" clearable @change="userSearchs" class="form_content_width">
                 <el-option
-                  v-for="item in storeSelectList"
-                  :value="item.id"
-                  :key="item.id"
-                  :label="item.name"
+                    v-for="item in storeSelectList"
+                    :value="item.id"
+                    :key="item.id"
+                    :label="item.name"
                 ></el-option>
               </el-select>
-            </el-form-item>
-          </el-col>
-          <!--<el-col v-bind="grid" class="mr">-->
-          <!--<el-button type="primary" class="mr15" @click="userSearchs">搜索</el-button>-->
-          <!--</el-col>-->
-        </el-row>
-      </el-form>
-      <el-row>
-        <el-col v-bind="grid">
-          <el-button v-auth="['merchant-store_staff-create']" type="primary" icon="md-add" @click="add"
-            >添加核销员</el-button
-          >
-        </el-col>
-      </el-row>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt">
+        <el-button v-auth="['merchant-store_staff-create']" type="primary" icon="md-add" @click="add"
+        >添加核销员</el-button>
       <el-table
         :data="storeLists"
         ref="table"
@@ -145,7 +138,7 @@ export default {
       artFrom: {
         page: 1,
         limit: 15,
-        store_id: 0,
+        store_id: '',
       },
       loading: false,
       storeLists: [],

@@ -70,9 +70,9 @@
         </div>
     </el-card>
     <!-- 免责声明 -->
-    <el-dialog :visible.sync="declaration" 
-      width="340px"  
-      custom-clas="vertical-center-modal"       
+    <el-dialog :visible.sync="declaration"
+      width="340px"
+      custom-clas="vertical-center-modal"
       :show-close="false"
       :close-on-click-modal="false"
     >
@@ -546,7 +546,7 @@ export default {
   },
   destroyed() {
     //销毁
-    clearInterval(tihs.timer);
+    clearInterval(this.timer);
   },
 };
 </script>

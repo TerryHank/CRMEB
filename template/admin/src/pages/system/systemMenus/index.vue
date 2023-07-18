@@ -1,43 +1,40 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form
-        ref="roleData"
-        :model="roleData"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24">
-          <el-col v-bind="grid">
-            <el-form-item label="规则状态：">
-              <el-select v-model="roleData.is_show" placeholder="请选择" clearable @change="getData">
-                <el-option value="1" label="显示"></el-option>
-                <el-option value="0" label="不显示"></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="按钮名称：" prop="status2" label-for="status2">
-              <el-input
+    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="roleData"
+            :model="roleData"
+            :label-width="labelWidth"
+            :label-position="labelPosition"
+            @submit.native.prevent
+            inline
+        >
+          <el-form-item label="规则状态：">
+            <el-select v-model="roleData.is_show" placeholder="请选择" clearable @change="getData" class="form_content_width">
+              <el-option value="1" label="显示"></el-option>
+              <el-option value="0" label="不显示"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="按钮名称：" prop="status2" label-for="status2">
+            <el-input
+                clearable
                 v-model="roleData.keyword"
-                search
-                enter-button
                 placeholder="请输入按钮名称"
-                @on-search="getData"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col v-bind="grid">
-            <el-button type="primary" @click="menusAdd('添加规则')" icon="md-add">添加规则 </el-button>
-          </el-col>
-        </el-row>
-      </el-form>
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="getData">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt">
+      <el-button type="primary" @click="menusAdd('添加规则')" icon="md-add">添加规则 </el-button>
       <vxe-table
         :border="false"
-        class="vxeTable mt25"
+        class="vxeTable mt16"
         highlight-hover-row
         highlight-current-row
         :loading="loading"
@@ -72,16 +69,17 @@
         <vxe-table-column field="mark" title="备注" min-width="120"></vxe-table-column>
         <vxe-table-column field="date" title="操作" align="right" width="250" fixed="right">
           <template v-slot="{ row }">
-            <span>
-              <a @click="addRoute(row)" v-if="row.auth_type === 1 || row.auth_type === 3">选择权限</a>
-              <el-divider type="vertical" v-if="row.auth_type === 1 || row.auth_type === 3" />
-              <a @click="addE(row, '添加子菜单')" v-if="row.auth_type === 1 || row.auth_type === 3">添加下级</a>
-              <!-- <a @click="addE(row, '添加规则')" v-else>添加规则</a> -->
-            </span>
-            <el-divider direction="vertical" v-if="row.auth_type === 1 || row.auth_type === 3"></el-divider>
-            <a @click="edit(row, '编辑')">编辑</a>
-            <el-divider direction="vertical"></el-divider>
-            <a @click="del(row, '删除规则')">删除</a>
+            <a @click="addRoute(row)" v-if="row.auth_type === 1 || row.auth_type === 3">选择权限</a>
+<!--            <el-divider type="vertical" v-if="row.auth_type === 1 || row.auth_type === 3" />-->
+            <a @click="addE(row, '添加子菜单')" v-if="row.auth_type === 1 || row.auth_type === 3" class="ml10">添加下级</a>
+<!--            <el-divider direction="vertical" v-if="row.auth_type === 1 || row.auth_type === 3"></el-divider>-->
+            <el-dropdown size="small">
+              <span class="el-dropdown-link">更多<i class="el-icon-arrow-down el-icon--right"></i> </span>
+              <el-dropdown-menu slot="dropdown">
+                <el-dropdown-item @click.native="edit(row, '编辑')">编辑</el-dropdown-item>
+                <el-dropdown-item @click.native="del(row, '删除规则')">删除</el-dropdown-item>
+              </el-dropdown-menu>
+            </el-dropdown>
           </template>
         </vxe-table-column>
       </vxe-table>
@@ -558,5 +556,14 @@ export default {
       padding-left: 14px !important;
     }
   }
+}
+.el-dropdown-link {
+  cursor: pointer;
+  color: #409eff;
+  font-size: 12px;
+  margin-left: 6px;
+}
+.el-icon-arrow-down {
+  font-size: 12px;
 }
 </style>

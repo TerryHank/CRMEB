@@ -1,36 +1,35 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-form
-        ref="levelFrom"
-        :model="levelFrom"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        @submit.native.prevent
-      >
-        <el-row :gutter="24">
-          <el-col v-bind="grid">
-            <el-form-item label="搜索：" label-for="keyword">
-              <el-input
-                search
-                enter-button
+    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="levelFrom"
+            :model="levelFrom"
+            :label-width="labelWidth"
+            label-position="right"
+            @submit.native.prevent
+            inline
+        >
+          <el-form-item label="搜索：" label-for="keyword">
+            <el-input
+                clearable
                 v-model="levelFrom.name"
                 placeholder="请输入模板名称"
-                @on-search="userSearchs"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col v-bind="grid">
-            <el-button type="primary" icon="md-add" @click="freight">添加运费模板</el-button>
-          </el-col>
-        </el-row>
-      </el-form>
+                class="form_content_width"
+            />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="userSearchs">查询</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="ivu-mt">
+      <el-button type="primary" icon="md-add" @click="freight">添加运费模板</el-button>
       <el-table
         :data="levelLists"
         ref="table"
-        class="mt25"
+        class="mt16"
         :loading="loading"
         highlight-current-row
         no-userFrom-text="暂无数据"
@@ -40,7 +39,6 @@
           <template slot-scope="scope">
             <span>{{ scope.row.id }}</span>
           </template>
-        </el-table-column>
         </el-table-column>
         <el-table-column label="模板名称" min-width="130">
           <template slot-scope="scope">
@@ -117,7 +115,7 @@ export default {
         xs: 24,
       },
       loading: false,
-      
+
       levelFrom: {
         name: '',
         page: 1,

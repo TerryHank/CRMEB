@@ -5,7 +5,7 @@
         ref="tableFrom"
         :model="tableFrom"
         :label-width="labelWidth"
-        :label-position="labelPosition"
+        label-position="right"
         @submit.native.prevent
       >
         <el-row :gutter="24">
@@ -221,10 +221,10 @@ export default {
   computed: {
     ...mapState('media', ['isMobile']),
     labelWidth() {
-      return this.isMobile ? undefined : '90px';
+      return this.isMobile ? undefined : '80px';
     },
     labelPosition() {
-      return this.isMobile ? 'top' : 'left';
+      return this.isMobile ? 'top' : 'right';
     },
   },
   methods: {

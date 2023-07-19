@@ -1,8 +1,8 @@
 <template>
   <div>
-    <div class="i-layout-page-header header-title">
-      <span class="ivu-page-header-title">{{ $route.meta.title }}</span>
-    </div>
+<!--    <div class="i-layout-page-header header-title">-->
+<!--      <span class="ivu-page-header-title">{{ $route.meta.title }}</span>-->
+<!--    </div>-->
     <el-card :bordered="false" shadow="never" class="ivu-mt">
       <el-table
         :data="tbody"

@@ -9,7 +9,7 @@
       <el-row class="mt10 acea-row row-middle row-center">
         <el-col :span="23" v-loading="spinShow">
           <el-form
-            class="form mt30"
+            class="form"
             ref="formValidate"
             :rules="ruleValidate"
             :model="formValidate"
@@ -607,7 +607,7 @@ export default {
   computed: {
     ...mapState('admin/layout', ['isMobile']),
     labelWidth() {
-      return this.isMobile ? undefined : '135px';
+      return this.isMobile ? undefined : '120px';
     },
     labelPosition() {
       return this.isMobile ? 'top' : 'right';

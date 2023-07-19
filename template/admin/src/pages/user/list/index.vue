@@ -151,7 +151,7 @@
       <el-tabs v-model="userFrom.user_type" @tab-click="onClickTab" class="mb10">
         <el-tab-pane :label="item.name" :name="item.type" v-for="(item, index) in headeNum" :key="index" />
       </el-tabs>
-      <el-row :gutter="24" justify="space-between" class="mt20">
+      <el-row :gutter="24" justify="space-between">
         <el-col :span="24">
           <el-button v-auth="['admin-user-save']" type="primary" class="mr10" @click="edit({ uid: 0 })"
             >添加用户</el-button
@@ -182,7 +182,7 @@
       </el-row>
       <el-table
         :data="userLists"
-        class="mt10"
+        class="mt16"
         ref="table"
         highlight-current-row
         v-loading="loading"

@@ -1,9 +1,9 @@
 <template>
   <div>
     <el-card :bordered="false" shadow="never" class="ivu-mt listbox">
-      <el-tabs class="mb30">
+      <el-tabs>
         <el-tab-pane label="数据库列表">
-          <el-card :bordered="false" shadow="never" class="tableBox">
+<!--          <el-card :bordered="false" shadow="never" class="tableBox">-->
             <div class="mb10">
               <!--              <span class="ivu-pl-8 mr10">数据库表列表</span>-->
               <el-button type="primary" class="mr10" @click="getBackup">备份</el-button>
@@ -18,6 +18,7 @@
               empty-text="暂无数据"
               @select="onSelectTab"
               @select-all="onSelectTab"
+              class="mt16"
             >
               <el-table-column type="selection" width="55"> </el-table-column>
               <el-table-column label="表名称" min-width="100">
@@ -61,7 +62,7 @@
                 </template>
               </el-table-column>
             </el-table>
-          </el-card>
+<!--          </el-card>-->
           <!-- 详情模态框-->
           <el-drawer
             :visible.sync="modals"

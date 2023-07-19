@@ -4,7 +4,7 @@
       <el-form
         ref="orderData"
         :model="orderData"
-        label-width="100px"
+        label-width="80px"
         label-position="right"
         inline
         @submit.native.prevent

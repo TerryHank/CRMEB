@@ -5,7 +5,6 @@
         :model="orderData"
         :label-width="labelWidth"
         :label-position="labelPosition"
-        class="tabform"
         @submit.native.prevent
         inline
     >
@@ -32,7 +31,6 @@
             format="yyyy/MM/dd HH:mm:ss"
             type="datetimerange"
             value-format="yyyy/MM/dd HH:mm:ss"
-            range-separator="至"
             start-placeholder="开始日期"
             end-placeholder="结束日期"
             style="width: 250px"
@@ -251,7 +249,7 @@ export default {
     ...mapState('media', ['isMobile']),
     ...mapState('integralOrder', ['isDels', 'delIdList']),
     labelWidth() {
-      return this.isMobile ? undefined : '85px';
+      return this.isMobile ? undefined : '80px';
     },
     labelPosition() {
       return this.isMobile ? 'top' : 'right';

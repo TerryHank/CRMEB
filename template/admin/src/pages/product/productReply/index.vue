@@ -1,14 +1,6 @@
 <template>
   <div class="article-manager">
-    <div class="i-layout-page-header header-title">
-      <div class="fl_header">
-        <router-link :to="{ path: $routeProStr + '/product/product_list' }" v-if="$route.params.id"
-          ><el-button icon="ios-arrow-back" size="small" class="mr20">返回</el-button></router-link
-        >
-        <span class="ivu-page-header-title mr20">商品评论管理</span>
-      </div>
-    </div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt mt16" :body-style="{padding:0}">
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
       <div class="padding-add">
         <el-form ref="formValidate" :model="formValidate" inline label-width="80px" label-position="left" @submit.native.prevent>
           <el-form-item label="评论时间：">

@@ -10,10 +10,10 @@
         format="yyyy/MM/dd"
         type="daterange"
         value-format="yyyy/MM/dd"
-        range-separator="至"
         start-placeholder="开始日期"
         end-placeholder="结束日期"
-        class="mr20"
+        style="width:250px;"
+        class="ml15"
       ></el-date-picker>
     </el-card>
     <cards-data :cardLists="cardLists" v-if="cardLists.length >= 0"></cards-data>

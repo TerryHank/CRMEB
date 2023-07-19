@@ -1,15 +1,15 @@
 <template>
   <div>
-    <div class="i-layout-page-header header-title">
-      <div class="fl_header">
-        <router-link v-if="$route.params.id != 49" :to="{ path: $routeProStr + '/system/config/system_group/index' }"
-          ><el-button icon="ios-arrow-back" size="small" type="text">返回</el-button></router-link
-        >
-        <el-divider direction="vertical" v-if="$route.params.id != 49" />
-        <span class="ivu-page-header-title mr20" style="padding: 0" v-text="$route.meta.title"></span>
-      </div>
-    </div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt mt16" :body-style="{padding:0}">
+<!--    <div class="i-layout-page-header header-title">-->
+<!--      <div class="fl_header">-->
+<!--        <router-link v-if="$route.params.id != 49" :to="{ path: $routeProStr + '/system/config/system_group/index' }"-->
+<!--          ><el-button icon="ios-arrow-back" size="small" type="text">返回</el-button></router-link-->
+<!--        >-->
+<!--        <el-divider direction="vertical" v-if="$route.params.id != 49" />-->
+<!--        <span class="ivu-page-header-title mr20" style="padding: 0" v-text="$route.meta.title"></span>-->
+<!--      </div>-->
+<!--    </div>-->
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
       <div class="padding-add">
         <el-form
             ref="formValidate"
@@ -134,7 +134,7 @@ export default {
   computed: {
     ...mapState('media', ['isMobile']),
     labelWidth() {
-      return this.isMobile ? undefined : '75px';
+      return this.isMobile ? undefined : '80px';
     },
     labelPosition() {
       return this.isMobile ? 'top' : 'right';

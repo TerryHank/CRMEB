@@ -8,7 +8,6 @@
             label-position="right"
             @submit.native.prevent
             inline
-            class="tabform"
         >
           <el-form-item label="语言分类：">
             <el-select v-model="formValidate.is_admin" clearable @change="selChange" class="form_content_width">
@@ -197,10 +196,10 @@ export default {
   computed: {
     ...mapState('media', ['isMobile']),
     labelWidth() {
-      return this.isMobile ? undefined : '85px';
+      return this.isMobile ? undefined : '80px';
     },
     labelPosition() {
-      return this.isMobile ? 'top' : 'left';
+      return this.isMobile ? 'top' : 'right';
     },
   },
   mounted() {

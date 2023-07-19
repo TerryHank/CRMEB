@@ -321,7 +321,7 @@ export default {
       return this.isMobile ? undefined : '50px';
     },
     labelPosition() {
-      return this.isMobile ? 'top' : 'left';
+      return this.isMobile ? 'top' : 'right';
     },
   },
   created() {

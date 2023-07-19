@@ -42,7 +42,7 @@
           <div class="item"><span>推广人：</span>{{ orderDetail.userInfo.spread_name }}</div>
         </div>
         <div class="msg-item">
-          <div class="item"><span>商家备注：</span>{{ orderDetail.orderInfo.mark }}</div>
+          <div class="item"><span>商家备注：</span>{{ orderDetail.orderInfo.remark }}</div>
         </div>
       </div>
     </div>

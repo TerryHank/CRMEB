@@ -10,7 +10,7 @@
             inline
             @submit.native.prevent
         >
-          <el-form-item label="状态：" label-for="status1">
+          <el-form-item label="等级状态：" label-for="status1">
             <el-select
                 v-model="levelFrom.is_show"
                 placeholder="请选择"

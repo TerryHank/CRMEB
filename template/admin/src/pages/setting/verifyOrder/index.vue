@@ -2,7 +2,7 @@
   <div>
     <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
       <div class="padding-add">
-        <el-form ref="formValidate" :model="formValidate" inline label-width="85px" @submit.native.prevent>
+        <el-form ref="formValidate" :model="formValidate" inline label-width="80px" @submit.native.prevent>
           <el-form-item label="核销日期：">
             <el-date-picker
                 :editable="false"

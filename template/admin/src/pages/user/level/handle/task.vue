@@ -9,7 +9,7 @@
     >
       <el-row :gutter="24">
         <el-col v-bind="grid">
-          <el-form-item label="状态：">
+          <el-form-item label="等级状态：">
             <el-select v-model="levelFrom.is_show" placeholder="是否显示" clearable @change="userSearchs">
               <el-option value="1" label="显示"></el-option>
               <el-option value="0" label="不显示"></el-option>

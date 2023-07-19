@@ -7,7 +7,7 @@
            label-width="80px"
            label-position="right"
             :model="formInline" inline>
-          <el-form-item label="用户渠道:">
+          <el-form-item label="用户渠道：">
             <el-select
                 clearable
                 v-model="channel_type"

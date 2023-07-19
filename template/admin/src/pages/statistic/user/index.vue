@@ -1,48 +1,50 @@
 <template>
   <div class="article-manager">
-    <div class="i-layout-page-header">
-      <el-form ref="formInline" :model="formInline" inline>
-        <el-form-item class="mr20">
-          用户渠道:
-          <el-select
-            size="small"
-            v-model="channel_type"
-            style="width: 300px"
-            placeholder="用户渠道"
-            @change="changeTxt"
-          >
-            <el-option value="all" label="全部"></el-option>
-            <el-option value="wechat" label="公众号"></el-option>
-            <el-option value="routine" label="小程序"></el-option>
-            <el-option value="h5" label="H5"></el-option>
-            <el-option value="pc" label="PC"></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item>
-          选择时间:
-          <el-date-picker
-            :editable="false"
-            :clearable="false"
-            @change="onchangeTime"
-            v-model="timeVal"
-            format="yyyy/MM/dd"
-            type="daterange"
-            value-format="yyyy/MM/dd"
-            range-separator="至"
-            start-placeholder="开始日期"
-            end-placeholder="结束日期"
-            
-            class="mr20"
-          ></el-date-picker>
-        </el-form-item>
-        <el-form-item>
-          <el-button type="primary" @click="handleSubmit('formInline')">查询</el-button>
-        </el-form-item>
-        <el-form-item>
-          <el-button type="primary" @click="excel">导出</el-button>
-        </el-form-item>
-      </el-form>
-    </div>
+    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="formInline"
+           label-width="80px"
+           label-position="right"
+            :model="formInline" inline>
+          <el-form-item label="用户渠道:">
+            <el-select
+                clearable
+                v-model="channel_type"
+                placeholder="用户渠道"
+                @change="changeTxt"
+                class="form_content_width"
+            >
+              <el-option value="all" label="全部"></el-option>
+              <el-option value="wechat" label="公众号"></el-option>
+              <el-option value="routine" label="小程序"></el-option>
+              <el-option value="h5" label="H5"></el-option>
+              <el-option value="pc" label="PC"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="选择时间:">
+            <el-date-picker
+                :editable="false"
+                clearabl
+                @change="onchangeTime"
+                v-model="timeVal"
+                format="yyyy/MM/dd"
+                type="daterange"
+                value-format="yyyy/MM/dd"
+                start-placeholder="开始日期"
+                end-placeholder="结束日期"
+                style="width:250px;"
+            ></el-date-picker>
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="handleSubmit('formInline')">查询</el-button>
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="excel">导出</el-button>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
     <user-info :formInline="formInline" ref="userInfos" key="1"></user-info>
     <wechet-info :formInline="formInline" ref="wechetInfos" v-if="isShow" key="2"></wechet-info>
     <user-region :formInline="formInline" ref="userRegions" key="3"></user-region>

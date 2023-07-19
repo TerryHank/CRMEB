@@ -7,7 +7,6 @@
         label-width="100px"
         label-position="right"
         inline
-        class="tabform"
         @submit.native.prevent
       >
         <el-form-item label="订单状态：">

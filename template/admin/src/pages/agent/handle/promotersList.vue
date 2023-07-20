@@ -22,7 +22,7 @@
                 <el-radio-group
                   v-model="formValidate.data"
                   type="button"
-                  @change="selectChange(formValidate.data)"
+                  @input="selectChange(formValidate.data)"
                   class="mr"
                 >
                   <el-radio-button :label="item.val" v-for="(item, i) in fromList.fromTxt" :key="i">{{
@@ -45,7 +45,7 @@
             <el-col :span="24" class="ivu-text-left">
               <el-col :xl="15" :lg="15" :md="20" :sm="24" :xs="24">
                 <el-form-item label="用户类型：">
-                  <el-radio-group v-model="formValidate.type" type="button" @change="userSearchs" class="mr">
+                  <el-radio-group v-model="formValidate.type" type="button" @input="userSearchs" class="mr">
                     <el-radio-button
                       :label="item.val"
                       v-for="(item, i) in listTitle === 'man' ? fromList.fromTxt2 : fromList.fromTxt3"

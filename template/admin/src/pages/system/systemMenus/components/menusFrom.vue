@@ -5,9 +5,8 @@
         <el-row :gutter="24">
           <el-col v-bind="grid">
             <el-form-item label="类型：">
-              <el-radio-group v-model="formValidate.auth_type" @change="changeAuthType">
-                <el-radio :label="item.value" v-for="(item, i) in optionsRadio" :key="i">
-                  <Icon type="social-apple"></Icon>
+              <el-radio-group v-model="formValidate.auth_type" @input="changeAuthType">
+                <el-radio :label="item.value" v-for="(item, i) in optionsRadio" :key="i" >
                   <span>{{ item.label }}</span>
                 </el-radio>
               </el-radio-group>
@@ -84,7 +83,6 @@
             <el-form-item label="状态：">
               <el-radio-group v-model="formValidate.is_show">
                 <el-radio :label="item.value" v-for="(item, i) in isShowRadio" :key="i">
-                  <Icon type="social-apple"></Icon>
                   <span>{{ item.label }}</span>
                 </el-radio>
               </el-radio-group>

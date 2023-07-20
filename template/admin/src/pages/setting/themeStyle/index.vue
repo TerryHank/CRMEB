@@ -11,7 +11,7 @@
     <el-card :bordered="false" shadow="never" class="ivu-mt" :style="'min-height:' + clientHeight + 'px'">
       <el-form :label-width="labelWidth">
         <el-form-item label="选择配色方案：">
-          <el-radio-group v-model="current" @change="changeColor">
+          <el-radio-group v-model="current" @input="changeColor">
             <el-radio :label="1" border class="box">天空蓝<i class="iconfont iconxuanzhong6"></i></el-radio>
             <el-radio :label="2" border class="box green">生鲜绿<i class="iconfont iconxuanzhong6"></i></el-radio>
             <el-radio :label="3" border class="box red">热情红<i class="iconfont iconxuanzhong6"></i></el-radio>

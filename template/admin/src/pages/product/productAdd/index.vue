@@ -116,7 +116,7 @@
           </el-col>
           <el-col :span="24" v-if="formValidate.video_open">
             <el-form-item label="视频类型：">
-              <el-radio-group v-model="seletVideo" @change="changeVideo">
+              <el-radio-group v-model="seletVideo" @input="changeVideo">
                 <el-radio :label="0" class="radio">本地视频</el-radio>
                 <el-radio :label="1">视频链接</el-radio>
               </el-radio-group>
@@ -194,7 +194,7 @@
         <el-row :gutter="24" v-show="currentTab === '2'">
           <el-col :span="24">
             <el-form-item label="商品规格：" props="spec_type">
-              <el-radio-group v-model="formValidate.spec_type" @change="changeSpec">
+              <el-radio-group v-model="formValidate.spec_type" @input="changeSpec">
                 <el-radio :label="0" class="radio">单规格</el-radio>
                 <el-radio :label="1">多规格</el-radio>
               </el-radio-group>

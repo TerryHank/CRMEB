@@ -11,7 +11,7 @@
         <el-row :gutter="24">
           <el-col v-bind="grid">
             <el-form-item label="状态：" label-for="status1">
-              <el-radio-group v-model="levelFrom.status" type="button" @change="userSearchs(levelFrom.status)">
+              <el-radio-group v-model="levelFrom.status" type="button" @input="userSearchs(levelFrom.status)">
                 <el-radio-button label="">全部</el-radio-button>
                 <el-radio-button label="0">待审核</el-radio-button>
                 <el-radio-button label="1">通过</el-radio-button>

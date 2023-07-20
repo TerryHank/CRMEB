@@ -2,7 +2,7 @@
   <el-dialog :visible.sync="modals"  title="订单发送货" class="order_box" :show-close="false">
     <el-form ref="formItem" :model="formItem" label-width="100px" @submit.native.prevent>
       <el-form-item label="选择类型：">
-        <el-radio-group v-model="formItem.type" @change="changeRadio">
+        <el-radio-group v-model="formItem.type" @input="changeRadio">
           <el-radio label="1">打印电子面单</el-radio>
           <el-radio label="2">送货</el-radio>
           <el-radio label="3">虚拟</el-radio>

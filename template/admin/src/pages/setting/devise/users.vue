@@ -143,7 +143,7 @@
           <div class="c_row-item" v-if="current == 4">
             <el-col class="label" :span="4"> 订单中心： </el-col>
             <el-col :span="20" class="slider-box">
-              <el-radio-group v-model="userData.order_status" @change="orderStyle">
+              <el-radio-group v-model="userData.order_status" @input="orderStyle">
                 <el-radio :label="1">
                   <Icon></Icon>
                   <span>样式1</span>

@@ -5,7 +5,7 @@
       >{{ configData.tabList[configData.tabVal].name }}
     </div>
     <div class="radio-box" :class="{ on: configData.type == 1 }">
-      <el-radio-group v-model="configData.tabVal" type="button" size="large" @change="radioChange($event)">
+      <el-radio-group v-model="configData.tabVal" type="button" size="large" @input="radioChange($event)">
         <el-radio-button :label="index" v-for="(item, index) in configData.tabList" :key="index">
           <span class="iconfont-diy" :class="item.icon" v-if="item.icon"></span>
           <span v-else>{{ item.name }}</span>

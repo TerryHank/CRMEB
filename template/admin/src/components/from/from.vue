@@ -9,7 +9,7 @@
       <template>
         <div class="radio acea-row row-middle" v-if="FromData.action === '/marketing/coupon/save.html'">
           <div class="name ivu-form-item-content">优惠券类型</div>
-          <el-radio-group v-model="type" @change="couponsType">
+          <el-radio-group v-model="type" @input="couponsType">
             <el-radio :label="0">通用券</el-radio>
             <el-radio :label="1">品类券</el-radio>
             <el-radio :label="2">商品券</el-radio>

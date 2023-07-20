@@ -24,7 +24,7 @@
             </el-select>
           </el-form-item>
           <el-form-item label="时间选择：">
-            <!--                <el-radio-group v-model="tableFrom.data" type="button" @change="selectChange(tableFrom.data)" class="mr">-->
+            <!--                <el-radio-group v-model="tableFrom.data" type="button" @input="selectChange(tableFrom.data)" class="mr">-->
             <!--                  <el-radio-button :label="item.val" v-for="(item, i) in fromList.fromTxt" :key="i">{{-->
             <!--                      item.text-->
             <!--                    }}</el-radio-button>-->
@@ -42,7 +42,7 @@
             ></el-date-picker>
           </el-form-item>
           <el-form-item label="奖品类型：">
-            <!--                <el-radio-group v-model="tableFrom.type" type="button" @change="selectType()" class="mr">-->
+            <!--                <el-radio-group v-model="tableFrom.type" type="button" @input="selectType()" class="mr">-->
             <!--                  <el-radio-button :label="item.val" v-for="(item, i) in typeList" :key="i">{{-->
             <!--                      item.text-->
             <!--                    }}</el-radio-button>-->

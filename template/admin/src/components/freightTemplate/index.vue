@@ -20,7 +20,7 @@
           <el-row :gutter="24">
             <el-col :xl="18" :lg="18" :md="18" :sm="24" :xs="24">
               <el-form-item label="计费方式：" props="state" label-for="state">
-                <el-radio-group class="radio" v-model="formData.type" @change="changeRadio" element-id="state">
+                <el-radio-group class="radio" v-model="formData.type" @input="changeRadio" element-id="state">
                   <el-radio :label="1">按件数</el-radio>
                   <el-radio :label="2">按重量</el-radio>
                   <el-radio :label="3">按体积</el-radio>

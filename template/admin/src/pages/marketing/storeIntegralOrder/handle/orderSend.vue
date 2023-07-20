@@ -2,14 +2,14 @@
   <el-dialog :visible.sync="modals" title="订单发送货" class="order_box" :show-close="false">
     <el-form ref="formItem" :model="formItem" label-width="100px" @submit.native.prevent>
       <el-form-item label="选择类型：">
-        <el-radio-group v-model="formItem.type" @change="changeRadio">
+        <el-radio-group v-model="formItem.type" @input="changeRadio">
           <el-radio label="1">发货</el-radio>
           <el-radio label="2">送货</el-radio>
           <el-radio label="3">虚拟</el-radio>
         </el-radio-group>
       </el-form-item>
       <el-form-item v-show="formItem.type == '1' && export_open" label="发货类型：">
-        <el-radio-group v-model="formItem.express_record_type" @change="changeExpress">
+        <el-radio-group v-model="formItem.express_record_type" @input="changeExpress">
           <el-radio label="1">手动填写</el-radio>
           <el-radio label="2">电子面单打印</el-radio>
         </el-radio-group>

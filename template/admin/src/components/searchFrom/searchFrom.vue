@@ -11,7 +11,7 @@
       <el-row :gutter="24" justify="end">
         <el-col :span="24" class="ivu-text-left">
           <el-form-item label="订单状态：">
-            <el-radio-group v-model="DataList.status" type="button" @change="selectChange(DataList.status)">
+            <el-radio-group v-model="DataList.status" type="button" @input="selectChange(DataList.status)">
               <el-radio-button :label="item.label" v-for="(item, i) in typeName" :key="i">{{
                 item.name + '(' + item.num + ')'
               }}</el-radio-button>
@@ -21,7 +21,7 @@
         <el-col :span="24" class="ivu-text-left">
           <el-col v-bind="grid">
             <el-form-item label="创建时间：">
-              <el-radio-group v-model="DataList.data" type="button" @change="timeChange(DataList.data)">
+              <el-radio-group v-model="DataList.data" type="button" @input="timeChange(DataList.data)">
                 <el-radio-button label="today">今天</el-radio-button>
                 <el-radio-button label="yesterday">昨天</el-radio-button>
                 <el-radio-button label="lately7">最近7天</el-radio-button>
@@ -46,7 +46,7 @@
         </el-col>
         <el-col :span="24" class="ivu-text-left" v-if="$route.path === routePro + '/echarts/trade/order'">
           <el-form-item label="订单类型：">
-            <el-radio-group v-model="currentTab" type="button" @change="onClickTab(currentTab)">
+            <el-radio-group v-model="currentTab" type="button" @input="onClickTab(currentTab)">
               <el-radio-button label="">全部</el-radio-button>
               <el-radio-button label="1">普通</el-radio-button>
               <el-radio-button label="2">拼团</el-radio-button>

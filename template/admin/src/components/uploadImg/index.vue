@@ -13,7 +13,7 @@
       <div class="main" v-loading="loading">
         <el-form :model="ruleForm" :rules="rules" ref="ruleForm" label-width="100px" class="demo-ruleForm">
           <el-form-item label="上传方式：" prop="type">
-            <el-radio-group v-model="ruleForm.type" @change="radioChange(ruleForm.type)">
+            <el-radio-group v-model="ruleForm.type" @input="radioChange(ruleForm.type)">
               <el-radio :label="0">本地上传</el-radio>
               <el-radio :label="1">网络上传</el-radio>
               <el-radio :label="2">扫码上传</el-radio>

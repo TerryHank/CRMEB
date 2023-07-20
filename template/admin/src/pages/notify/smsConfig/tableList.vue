@@ -12,7 +12,7 @@
         <div class="acea-row row-between-wrapper">
           <div>
             <span>短信状态：</span>
-            <el-radio-group type="button" v-model="tableFrom.type" @change="selectChange(tableFrom.type)">
+            <el-radio-group type="button" v-model="tableFrom.type" @input="selectChange(tableFrom.type)">
               <el-radio-button label="">全部</el-radio-button>
               <el-radio-button label="1">成功</el-radio-button>
               <el-radio-button label="2">失败</el-radio-button>

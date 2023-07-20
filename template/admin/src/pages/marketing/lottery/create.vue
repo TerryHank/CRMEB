@@ -44,7 +44,7 @@
               </el-col>
               <el-col :span="24">
                 <el-form-item label="参与用户：" prop="attends_user" label-for="attends_user">
-                  <el-radio-group element-id="attends_user" v-model="formValidate.attends_user" @change="changeUsers">
+                  <el-radio-group element-id="attends_user" v-model="formValidate.attends_user" @input="changeUsers">
                     <el-radio :label="1" class="radio">全部用户</el-radio>
                     <el-radio :label="2">部分用户</el-radio>
                   </el-radio-group>

@@ -89,7 +89,7 @@
             >
               <i slot="suffix" class="el-icon-search el-input__icon" @click="getFileList"></i>
             </el-input>
-            <el-radio-group v-model="lietStyle" size="small" @change="radioChange">
+            <el-radio-group v-model="lietStyle" size="small" @input="radioChange">
               <el-radio-button label="list">
                 <i class="el-icon-menu"></i>
               </el-radio-button>

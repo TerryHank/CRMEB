@@ -27,7 +27,7 @@
         </div>
         <div class="acea-row row-between row-top color">
           <el-checkbox v-model="bgPic" @change="bgPicTap">背景图</el-checkbox>
-          <el-radio-group v-model="tabVal" type="button" @change="radioTap">
+          <el-radio-group v-model="tabVal" type="button" @input="radioTap">
             <el-radio-button :label="index" v-for="(item, index) in picList" :key="index">
               <span class="iconfont-diy" :class="item"></span>
             </el-radio-button>

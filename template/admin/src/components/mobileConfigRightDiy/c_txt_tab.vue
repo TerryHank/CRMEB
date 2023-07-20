@@ -6,7 +6,7 @@
         <span>{{ configData.list[configData.type].val }}</span>
       </el-col>
       <el-col class="color-box">
-        <el-radio-group v-model="configData.type" type="button" @change="radioChange($event)">
+        <el-radio-group v-model="configData.type" type="button" @input="radioChange($event)">
           <el-radio-button :label="key" v-for="(radio, key) in configData.list" :key="key">
             <span class="iconfont-diy" :class="radio.icon" v-if="radio.icon"></span>
             <span v-else>{{ radio.val }}</span>

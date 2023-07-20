@@ -14,7 +14,7 @@
                 <span class="ivu-pl-8">订单</span>
               </el-col>
               <el-col :span="16" class="ivu-text-right">
-                <el-radio-group v-model="visitDate" type="button" class="ivu-mr-8" @change="handleChangeVisitType">
+                <el-radio-group v-model="visitDate" type="button" class="ivu-mr-8" @input="handleChangeVisitType">
                   <el-radio label="thirtyday">30天</el-radio>
                   <el-radio label="week">周</el-radio>
                   <el-radio label="month">月</el-radio>

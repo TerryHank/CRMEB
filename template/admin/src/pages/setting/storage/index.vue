@@ -56,7 +56,7 @@
         <el-row>
           <el-col :span="24">
             <span class="save-type"> 存储方式： </span>
-            <el-radio-group v-model="formValidate.upload_type" @change="changeSave">
+            <el-radio-group v-model="formValidate.upload_type" @input="changeSave">
               <el-radio label="1">本地存储</el-radio>
               <el-radio label="2">七牛云存储</el-radio>
               <el-radio label="3">阿里云存储</el-radio>

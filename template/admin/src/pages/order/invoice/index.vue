@@ -215,7 +215,7 @@
           </div>
         </div>
         <el-form-item label="开票状态：" style="margin-top: 14px">
-          <el-radio-group v-model="formInline.is_invoice" @change="kaiInvoice(formInline.is_invoice)">
+          <el-radio-group v-model="formInline.is_invoice" @input="kaiInvoice(formInline.is_invoice)">
             <el-radio-button :label="1">已开票</el-radio-button>
             <el-radio-button :label="0">未开票</el-radio-button>
           </el-radio-group>

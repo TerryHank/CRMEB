@@ -266,7 +266,7 @@
         <div class="layout-breadcrumb-seting-bar-flex mt15">
           <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('message.layout.fiveAnimation') }}</div>
           <div class="layout-breadcrumb-seting-bar-flex-value">
-            <el-radio-group v-model="getThemeConfig.animation" size="mini" @change="setLocalThemeConfig">
+            <el-radio-group v-model="getThemeConfig.animation" size="mini" @input="setLocalThemeConfig">
               <el-radio-button label="slide-left">左滑</el-radio-button>
               <el-radio-button label="opacitys">透明</el-radio-button>
               <el-radio-button label="slide-right">右滑</el-radio-button>
@@ -279,7 +279,7 @@
         >
           <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('message.layout.fiveColumnsAsideStyle') }}</div>
           <div class="layout-breadcrumb-seting-bar-flex-value">
-            <el-radio-group v-model="getThemeConfig.columnsAsideStyle" size="mini" @change="setLocalThemeConfig">
+            <el-radio-group v-model="getThemeConfig.columnsAsideStyle" size="mini" @input="setLocalThemeConfig">
               <el-radio-button label="columns-round">圆角</el-radio-button>
               <el-radio-button label="columns-card">卡片</el-radio-button>
             </el-radio-group>
@@ -291,7 +291,7 @@
         >
           <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('message.layout.fiveColumnsAsideLayout') }}</div>
           <div class="layout-breadcrumb-seting-bar-flex-value">
-            <el-radio-group v-model="getThemeConfig.columnsAsideLayout" size="mini" @change="setLocalThemeConfig">
+            <el-radio-group v-model="getThemeConfig.columnsAsideLayout" size="mini" @input="setLocalThemeConfig">
               <el-radio-button label="columns-horizontal">水平</el-radio-button>
               <el-radio-button label="columns-vertical">垂直</el-radio-button>
             </el-radio-group>

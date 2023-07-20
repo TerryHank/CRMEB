@@ -14,7 +14,7 @@
               <el-radio-group
                 v-model="formValidate.data"
                 type="button"
-                @change="selectChange(formValidate.data)"
+                @input="selectChange(formValidate.data)"
                 class="mr"
               >
                 <el-radio :label="item.val" v-for="(item, i) in fromList.fromTxt" :key="i">{{ item.text }}</el-radio>

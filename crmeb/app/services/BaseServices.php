@@ -49,17 +49,6 @@ abstract class BaseServices
     protected $dao;
 
     /**
-     * @return \crmeb\utils\Cache
-     * @author 等风来
-     * @email 136327134@qq.com
-     * @date 2023/2/8
-     */
-    public function cacheDriver()
-    {
-        return new \crmeb\utils\Cache($this->dao->getTableName());
-    }
-
-    /**
      * 获取分页配置
      * @param bool $isPage
      * @param bool $isRelieve

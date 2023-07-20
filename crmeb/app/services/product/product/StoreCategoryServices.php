@@ -114,7 +114,7 @@ class StoreCategoryServices extends BaseServices
     {
         $res = $this->dao->update($id, ['is_show' => $is_show]);
         $res = $res && $this->dao->update($id, ['is_show' => $is_show], 'pid');
-        $this->cacheDriver()->clear();
+        CacheService::clear();
         if (!$res) {
             throw new AdminException(100005);
         }
@@ -207,7 +207,7 @@ class StoreCategoryServices extends BaseServices
         $res = $this->dao->save($data);
         if (!$res) throw new AdminException(100006);
 
-        $this->cacheDriver()->clear();
+        CacheService::clear();
 
         return (int)$res->id;
     }
@@ -246,7 +246,7 @@ class StoreCategoryServices extends BaseServices
             if (!$res) throw new AdminException(100007);
         });
 
-        $this->cacheDriver()->clear();
+        CacheService::clear();
     }
 
     /**
@@ -261,7 +261,7 @@ class StoreCategoryServices extends BaseServices
         $res = $this->dao->delete($id);
         if (!$res) throw new AdminException(100008);
 
-        $this->cacheDriver()->clear();
+        CacheService::clear();
     }
 
     /**
@@ -272,7 +272,7 @@ class StoreCategoryServices extends BaseServices
      */
     public function getCategoryVersion()
     {
-        return $this->cacheDriver()->remember('category_version', function () {
+        return CacheService::remember('category_version', function () {
             return [
                 'is_diy' => app()->make(DiyServices::class)->value(['status' => 1], 'is_diy'),
                 'version' => uniqid()
@@ -313,7 +313,7 @@ class StoreCategoryServices extends BaseServices
         if ($limit) {
             return $this->dao->getALlByIndex($where, 'id,cate_name,pid,pic', $limit);
         } else {
-            return $this->cacheDriver()->remember('CATEGORY', function () {
+            return CacheService::remember('CATEGORY', function () {
                 return $this->dao->getCategory();
             });
         }
@@ -342,7 +342,7 @@ class StoreCategoryServices extends BaseServices
      */
     public function getCategoryList(array $where)
     {
-        return $this->cacheDriver()->remember('CATEGORY_LIST', function () use ($where) {
+        return CacheService::remember('CATEGORY_LIST', function () use ($where) {
             return $this->dao->getALlByIndex($where, 'id, cate_name, pid, pic, big_pic, sort, is_show, add_time');
         }, 86400);
     }

@@ -13,6 +13,7 @@ namespace app\services\other;
 
 use app\services\system\config\SystemStorageServices;
 use crmeb\exceptions\UploadException;
+use crmeb\services\CacheService;
 use crmeb\services\SystemConfigService;
 use crmeb\services\upload\Upload;
 use crmeb\utils\DownloadImage;
@@ -135,7 +136,7 @@ class UploadService
         $fileHost = $fileArr['scheme'] . '://' . $fileArr['host'];
         /** @var SystemStorageServices $storageServices */
         $storageServices = app()->make(SystemStorageServices::class);
-        $storageArr = $storageServices->cacheDriver()->remember('storage_list', function () use ($storageServices) {
+        $storageArr = CacheService::remember('storage_list', function () use ($storageServices) {
             return $storageServices->selectList([], 'domain,type')->toArray();
         });
         foreach ($storageArr as $item) {

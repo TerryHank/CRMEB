@@ -65,7 +65,7 @@ class PublicController
             ['pid', 0]
         ], true);
         $service = app()->make(SystemAttachmentServices::class);
-        if ($service->cacheDriver()->get('scan_upload') != $uploadToken) {
+        if (CacheService::get('scan_upload') != $uploadToken) {
             return app('json')->fail(410086);
         }
         $service->upload((int)$pid, $file, $upload_type, $type, '', $uploadToken);

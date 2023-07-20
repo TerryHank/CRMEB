@@ -5,6 +5,7 @@ namespace app\services\system\lang;
 use app\dao\system\lang\LangCountryDao;
 use app\services\BaseServices;
 use crmeb\exceptions\AdminException;
+use crmeb\services\CacheService;
 use crmeb\services\FormBuilder as Form;
 use think\facade\Route as Url;
 
@@ -99,7 +100,7 @@ class LangCountryServices extends BaseServices
             $res = $this->dao->save($data);
         }
         if (!$res) throw new AdminException(100007);
-        $this->cacheDriver()->clear();
+        CacheService::clear();
         return true;
     }
 
@@ -112,7 +113,7 @@ class LangCountryServices extends BaseServices
     {
         $res = $this->dao->delete($id);
         if (!$res) throw new AdminException(100008);
-        $this->cacheDriver()->clear();
+        CacheService::clear();
         return true;
     }
 }

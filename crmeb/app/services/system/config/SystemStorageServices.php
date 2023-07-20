@@ -15,6 +15,7 @@ namespace app\services\system\config;
 use app\dao\system\config\SystemStorageDao;
 use app\services\BaseServices;
 use crmeb\exceptions\AdminException;
+use crmeb\services\CacheService;
 use crmeb\services\FormBuilder;
 use app\services\other\UploadService;
 
@@ -205,7 +206,7 @@ class SystemStorageServices extends BaseServices
         $storageInfo->is_delete = 1;
         $storageInfo->save();
 
-        $this->cacheDriver()->clear();
+        CacheService::clear();
 
         return true;
     }
@@ -261,7 +262,7 @@ class SystemStorageServices extends BaseServices
                     $make->update('ty_secretKey', ['value' => json_encode($secretKey)], 'menu_name');
                     break;
             }
-            $make->cacheDriver()->clear();
+            CacheService::clear();
         }
     }
 
@@ -300,7 +301,7 @@ class SystemStorageServices extends BaseServices
         $config = $this->getStorageConfig($type);
         $data['access_key'] = $config['accessKey'];
 
-        $this->cacheDriver()->clear();
+        CacheService::clear();
 
         return $this->dao->save($data);
     }
@@ -437,7 +438,7 @@ class SystemStorageServices extends BaseServices
             $this->dao->saveAll($data);
         }
 
-        $this->cacheDriver()->clear();
+        CacheService::clear();
 
         return true;
     }
@@ -569,7 +570,7 @@ class SystemStorageServices extends BaseServices
             $info->save();
         }
 
-        $this->cacheDriver()->clear();
+        CacheService::clear();
 
         return true;
     }

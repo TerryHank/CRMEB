@@ -953,7 +953,7 @@ if (!function_exists('getLang')) {
             //获取接口传入的语言类型
             if (!$range = $request->header('cb-lang')) {
                 //没有传入则使用系统默认语言显示
-                $range = $langTypeServices->cacheDriver()->remember('range_name', function () use ($langTypeServices) {
+                $range = CacheService::remember('range_name', function () use ($langTypeServices) {
                     return $langTypeServices->value(['is_default' => 1], 'file_name');
                 });
                 if (!$range) {
@@ -967,7 +967,7 @@ if (!function_exists('getLang')) {
             }
 
             // 获取type_id
-            $typeId = $langCountryServices->cacheDriver()->remember('type_id_' . $range, function () use ($langCountryServices, $range) {
+            $typeId = CacheService::remember('type_id_' . $range, function () use ($langCountryServices, $range) {
                 return $langCountryServices->value(['code' => $range], 'type_id') ?: 1;
             }, 3600);
 

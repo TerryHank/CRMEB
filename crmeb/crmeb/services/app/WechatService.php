@@ -17,6 +17,7 @@ use app\services\wechat\WechatMessageServices;
 use app\services\wechat\WechatReplyServices;
 use crmeb\exceptions\AdminException;
 use crmeb\exceptions\ApiException;
+use crmeb\services\CacheService;
 use crmeb\services\easywechat\Application;
 use EasyWeChat\Message\Article;
 use EasyWeChat\Message\Image;
@@ -29,9 +30,7 @@ use EasyWeChat\Payment\Order;
 use EasyWeChat\Server\Guard;
 use Symfony\Component\HttpFoundation\Request;
 use think\facade\Event;
-use think\facade\Log;
 use think\Response;
-use think\facade\Cache;
 use crmeb\services\SystemConfigService;
 
 /**
@@ -397,14 +396,14 @@ class WechatService
     public static function paymentPrepare($openid, $out_trade_no, $total_fee, $attach, $body, $detail = '', $trade_type = 'JSAPI', $options = [])
     {
         $key = 'pay_' . $out_trade_no;
-        $result = Cache::get($key);
+        $result = CacheService::get($key);
         if ($result) {
             return $result;
         } else {
             $order = self::paymentOrder($openid, $out_trade_no, $total_fee, $attach, $body, $detail, $trade_type, $options);
             $result = self::paymentService()->prepare($order);
             if ($result->return_code == 'SUCCESS' && $result->result_code == 'SUCCESS') {
-                Cache::set($key, $result, 7000);
+                CacheService::set($key, $result, 7000);
                 return $result;
             } else {
                 if ($result->return_code == 'FAIL') {
@@ -434,14 +433,14 @@ class WechatService
     public static function newPaymentPrepare($openid, $out_trade_no, $total_fee, $attach, $body, $detail = '', $options = [])
     {
         $key = 'pay_' . $out_trade_no;
-        $result = Cache::get($key);
+        $result = CacheService::get($key);
         if ($result) {
             return $result;
         } else {
             $order = self::paymentOrder($openid, $out_trade_no, $total_fee, $attach, $body, $detail, $options);
             $result = self::application()->minipay->createorder($order);
             if ($result->return_code == 'SUCCESS' && $result->result_code == 'SUCCESS') {
-                Cache::set($key, $result, 7000);
+                CacheService::set($key, $result, 7000);
                 return $result;
             } else {
                 if ($result->return_code == 'FAIL') {

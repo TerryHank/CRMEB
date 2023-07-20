@@ -16,6 +16,7 @@ namespace app\services\system;
 
 use app\dao\system\SystemRouteDao;
 use app\services\BaseServices;
+use crmeb\services\CacheService;
 use crmeb\services\FormBuilder;
 use think\exception\ValidateException;
 use think\helper\Str;
@@ -84,7 +85,7 @@ class SystemRouteServices extends BaseServices
      */
     public function getTreeList(string $appName = 'adminapi', string $name = '')
     {
-        return $this->cacheDriver()->remember('ROUTE_LIST' . strtoupper($appName), function () use ($name, $appName) {
+        return CacheService::remember('ROUTE_LIST' . strtoupper($appName), function () use ($name, $appName) {
             $list = app()->make(SystemRouteCateServices::class)
                 ->selectList(['app_name' => $appName], '*', 0, 0, 'id asc,sort desc', [
                     'children' => function ($query) use ($name, $appName) {
@@ -312,7 +313,7 @@ class SystemRouteServices extends BaseServices
                 app()->make(SystemMenusServices::class)->deleteMenu($item['path'], $item['method']);
             }
         }
-        $this->cacheDriver()->clear();
+        CacheService::clear();
     }
 
     /**

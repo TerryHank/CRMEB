@@ -14,6 +14,7 @@ use app\adminapi\controller\AuthController;
 use app\Request;
 use app\services\system\config\SystemConfigServices;
 use app\services\system\config\SystemConfigTabServices;
+use crmeb\services\CacheService;
 use crmeb\services\easywechat\orderShipping\MiniOrderService;
 use think\facade\App;
 
@@ -124,7 +125,7 @@ class SystemConfig extends AuthController
         } else {
             $this->services->save($data);
         }
-        $this->services->cacheDriver()->clear();
+        CacheService::clear();
         return app('json')->success(400284);
     }
 
@@ -190,7 +191,7 @@ class SystemConfig extends AuthController
         }
         $data['value'] = json_encode($data['value']);
         $this->services->update($id, $data);
-        $this->services->cacheDriver()->clear();
+        CacheService::clear();
         return app('json')->success(100001);
     }
 
@@ -204,7 +205,7 @@ class SystemConfig extends AuthController
         if (!$this->services->delete($id))
             return app('json')->fail(100008);
         else {
-            $this->services->cacheDriver()->clear();
+            CacheService::clear();
             return app('json')->success(100002);
         }
     }
@@ -221,7 +222,7 @@ class SystemConfig extends AuthController
             return app('json')->fail(100100);
         }
         $this->services->update($id, ['status' => $status]);
-        $this->services->cacheDriver()->clear();
+        CacheService::clear();
         return app('json')->success(100014);
     }
 
@@ -343,7 +344,7 @@ class SystemConfig extends AuthController
                 $this->services->update($k, ['value' => json_encode($v)], 'menu_name');
             }
         }
-        $this->services->cacheDriver()->clear();
+        CacheService::clear();
         return app('json')->success(100001);
 
     }

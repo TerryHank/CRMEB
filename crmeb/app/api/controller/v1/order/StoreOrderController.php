@@ -43,7 +43,6 @@ use app\services\pay\YuePayServices;
 use app\services\product\product\StoreProductReplyServices;
 use app\services\shipping\ShippingTemplatesServices;
 use crmeb\services\CacheService;
-use think\facade\Cache;
 use think\facade\Log;
 
 /**

@@ -16,6 +16,7 @@ namespace app\adminapi\controller\v1\setting;
 
 use app\adminapi\controller\AuthController;
 use app\services\system\SystemRouteServices;
+use crmeb\services\CacheService;
 use think\facade\App;
 
 /**
@@ -129,7 +130,7 @@ class SystemRoute extends AuthController
             $data['add_time'] = date('Y-m-d H:i:s');
             $this->services->save($data);
         }
-        $this->services->cacheDriver()->clear();
+        CacheService::clear();
 
         return app('json')->success($id ? 100001 : 100021);
     }

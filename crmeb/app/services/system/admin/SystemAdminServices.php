@@ -341,7 +341,7 @@ class SystemAdminServices extends BaseServices
         $adminInfo->account = $data['account'] ?? $adminInfo->account;
         $adminInfo->status = $data['status'];
         if ($adminInfo->save()) {
-            app()->make(SystemRoleServices::class)->cacheDriver()->clear();
+            CacheService::clear();
             return true;
         } else {
             return false;
@@ -379,7 +379,7 @@ class SystemAdminServices extends BaseServices
         $adminInfo->real_name = $data['real_name'];
         $adminInfo->head_pic = $data['head_pic'];
         if ($adminInfo->save()) {
-            app()->make(SystemRoleServices::class)->cacheDriver()->clear();
+            CacheService::clear();
             return true;
         } else {
             return false;

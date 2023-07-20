@@ -67,6 +67,7 @@ class UploadService
                 $config = [
                     'accessKey' => sys_config('jd_accessKey'),
                     'secretKey' => sys_config('jd_secretKey'),
+                    'storageRegion' => sys_config('jd_storageRegion'),
                 ];
                 break;
             case 6://华为云
@@ -94,7 +95,7 @@ class UploadService
             $res = $make->getConfig($type);
             $config['uploadUrl'] = $res['domain'];
             $config['storageName'] = $res['name'];
-            $config['storageRegion'] = $res['region'];
+            if (5 !== $type) $config['storageRegion'] = $res['region'];
             $config['cdn'] = $res['cdn'];
         }
 

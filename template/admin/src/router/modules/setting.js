@@ -648,5 +648,41 @@ export default {
       },
       component: () => import('@/pages/setting/multiLanguage/country'),
     },
+    {
+      path: 'yihaotong_config/:type?/:tab_id?',
+      name: `${pre}yihaotong_config`,
+      meta: {
+        ...meta,
+        title: '一号通配置',
+      },
+      component: () => import('@/pages/setting/setSystem/index'),
+    },
+    {
+      path: 'lang_config/:type?/:tab_id?',
+      name: `${pre}lang_config`,
+      meta: {
+        ...meta,
+        title: '翻译配置',
+      },
+      component: () => import('@/pages/setting/setSystem/index'),
+    },
+    {
+      path: 'kefu_config/:type?/:tab_id?',
+      name: `${pre}kefu_config`,
+      meta: {
+        ...meta,
+        title: '客服配置',
+      },
+      component: () => import('@/pages/setting/setSystem/index'),
+    },
+    {
+      path: 'recharge_config/:type?/:tab_id?',
+      name: `${pre}recharge_config`,
+      meta: {
+        ...meta,
+        title: '充值配置',
+      },
+      component: () => import('@/pages/setting/setSystem/index'),
+    },
   ],
 };

@@ -380,7 +380,6 @@ export default {
       path: 'recharge',
       name: `${pre}recharge`,
       meta: {
-        auth: ['marketing-recharge-index'],
         title: '充值配置',
       },
       component: () => import('@/pages/marketing/recharge/index'),
@@ -389,16 +388,14 @@ export default {
       path: 'sign',
       name: `${pre}sign`,
       meta: {
-        auth: ['marketing-sign-index'],
         title: '签到配置',
       },
       component: () => import('@/pages/marketing/sign/index'),
     },
     {
-      path: `member/system_config/:type?/:tab_id?`,
-      name: `${pre}member`,
+      path: `member_config/:type?/:tab_id?`,
+      name: `${pre}member_config`,
       meta: {
-        auth: ['marketing-member-system_config'],
         title: '会员配置',
       },
       component: () => import('@/pages/setting/setSystem/index'),

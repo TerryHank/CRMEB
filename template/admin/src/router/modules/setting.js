@@ -684,5 +684,14 @@ export default {
       },
       component: () => import('@/pages/setting/setSystem/index'),
     },
+    {
+      path: 'member_config/:type?/:tab_id?',
+      name: `${pre}member_config`,
+      meta: {
+        ...meta,
+        title: '付费会员配置',
+      },
+      component: () => import('@/pages/setting/setSystem/index'),
+    },
   ],
 };

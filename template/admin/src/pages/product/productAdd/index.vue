@@ -1453,7 +1453,7 @@
       class="Box"
       title="复制淘宝、天猫、京东、苏宁、1688"
       :close-on-click-modal="false"
-      width="800px"
+      width="900px"
     >
       <tao-bao ref="taobaos" v-if="modals" @on-close="onClose"></tao-bao>
     </el-dialog>

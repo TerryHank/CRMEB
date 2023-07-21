@@ -193,20 +193,20 @@
       title="批量设置"
       :show-close="false"
       :close-on-click-modal="false"
-      width="1000px"
+      width="540px"
     >
       <el-form
         class="batchFormData"
         ref="batchFormData"
         :rules="ruleBatch"
         :model="batchFormData"
-        label-width="120px"
+        label-width="90px"
         label-position="right"
         @submit.native.prevent
       >
         <el-row :gutter="24">
           <el-col :span="24" v-if="batchType == 1">
-            <el-divider content-position="left">基础设置</el-divider>
+<!--            <el-divider content-position="left">基础设置</el-divider>-->
             <el-form-item label="商品分类：" prop="cate_id">
               <!-- <el-select v-model="batchFormData.cate_id" placeholder="请选择商品分类" multiple class="perW20">
                 <el-option v-for="item in treeSelect" :disabled="item.pid === 0" :value="item.id" :key="item.id">{{
@@ -219,11 +219,12 @@
                 :options="treeSelect"
                 :props="{ multiple: true, emitPath: false, checkStrictly: true }"
                 clearable
+                style="width:400px;"
               ></el-cascader>
             </el-form-item>
           </el-col>
           <el-col :span="24" v-if="batchType == 2">
-            <el-divider content-position="left">物流设置</el-divider>
+<!--            <el-divider content-position="left">物流设置</el-divider>-->
             <el-form-item label="物流方式：" prop="logistics">
               <el-checkbox-group v-model="batchFormData.logistics" @change="logisticsBtn">
                 <el-checkbox label="1">快递</el-checkbox>
@@ -251,7 +252,7 @@
             </el-form-item>
             <el-form-item label="" v-if="batchFormData.freight == 3" prop="temp_id">
               <div class="acea-row">
-                <el-select v-model="batchFormData.temp_id" clearable placeholder="请选择运费模板" class="perW20 maxW">
+                <el-select v-model="batchFormData.temp_id" clearable placeholder="请选择运费模板" style="width:414px;">
                   <el-option
                     v-for="(item, index) in templateList"
                     :value="item.id"
@@ -263,7 +264,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="24" v-if="[3, 4, 5, 6].includes(batchType)">
-            <el-divider content-position="left" v-if="[3, 4, 5, 6].includes(batchType)">营销设置</el-divider>
+<!--            <el-divider content-position="left" v-if="[3, 4, 5, 6].includes(batchType)">营销设置</el-divider>-->
             <el-form-item label="赠送积分：" prop="give_integral" v-if="batchType == 3">
               <el-input-number
                 controls-position="right"
@@ -281,8 +282,8 @@
               </div>
               <el-button type="primary" @click="addCoupon">添加优惠券</el-button>
             </el-form-item>
-            <el-form-item label="关联用户标签：" prop="label_id" v-if="batchType == 5">
-              <div style="display: flex">
+            <el-form-item label="关联标签：" prop="label_id" v-if="batchType == 5">
+              <div class="acea-row label_width">
                 <div class="labelInput acea-row row-between-wrapper" @click="openLabel">
                   <div style="width: 90%">
                     <div v-if="dataLabel.length">
@@ -460,6 +461,7 @@ export default {
         };
         this.dataLabel = [];
       }
+      this.batchModal = false;
     },
     // 批量设置商品
     batchSelect(type) {
@@ -865,7 +867,7 @@ export default {
 
 .labelInput {
   border: 1px solid #dcdee2;
-  width: 20%;
+  width: 100%;
   padding: 0 5px;
   border-radius: 5px;
   min-height: 30px;
@@ -894,4 +896,7 @@ export default {
     color:#606266;
   }
 }
+  .label_width{
+    width:400px;
+  }
 </style>

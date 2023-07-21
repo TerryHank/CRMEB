@@ -1,6 +1,11 @@
 <template>
-  <el-dialog :visible.sync="modals" title="取消寄件" class="order_box" :show-close="false">
-    <Form ref="formValidate" :model="formValidate" :rules="ruleValidate" :label-width="80" @submit.native.prevent>
+  <el-dialog :visible.sync="modals" title="取消寄件" class="order_box" :show-close="false" width="540px">
+    <Form ref="formValidate"
+          :model="formValidate"
+          :rules="ruleValidate"
+          label-width="80px"
+          label-position="right"
+          @submit.native.prevent>
       <FormItem label="备注：" prop="msg">
         <Input
           v-model="formValidate.msg"
@@ -8,14 +13,14 @@
           show-word-limit
           type="textarea"
           placeholder="取消寄件备注"
-          style="width: 100%"
+          style="width: 414px"
         />
       </FormItem>
     </Form>
-    <span slot="footer" class="dialog-footer">
-      <Button @click="cancel('formValidate')">取消</Button>
-      <Button type="primary" @click="putRemark('formValidate')">提交</Button>
-    </span>
+    <div class="acea-row row-right mt20">
+      <el-button @click="cancel('formValidate')">取消</el-button>
+      <el-button type="primary" @click="putRemark('formValidate')">提交</el-button>
+    </div>
   </el-dialog>
 </template>
 

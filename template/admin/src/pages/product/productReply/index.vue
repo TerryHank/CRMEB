@@ -113,7 +113,7 @@
         />
       </div>
     </el-card>
-    <el-dialog :visible.sync="modals" scrollable title="回复内容">
+    <el-dialog :visible.sync="modals" scrollable title="回复内容" width="700px">
       <el-form ref="contents" :model="contents" :rules="ruleInline" label-position="right" @submit.native.prevent>
         <el-form-item prop="content">
           <el-input v-model="contents.content" type="textarea" :rows="4" placeholder="请输入回复内容" />
@@ -135,10 +135,10 @@
       @callPicture="callPicture"
       @removePicture="removePicture"
     ></addReply>
-    <el-dialog :visible.sync="goodsModal" title="选择商品" width="960px">
+    <el-dialog :visible.sync="goodsModal" title="选择商品" width="900px">
       <goodsList v-if="replyModal" @getProductId="getProductId"></goodsList>
     </el-dialog>
-    <el-dialog :visible.sync="attrModal" title="选择商品规格" width="960px">
+    <el-dialog :visible.sync="attrModal" title="选择商品规格" width="900px">
       <el-table ref="table" :row-key="getRowKey" :data="goodsData.attrs" height="500">
         <el-table-column label="" width="60">
           <template slot-scope="scope">

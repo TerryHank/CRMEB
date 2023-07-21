@@ -1,5 +1,5 @@
 <template>
-  <el-dialog :visible.sync="modal" @closed="onCancel" title="商品规格" width="950px" v-loading="spinShow">
+  <el-dialog :visible.sync="modal" @closed="onCancel" title="商品规格" width="900px" v-loading="spinShow">
     <el-form
       ref="formDynamic"
       :model="formDynamic"
@@ -11,7 +11,7 @@
     >
       <el-row :gutter="24">
         <el-col :span="24">
-          <el-col :span="8" class="mb15">
+          <el-col :span="8">
             <el-form-item label="规格模板名称：" prop="rule_name">
               <el-input placeholder="请输入标题名称" :maxlength="20" v-model.trim="formDynamic.rule_name" />
             </el-form-item>
@@ -63,7 +63,7 @@
           </el-col>
         </el-col>
       </el-row>
-      <el-button type="primary" icon="md-add" @click="addBtn" v-if="!isBtn" class="ml95 mt10">添加新规格</el-button>
+      <el-button type="primary" icon="md-add" @click="addBtn" v-if="!isBtn" class="ml95">添加新规格</el-button>
     </el-form>
     <span slot="footer" class="dialog-footer">
       <el-button type="primary" :loading="modal_loading" @click="handleSubmit('formDynamic')">确定</el-button>

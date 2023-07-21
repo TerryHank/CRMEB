@@ -1,16 +1,15 @@
 <template>
   <div>
-    <el-dialog :visible.sync="modals" :z-index="100" title="发送优惠券" :close-on-click-modal="false" width="900">
+    <el-dialog :visible.sync="modals" :z-index="100" title="发送优惠券" :close-on-click-modal="false" width="900px">
       <div class="acea-row">
         <span class="sp">优惠券名称：</span
         ><el-input
+          clearable
           v-model="page.coupon_title"
-          search
-          enter-button
           placeholder="请输入优惠券名称"
-          style="width: 60%"
-          @on-search="userSearchs"
+          style="width: 414px"
         />
+        <el-button type="primary" @click="userSearchs" class="ml15">查询</el-button>
       </div>
       <el-table
         :data="couponList"
@@ -130,6 +129,8 @@ export default {
 
 <style scoped lang="stylus">
 .sp {
+  font-size 12px;
+  color:#606266;
   line-height: 32px;
 }
 </style>

@@ -1,6 +1,12 @@
 <template>
-  <el-dialog :visible.sync="modals" title="请修改内容" class="order_box" :show-close="false">
-    <el-form ref="formValidate" :model="formValidate" :rules="ruleValidate" label-width="85px" @submit.native.prevent>
+  <el-dialog :visible.sync="modals" title="请修改内容" class="order_box" :show-close="false" width="540px">
+    <el-form
+        ref="formValidate"
+        :model="formValidate"
+        :rules="ruleValidate"
+        label-width="80px"
+        label-position="right"
+        @submit.native.prevent>
       <el-form-item label="备注：" prop="remark">
         <el-input
           v-model="formValidate.remark"
@@ -8,7 +14,7 @@
           show-word-limit
           type="textarea"
           placeholder="订单备注"
-          style="width: 100%"
+          style="width: 414px"
         />
       </el-form-item>
     </el-form>

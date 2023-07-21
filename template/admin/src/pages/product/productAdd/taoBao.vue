@@ -15,24 +15,19 @@
     <el-form
       class="formValidate mt20"
       ref="formValidate"
-      label-width="120px"
+      label-width="80px"
       label-position="right"
       @submit.native.prevent
     >
-      <el-row :gutter="24">
-        <el-col :span="18">
-          <el-form-item label="链接地址：">
-            <el-input
-              search
-              enter-button="确定"
-              v-model="soure_link"
-              placeholder="请输入链接地址"
-              class="numPut"
-              @on-search="add"
-            />
-          </el-form-item>
-        </el-col>
-      </el-row>
+      <el-form-item label="链接地址：">
+        <el-input
+            clearable
+            v-model="soure_link"
+            placeholder="请输入链接地址"
+            class="numPut"
+        />
+        <el-button type="primary" class="ml15" @click="add">确定</el-button>
+      </el-form-item>
     </el-form>
   </div>
 </template>
@@ -125,6 +120,6 @@ export default {
   cursor pointer
 }
 .Box .numPut {
-    width: 100% !important;
+    width: 414px !important;
 }
 </style>

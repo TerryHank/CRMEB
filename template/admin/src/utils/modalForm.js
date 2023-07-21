@@ -40,7 +40,7 @@ function alert(options) {
   instance.show(options);
 }
 
-export default function (formRequestPromise, { width = '700' } = { width: '700' }) {
+export default function (formRequestPromise, { width = '540' } = { width: '540' }) {
   return new Promise((resolve) => {
     const msg = Message.loading({
       content: 'Loading...',

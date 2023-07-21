@@ -15,10 +15,10 @@
         </div>
       </div>
     </div>
-    <span slot="footer" class="dialog-footer">
+    <div class="acea-row row-right mt20">
       <el-button @click="cancel">取 消</el-button>
       <el-button type="primary" @click="subBtn">确 定</el-button>
-    </span>
+    </div>
   </div>
 </template>
 

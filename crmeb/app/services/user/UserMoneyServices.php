@@ -194,10 +194,10 @@ class UserMoneyServices extends BaseServices
 
     /**
      * 余额统计基础
-     * @param $where
      * @return array
+     * @throws \ReflectionException
      */
-    public function getBasic($where)
+    public function getBasic()
     {
         /** @var UserServices $userServices */
         $userServices = app()->make(UserServices::class);

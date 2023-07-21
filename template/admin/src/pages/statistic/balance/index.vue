@@ -1,5 +1,6 @@
 <template>
   <div v-loading="spinShow">
+    <cards-data :cardLists="cardLists" v-if="cardLists.length >= 0"></cards-data>
     <el-card :bordered="false" shadow="never" class="ivu-mb-16">
       <dateRadio @selectDate="onSelectDate"></dateRadio>
       <el-date-picker
@@ -16,7 +17,6 @@
         class="ml15"
       ></el-date-picker>
     </el-card>
-    <cards-data :cardLists="cardLists" v-if="cardLists.length >= 0"></cards-data>
     <el-card class="ivu-mb-16" :bordered="false" shadow="never">
       <h3>余额使用趋势</h3>
       <echarts-new :option-data="optionData" :styles="style" height="100%" width="100%" v-if="optionData"></echarts-new>

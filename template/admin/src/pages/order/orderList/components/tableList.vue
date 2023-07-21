@@ -240,19 +240,20 @@
       title="订单核销"
       class="paymentFooter"
       :show-close="false"
-      width="400px"
+      width="540px"
       @closed="changeModal"
     >
       <el-form
         ref="writeOffFrom"
         :model="writeOffFrom"
         :rules="writeOffRules"
+        label-width="80px"
         label-position="right"
         class="tabform"
         @submit.native.prevent
       >
-        <el-form-item prop="code" label-for="code">
-          <el-input style="width: 100%" type="text" placeholder="请输入12位核销码" v-model.number="writeOffFrom.code" />
+        <el-form-item prop="code" label="核销码：">
+          <el-input style="width: 414px" type="text" placeholder="请输入12位核销码" v-model.number="writeOffFrom.code" />
         </el-form-item>
       </el-form>
       <div slot="footer">

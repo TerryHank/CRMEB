@@ -1,42 +1,50 @@
 <template>
   <div class="goodList">
-    <el-form ref="formValidate" :model="formValidate" label-width="120px" label-position="right" class="tabform">
+    <el-form ref="formValidate"
+             :model="formValidate"
+             label-width="80px"
+             label-position="right"
+             inline
+             class="tabform">
+      <el-form-item label="商品分类：" v-if="!liveStatus">
+        <!-- <el-select v-model="formValidate.cate_id" style="width: 200px" clearable @change="userSearchs">
+          <el-option v-for="item in treeSelect" :value="item.id" :key="item.id"
+            >{{ item.html + item.cate_name }}
+          </el-option>
+        </el-select> -->
+        <el-cascader
+            v-model="formValidate.cate_id"
+            size="small"
+            :options="treeSelect"
+            :props="{ checkStrictly: true, emitPath: false }"
+            clearable
+            class="form_content_width"
+        ></el-cascader>
+      </el-form-item>
+      <el-form-item label="商品类型：" v-if="!type && diy">
+        <el-select v-model="goodType" clearable @change="userSearchs" class="form_content_width">
+          <el-option v-for="item in goodList" :value="item.activeValue" :key="item.activeValue" :label="item.title">
+          </el-option>
+        </el-select>
+      </el-form-item>
+      <el-form-item label="商品搜索：">
+        <el-input
+            clearable
+            placeholder="请输入商品名称/关键字/编号"
+            v-model="formValidate.store_name"
+            class="form_content_width"
+        />
+        <el-button type="primary" @click="userSearchs" class="ml15">查询</el-button>
+      </el-form-item>
       <el-row :gutter="24">
-        <el-col v-bind="grid" v-if="!liveStatus">
-          <el-form-item label="商品分类：" label-for="pid">
-            <!-- <el-select v-model="formValidate.cate_id" style="width: 200px" clearable @change="userSearchs">
-              <el-option v-for="item in treeSelect" :value="item.id" :key="item.id"
-                >{{ item.html + item.cate_name }}
-              </el-option>
-            </el-select> -->
-            <el-cascader
-              v-model="formValidate.cate_id"
-              size="small"
-              :options="treeSelect"
-              :props="{ checkStrictly: true, emitPath: false }"
-              clearable
-            ></el-cascader>
-          </el-form-item>
+        <el-col v-bind="grid" >
+
         </el-col>
-        <el-col v-bind="grid" v-if="!type && diy">
-          <el-form-item label="商品类型：" label-for="pid">
-            <el-select v-model="goodType" style="width: 200px" clearable @change="userSearchs">
-              <el-option v-for="item in goodList" :value="item.activeValue" :key="item.activeValue" :label="item.title">
-              </el-option>
-            </el-select>
-          </el-form-item>
+        <el-col v-bind="grid" >
+
         </el-col>
         <el-col v-bind="grid">
-          <el-form-item label="商品搜索：" label-for="store_name">
-            <el-input
-              search
-              enter-button
-              placeholder="请输入商品名称/关键字/编号"
-              v-model="formValidate.store_name"
-              style="width: 250px"
-              @on-search="userSearchs"
-            />
-          </el-form-item>
+
         </el-col>
       </el-row>
     </el-form>

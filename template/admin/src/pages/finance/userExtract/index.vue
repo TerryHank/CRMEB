@@ -184,10 +184,10 @@
     <!-- 编辑表单-->
     <edit-from ref="edits" :FromData="FromData" @submitFail="submitFail"></edit-from>
     <!-- 拒绝通过-->
-    <el-dialog :visible.sync="modals" title="未通过原因" :close-on-click-modal="false">
+    <el-dialog :visible.sync="modals" title="未通过原因" :close-on-click-modal="false" width="540px">
       <el-input v-model="fail_msg.message" type="textarea" :rows="4" placeholder="请输入未通过原因" />
       <div slot="footer">
-        <el-button type="primary" size="large" long :loading="modal_loading" @click="oks">确定</el-button>
+        <el-button type="primary" size="small" :loading="modal_loading" @click="oks">确定</el-button>
       </div>
     </el-dialog>
   </div>

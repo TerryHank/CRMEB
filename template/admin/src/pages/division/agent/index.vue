@@ -117,7 +117,7 @@
         </el-col>
       </el-row>
     </el-card>
-    <el-dialog :visible.sync="staffModal" title="员工列表" class="order_box" width="800px">
+    <el-dialog :visible.sync="staffModal" title="员工列表" class="order_box" width="900px">
       <el-table
         :data="clerkLists"
         ref="table"

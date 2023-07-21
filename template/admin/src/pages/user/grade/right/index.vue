@@ -58,16 +58,16 @@
         <pagination v-if="total" :total="total" :page.sync="page" :limit.sync="limit" @pagination="getRightList" />
       </div>
     </el-card>
-    <el-dialog :visible.sync="modal1" title="编辑会员权益">
-      <el-form ref="form" :model="form" :rules="rules" label-width="85px">
+    <el-dialog :visible.sync="modal1" title="编辑会员权益" width="540px">
+      <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-input v-model="form.id" style="display: none"></el-input>
         <el-input v-model="form.status" style="display: none"></el-input>
         <el-input v-model="form.right_type" style="display: none"></el-input>
         <el-form-item label="权益名称" prop="title">
-          <el-input v-model.trim="form.title" placeholder="请输入权益名称" disabled></el-input>
+          <el-input v-model.trim="form.title" placeholder="请输入权益名称" disabled class="w414"></el-input>
         </el-form-item>
         <el-form-item label="展示名称" prop="show_title">
-          <el-input v-model.trim="form.show_title" placeholder="请输入展示名称"></el-input>
+          <el-input v-model.trim="form.show_title" placeholder="请输入展示名称" class="w414"></el-input>
         </el-form-item>
         <el-form-item label="权益图标" prop="image">
           <div class="image-group" @click="callImage">
@@ -82,6 +82,7 @@
             type="textarea"
             :autosize="{ minRows: 2, maxRows: 10 }"
             placeholder="请输入权益简介"
+            class="w414"
           ></el-input>
         </el-form-item>
         <el-form-item
@@ -265,5 +266,8 @@ export default {
     width: 100%;
     height: 100%;
   }
+}
+.w414{
+  width:414px;
 }
 </style>

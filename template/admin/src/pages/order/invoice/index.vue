@@ -47,7 +47,7 @@
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never">
-      <el-tabs v-model="currentTab" @tab-click="onClickTab" v-if="tablists" class="mt16">
+      <el-tabs v-model="currentTab" @tab-click="onClickTab" v-if="tablists">
         <el-tab-pane :label="'全部发票（' + tablists.all + '）'" name=" " />
         <el-tab-pane :label="'待开发票（' + tablists.noOpened + '）'" name="1" />
         <el-tab-pane :label="'已开发票（' + tablists.opened + '）'" name="2" />
@@ -232,7 +232,9 @@
             placeholder="请输入发票备注"
           ></el-input>
         </el-form-item>
-        <el-button type="primary" @click="handleSubmit()" style="width: 100%; margin: 0 10px">确定</el-button>
+        <div class="acea-row row-right">
+          <el-button type="primary" @click="handleSubmit()">确定</el-button>
+        </div>
       </el-form>
     </el-dialog>
     <el-dialog v-model="orderShow" title="订单详情" class="order_box" width="700px">

@@ -4,7 +4,7 @@
     title="订单发送货"
     class="order_box"
     :show-close="false"
-    width="1000px"
+    width="900px"
     @closed="changeModal"
   >
     <el-form

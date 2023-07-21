@@ -324,10 +324,10 @@
           </div>
         </el-form-item>
       </el-form>
-      <span slot="footer" class="dialog-footer">
+      <div class="acea-row row-right mt20">
         <el-button @click="cancel('formInline')">取消</el-button>
         <el-button type="primary" @click="putSend('formInline')">提交</el-button>
-      </span>
+      </div>
     </el-dialog>
     <el-dialog :visible.sync="customerShow" title="请选择商城用户" :show-close="false" width="50%">
       <customerInfo v-if="customerShow" @imageObject="imageObject"></customerInfo>

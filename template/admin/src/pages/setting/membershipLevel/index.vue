@@ -124,25 +124,27 @@
       </div>
     </el-card>
     <div class="task-modal">
-      <el-dialog :visible.sync="modal2" title="添加任务" width="1000px">
-        <div class="header">
-          <h4>搜索条件</h4>
-          <div class="search">
-            <div>
-              <span>是否显示：</span>
-              <el-select v-model="taskData.status" style="width: 200px" clearable>
-                <!-- <el-option :value="''">全部</el-option> -->
-                <el-option :value="1" label="显示"></el-option>
-                <el-option :value="0" label="显示">不显示</el-option>
-              </el-select>
-            </div>
-            <div>
-              <span>任务名称：</span>
-              <el-input v-model="taskData.keyword" placeholder="请输入任务名称" style="width: 200px" />
-            </div>
+      <el-dialog :visible.sync="modal2" title="添加任务" width="900px">
+        <el-form
+            :model="taskData"
+            :label-width="labelWidth"
+            :label-position="labelPosition"
+            inline
+        >
+          <el-form-item label="是否显示：">
+            <el-select v-model="taskData.status" class="form_content_width" clearable>
+              <!-- <el-option :value="''">全部</el-option> -->
+              <el-option :value="1" label="显示"></el-option>
+              <el-option :value="0" label="显示">不显示</el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="任务名称：">
+            <el-input v-model="taskData.keyword" placeholder="请输入任务名称" clearable class="form_content_width" />
+          </el-form-item>
+          <el-form-item>
             <el-button type="primary" @click="searchTask">搜索</el-button>
-          </div>
-        </div>
+          </el-form-item>
+        </el-form>
         <div>
           <div class="add-task">
             <el-button type="primary" @click="taskAdd()">添加等级任务</el-button>

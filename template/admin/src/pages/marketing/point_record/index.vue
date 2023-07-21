@@ -92,10 +92,10 @@
       </div>
     </el-card>
     <!-- 拒绝通过-->
-    <el-dialog :visible.sync="modals" title="备注" :close-on-click-modal="false">
+    <el-dialog :visible.sync="modals" title="备注" :close-on-click-modal="false" width="540px">
       <el-input v-model="mark_msg.mark" type="textarea" :rows="4" placeholder="请输入备注" />
       <div slot="footer">
-        <el-button type="primary" size="large" long :loading="modal_loading" @click="oks">确定</el-button>
+        <el-button type="primary" size="small" long :loading="modal_loading" @click="oks">确定</el-button>
       </div>
     </el-dialog>
   </div>

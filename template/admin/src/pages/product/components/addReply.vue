@@ -1,6 +1,6 @@
 <template>
-  <el-dialog :visible.sync="visible" title="添加自评" width="700" :show-close="false" :close-on-click-modal="false">
-    <el-form :model="formData" label-width="125px">
+  <el-dialog :visible.sync="visible" title="添加自评" width="700px" :show-close="false" :close-on-click-modal="false">
+    <el-form :model="formData" label-width="100px" label-position="right">
       <el-form-item label="商品">
         <div class="upload-box" @click="callGoods">
           <img v-if="goods.id" :src="goods.image" class="image" />
@@ -28,10 +28,10 @@
         </div>
       </el-form-item>
       <el-form-item label="用户名称">
-        <el-input v-model="formData.nickname" placeholder="请输入用户名称"></el-input>
+        <el-input v-model="formData.nickname" placeholder="请输入用户名称" class="w414"></el-input>
       </el-form-item>
       <el-form-item label="评价文字">
-        <el-input v-model="formData.comment" type="textarea" placeholder="请输入评价文字"></el-input>
+        <el-input v-model="formData.comment" type="textarea" placeholder="请输入评价文字" class="w414"></el-input>
       </el-form-item>
       <el-form-item label="商品分数">
         <Rate v-model="product_score" />
@@ -56,8 +56,8 @@
           range-separator="至"
           start-placeholder="开始日期"
           end-placeholder="结束日期"
-          
           @change="onChange"
+          style="width:414px;"
         />
       </el-form-item>
     </el-form>
@@ -207,9 +207,9 @@ export default {
   display: inline-block;
   width: 58px;
   height: 58px;
-  border: 1px dashed #c0ccda;
+  border: 1px solid #c0ccda;
   border-radius: 4px;
-  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+  //box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
   vertical-align: middle;
   text-align: center;
   line-height: 58px;
@@ -238,4 +238,7 @@ export default {
     transform: translate(50%, -50%);
   }
 }
+  .w414{
+    width:414px;
+  }
 </style>

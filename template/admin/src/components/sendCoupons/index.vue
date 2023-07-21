@@ -7,7 +7,7 @@
           clearable
           v-model="page.coupon_title"
           placeholder="请输入优惠券名称"
-          style="width: 414px"
+          class="form_content_width"
         />
         <el-button type="primary" @click="userSearchs" class="ml15">查询</el-button>
       </div>

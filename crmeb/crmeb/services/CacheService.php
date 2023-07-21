@@ -124,6 +124,43 @@ class CacheService
     }
 
     /**
+     * 检查锁
+     * @param string $key
+     * @param int $timeout
+     * @return bool
+     */
+    public static function setMutex(string $key, int $timeout = 10): bool
+    {
+        $curTime = time();
+        $readMutexKey = "redis:mutex:{$key}";
+        $mutexRes = Cache::store('redis')->handler()->setnx($readMutexKey, $curTime + $timeout);
+        if ($mutexRes) {
+            return true;
+        }
+        //就算意外退出，下次进来也会检查key，防止死锁
+        $time = Cache::store('redis')->handler()->get($readMutexKey);
+        if ($curTime > $time) {
+            Cache::store('redis')->handler()->del($readMutexKey);
+            return Cache::store('redis')->handler()->setnx($readMutexKey, $curTime + $timeout);
+        }
+        return false;
+    }
+
+    /**
+     * 删除锁
+     * @param string $key
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2022/11/22
+     */
+    public static function delMutex(string $key)
+    {
+        $readMutexKey = "redis:mutex:{$key}";
+        Cache::store('redis')->handler()->del($readMutexKey);
+    }
+
+
+    /**
      * 数据库锁
      * @param $key
      * @param $fn

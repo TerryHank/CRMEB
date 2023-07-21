@@ -50,15 +50,16 @@ export default {
   },
   methods: {
     handleConfig(data) {
+      console.log(data)
       let IsSave = false;
-      if (data.accessKey && data.secretKey && IsSave === false) {
+      if (data.data.accessKey && data.data.secretKey && IsSave === false) {
         IsSave = true;
         request({
           url: 'setting/config/save_basics',
           method: 'POST',
           data: {
-            sms_account: data.accessKey,
-            sms_token: data.secretKey,
+            sms_account: data.data.accessKey,
+            sms_token: data.data.secretKey,
           },
         }).then((res) => {});
       }

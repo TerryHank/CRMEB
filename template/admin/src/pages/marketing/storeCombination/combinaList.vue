@@ -114,7 +114,7 @@
     </el-card>
 
     <!-- 详情模态框-->
-    <el-dialog :visible.sync="modals" class="tableBox" title="查看详情" :close-on-click-modal="false" width="750px">
+    <el-dialog :visible.sync="modals" class="tableBox" title="查看详情" :close-on-click-modal="false" width="700px">
       <el-table
         ref="selection"
         :columns="columns2"

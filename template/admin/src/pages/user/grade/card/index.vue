@@ -104,11 +104,11 @@
         />
       </div>
     </el-card>
-    <el-dialog :visible.sync="modal" width="600px" :title="`${formValidate.id ? '编辑' : '添加'}批次`">
+    <el-dialog :visible.sync="modal" width="540px" :title="`${formValidate.id ? '编辑' : '添加'}批次`">
       <!-- <form-create v-model="fapi" :rule="rule" @submit="onSubmit"></form-create> -->
-      <el-form ref="formValidate" :model="formValidate" label-width="100px" @submit.native.prevent>
+      <el-form ref="formValidate" :model="formValidate" label-width="80px" @submit.native.prevent>
         <el-form-item label="批次名称：">
-          <el-input placeholder="请输入批次名称" element-id="unit_name" v-model="formValidate.title" />
+          <el-input placeholder="请输入批次名称" element-id="unit_name" v-model="formValidate.title" class="w414" />
         </el-form-item>
         <template v-if="!formValidate.id">
           <el-form-item label="制卡数量：">
@@ -142,14 +142,14 @@
             </el-radio-group>
           </el-form-item>
           <el-form-item label="备注：">
-            <el-input type="textarea" placeholder="请输入备注" :max="100000" v-model="formValidate.remark" />
+            <el-input type="textarea" placeholder="请输入备注" :max="100000" v-model="formValidate.remark" class="w414" />
           </el-form-item>
         </template>
       </el-form>
-      <span slot="footer" class="dialog-footer">
+      <div class="acea-row row-right">
         <el-button @click="modal = false">取消</el-button>
         <el-button type="primary" @click="onSubmit()">提交</el-button>
-      </span>
+      </div>
     </el-dialog>
     <el-dialog :visible.sync="cardModal" title="卡列表" width="1000px">
       <cardList v-if="cardModal" :id="id"></cardList> </el-dialog
@@ -357,5 +357,8 @@ export default {
     width: 100%;
     height: 100%;
   }
+}
+.w414{
+  width:414px;
 }
 </style>

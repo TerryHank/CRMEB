@@ -1,43 +1,44 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
+    <el-card :bordered="false" shadow="never" :body-style="{padding:0}">
+      <div class="padding-add">
+        <el-form
+            ref="formValidate"
+            :model="formValidate"
+            :label-width="labelWidth"
+            :label-position="labelPosition"
+            @submit.native.prevent
+        >
+          <el-form-item label="创建时间：">
+            <el-date-picker
+                :editable="false"
+                :clearable="false"
+                @change="onchangeTime"
+                v-model="timeVal"
+                value-format="yyyy/MM/dd"
+                type="daterange"
+                placement="bottom-start"
+                start-placeholder="开始日期"
+                end-placeholder="结束日期"
+                style="width: 200px"
+                :options="options"
+            ></el-date-picker>
+          </el-form-item>
+        </el-form>
+      </div>
+    </el-card>
+    <el-card :bordered="false" shadow="never" class="mt16">
       <div class="ivu-mt">
-        <el-tabs v-model="tab" @tab-click="onClickTab" class="mb20">
+        <el-tabs v-model="tab" @tab-click="onClickTab">
           <el-tab-pane label="日账单" name="day" />
           <el-tab-pane label="周账单" name="week" />
           <el-tab-pane label="月账单" name="month" />
         </el-tabs>
-        <el-form
-          ref="formValidate"
-          :model="formValidate"
-          :label-width="labelWidth"
-          :label-position="labelPosition"
-          @submit.native.prevent
-        >
-          <el-form-item label="创建时间：">
-            <el-date-picker
-              :editable="false"
-              :clearable="false"
-              @change="onchangeTime"
-              v-model="timeVal"
-              value-format="yyyy/MM/dd"
-              type="daterange"
-              placement="bottom-start"
-              range-separator="至"
-              start-placeholder="开始日期"
-              end-placeholder="结束日期"
-              style="width: 200px"
-              :options="options"
-              class="mr20"
-            ></el-date-picker>
-          </el-form-item>
-        </el-form>
       </div>
       <div class="table">
         <el-table
           :data="orderList"
           ref="table"
-          class="mt25"
           v-loading="loading"
           highlight-current-row
           no-userFrom-text="暂无数据"
@@ -92,7 +93,7 @@
         </div>
       </div>
     </el-card>
-    <el-dialog :visible.sync="modals" title="账单详情" width="1000">
+    <el-dialog :visible.sync="modals" title="账单详情" width="900">
       <commission-details v-if="modals" ref="commission" :ids="ids" :time="formValidate.time"></commission-details>
     </el-dialog>
   </div>
@@ -269,8 +270,5 @@ export default {
     color: #ffffff;
     cursor: pointer;
   }
-}
-.table {
-  padding: 0px 30px 15px 30px;
 }
 </style>

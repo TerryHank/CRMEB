@@ -109,7 +109,7 @@ export default function (formRequestPromise, { width = '540' } = { width: '540' 
         data.config.submitBtn = false;
         data.config.resetBtn = false;
         if (!data.config.form) data.config.form = {};
-        // data.config.form.labelWidth = 100
+        data.config.form.labelWidth = 100
         let fApi;
         data = Vue.observable(data);
         alert({

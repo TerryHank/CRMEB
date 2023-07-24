@@ -99,7 +99,7 @@
           <template slot-scope="scope">
             <a @click="reply(scope.row)">回复</a>
             <el-divider direction="vertical"></el-divider>
-            <a @click="del(scope.row, '删除评论', index)">删除</a>
+            <a @click="del(scope.row, '删除评论', scope.$index)">删除</a>
           </template>
         </el-table-column>
       </el-table>

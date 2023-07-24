@@ -3,7 +3,7 @@
     <el-dialog :visible.sync="modals"
       :title="FromData.title"
       :z-index="1"
-      width="700"
+      width="700px"
       @closed="cancel"
     >
       <template>

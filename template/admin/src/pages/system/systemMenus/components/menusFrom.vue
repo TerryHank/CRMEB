@@ -1,7 +1,7 @@
 <template>
   <div>
-    <el-dialog :visible.sync="modals" width="500px" :title="titleFrom" :close-on-click-modal="false">
-      <el-form ref="formValidate" :model="formValidate" label-width="110px" @submit.native.prevent>
+    <el-dialog :visible.sync="modals" width="540px" :title="titleFrom" :close-on-click-modal="false">
+      <el-form ref="formValidate" :model="formValidate" label-width="80px" @submit.native.prevent>
         <el-row :gutter="24">
           <el-col v-bind="grid">
             <el-form-item label="类型：">

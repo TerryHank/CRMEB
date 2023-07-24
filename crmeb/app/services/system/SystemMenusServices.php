@@ -153,7 +153,7 @@ class SystemMenusServices extends BaseServices
         $field[] = Form::radio('is_show', '权限状态', $formData['is_show'] ?? 1)->options([['value' => 1, 'label' => '开启'], ['value' => 0, 'label' => '关闭']]);
         $field[] = Form::radio('is_show_path', '是否显示', $formData['is_show_path'] ?? 0)->options([['value' => 1, 'label' => '显示'], ['value' => 0, 'label' => '隐藏']]);
         [$menuList, $data] = $this->getFormCascaderMenus((int)($formData['pid'] ?? 0), 3);
-        $field[] = Form::cascader('menu_list', '父级id', $data)->data($menuList)->filterable(true);
+        $field[] = Form::cascader('menu_list', '父级id', $data)->options($menuList)->filterable(true);
         return $field;
     }
 

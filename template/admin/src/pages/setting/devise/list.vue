@@ -111,7 +111,7 @@
                     />
 
                     <div style="display: inline-block" v-if="scope.row.id != 1 && scope.row.status != 1">
-                      <a @click="del(scope.row, '删除此模板', index)">删除</a>
+                      <a @click="del(scope.row, '删除此模板', scope.$index)">删除</a>
                     </div>
                     <el-divider
                       direction="vertical"

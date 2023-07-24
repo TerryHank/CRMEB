@@ -97,7 +97,7 @@
           <template slot-scope="scope">
             <a @click="edit(scope.row)">编辑</a>
             <el-divider direction="vertical"></el-divider>
-            <a @click="del(scope.row, '删除分类', index)">删除</a>
+            <a @click="del(scope.row, '删除分类', scope.$index)">删除</a>
           </template>
         </el-table-column>
       </el-table>

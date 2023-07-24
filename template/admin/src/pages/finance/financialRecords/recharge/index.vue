@@ -107,7 +107,7 @@
               >退款</a
             >
             <!--                    <el-divider direction="vertical"  v-if="scope.row.paid"/>-->
-            <a href="javascript:void(0);" v-if="scope.row.paid === 0" @click="del(scope.row, '此条充值记录', index)"
+            <a href="javascript:void(0);" v-if="scope.row.paid === 0" @click="del(scope.row, '此条充值记录', scope.$index)"
               >删除</a
             >
             <span class="refund" v-if="scope.row.refund_price > 0">已退款</span>

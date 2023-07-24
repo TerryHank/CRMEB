@@ -109,7 +109,7 @@
             <el-divider direction="vertical"></el-divider>
             <a @click="edit(scope.row, '编辑')">编辑</a>
             <el-divider direction="vertical"></el-divider>
-            <a @click="del(scope.row, '删除这条信息', index)">删除</a>
+            <a @click="del(scope.row, '删除这条信息', scope.$index)">删除</a>
           </template>
         </el-table-column>
       </el-table>
@@ -205,7 +205,7 @@
                 <template slot-scope="scope">
                   <a @click="editTask(scope.row, '编辑')">编辑</a>
                   <el-divider direction="vertical"></el-divider>
-                  <a @click="delTask(scope.row, '删除这条信息', index)">删除</a>
+                  <a @click="delTask(scope.row, '删除这条信息', scope.$index)">删除</a>
                 </template>
               </el-table-column>
             </el-table>

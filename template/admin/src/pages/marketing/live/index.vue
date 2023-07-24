@@ -119,7 +119,7 @@
           <template slot-scope="scope">
             <a @click="detail(scope.row, '详情')">详情</a>
             <el-divider direction="vertical"></el-divider>
-            <a @click="del(scope.row, '删除这条信息', index)">删除</a>
+            <a @click="del(scope.row, '删除这条信息', scope.$index)">删除</a>
             <el-divider direction="vertical" v-if="scope.row.live_status == 102" />
             <a v-if="scope.row.live_status == 102" @click="addGoods(scope.row)">添加商品</a>
           </template>

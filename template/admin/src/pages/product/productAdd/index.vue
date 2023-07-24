@@ -1311,7 +1311,7 @@
                     ></el-option>
                   </el-select>
                   <el-checkbox v-model="item.status">必填</el-checkbox>
-                  <div class="addfont" @click="delcustom(index)">删除</div>
+                  <div class="addfont" @click="delcustom()">删除</div>
                 </div>
               </div>
               <div class="addCustomBox" v-show="customBtn">

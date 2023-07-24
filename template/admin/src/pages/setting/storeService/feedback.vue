@@ -75,7 +75,7 @@
           <template slot-scope="scope">
             <a @click="remarks(scope.row.id)">{{ scope.row.status === 1 ? '备注' : '处理' }}</a>
             <el-divider direction="vertical"></el-divider>
-            <a @click="del(scope.row, '删除反馈', index)">删除</a>
+            <a @click="del(scope.row, '删除反馈', scope.$index)">删除</a>
           </template>
         </el-table-column>
       </el-table>

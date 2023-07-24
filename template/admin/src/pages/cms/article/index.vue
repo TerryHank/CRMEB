@@ -91,7 +91,7 @@
               scope.row.product_id === 0 ? '关联' : '取消关联'
             }}</a>
             <el-divider direction="vertical"></el-divider>
-            <a @click="del(scope.row, '删除文章', index)">删除</a>
+            <a @click="del(scope.row, '删除文章', scope.$index)">删除</a>
           </template>
         </el-table-column>
       </el-table>

@@ -100,7 +100,7 @@
           <template slot-scope="scope">
             <a @click="edit(scope.row.id)">编辑</a>
             <el-divider direction="vertical"></el-divider>
-            <a v-if="scope.row.is_del == 0" @click="del(scope.row, '删除提货点', index)">删除</a>
+            <a v-if="scope.row.is_del == 0" @click="del(scope.row, '删除提货点', scope.$index)">删除</a>
             <a v-else @click="del(scope.row, '恢复提货点', index)">恢复</a>
           </template>
         </el-table-column>

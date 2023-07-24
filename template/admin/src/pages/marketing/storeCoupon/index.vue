@@ -106,7 +106,7 @@
               >发布</a
             >
             <el-divider direction="vertical" v-if="scope.row.status" />
-            <a @click="couponDel(scope.row, '删除优惠券', index)">删除</a>
+            <a @click="couponDel(scope.row, '删除优惠券', scope.$index)">删除</a>
           </template>
         </el-table-column>
       </el-table>

@@ -70,7 +70,7 @@
                 <template v-else-if="item.slot === 'action'">
                   <a @click="edit(scope.row, '编辑')">编辑</a>
                   <el-divider direction="vertical"></el-divider>
-                  <a @click="del(scope.row, '删除这条信息', index)">删除</a>
+                  <a @click="del(scope.row, '删除这条信息', scope.$index)">删除</a>
                 </template>
               </template>
             </el-table-column>

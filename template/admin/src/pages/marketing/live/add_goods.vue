@@ -71,7 +71,7 @@
           </el-table-column>
           <el-table-column label="操作" fixed="right" width="80">
             <template slot-scope="scope">
-              <a @click="del(scope.row, index)">删除</a>
+              <a @click="del(scope.row, scope.$index)">删除</a>
             </template>
           </el-table-column>
         </el-table>

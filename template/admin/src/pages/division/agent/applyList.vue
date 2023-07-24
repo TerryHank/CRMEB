@@ -102,7 +102,7 @@
                 <el-divider v-if="scope.row.status == 0" direction="vertical" />
                 <a v-if="scope.row.status == 0" @click="groupAdd(scope.row.id, 0)">拒绝</a>
                 <el-divider direction="vertical" v-if="scope.row.status == 0" />
-                <a @click="del(scope.row, '删除申请', index)">删除</a>
+                <a @click="del(scope.row, '删除申请', scope.$index)">删除</a>
               </template>
             </el-table-column>
           </el-table>

@@ -131,7 +131,7 @@
             <a @click="edit(scope.row)">编辑</a>
             <el-divider v-if="scope.row.stop_status === 0" direction="vertical" />
             <el-divider direction="vertical"></el-divider>
-            <a @click="del(scope.row, '删除预售商品', index)">删除</a>
+            <a @click="del(scope.row, '删除预售商品', scope.$index)">删除</a>
           </template>
         </el-table-column>
       </el-table>

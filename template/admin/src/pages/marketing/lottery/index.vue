@@ -149,7 +149,7 @@
           <template slot-scope="scope">
             <a @click="edit(scope.row)">编辑</a>
             <el-divider direction="vertical"></el-divider>
-            <a @click="del(scope.row, '删除抽奖', index)">删除</a>
+            <a @click="del(scope.row, '删除抽奖', scope.$index)">删除</a>
             <el-divider direction="vertical"></el-divider>
             <a @click="copy(scope.row)">复制</a>
             <el-divider direction="vertical"></el-divider>

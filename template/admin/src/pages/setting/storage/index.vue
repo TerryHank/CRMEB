@@ -407,7 +407,7 @@
               </template>
               <span class="btn" @click="edit(scope.row)">修改空间域名</span>
               <el-divider direction="vertical"></el-divider>
-              <span class="btn" @click="del(scope.row, '删除该数据', index)">删除</span>
+              <span class="btn" @click="del(scope.row, '删除该数据', scope.$index)">删除</span>
             </template>
           </el-table-column>
         </el-table>

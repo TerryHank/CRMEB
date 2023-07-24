@@ -39,7 +39,7 @@
             <el-divider direction="vertical" v-if="scope.row.hasOwnProperty('children')" />
             <a @click="edit(scope.row.id)">编辑</a>
             <el-divider direction="vertical"></el-divider>
-            <a @click="del(scope.row, '删除城市', index)">删除</a>
+            <a @click="del(scope.row, '删除城市', scope.$index)">删除</a>
           </template>
         </el-table-column>
       </el-table>

@@ -128,7 +128,7 @@
             <el-divider direction="vertical"></el-divider>
             <a @click="copy(scope.row)">复制</a>
             <el-divider direction="vertical"></el-divider>
-            <a @click="couponDel(scope.row, '删除发布的优惠券', index)">删除</a>
+            <a @click="couponDel(scope.row, '删除发布的优惠券', scope.$index)">删除</a>
           </template>
         </el-table-column>
       </el-table>

@@ -34,11 +34,11 @@
           >
             <p>{{ item.name }}</p>
             <template v-if="tabCur">
-              <span class="iconfont iconDot" @click.top="bindEdit(item, index)"></span>
+              <span class="iconfont iconDot" @click.top="bindEdit(item, scope.$index)"></span>
 
               <div class="edit-wrapper" v-show="item.isEdit">
                 <div class="edit-item" @click="editSort(item)">编辑</div>
-                <div class="edit-item" @click="delSort(item, '删除分类', index)">删除</div>
+                <div class="edit-item" @click="delSort(item, '删除分类', scope.$index)">删除</div>
               </div>
               <div class="edit-bg" v-show="item.isEdit" @click.stop="item.isEdit = false"></div>
             </template>

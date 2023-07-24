@@ -135,7 +135,7 @@
               <template slot-scope="scope">
                 <a @click="edit(scope.row)">编辑</a>
                 <el-divider direction="vertical"></el-divider>
-                <a @click="del(scope.row, '删除二维码', index)">删除</a>
+                <a @click="del(scope.row, '删除二维码', scope.$index)">删除</a>
                 <el-divider direction="vertical"></el-divider>
                 <el-dropdown size="small" @command="changeMenu(scope.row, $event)" :transfer="true">
                   <span class="el-dropdown-link">更多<i class="el-icon-arrow-down el-icon--right"></i> </span>

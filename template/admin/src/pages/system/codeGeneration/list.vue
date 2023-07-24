@@ -45,7 +45,7 @@
             <el-divider direction="vertical"></el-divider>
             <a @click="downLoad(scope.row)">下载</a>
             <el-divider direction="vertical"></el-divider>
-            <a @click="del(scope.row, '删除', index)">删除</a>
+            <a @click="del(scope.row, '删除', scope.$index)">删除</a>
           </template>
         </el-table-column>
       </el-table>

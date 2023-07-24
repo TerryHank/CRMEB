@@ -160,7 +160,7 @@
                 <template slot-scope="scope">
                   <a @click="ImportFile(scope.row)">导入</a>
                   <el-divider direction="vertical"></el-divider>
-                  <a @click="del(scope.row, '删除该备份', index)">删除</a>
+                  <a @click="del(scope.row, '删除该备份', scope.$index)">删除</a>
                   <el-divider direction="vertical"></el-divider>
                   <a @click="download(scope.row)">下载</a>
                 </template>

@@ -135,7 +135,7 @@
 
 <script>
 import { configTabListApi, configTabAddApi, configTabEditApi, configSetStatusApi } from '@/api/system';
-import formCreate from '@form-create/iview';
+import formCreate from '@form-create/element-ui';
 import editFrom from '@/components/from/from';
 import request from '@/libs/request';
 export default {

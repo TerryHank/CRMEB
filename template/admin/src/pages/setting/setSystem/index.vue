@@ -29,7 +29,7 @@
 </template>
 
 <script>
-import formCreate from '@form-create/iview';
+import formCreate from '@form-create/element-ui';
 import { headerListApi, dataFromApi } from '@/api/setting';
 import request from '@/libs/request';
 import { getLogo } from '@/api/common';

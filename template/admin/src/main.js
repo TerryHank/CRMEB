@@ -56,7 +56,7 @@ import VueLazyload from 'vue-lazyload';
 import VXETable, { t } from 'vxe-table';
 import Viewer from 'v-viewer';
 import VueDND from 'awe-dnd';
-import formCreate from '@form-create/iview';
+import formCreate from '@form-create/element-ui';
 import modalForm from '@/utils/modalForm';
 import exportExcel from '@/utils/newToExcel.js';
 import videoCloud from '@/utils/videoCloud';

@@ -159,7 +159,7 @@ import {
   getMenusUnique,
   menusRuleCate,
 } from '@/api/systemMenus';
-import formCreate from '@form-create/iview';
+import formCreate from '@form-create/element-ui';
 import menusFrom from './components/menusFrom';
 import { formatFlatteningRoutes, findFirstNonNullChildren, findFirstNonNullChildrenKeys } from '@/libs/system';
 

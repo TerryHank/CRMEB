@@ -18,7 +18,7 @@
 </template>
 
 <script>
-import formCreate from '@form-create/iview';
+import formCreate from '@form-create/element-ui';
 export default {
   name: 'setApp',
   components: { formCreate },

@@ -22,7 +22,8 @@
               placement="top-start"
               content="当前为最新线上版本!"
             >
-              <Icon size="16" type="ios-bookmark" color="red" style="margin-right: 10px" />
+              <i class="el-icon-s-opportunity" style="color:red;"></i>
+<!--              <Icon size="16" type="ios-bookmark" color="red" style="margin-right: 10px" />-->
             </el-tooltip>
           </template>
         </el-table-column>
@@ -86,45 +87,6 @@ export default {
         page: 1,
         limit: 15,
       },
-      columns1: [
-        {
-          title: '版本号',
-          slot: 'version',
-          width: 80,
-        },
-        {
-          title: '平台类型',
-          slot: 'platform',
-          align: 'center',
-          minWidth: 120,
-        },
-        {
-          title: '升级信息',
-          key: 'info',
-          minWidth: 60,
-        },
-        {
-          title: '是否强制',
-          slot: 'is_force',
-          minWidth: 120,
-        },
-        {
-          title: '发布日期',
-          key: 'add_time',
-          minWidth: 120,
-        },
-        {
-          title: '下载地址',
-          key: 'url',
-          minWidth: 120,
-        },
-        {
-          title: '操作',
-          slot: 'action',
-          align: 'center',
-          minWidth: 50,
-        },
-      ],
       loading: false,
       tableList: [],
     };

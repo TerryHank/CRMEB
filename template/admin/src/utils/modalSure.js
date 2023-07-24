@@ -10,19 +10,26 @@
 
 export function modelSure(formRequestPromise, Title) {
   return new Promise((resolve, reject) => {
-    this.$Modal.confirm({
+    this.$msgbox({
       title: Title,
-      content: '<p>确定要删除吗？</p><p>删除后将无法恢复，请谨慎操作！</p>',
-      onOk: () => {
-        formRequestPromise
-          .then(({ data }) => {})
-          .catch(() => {
-            this.$message.error('表单加载失败');
-          });
+      message: '<p>确定要删除吗？</p><p>删除后将无法恢复，请谨慎操作！</p>',
+      beforeClose(action, instance, done) {
+        if (action == "confirm") {
+          formRequestPromise.then(({ data }) => {}).catch(() => {})
+          return;
+        }
+        done();
       },
-      // onCancel: () => {
-      //     this.$message.info('取消成功');
-      // }
-    });
+    })
+    // this.$Modal.confirm({
+    //   title: Title,
+    //   content: '<p>确定要删除吗？</p><p>删除后将无法恢复，请谨慎操作！</p>',
+    //   onOk: () => {
+    //     formRequestPromise
+    //       .then(({ data }) => {}).catch(() => {
+    //        .catch(() => {
+    //       });
+    //   },
+    // });
   });
 }

@@ -47,16 +47,14 @@ import {
   wechatGroupCreateApi,
   wechatGroupEditApi,
 } from '@/api/app';
-import editFrom from '@/components/from/from';
 export default {
   name: 'tag',
-  components: { editFrom },
   data() {
     return {
       FromData: null,
       loading: false,
       tabList: [],
-     
+
     };
   },
   watch: {

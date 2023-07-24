@@ -41,7 +41,7 @@ export default {
       rules: [],
       option: {
         form: {
-          labelWidth: 125,
+          labelWidth: '120px',
         },
         submitBtn: {
           col: {

@@ -132,10 +132,9 @@
 import { mapState, mapMutations } from 'vuex';
 import { levelListApi, setShowApi, createApi } from '@/api/user';
 import taskList from './handle/task';
-import editFrom from '@/components/from/from';
 export default {
   name: 'user_level',
-  components: { editFrom, taskList },
+  components: { taskList },
   data() {
     return {
       grid: {

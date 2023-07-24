@@ -58,7 +58,6 @@ import WangEditor from '@/components/wangEditor/index.vue';
 import Setting from '@/setting';
 import { getColorChange } from '@/api/diy';
 import { mapState } from 'vuex';
-import editFrom from '@/components/from/from';
 import { productGetTempKeysApi, uploadType } from '@/api/product';
 import {
   groupAllApi,
@@ -73,7 +72,6 @@ import {
   setAgreement,
   getOpenAdv,
 } from '@/api/system';
-import draggable from 'vuedraggable';
 import uploadPictures from '@/components/uploadPictures';
 import linkaddress from '@/components/linkaddress';
 import { getCookies } from '@/libs/util';
@@ -81,8 +79,6 @@ import { getCookies } from '@/libs/util';
 export default {
   name: 'list',
   components: {
-    editFrom,
-    draggable,
     uploadPictures,
     linkaddress,
     WangEditor,

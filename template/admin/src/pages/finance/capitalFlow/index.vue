@@ -120,10 +120,9 @@ import searchFrom from '@/components/publicSearchFrom';
 import { mapState } from 'vuex';
 import { getFlowList, cashEditApi, setMarks } from '@/api/finance';
 import { formatDate } from '@/utils/validate';
-import editFrom from '@/components/from/from';
 export default {
   name: 'cashApply',
-  components: { searchFrom, editFrom },
+  components: { searchFrom },
   filters: {
     formatDate(time) {
       if (time !== 0) {

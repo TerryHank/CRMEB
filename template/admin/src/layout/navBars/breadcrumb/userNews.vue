@@ -36,6 +36,7 @@ export default {
     return {
       newsList: [],
       newOrderAudioLink: null,
+      messageList:[]
     };
   },
   mounted() {
@@ -52,10 +53,9 @@ export default {
       });
 
       ws.$on('NEW_ORDER', function (data) {
-        that.$Notice.info({
+        that.$notify.info({
           title: '新订单',
-          duration: 8,
-          desc: '您有一个新的订单,ID为(' + data.order_id + '),请注意查看',
+          message: '您有一个新的订单,ID为(' + data.order_id + '),请注意查看',
         });
         if (this.newOrderAudioLink) this.newOrderAudioLink.play();
         that.messageList.push({
@@ -67,10 +67,9 @@ export default {
         });
       });
       ws.$on('NEW_REFUND_ORDER', function (data) {
-        that.$Notice.warning({
+        that.$notify.info({
           title: '退款订单提醒',
-          duration: 8,
-          desc: '您有一个订单申请退款,ID为(' + data.order_id + '),请注意查看',
+          message: '您有一个订单申请退款,ID为(' + data.order_id + '),请注意查看',
         });
         if (window.newOrderAudioLink) this.newOrderAudioLink.play();
         that.messageList.push({
@@ -82,10 +81,14 @@ export default {
         });
       });
       ws.$on('WITHDRAW', function (data) {
-        that.$Notice.warning({
+        // that.$Notice.warning({
+        //   title: '提现提醒',
+        //   duration: 8,
+        //   desc: '有用户申请提现,编号为(' + data.id + '),请注意查看',
+        // });
+        that.$notify.info({
           title: '提现提醒',
-          duration: 8,
-          desc: '有用户申请提现,编号为(' + data.id + '),请注意查看',
+          message: '有用户申请提现,编号为(' + data.id + '),请注意查看',
         });
         that.messageList.push({
           title: '退款订单提醒',
@@ -96,10 +99,9 @@ export default {
         });
       });
       ws.$on('STORE_STOCK', function (data) {
-        that.$Notice.warning({
+        that.$notify.info({
           title: '库存预警',
-          duration: 8,
-          desc: '商品ID为(' + data.id + ')的库存不足啦,请注意查看~',
+          message: '商品ID为(' + data.id + ')的库存不足啦,请注意查看~',
         });
         that.messageList.push({
           title: '库存预警',
@@ -110,10 +112,9 @@ export default {
         });
       });
       ws.$on('PAY_SMS_SUCCESS', function (data) {
-        that.$Notice.info({
+        that.$notify.info({
           title: '短信充值成功',
-          duration: 8,
-          desc: '恭喜您充值' + data.price + '元，获得' + data.number + '条短信',
+          message: '恭喜您充值' + data.price + '元，获得' + data.number + '条短信',
         });
         that.messageList.push({
           title: '短信充值成功',

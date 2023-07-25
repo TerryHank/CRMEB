@@ -154,7 +154,7 @@ import icon from '@/utils/icon';
 export default {
   name: 'menusFrom',
   props: {
-    formValidate: {
+    formVal: {
       type: Object,
       default: null,
     },
@@ -185,9 +185,13 @@ export default {
       ruleModal: false,
       ruleList: [],
       authType: 1,
+      formValidate:{}
     };
   },
   watch: {
+    formVal(val){
+      this.formValidate = val;
+    },
     'formValidate.header': function (n) {
       this.formValidate.is_header = n ? 1 : 0;
     },
@@ -268,7 +272,7 @@ export default {
       let a = [];
       this.FromData.map((item) => {
         if ('menu_list' === item.field) {
-          a = item.props.data;
+          a = item.props.options;
         }
       });
       return a;
@@ -394,7 +398,7 @@ export default {
   },
   created() {
     this.list = this.search;
-    this.getAddFrom();
+    // this.getAddFrom();
   },
 };
 </script>

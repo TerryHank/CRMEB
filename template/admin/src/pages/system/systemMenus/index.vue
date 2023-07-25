@@ -84,7 +84,7 @@
       </vxe-table>
     </el-card>
     <menus-from
-      :formValidate="formValidate"
+      :formVal="formValidate"
       :titleFrom="titleFrom"
       @getList="getList"
       @changeMenu="getMenusUnique"
@@ -193,7 +193,18 @@ export default {
       tableData: [],
       FromData: null,
       icons: '',
-      formValidate: {},
+      formValidate: {
+        auth_type:'',
+        menu_name:'',
+        path:'',
+        api_url:'',
+        menu_path:'',
+        methods:'',
+        unique_auth:'',
+        mark:'',
+        sort:'',
+        is_show:0
+      },
       titleFrom: '',
       modalTitleSs: '',
       routeType: '0',
@@ -410,9 +421,10 @@ export default {
     },
     // 添加
     menusAdd(title) {
-      this.formValidate = {};
+      // this.formValidate = {};
       this.$refs.menusFrom.modals = true;
       this.$refs.menusFrom.valids = false;
+      this.$refs.menusFrom.getAddFrom();
       // this.formValidate = Object.assign(this.$data, this.$options.formValidate());
       this.titleFrom = title;
       this.formValidate.auth_type = 1;

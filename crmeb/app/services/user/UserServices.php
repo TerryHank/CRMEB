@@ -1042,10 +1042,10 @@ class UserServices extends BaseServices
         }
         $timeDiff = $userInfo['is_ever_level'] == 1 ? '永久' : date('Y-m-d H:i:s', $userInfo['overdue_time']);
         $dayDiff = $userInfo['overdue_time'] > time() ? intval(($userInfo['overdue_time'] - time()) / 86400) : 0;
-        $field[] = Form::input('time_diff', '到期时间', $timeDiff)->style(['width' => '200px'])->readonly(true);
+        $field[] = Form::input('time_diff', '到期时间', $timeDiff)->readonly(true);
         if ($userInfo['is_ever_level'] == 0) {
-            $field[] = Form::input('day_diff', '剩余天数', $dayDiff)->style(['width' => '200px'])->readonly(true);
-            $field[] = Form::number('days', '增加时长(天)')->precision(0)->style(['width' => '200px'])->required();
+            $field[] = Form::input('day_diff', '剩余天数', $dayDiff)->readonly(true);
+            $field[] = Form::number('days', '增加时长(天)')->precision(0)->required();
         }
         return create_form('赠送付费会员时长', $field, Url::buildUrl('/user/save_give_level_time/' . $id), 'PUT');
     }

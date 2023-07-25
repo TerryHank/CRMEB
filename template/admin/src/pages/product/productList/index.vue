@@ -242,7 +242,7 @@
             <el-form-item label="" v-if="batchFormData.freight == 2">
               <div class="acea-row">
                 <el-input-number
-                  controls-position="right"
+                    :controls="false"
                   :min="0"
                   v-model="batchFormData.postage"
                   placeholder="请输入金额"
@@ -267,7 +267,7 @@
 <!--            <el-divider content-position="left" v-if="[3, 4, 5, 6].includes(batchType)">营销设置</el-divider>-->
             <el-form-item label="赠送积分：" prop="give_integral" v-if="batchType == 3">
               <el-input-number
-                controls-position="right"
+                :controls="false"
                 v-model="batchFormData.give_integral"
                 :min="0"
                 :max="9999999999"

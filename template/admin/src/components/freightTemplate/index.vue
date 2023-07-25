@@ -174,7 +174,7 @@
             <el-col :xl="18" :lg="18" :md="18" :sm="24" :xs="24">
               <el-form-item label="排序：" prop="store_name" label-for="store_name">
                 <el-input-number
-                  controls-position="right"
+                  :controls="false"
                   :min="0"
                   placeholder="输入值越大越靠前"
                   v-model="formData.sort"

@@ -87,7 +87,7 @@
             <el-col v-bind="grid">
               <el-form-item label="虚拟销量：" label-for="ficti">
                 <el-input-number
-                  controls-position="right"
+                  :controls="false"
                   class="perW100"
                   v-model="formValidate.ficti"
                   placeholder="请输入虚拟销量"
@@ -97,7 +97,7 @@
             <el-col v-bind="grid">
               <el-form-item label="积分：" label-for="give_integral">
                 <el-input-number
-                  controls-position="right"
+                    :controls="false"
                   class="perW100"
                   v-model="formValidate.give_integral"
                   placeholder="请输入积分"
@@ -184,7 +184,7 @@
                           </template>
                           <template v-else-if="item.slot === 'price'">
                             <el-input-number
-                              controls-position="right"
+                                :controls="false"
                               v-model="oneFormBatch[0].price"
                               :min="0"
                               class="priceBox"
@@ -192,21 +192,21 @@
                           </template>
                           <template v-else-if="item.slot === 'cost'">
                             <el-input-number
-                              controls-position="right"
+                                :controls="false"
                               v-model="oneFormBatch[0].cost"
                               class="priceBox"
                             ></el-input-number>
                           </template>
                           <template v-else-if="item.slot === 'ot_price'">
                             <el-input-number
-                              controls-position="right"
+                                :controls="false"
                               v-model="oneFormBatch[0].ot_price"
                               class="priceBox"
                             ></el-input-number>
                           </template>
                           <template v-else-if="item.slot === 'stock'">
                             <el-input-number
-                              controls-position="right"
+                                :controls="false"
                               v-model="oneFormBatch[0].stock"
                               class="priceBox"
                             ></el-input-number>
@@ -216,7 +216,7 @@
                           </template>
                           <template v-else-if="item.slot === 'weight'">
                             <el-input-number
-                              controls-position="right"
+                                :controls="false"
                               v-model="oneFormBatch[0].weight"
                               :min="0"
                               class="priceBox"
@@ -224,7 +224,7 @@
                           </template>
                           <template v-else-if="item.slot === 'volume'">
                             <el-input-number
-                              controls-position="right"
+                                :controls="false"
                               v-model="oneFormBatch[0].volume"
                               :min="0"
                               class="priceBox"
@@ -277,28 +277,28 @@
                           </template>
                           <template v-else-if="item.slot === 'price'">
                             <el-input-number
-                              controls-position="right"
+                                :controls="false"
                               v-model="formValidate.attrs[scope.$index].price"
                               class="priceBox"
                             ></el-input-number>
                           </template>
                           <template v-else-if="item.slot === 'cost'">
                             <el-input-number
-                              controls-position="right"
+                                :controls="false"
                               v-model="formValidate.attrs[scope.$index].cost"
                               class="priceBox"
                             ></el-input-number>
                           </template>
                           <template v-else-if="item.slot === 'ot_price'">
                             <el-input-number
-                              controls-position="right"
+                                :controls="false"
                               v-model="formValidate.attrs[scope.$index].ot_price"
                               class="priceBox"
                             ></el-input-number>
                           </template>
                           <template v-else-if="item.slot === 'stock'">
                             <el-input-number
-                              controls-position="right"
+                              :controls="false"
                               v-model="formValidate.attrs[scope.$index].stock"
                               class="priceBox"
                             ></el-input-number>
@@ -308,7 +308,7 @@
                           </template>
                           <template v-else-if="item.slot === 'weight'">
                             <el-input-number
-                              controls-position="right"
+                              :controls="false"
                               v-model="formValidate.attrs[scope.$index].weight"
                               :min="0"
                               class="priceBox"
@@ -316,7 +316,7 @@
                           </template>
                           <template v-else-if="item.slot === 'volume'">
                             <el-input-number
-                              controls-position="right"
+                              :controls="false"
                               v-model="formValidate.attrs[scope.$index].volume"
                               :min="0"
                               class="priceBox"

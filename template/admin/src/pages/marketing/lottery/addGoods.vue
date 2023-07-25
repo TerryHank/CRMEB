@@ -25,7 +25,7 @@
         v-if="[2, 3, 4].includes(formValidate.type)"
       >
         <el-input-number
-          controls-position="right"
+          :controls="false"
           v-model="formValidate.num"
           placeholder="请输入金额数量"
           :max="9999999999"
@@ -75,7 +75,7 @@
       </el-form-item>
       <el-form-item label="奖品数量" prop="total">
         <el-input-number
-          controls-position="right"
+          :controls="false"
           v-model="formValidate.total"
           placeholder="请输入奖品数量"
           :max="9999999999"
@@ -86,7 +86,7 @@
       </el-form-item>
       <el-form-item label="奖品权重" prop="chance">
         <el-input-number
-          controls-position="right"
+          :controls="false"
           v-model="formValidate.chance"
           placeholder="请输入奖品权重"
           :max="100"

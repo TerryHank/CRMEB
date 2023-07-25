@@ -36,7 +36,7 @@
             <el-col v-if="[4, 7].includes(formValidate.type)" :span="4">
               <div class="input-number-wrapper">
                 <el-input-number
-                  controls-position="right"
+                  :controls="false"
                   v-model="formValidate.day"
                   :max="formValidate.type === 4 ? 10000 : 31"
                   :min="1"
@@ -47,7 +47,7 @@
             <el-col v-if="[3, 4, 5, 6, 7].includes(formValidate.type)" :span="4">
               <div class="input-number-wrapper">
                 <el-input-number
-                  controls-position="right"
+                    controls-position="right"
                   v-model="formValidate.hour"
                   :max="23"
                   :min="0"
@@ -58,7 +58,7 @@
             <el-col :span="4" v-if="[2, 3, 4, 5, 6, 7].includes(formValidate.type)">
               <div class="input-number-wrapper">
                 <el-input-number
-                  controls-position="right"
+                    controls-position="right"
                   v-model="formValidate.minute"
                   :max="formValidate.type === 2 ? 36000 : 59"
                   :min="0"
@@ -69,7 +69,7 @@
             <el-col :span="4" v-if="[1, 5, 6, 7].includes(formValidate.type)">
               <div class="input-number-wrapper">
                 <el-input-number
-                  controls-position="right"
+                    controls-position="right"
                   v-model="formValidate.second"
                   :max="formValidate.type === 1 ? 36000 : 59"
                   :min="0"

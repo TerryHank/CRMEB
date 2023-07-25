@@ -107,7 +107,7 @@
                 <el-form-item label="用户兑换数量限制：" prop="num">
                   <div class="acea-row row-middle">
                     <el-input-number
-                      controls-position="right"
+                      :controls="false"
                       :min="1"
                       :max="9999999999"
                       placeholder="请输入数量限制"
@@ -136,7 +136,7 @@
               <el-col :span="24">
                 <el-form-item label="排序：">
                   <el-input-number
-                    controls-position="right"
+                    :controls="false"
                     placeholder="请输入排序"
                     element-id="sort"
                     :precision="0"
@@ -198,7 +198,7 @@
                         </template>
                         <template v-else-if="item.slot === 'price'">
                           <el-input-number
-                            controls-position="right"
+                            :controls="false"
                             v-model="scope.row.price"
                             :min="0"
                             :precision="2"
@@ -208,7 +208,7 @@
                         </template>
                         <template v-else-if="item.slot === 'quota'">
                           <el-input-number
-                            controls-position="right"
+                            :controls="false"
                             v-model="scope.row.quota"
                             :min="1"
                             active-change

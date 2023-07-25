@@ -47,14 +47,14 @@
           <el-col :span="24">
             <el-form-item label="商品分类：" prop="cate_id">
               <!-- {{ formValidate.cate_id }}
-              <el-select v-model="formValidate.cate_id" placeholder="请选择商品分类" multiple class="perW30">
+              <el-select v-model="formValidate.cate_id" placeholder="请选择商品分类" multiple class="content_width">
                 <el-option v-for="item in treeSelect" :disabled="item.pid === 0" :value="item.id" :key="item.id">{{
                   item.html + item.cate_name
                 }}</el-option>
               </el-select>
               {{ formValidate.cate_id }} -->
               <el-cascader
-                class="perW30"
+                class="content_width"
                 v-model="formValidate.cate_id"
                 size="small"
                 :options="treeSelect"
@@ -66,13 +66,13 @@
           </el-col>
           <el-col :span="24">
             <el-form-item label="商品名称：" prop="store_name">
-              <el-input class="perW30" v-model.trim="formValidate.store_name" placeholder="请输入商品名称" />
+              <el-input class="content_width" v-model.trim="formValidate.store_name" placeholder="请输入商品名称" />
             </el-form-item>
           </el-col>
 
           <el-col :span="24">
             <el-form-item label="单位：" prop="unit_name">
-              <el-input class="perW30" v-model="formValidate.unit_name" placeholder="请输入单位" />
+              <el-input class="content_width" v-model="formValidate.unit_name" placeholder="请输入单位" />
             </el-form-item>
           </el-col>
           <el-col :span="24">
@@ -126,7 +126,7 @@
             <el-form-item label="" prop="video_link">
               <el-input
                 v-if="seletVideo == 1 && !formValidate.video_link"
-                class="perW30"
+                class="content_width"
                 v-model="videoLink"
                 placeholder="请输入视频链接"
               />
@@ -205,7 +205,7 @@
             <el-col :span="24">
               <el-form-item label="选择规格：" prop="">
                 <div class="acea-row row-middle">
-                  <el-select v-model="formValidate.selectRule" class="perW30">
+                  <el-select v-model="formValidate.selectRule" class="content_width">
                     <el-option
                       v-for="(item, index) in ruleList"
                       :value="item.rule_name"
@@ -329,13 +329,13 @@
                               <img v-lazy="oneFormBatch[0].pic" />
                             </div>
                             <div class="upLoad pictrueTab acea-row row-center-wrapper" v-else>
-                              <Icon type="ios-camera-outline" size="21" class="iconfont" />
+                              <i class="el-icon-upload2"></i>
                             </div>
                           </div>
                         </template>
                         <template v-else-if="item.slot === 'price'">
                           <el-input-number
-                            controls-position="right"
+                            :controls="false"
                             v-model="oneFormBatch[0].price"
                             :min="0"
                             :max="9999999999"
@@ -344,7 +344,7 @@
                         </template>
                         <template v-else-if="item.slot === 'cost'">
                           <el-input-number
-                            controls-position="right"
+                            :controls="false"
                             v-model="oneFormBatch[0].cost"
                             :min="0"
                             :max="9999999999"
@@ -353,7 +353,7 @@
                         </template>
                         <template v-else-if="item.slot === 'ot_price'">
                           <el-input-number
-                            controls-position="right"
+                              :controls="false"
                             v-model="oneFormBatch[0].ot_price"
                             :min="0"
                             class="priceBox"
@@ -361,7 +361,7 @@
                         </template>
                         <template v-else-if="item.slot === 'stock'">
                           <el-input-number
-                            controls-position="right"
+                              :controls="false"
                             v-model="oneFormBatch[0].stock"
                             :disabled="formValidate.virtual_type == 1"
                             :min="0"
@@ -398,7 +398,7 @@
                         </template>
                         <template v-else-if="item.slot === 'weight'">
                           <el-input-number
-                            controls-position="right"
+                              :controls="false"
                             v-model="oneFormBatch[0].weight"
                             :step="0.1"
                             :min="0"
@@ -408,7 +408,7 @@
                         </template>
                         <template v-else-if="item.slot === 'volume'">
                           <el-input-number
-                            controls-position="right"
+                              :controls="false"
                             v-model="oneFormBatch[0].volume"
                             :step="0.1"
                             :min="0"
@@ -451,13 +451,13 @@
                               <img v-lazy="manyFormValidate[scope.$index].pic" />
                             </div>
                             <div class="upLoad pictrueTab acea-row row-center-wrapper" v-else>
-                              <Icon type="ios-camera-outline" size="21" class="iconfont" />
+                              <i class="el-icon-upload2"></i>
                             </div>
                           </div>
                         </template>
                         <template v-else-if="item.slot === 'price'">
                           <el-input-number
-                            controls-position="right"
+                              :controls="false"
                             v-model="manyFormValidate[scope.$index].price"
                             :min="0"
                             :max="9999999999"
@@ -466,7 +466,7 @@
                         </template>
                         <template v-else-if="item.slot === 'cost'">
                           <el-input-number
-                            controls-position="right"
+                              :controls="false"
                             v-model="manyFormValidate[scope.$index].cost"
                             :min="0"
                             :max="9999999999"
@@ -475,7 +475,7 @@
                         </template>
                         <template v-else-if="item.slot === 'ot_price'">
                           <el-input-number
-                            controls-position="right"
+                              :controls="false"
                             v-model="manyFormValidate[scope.$index].ot_price"
                             :min="0"
                             :max="9999999999"
@@ -484,7 +484,7 @@
                         </template>
                         <template v-else-if="item.slot === 'stock'">
                           <el-input-number
-                            controls-position="right"
+                              :controls="false"
                             v-model="manyFormValidate[scope.$index].stock"
                             :disabled="formValidate.virtual_type == 1"
                             :min="0"
@@ -498,7 +498,7 @@
                         </template>
                         <template v-else-if="item.slot === 'weight'">
                           <el-input-number
-                            controls-position="right"
+                              :controls="false"
                             v-model="manyFormValidate[scope.$index].weight"
                             :min="0"
                             :max="9999999999"
@@ -507,7 +507,7 @@
                         </template>
                         <template v-else-if="item.slot === 'volume'">
                           <el-input-number
-                            controls-position="right"
+                              :controls="false"
                             v-model="manyFormValidate[scope.$index].volume"
                             :min="0"
                             :max="9999999999"
@@ -559,7 +559,7 @@
                   </div>
                   <div class="upLoad acea-row row-center-wrapper" v-else>
                     <el-input v-model="oneFormValidate[0].pic" style="display: none"></el-input>
-                    <Icon type="ios-camera-outline" size="26" />
+                    <i class="el-icon-upload2"></i>
                   </div>
                 </div>
               </el-form-item>
@@ -567,12 +567,12 @@
             <el-col :span="24">
               <el-form-item label="售价：">
                 <el-input-number
-                  controls-position="right"
+                    :controls="false"
                   v-model="oneFormValidate[0].price"
                   :min="0"
                   :precision="2"
                   :max="9999999999"
-                  class="perW20"
+                  class="content_width"
                   :active-change="false"
                 ></el-input-number>
               </el-form-item>
@@ -580,66 +580,66 @@
             <el-col :span="24">
               <el-form-item label="成本价：">
                 <el-input-number
-                  controls-position="right"
+                    :controls="false"
                   v-model="oneFormValidate[0].cost"
                   :min="0"
                   :max="9999999999"
                   :precision="2"
                   :active-change="false"
-                  class="perW20"
+                  class="content_width"
                 ></el-input-number>
               </el-form-item>
             </el-col>
             <el-col :span="24">
               <el-form-item label="原价：">
                 <el-input-number
-                  controls-position="right"
+                    :controls="false"
                   v-model="oneFormValidate[0].ot_price"
                   :min="0"
                   :max="9999999999"
                   :precision="2"
                   :active-change="false"
-                  class="perW20"
+                  class="content_width"
                 ></el-input-number>
               </el-form-item>
             </el-col>
             <el-col :span="24">
               <el-form-item label="库存：">
                 <el-input-number
-                  controls-position="right"
+                    :controls="false"
                   v-model="oneFormValidate[0].stock"
                   :min="0"
                   :max="9999999999"
                   :disabled="formValidate.virtual_type == 1"
                   :precision="0"
-                  class="perW20"
+                  class="content_width"
                 ></el-input-number>
               </el-form-item>
             </el-col>
             <el-col :span="24">
               <el-form-item label="商品编号：">
-                <el-input v-model.trim="oneFormValidate[0].bar_code" class="perW20"></el-input>
+                <el-input v-model.trim="oneFormValidate[0].bar_code" class="content_width"></el-input>
               </el-form-item>
             </el-col>
             <el-col :span="24" v-if="formValidate.virtual_type == 0">
               <el-form-item label="重量（KG）：">
                 <el-input-number
-                  controls-position="right"
+                    :controls="false"
                   v-model="oneFormValidate[0].weight"
                   :min="0"
                   :max="9999999999"
-                  class="perW20"
+                  class="content_width"
                 ></el-input-number>
               </el-form-item>
             </el-col>
             <el-col :span="24">
               <el-form-item label="体积(m³)：" v-if="formValidate.virtual_type == 0">
                 <el-input-number
-                  controls-position="right"
+                    :controls="false"
                   v-model="oneFormValidate[0].volume"
                   :min="0"
                   :max="9999999999"
-                  class="perW20"
+                  class="content_width"
                 ></el-input-number>
               </el-form-item>
             </el-col>
@@ -717,11 +717,11 @@
             <el-form-item label="" :prop="formValidate.freight != 1 ? 'freight' : ''">
               <div class="acea-row">
                 <el-input-number
-                  controls-position="right"
+                    :controls="false"
                   :min="0"
                   v-model="formValidate.postage"
                   placeholder="请输入金额"
-                  class="perW30 maxW"
+                  class="content_width maxW"
                 />
               </div>
             </el-form-item>
@@ -729,7 +729,7 @@
           <el-col :span="24" v-if="formValidate.freight == 3">
             <el-form-item label="" prop="temp_id">
               <div class="acea-row">
-                <el-select v-model="formValidate.temp_id" clearable placeholder="请选择运费模板" class="perW30 maxW">
+                <el-select v-model="formValidate.temp_id" clearable placeholder="请选择运费模板" class="content_width maxW">
                   <el-option
                     v-for="(item, index) in templateList"
                     :value="item.id"
@@ -747,22 +747,24 @@
           <el-col :span="24">
             <el-form-item label="已售数量：">
               <el-input-number
-                controls-position="right"
+                  :controls="false"
                 :min="0"
                 :max="9999999999"
                 v-model="formValidate.ficti"
                 placeholder="请输入虚拟销量"
+                  class="content_width"
               />
             </el-form-item>
           </el-col>
           <el-col :span="24">
             <el-form-item label="排序：">
               <el-input-number
-                controls-position="right"
+                  :controls="false"
                 :min="0"
                 :max="9999999999"
                 v-model="formValidate.sort"
                 placeholder="请输入排序"
+                  class="content_width"
               />
             </el-form-item>
           </el-col>
@@ -773,11 +775,12 @@
           <el-col :span="24">
             <el-form-item label="购买送积分：" prop="give_integral">
               <el-input-number
-                controls-position="right"
+                  :controls="false"
                 v-model="formValidate.give_integral"
                 :min="0"
                 :max="9999999999"
                 placeholder="请输入积分"
+                  class="content_width"
               />
             </el-form-item>
           </el-col>
@@ -898,7 +901,7 @@
                     </template>
                     <template v-else-if="item.slot === 'brokerage'">
                       <el-input-number
-                        controls-position="right"
+                          :controls="false"
                         v-model="oneFormValidate[0].brokerage"
                         :min="0"
                         :max="9999999999"
@@ -907,7 +910,7 @@
                     </template>
                     <template v-else-if="item.slot === 'brokerage_two'">
                       <el-input-number
-                        controls-position="right"
+                          :controls="false"
                         v-model="oneFormValidate[0].brokerage_two"
                         :min="0"
                         :max="9999999999"
@@ -916,7 +919,7 @@
                     </template>
                     <template v-else-if="item.slot === 'vip_price'">
                       <el-input-number
-                        controls-position="right"
+                          :controls="false"
                         v-model="oneFormValidate[0].vip_price"
                         :min="0"
                         :max="9999999999"
@@ -931,29 +934,29 @@
             <el-form-item label="批量设置：" v-if="formValidate.spec_type === 1">
               <span v-if="formValidate.is_sub.indexOf(1) > -1">
                 一级返佣：<el-input-number
-                  controls-position="right"
+                  :controls="false"
                   placeholder="请输入一级返佣"
                   :min="0"
                   :max="9999999999"
-                  class="columnsBox perW20"
+                  class="columnsBox content_width"
                   v-model="manyBrokerage"
                 ></el-input-number>
                 二级返佣：<el-input-number
-                  controls-position="right"
+                  :controls="false"
                   placeholder="请输入二级返佣"
                   :min="0"
                   :max="9999999999"
-                  class="columnsBox perW20"
+                  class="columnsBox content_width"
                   v-model="manyBrokerageTwo"
                 ></el-input-number>
               </span>
               <span v-if="formValidate.is_sub.indexOf(0) > -1">
                 会员价：<el-input-number
-                  controls-position="right"
+                  :controls="false"
                   placeholder="请输入会员价"
                   :min="0"
                   :max="9999999999"
-                  class="columnsBox perW20"
+                  class="columnsBox content_width"
                   v-model="manyVipPrice"
                 ></el-input-number>
               </span>
@@ -1034,7 +1037,7 @@
                     </template>
                     <template v-else-if="item.slot === 'brokerage'">
                       <el-input-number
-                        controls-position="right"
+                          :controls="false"
                         v-model="manyFormValidate[scope.$index].brokerage"
                         :min="0"
                         :max="9999999999"
@@ -1043,7 +1046,7 @@
                     </template>
                     <template v-else-if="item.slot === 'brokerage_two'">
                       <el-input-number
-                        controls-position="right"
+                          :controls="false"
                         v-model="manyFormValidate[scope.$index].brokerage_two"
                         :min="0"
                         :max="9999999999"
@@ -1052,7 +1055,7 @@
                     </template>
                     <template v-else-if="item.slot === 'vip_price'">
                       <el-input-number
-                        controls-position="right"
+                          :controls="false"
                         v-model="manyFormValidate[scope.$index].vip_price"
                         :min="0"
                         :max="9999999999"
@@ -1070,11 +1073,12 @@
           <el-col :span="24">
             <el-form-item label="起购数量：">
               <el-input-number
-                controls-position="right"
+                  :controls="false"
                 :min="0"
                 :max="9999999999"
                 v-model="formValidate.min_qty"
                 placeholder="请输入起购数量"
+                  class="content_width"
               />
             </el-form-item>
           </el-col>
@@ -1100,11 +1104,12 @@
               <div class="acea-row row-middle">
                 <span class="mr10"></span>
                 <el-input-number
-                  controls-position="right"
+                    :controls="false"
                   placeholder="请输入限购数量"
                   :precision="0"
                   :min="1"
                   v-model="formValidate.limit_num"
+                    class="content_width"
                 />
                 <span class="ml10"> 件 </span>
               </div>
@@ -1141,7 +1146,7 @@
               <div class="acea-row row-middle">
                 <span class="mr10">预售活动结束后</span>
                 <el-input-number
-                  controls-position="right"
+                    :controls="false"
                   placeholder="请输入发货时间"
                   :precision="0"
                   :min="1"
@@ -1247,13 +1252,13 @@
         <el-row justify="space-between" v-show="headTab.length === 6 ? currentTab === '6' : currentTab === '5'">
           <el-col :span="24">
             <el-form-item label="商品关键字：">
-              <el-input class="perW30" v-model.trim="formValidate.keyword" placeholder="请输入商品关键字" />
+              <el-input class="content_width" v-model.trim="formValidate.keyword" placeholder="请输入商品关键字" />
             </el-form-item>
           </el-col>
           <el-col :span="24">
             <el-form-item label="商品简介：">
               <el-input
-                class="perW30"
+                class="content_width"
                 v-model.trim="formValidate.store_info"
                 type="textarea"
                 :rows="3"
@@ -1268,7 +1273,7 @@
                 placeholder="请输入商品口令"
                 type="textarea"
                 :rows="3"
-                class="perW30"
+                class="content_width"
               />
             </el-form-item>
           </el-col>
@@ -1390,7 +1395,7 @@
                     <span slot="append">件</span>
                   </el-input> -->
                   <el-input-number
-                    controls-position="right"
+                      :controls="false"
                     :max="100000"
                     :min="1"
                     :step="1"
@@ -3043,6 +3048,9 @@ export default {
 };
 </script>
 <style scoped lang="stylus">
+.content_width{
+  width:414px;
+}
 .list-group {
   margin-left: -8px;
 }
@@ -3460,7 +3468,7 @@ export default {
 
 .labelInput {
   border: 1px solid #dcdee2;
-  width: 20%;
+  width: 414px;
   padding: 0 5px;
   border-radius: 5px;
   min-height: 30px;

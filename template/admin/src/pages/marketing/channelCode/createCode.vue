@@ -73,7 +73,7 @@
           </el-radio-group>
           <span v-show="isReceiveTime">
             <el-input-number
-              controls-position="right"
+              :controls="false"
               :min="1"
               :max="10000"
               :precision="0"

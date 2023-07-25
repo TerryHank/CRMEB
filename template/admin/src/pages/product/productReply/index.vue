@@ -61,9 +61,9 @@
         </el-table-column>
         <el-table-column label="商品信息" min-width="130">
           <template slot-scope="scope">
-            <div class="imgPic acea-scope.row scope.row-middle">
+            <div class="imgPic acea-row row-middle">
               <div class="pictrue" v-viewer><img v-lazy="scope.row.image" /></div>
-              <div class="info">{{ scope.row.store_name }}</div>
+              <div class="info line2">{{ scope.row.store_name }}</div>
             </div>
           </template>
         </el-table-column>
@@ -482,7 +482,7 @@ export default {
 }
 
 .ivu-mt .imgPic .info {
-  width: 60%;
+  flex :1;
   margin-left: 10px;
 }
 

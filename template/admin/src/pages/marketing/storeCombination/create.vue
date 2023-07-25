@@ -144,7 +144,7 @@
                 <el-form-item label="">
                   <div class="acea-row">
                     <el-input-number
-                      controls-position="right"
+                      :controls="false"
                       :min="0.01"
                       :max="9999999999"
                       v-model="formValidate.postage"
@@ -178,7 +178,7 @@
                 <el-form-item label="拼团时效(单位 小时)：" prop="effective_time">
                   <div class="acea-row row-middle">
                     <el-input-number
-                      controls-position="right"
+                      :controls="false"
                       placeholder="请输入拼团时效(单位 小时)"
                       class="perW20"
                       element-id="effective_time"
@@ -194,7 +194,7 @@
                 <el-form-item label="拼团人数：" prop="people">
                   <div class="acea-row row-middle">
                     <el-input-number
-                      controls-position="right"
+                      :controls="false"
                       :min="2"
                       :max="10000"
                       placeholder="请输入拼团人数"
@@ -211,7 +211,7 @@
                 <el-form-item label="虚拟成团补齐人数：" prop="virtualPeople">
                   <div class="acea-row row-middle">
                     <el-input-number
-                      controls-position="right"
+                      :controls="false"
                       placeholder="设置虚拟成团的补齐人数"
                       :precision="0"
                       :max="10000"
@@ -230,7 +230,7 @@
                 <el-form-item label="总购买数量限制：" prop="num">
                   <div class="acea-row row-middle">
                     <el-input-number
-                      controls-position="right"
+                      :controls="false"
                       :min="1"
                       placeholder="请输入总数量限制"
                       :precision="0"
@@ -249,7 +249,7 @@
                 <el-form-item label="单次购买数量限制：" prop="once_num">
                   <div class="acea-row row-middle">
                     <el-input-number
-                      controls-position="right"
+                      :controls="false"
                       :min="1"
                       placeholder="请输入单次购买数量限制"
                       :precision="0"
@@ -278,7 +278,7 @@
                 <el-form-item label="团长返佣比例：" prop="head_commission">
                   <div class="acea-row row-middle">
                     <el-input-number
-                      controls-position="right"
+                      :controls="false"
                       :min="0"
                       :max="100"
                       placeholder="团长返佣比例"
@@ -307,7 +307,7 @@
               <el-col :span="24">
                 <el-form-item label="排序：">
                   <el-input-number
-                    controls-position="right"
+                    :controls="false"
                     placeholder="请输入排序"
                     element-id="sort"
                     :precision="0"
@@ -365,7 +365,7 @@
                         </template>
                         <template v-else-if="item.slot === 'price'">
                           <el-input-number
-                            controls-position="right"
+                            :controls="false"
                             v-model="scope.row.price"
                             :min="0"
                             :precision="2"
@@ -375,7 +375,7 @@
                         </template>
                         <template v-else-if="item.slot === 'quota'">
                           <el-input-number
-                            controls-position="right"
+                            :controls="false"
                             v-model="scope.row.quota"
                             :min="1"
                             active-change

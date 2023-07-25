@@ -144,7 +144,7 @@
                 <el-form-item label="">
                   <div class="acea-row">
                     <el-input-number
-                      controls-position="right"
+                      :controls="false"
                       :min="0.01"
                       :max="9999999999"
                       v-model="formValidate.postage"
@@ -196,7 +196,7 @@
                 <el-form-item label="总购买数量限制：" prop="num">
                   <div class="acea-row row-middle">
                     <el-input-number
-                      controls-position="right"
+                      :controls="false"
                       :min="1"
                       placeholder="请输入数量限制"
                       element-id="num"
@@ -215,7 +215,7 @@
                 <el-form-item label="单次购买数量限制：" prop="once_num">
                   <div class="acea-row row-middle">
                     <el-input-number
-                      controls-position="right"
+                      :controls="false"
                       :min="1"
                       placeholder="请输入单次购买数量限制"
                       element-id="once_num"
@@ -243,7 +243,7 @@
               <el-col :span="24">
                 <el-form-item label="排序：">
                   <el-input-number
-                    controls-position="right"
+                    :controls="false"
                     placeholder="请输入排序"
                     element-id="sort"
                     :precision="0"
@@ -293,7 +293,7 @@
                         </template>
                         <template v-else-if="item.slot === 'price'">
                           <el-input-number
-                            controls-position="right"
+                            :controls="false"
                             v-model="scope.row.price"
                             :min="0"
                             :precision="2"
@@ -303,7 +303,7 @@
                         </template>
                         <template v-else-if="item.slot === 'quota'">
                           <el-input-number
-                            controls-position="right"
+                            :controls="false"
                             v-model="scope.row.quota"
                             :min="1"
                             active-change
@@ -613,7 +613,7 @@ export default {
           that.$Message.error(res.msg);
         });
     },
-    
+
     // 多选
     changeCheckbox(selection) {
       this.formValidate.attrs = selection;

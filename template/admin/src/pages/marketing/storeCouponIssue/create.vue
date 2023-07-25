@@ -16,14 +16,15 @@
     <el-card :bordered="false" shadow="never" class="ivu-mt">
       <el-form :model="formData" label-width="150px">
         <el-form-item label="优惠券名称">
-          <el-input v-model="formData.coupon_title" :maxlength="18" placeholder="请输入优惠券名称"></el-input>
+          <el-input v-model="formData.coupon_title" :maxlength="18" placeholder="请输入优惠券名称" class="content_width"></el-input>
         </el-form-item>
         <el-form-item label="优惠券面值">
           <el-input-number
-            controls-position="right"
+            :controls="false"
             :min="1"
             :max="9999999999"
             v-model="formData.coupon_price"
+            class="content_width"
           ></el-input-number>
         </el-form-item>
         <el-form-item label="发送方式">
@@ -77,10 +78,11 @@
         </el-form-item>
         <el-form-item v-if="isMinPrice">
           <el-input-number
-            controls-position="right"
+            :controls="false"
             :min="1"
             :max="9999999999"
             v-model="formData.use_min_price"
+            class="content_width"
           ></el-input-number>
           <div class="info">填写优惠券的最低消费金额</div>
         </el-form-item>
@@ -92,10 +94,11 @@
         </el-form-item>
         <el-form-item v-show="isCouponTime" label="">
           <el-input-number
-            controls-position="right"
+              :controls="false"
             :min="1"
             v-model="formData.coupon_time"
             :precision="0"
+              class="content_width"
           ></el-input-number>
           <div class="info">领取后多少天内有效</div>
         </el-form-item>
@@ -142,21 +145,23 @@
           v-if="formData.receive_type != 2 && formData.receive_type != 3"
         >
           <el-input-number
-            controls-position="right"
+              :controls="false"
             :min="1"
             :max="9999999999"
             v-model="formData.total_count"
             :precision="0"
+              class="content_width"
           ></el-input-number>
           <div class="info">填写优惠券的发布数量</div>
         </el-form-item>
         <el-form-item label="用户领取数量" v-if="formData.receive_type != 2 && formData.receive_type != 3">
           <el-input-number
-            controls-position="right"
+              :controls="false"
             :min="1"
             :max="9999999999"
             v-model="formData.receive_limit"
             :precision="0"
+              class="content_width"
           ></el-input-number>
           <div class="info">填写每个用户可以领取多少张</div>
         </el-form-item>
@@ -425,6 +430,9 @@ export default {
 </script>
 
 <style scoped>
+.content_width{
+  width: 414px;
+}
 .info {
   color: #888;
   font-size: 12px;

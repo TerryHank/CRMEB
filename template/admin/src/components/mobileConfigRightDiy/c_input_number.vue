@@ -6,7 +6,8 @@
       </el-col>
       <el-col :span="19" class="slider-box">
         <!--<el-input v-model="configData.val" type="number" placeholder="请输入数量" @change="bindChange" style="text-align: right;"/>-->
-        <el-input-number controls-position="right"
+        <el-input-number
+          :controls="false"
           v-model="configData.val"
           placeholder="请输入数量"
           :step="1"

@@ -139,7 +139,7 @@
                   <div class="acea-row row-middle">
                     <div class="mr10 grey"></div>
                     <el-input-number
-                      controls-position="right"
+                      :controls="false"
                       placeholder=""
                       element-id="lottery_num"
                       :min="1"
@@ -160,7 +160,7 @@
                   <div class="acea-row row-middle">
                     <div class="mr10 grey"></div>
                     <el-input-number
-                      controls-position="right"
+                      :controls="false"
                       placeholder=""
                       element-id="spread_num"
                       :min="1"
@@ -186,7 +186,7 @@
                   <div class="acea-row row-middle">
                     <div class="mr10 grey"></div>
                     <el-input-number
-                      controls-position="right"
+                      :controls="false"
                       placeholder=""
                       element-id="factor_num"
                       :min="1"
@@ -237,7 +237,7 @@
                     <el-table-column label="数量" min-width="80">
                       <template slot-scope="scope">
                         <el-input-number
-                          controls-position="right"
+                          :controls="false"
                           v-model="scope.row.total"
                           :max="9999999999"
                           :min="0"
@@ -254,7 +254,7 @@
                     <el-table-column label="奖品权重" min-width="80">
                       <template slot-scope="scope">
                         <el-input-number
-                          controls-position="right"
+                          :controls="false"
                           v-model="scope.row.chance"
                           :max="100"
                           :min="0"

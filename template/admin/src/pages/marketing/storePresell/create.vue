@@ -129,7 +129,7 @@
                   <div class="acea-row row-middle">
                     <span class="mr10">预售活动结束后</span>
                     <el-input-number
-                      controls-position="right"
+                      :controls="false"
                       placeholder="请输入发货时间"
                       :precision="0"
                       :min="1"
@@ -159,7 +159,7 @@
                 <el-form-item label="总购买数量限制：" prop="num">
                   <div class="acea-row row-middle">
                     <el-input-number
-                      controls-position="right"
+                      :controls="false"
                       :min="1"
                       placeholder="请输入总数量限制"
                       :precision="0"
@@ -186,7 +186,7 @@
               <el-col :span="24">
                 <el-form-item label="排序：">
                   <el-input-number
-                    controls-position="right"
+                    :controls="false"
                     placeholder="请输入排序"
                     element-id="sort"
                     :precision="0"
@@ -544,7 +544,7 @@ export default {
           that.$Message.error(res.msg);
         });
     },
-    
+
     // 多选
     changeCheckbox(selection) {
       this.formValidate.attrs = selection;

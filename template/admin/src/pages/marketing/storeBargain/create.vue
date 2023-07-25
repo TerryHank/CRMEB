@@ -145,7 +145,7 @@
                 <el-form-item label="">
                   <div class="acea-row">
                     <el-input-number
-                      controls-position="right"
+                      :controls="false"
                       min="0.01"
                       max="9999999999"
                       v-model="formValidate.postage"
@@ -179,7 +179,7 @@
                 <el-form-item label="砍价人数：" prop="people_num" label-for="people_num">
                   <div class="acea-row row-middle">
                     <el-input-number
-                      controls-position="right"
+                      :controls="false"
                       placeholder="请输入砍价人数"
                       element-id="people_num"
                       :min="2"
@@ -196,7 +196,7 @@
                 <el-form-item label="帮砍次数：" prop="bargain_num" label-for="bargain_num">
                   <div class="acea-row row-middle">
                     <el-input-number
-                      controls-position="right"
+                      :controls="false"
                       placeholder="请输入帮砍次数"
                       element-id="bargain_num"
                       :min="1"
@@ -215,7 +215,7 @@
                 <el-form-item label="购买数量限制：" prop="num">
                   <div class="acea-row row-middle">
                     <el-input-number
-                      controls-position="right"
+                      :controls="false"
                       placeholder="购买数量限制"
                       :min="1"
                       :max="10000"
@@ -240,7 +240,7 @@
               <el-col :span="24">
                 <el-form-item label="排序：">
                   <el-input-number
-                    controls-position="right"
+                    :controls="false"
                     placeholder="请输入排序"
                     element-id="sort"
                     :min="0"
@@ -300,7 +300,7 @@
                         </template>
                         <template v-else-if="item.slot === 'price'">
                           <el-input-number
-                            controls-position="right"
+                            :controls="false"
                             v-model="scope.row.price"
                             :min="0"
                             :precision="2"
@@ -310,7 +310,7 @@
                         </template>
                         <template v-else-if="item.slot === 'min_price'">
                           <el-input-number
-                            controls-position="right"
+                            :controls="false"
                             v-model="scope.row.min_price"
                             :min="0"
                             :precision="2"
@@ -320,7 +320,7 @@
                         </template>
                         <template v-else-if="item.slot === 'quota'">
                           <el-input-number
-                            controls-position="right"
+                            :controls="false"
                             v-model="scope.row.quota"
                             :min="1"
                             active-change

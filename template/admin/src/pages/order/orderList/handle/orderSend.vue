@@ -203,7 +203,7 @@
               <template slot-scope="scope">
                 <el-input-number
                   v-model="scope.row.num"
-                  controls-position="right"
+                  :controls="false"
                   :min="1"
                   :max="scope.row.surplus_num"
                   @change="

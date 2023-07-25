@@ -94,7 +94,7 @@
           "
           prop="number"
         >
-          <el-input-number controls-position="right" v-model="form.number" :min="1"></el-input-number>
+          <el-input-number :controls="false" v-model="form.number" :min="1"></el-input-number>
         </el-form-item>
         <el-form-item>
           <el-button type="primary" @click="formSubmit('form')">提交</el-button>

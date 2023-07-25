@@ -131,6 +131,12 @@ export default {
           const cardLists = res.data;
           this.list = [
             {
+              name: '累计用户',
+              icon: 'iconleijiyonghu',
+              list: cardLists.cumulativeUser,
+              colors: 'four',
+            },
+            {
               name: '访客数',
               icon: 'iconfangkeshu',
               list: cardLists.people,
@@ -155,52 +161,10 @@ export default {
               colors: 'four',
             },
             {
-              name: '访客-支付转化率',
-              icon: 'iconfangke-zhifuzhuanhuashuai',
-              list: cardLists.payPercent,
-              colors: 'three',
-            },
-            {
               name: '付费会员数',
               icon: 'iconfufeihuiyuanshu',
               list: cardLists.payUser,
               colors: 'four',
-            },
-            {
-              name: '充值用户数',
-              icon: 'iconchongzhiyonghushu',
-              list: cardLists.rechargePeople,
-              colors: 'two',
-            },
-            {
-              name: '客单价',
-              icon: 'iconkedanjia',
-              list: cardLists.payPrice,
-              colors: 'one',
-            },
-            {
-              name: '累计用户',
-              icon: 'iconleijiyonghu',
-              list: cardLists.cumulativeUser,
-              colors: 'four',
-            },
-            {
-              name: '累计付费会员数',
-              icon: 'iconfufeihuiyuanshu',
-              list: cardLists.cumulativePayUser,
-              colors: 'one',
-            },
-            {
-              name: '累计充值用户数',
-              icon: 'iconchongzhiyonghushu',
-              list: cardLists.cumulativeRechargePeople,
-              colors: 'four',
-            },
-            {
-              name: '累计成交用户数',
-              icon: 'iconchengjiaoyonghushu',
-              list: cardLists.cumulativePayPeople,
-              colors: 'three',
             },
           ];
         })

@@ -13,9 +13,7 @@
         >
       </div>
       <div class="search-box">
-        <el-input placeholder="搜索快捷回复" style="width: 100%" v-model="searchTxt" @on-enter="bindSearch">
-          <Icon type="ios-search" slot="suffix" />
-        </el-input>
+        <el-input placeholder="搜索快捷回复" style="width: 100%" v-model="searchTxt"/>
       </div>
     </div>
     <div class="main">

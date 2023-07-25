@@ -39,7 +39,7 @@
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-button type="primary" icon="md-add" @click="add">添加关键字</el-button>
+      <el-button type="primary" @click="add">添加关键字</el-button>
       <el-table
         :data="tabList"
         ref="table"

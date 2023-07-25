@@ -28,7 +28,7 @@
           controls-position="right"
           v-model="formValidate.num"
           placeholder="请输入金额数量"
-          :max="formValidate.type == 4 ? 999 : 99999"
+          :max="9999999999"
           :min="1"
           style="width: 300px"
         ></el-input-number>
@@ -78,7 +78,7 @@
           controls-position="right"
           v-model="formValidate.total"
           placeholder="请输入奖品数量"
-          :max="99999"
+          :max="9999999999"
           :min="0"
           :precision="0"
           style="width: 300px"

@@ -22,7 +22,7 @@
           <el-input-number
             controls-position="right"
             :min="1"
-            :max="99999"
+            :max="9999999999"
             v-model="formData.coupon_price"
           ></el-input-number>
         </el-form-item>
@@ -79,7 +79,7 @@
           <el-input-number
             controls-position="right"
             :min="1"
-            :max="99999"
+            :max="9999999999"
             v-model="formData.use_min_price"
           ></el-input-number>
           <div class="info">填写优惠券的最低消费金额</div>
@@ -144,7 +144,7 @@
           <el-input-number
             controls-position="right"
             :min="1"
-            :max="99999"
+            :max="9999999999"
             v-model="formData.total_count"
             :precision="0"
           ></el-input-number>
@@ -154,20 +154,12 @@
           <el-input-number
             controls-position="right"
             :min="1"
-            :max="99999"
+            :max="9999999999"
             v-model="formData.receive_limit"
             :precision="0"
           ></el-input-number>
           <div class="info">填写每个用户可以领取多少张</div>
         </el-form-item>
-        <!--                <el-form-item label="排序">-->
-        <!--                    <el-input-number controls-position="right"-->
-        <!--                        :min="0"-->
-        <!--                        :max="100000000"-->
-        <!--                        v-model="formData.sort"-->
-        <!--                        :precision="0"-->
-        <!--                    ></el-input-number>-->
-        <!--                </el-form-item>-->
         <el-form-item label="状态">
           <el-radio-group v-model="formData.status">
             <el-radio :label="1">开启</el-radio>

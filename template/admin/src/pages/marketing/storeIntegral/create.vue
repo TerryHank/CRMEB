@@ -109,7 +109,7 @@
                     <el-input-number
                       controls-position="right"
                       :min="1"
-                      :max="99999"
+                      :max="9999999999"
                       placeholder="请输入数量限制"
                       element-id="num"
                       :precision="0"

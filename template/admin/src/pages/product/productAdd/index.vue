@@ -338,7 +338,7 @@
                             controls-position="right"
                             v-model="oneFormBatch[0].price"
                             :min="0"
-                            :max="99999999"
+                            :max="9999999999"
                             class="priceBox"
                           ></el-input-number>
                         </template>
@@ -347,7 +347,7 @@
                             controls-position="right"
                             v-model="oneFormBatch[0].cost"
                             :min="0"
-                            :max="99999999"
+                            :max="9999999999"
                             class="priceBox"
                           ></el-input-number>
                         </template>
@@ -365,7 +365,7 @@
                             v-model="oneFormBatch[0].stock"
                             :disabled="formValidate.virtual_type == 1"
                             :min="0"
-                            :max="99999999"
+                            :max="9999999999"
                             class="priceBox"
                           ></el-input-number>
                         </template>
@@ -402,7 +402,7 @@
                             v-model="oneFormBatch[0].weight"
                             :step="0.1"
                             :min="0"
-                            :max="99999999"
+                            :max="9999999999"
                             class="priceBox"
                           ></el-input-number>
                         </template>
@@ -412,7 +412,7 @@
                             v-model="oneFormBatch[0].volume"
                             :step="0.1"
                             :min="0"
-                            :max="99999999"
+                            :max="9999999999"
                             class="priceBox"
                           ></el-input-number>
                         </template>
@@ -460,7 +460,7 @@
                             controls-position="right"
                             v-model="manyFormValidate[scope.$index].price"
                             :min="0"
-                            :max="99999999"
+                            :max="9999999999"
                             class="priceBox"
                           ></el-input-number>
                         </template>
@@ -469,7 +469,7 @@
                             controls-position="right"
                             v-model="manyFormValidate[scope.$index].cost"
                             :min="0"
-                            :max="99999999"
+                            :max="9999999999"
                             class="priceBox"
                           ></el-input-number>
                         </template>
@@ -478,7 +478,7 @@
                             controls-position="right"
                             v-model="manyFormValidate[scope.$index].ot_price"
                             :min="0"
-                            :max="99999999"
+                            :max="9999999999"
                             class="priceBox"
                           ></el-input-number>
                         </template>
@@ -488,7 +488,7 @@
                             v-model="manyFormValidate[scope.$index].stock"
                             :disabled="formValidate.virtual_type == 1"
                             :min="0"
-                            :max="99999999"
+                            :max="9999999999"
                             :precision="0"
                             class="priceBox"
                           ></el-input-number>
@@ -501,7 +501,7 @@
                             controls-position="right"
                             v-model="manyFormValidate[scope.$index].weight"
                             :min="0"
-                            :max="99999999"
+                            :max="9999999999"
                             class="priceBox"
                           ></el-input-number>
                         </template>
@@ -510,7 +510,7 @@
                             controls-position="right"
                             v-model="manyFormValidate[scope.$index].volume"
                             :min="0"
-                            :max="99999999"
+                            :max="9999999999"
                             class="priceBox"
                           ></el-input-number>
                         </template>
@@ -571,7 +571,7 @@
                   v-model="oneFormValidate[0].price"
                   :min="0"
                   :precision="2"
-                  :max="99999999"
+                  :max="9999999999"
                   class="perW20"
                   :active-change="false"
                 ></el-input-number>
@@ -583,7 +583,7 @@
                   controls-position="right"
                   v-model="oneFormValidate[0].cost"
                   :min="0"
-                  :max="99999999"
+                  :max="9999999999"
                   :precision="2"
                   :active-change="false"
                   class="perW20"
@@ -596,7 +596,7 @@
                   controls-position="right"
                   v-model="oneFormValidate[0].ot_price"
                   :min="0"
-                  :max="99999999"
+                  :max="9999999999"
                   :precision="2"
                   :active-change="false"
                   class="perW20"
@@ -609,7 +609,7 @@
                   controls-position="right"
                   v-model="oneFormValidate[0].stock"
                   :min="0"
-                  :max="99999999"
+                  :max="9999999999"
                   :disabled="formValidate.virtual_type == 1"
                   :precision="0"
                   class="perW20"
@@ -627,7 +627,7 @@
                   controls-position="right"
                   v-model="oneFormValidate[0].weight"
                   :min="0"
-                  :max="99999999"
+                  :max="9999999999"
                   class="perW20"
                 ></el-input-number>
               </el-form-item>
@@ -638,7 +638,7 @@
                   controls-position="right"
                   v-model="oneFormValidate[0].volume"
                   :min="0"
-                  :max="99999999"
+                  :max="9999999999"
                   class="perW20"
                 ></el-input-number>
               </el-form-item>
@@ -749,7 +749,7 @@
               <el-input-number
                 controls-position="right"
                 :min="0"
-                :max="999999"
+                :max="9999999999"
                 v-model="formValidate.ficti"
                 placeholder="请输入虚拟销量"
               />
@@ -760,7 +760,7 @@
               <el-input-number
                 controls-position="right"
                 :min="0"
-                :max="999999"
+                :max="9999999999"
                 v-model="formValidate.sort"
                 placeholder="请输入排序"
               />
@@ -776,7 +776,7 @@
                 controls-position="right"
                 v-model="formValidate.give_integral"
                 :min="0"
-                :max="999999"
+                :max="9999999999"
                 placeholder="请输入积分"
               />
             </el-form-item>
@@ -901,7 +901,7 @@
                         controls-position="right"
                         v-model="oneFormValidate[0].brokerage"
                         :min="0"
-                        :max="999999"
+                        :max="9999999999"
                         class="priceBox"
                       ></el-input-number>
                     </template>
@@ -910,7 +910,7 @@
                         controls-position="right"
                         v-model="oneFormValidate[0].brokerage_two"
                         :min="0"
-                        :max="999999"
+                        :max="9999999999"
                         class="priceBox"
                       ></el-input-number>
                     </template>
@@ -919,7 +919,7 @@
                         controls-position="right"
                         v-model="oneFormValidate[0].vip_price"
                         :min="0"
-                        :max="999999"
+                        :max="9999999999"
                         class="priceBox"
                       ></el-input-number>
                     </template>
@@ -934,7 +934,7 @@
                   controls-position="right"
                   placeholder="请输入一级返佣"
                   :min="0"
-                  :max="9999999"
+                  :max="9999999999"
                   class="columnsBox perW20"
                   v-model="manyBrokerage"
                 ></el-input-number>
@@ -942,7 +942,7 @@
                   controls-position="right"
                   placeholder="请输入二级返佣"
                   :min="0"
-                  :max="99999999"
+                  :max="9999999999"
                   class="columnsBox perW20"
                   v-model="manyBrokerageTwo"
                 ></el-input-number>
@@ -952,7 +952,7 @@
                   controls-position="right"
                   placeholder="请输入会员价"
                   :min="0"
-                  :max="99999999"
+                  :max="9999999999"
                   class="columnsBox perW20"
                   v-model="manyVipPrice"
                 ></el-input-number>
@@ -1037,7 +1037,7 @@
                         controls-position="right"
                         v-model="manyFormValidate[scope.$index].brokerage"
                         :min="0"
-                        :max="99999999"
+                        :max="9999999999"
                         class="priceBox"
                       ></el-input-number>
                     </template>
@@ -1046,7 +1046,7 @@
                         controls-position="right"
                         v-model="manyFormValidate[scope.$index].brokerage_two"
                         :min="0"
-                        :max="99999999"
+                        :max="9999999999"
                         class="priceBox"
                       ></el-input-number>
                     </template>
@@ -1055,7 +1055,7 @@
                         controls-position="right"
                         v-model="manyFormValidate[scope.$index].vip_price"
                         :min="0"
-                        :max="99999999"
+                        :max="9999999999"
                         class="priceBox"
                       ></el-input-number>
                     </template>
@@ -1072,7 +1072,7 @@
               <el-input-number
                 controls-position="right"
                 :min="0"
-                :max="999999"
+                :max="9999999999"
                 v-model="formValidate.min_qty"
                 placeholder="请输入起购数量"
               />

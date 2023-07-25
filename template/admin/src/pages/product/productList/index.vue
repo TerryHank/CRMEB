@@ -270,7 +270,7 @@
                 controls-position="right"
                 v-model="batchFormData.give_integral"
                 :min="0"
-                :max="999999"
+                :max="9999999999"
                 placeholder="请输入积分"
               />
             </el-form-item>

@@ -146,7 +146,7 @@
                     <el-input-number
                       controls-position="right"
                       :min="0.01"
-                      :max="10000"
+                      :max="9999999999"
                       v-model="formValidate.postage"
                       placeholder="请输入金额"
                       class="perW20 maxW"

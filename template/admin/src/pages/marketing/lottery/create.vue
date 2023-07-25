@@ -239,7 +239,7 @@
                         <el-input-number
                           controls-position="right"
                           v-model="scope.row.total"
-                          :max="99999"
+                          :max="9999999999"
                           :min="0"
                           :precision="0"
                           class="priceBox"

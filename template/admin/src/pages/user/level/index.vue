@@ -103,7 +103,7 @@
         </el-table-column>
         <el-table-column fixed="right" label="操作" width="100">
           <template slot-scope="scope">
-            <el-dropdown size="small" @command="changeMenu(row, $event, index)" :transfer="true">
+            <el-dropdown size="small" @command="changeMenu(scope.row, $event, scope.$index)" :transfer="true">
               <span class="el-dropdown-link">更多<i class="el-icon-arrow-down el-icon--right"></i> </span>
               <el-dropdown-menu slot="dropdown">
                 <!--                                                <el-dropdown-item name="1">等级任务</el-dropdown-item>-->

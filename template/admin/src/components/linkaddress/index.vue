@@ -479,6 +479,7 @@ export default {
         url: [{ required: true, message: '请输入跳转路径', trigger: 'blur' }],
         appid: [{ required: true, message: '请输入APPID', trigger: 'blur' }],
       },
+      treeId:0
     };
   },
   computed: {},

@@ -99,14 +99,11 @@
           </template>
         </el-alert>
         <el-input
-          class="mr10"
+          class="mr10 mt10 form_content_width"
           v-model="searchRule"
           placeholder="输入关键词搜索"
           clearable
-          style="width: 300px"
           ref="search"
-          @on-enter="searchRules"
-          @on-clear="searchRules"
         />
         <el-button class="mr10" type="primary" @click="searchRules">搜索</el-button>
         <el-button @click="init">重置</el-button>

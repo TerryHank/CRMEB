@@ -1,8 +1,8 @@
 <template>
   <div v-loading="spinShow">
-    <div class="i-layout-page-header header-title">
+    <!-- <div class="i-layout-page-header header-title">
       <span class="ivu-page-header-title">{{ $route.meta.title }}</span>
-    </div>
+    </div> -->
     <div class="article-manager">
       <el-card :bordered="false" shadow="never" class="ivu-mt fromBox" :body-style="{ padding: '0 20px 20px' }">
         <el-tabs v-model="currentTab" @tab-click="changeTab" v-if="headerList.length">

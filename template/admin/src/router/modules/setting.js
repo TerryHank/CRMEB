@@ -693,5 +693,23 @@ export default {
       },
       component: () => import('@/pages/setting/setSystem/index'),
     },
+    {
+      path: 'user_config/:type?/:tab_id?',
+      name: `${pre}user_config`,
+      meta: {
+        ...meta,
+        title: '用户配置',
+      },
+      component: () => import('@/pages/setting/setSystem/index'),
+    },
+    {
+      path: 'order_config/:type?/:tab_id?',
+      name: `${pre}order_config`,
+      meta: {
+        ...meta,
+        title: '订单配置',
+      },
+      component: () => import('@/pages/setting/setSystem/index'),
+    },
   ],
 };

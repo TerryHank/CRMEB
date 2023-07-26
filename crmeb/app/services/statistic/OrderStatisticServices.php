@@ -67,16 +67,10 @@ class OrderStatisticServices extends BaseServices
      * @param false $excel
      * @return array
      */
-    public function trend($time, $num, $excel = false)
+    public function trend($time, $num)
     {
-        /** @var StoreVisitServices $storeVisit */
-        $storeVisit = app()->make(StoreVisitServices::class);
         /** @var StoreOrderServices $storeOrder */
         $storeOrder = app()->make(StoreOrderServices::class);
-        /** @var StoreCartServices $storeCart */
-        $storeCart = app()->make(StoreCartServices::class);
-        /** @var UserBillServices $userBillServices */
-        $userBillServices = app()->make(UserBillServices::class);
 
         if ($num == 0) {
             $xAxis = ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23'];

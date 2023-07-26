@@ -58,7 +58,7 @@
         :loading="loading"
         highlight-current-row
         empty-text="暂无数据"
-        class="orderData mt25"
+        class="orderData"
       >
         <el-table-column label="订单号" min-width="180">
           <template slot-scope="scope">

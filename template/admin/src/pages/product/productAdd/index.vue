@@ -13,7 +13,7 @@
         ></span>
       </div>
     </div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{ padding: '0 20px 20px' }">
       <el-tabs v-model="currentTab">
         <el-tab-pane v-for="(item, index) in headTab" :key="index" :label="item.tit" :name="item.name"></el-tab-pane>
       </el-tabs>
@@ -3048,8 +3048,12 @@ export default {
 };
 </script>
 <style scoped lang="stylus">
+ /deep/ .el-tabs__item {
+   height: 54px !important;
+   line-height: 54px !important;
+ }
 .content_width{
-  width:414px;
+  width:460px;
 }
 .list-group {
   margin-left: -8px;

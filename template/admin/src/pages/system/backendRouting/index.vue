@@ -1020,9 +1020,13 @@ export default {
 .card-tree::-webkit-scrollbar {
     display: none; /* Chrome Safari */
 }
+/deep/ .el-tabs__item {
+  height: 54px !important;
+  line-height: 54px !important;
+}
 .tabs{
   background: #fff;
-  padding-top: 10px;
+  padding-left: 20px;
   border-radius: 5px 5px 0 0;
 }
 .main {

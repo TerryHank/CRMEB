@@ -1,19 +1,10 @@
 <template>
   <div>
-    <div class="i-layout-page-header header-title">
-      <div class="fl_header">
-        <router-link :to="{ path: $routeProStr + '/marketing/store_coupon_issue/index' }"
-          ><el-button icon="ios-arrow-back" size="small" type="text">返回</el-button></router-link
-        >
-        <el-divider direction="vertical"></el-divider>
-        <span
-          class="ivu-page-header-title mr20"
-          style="padding: 0"
-          v-text="$route.params.id ? '编辑优惠券' : '添加优惠券'"
-        ></span>
-      </div>
-    </div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
+    <pages-header
+        ref="pageHeader"
+        :title="$route.params.id ? '编辑优惠券' : '添加优惠券'"
+        :backUrl="$routeProStr + '/marketing/store_coupon_issue/index'"></pages-header>
+    <el-card :bordered="false" shadow="never" class="mt16">
       <el-form :model="formData" label-width="150px">
         <el-form-item label="优惠券名称">
           <el-input v-model="formData.coupon_title" :maxlength="18" placeholder="请输入优惠券名称" class="content_width"></el-input>

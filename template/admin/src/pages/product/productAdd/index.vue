@@ -1,19 +1,10 @@
 <template>
   <div class="" id="shopp-manager" v-loading="spinShow">
-    <div class="i-layout-page-header header-title">
-      <div class="fl_header">
-        <router-link :to="{ path: $routeProStr + '/product/product_list' }"
-          ><el-button icon="ios-arrow-back" size="small" type="text">返回</el-button></router-link
-        >
-        <el-divider direction="vertical"></el-divider>
-        <span
-          class="ivu-page-header-title mr20"
-          style="padding: 0"
-          v-text="$route.params.id ? '编辑商品' : '添加商品'"
-        ></span>
-      </div>
-    </div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{ padding: '0 20px 20px' }">
+    <pages-header
+      ref="pageHeader"
+      :title="$route.params.id ? '编辑商品' : '添加商品'"
+      :backUrl="$routeProStr + '/product/product_list'"></pages-header>
+    <el-card :bordered="false" shadow="never" class="mt16" :body-style="{ padding: '0 20px 20px' }">
       <el-tabs v-model="currentTab">
         <el-tab-pane v-for="(item, index) in headTab" :key="index" :label="item.tit" :name="item.name"></el-tab-pane>
       </el-tabs>

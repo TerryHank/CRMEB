@@ -71,17 +71,19 @@ import scroll from '@/libs/loading';
 import * as tools from '@/libs/tools';
 import VueTreeList from 'vue-tree-list';
 import Pagination from "@/components/Pagination";
+import pagesHeader from '@/components/pagesHeader';
+import upgrade from '@/components/upGrade/index.vue';
 // 全局组件挂载
 Vue.component('Pagination', Pagination)
+Vue.component('pagesHeader', pagesHeader)
+Vue.component('upgrade', upgrade);
 // 复制到粘贴板插件
 import VueClipboard from 'vue-clipboard2';
 
 VueClipboard.config.copyText = true;
 Vue.use(VueClipboard);
 Vue.use(VueTreeList);
-// 版本升级
-import upgrade from '@/components/upGrade/index.vue';
-Vue.component('upgrade', upgrade);
+
 //日期
 import moment from 'moment';
 Vue.prototype.$moment = moment;

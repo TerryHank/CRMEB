@@ -21,7 +21,6 @@
       :data="orderList"
       ref="table"
       :loading="loading"
-      highlight-current-row
       empty-text="暂无数据"
       @select="handleSelectRow"
       @select-all="handleSelectAll"
@@ -40,29 +39,37 @@
           <span v-show="scope.row.is_del === 1" style="color: #ed4014; display: block">用户已删除</span>
         </template>
       </el-table-column>
-      <el-table-column label="用户昵称 | ID" min-width="150">
+      <el-table-column label="商品信息" min-width="250">
         <template slot-scope="scope">
-          <span class="nickname">{{ scope.row.nickname }}</span> | <span class="uid">{{ scope.row.uid }}</span>
+          <div class="tab" v-for="(item,i) in scope.row._info" :key="i">
+            <img v-lazy="item.cart_info.productInfo.attrInfo ? item.cart_info.productInfo.attrInfo.image : item.cart_info.productInfo.image" />
+            <el-tooltip placement="top" :open-delay="300">
+              <div slot="content">
+                <div>
+                  <span>商品名称：</span>
+                  <span>{{ item.cart_info.productInfo.store_name  || '--' }}</span>
+                </div>
+                <div>
+                  <span>规格名称：</span>
+                  <span>{{ item.cart_info.productInfo.attrInfo ? item.cart_info.productInfo.attrInfo.suk : '---' }}</span>
+                </div>
+                <div>
+                  <span>价格：</span>
+                  <span>¥{{ item.cart_info.truePrice || '--' }}</span>
+                </div>
+                <div>
+                  <span>数量：</span>
+                  <span>{{ item.cart_info.cart_num || '--' }}</span>
+                </div>
+              </div>
+              <span class="line2 w-250">{{ item.cart_info.productInfo.store_name }}</span>
+            </el-tooltip>
+          </div>
         </template>
       </el-table-column>
-      <el-table-column label="商品信息" min-width="330">
+      <el-table-column label="用户信息" min-width="150">
         <template slot-scope="scope">
-          <div class="tabBox" v-for="(val, i) in scope.row._info" :key="i">
-            <div class="tabBox_img" v-viewer>
-              <img
-                v-lazy="
-                  val.cart_info.productInfo.attrInfo
-                    ? val.cart_info.productInfo.attrInfo.image
-                    : val.cart_info.productInfo.image
-                "
-              />
-            </div>
-            <span class="tabBox_tit"
-              >{{ val.cart_info.productInfo.store_name + ' | '
-              }}{{ val.cart_info.productInfo.attrInfo ? val.cart_info.productInfo.attrInfo.suk : '' }}</span
-            >
-            <span class="tabBox_pice">{{ '￥' + val.cart_info.truePrice + ' x ' + val.cart_info.cart_num }}</span>
-          </div>
+          <span class="nickname">{{ scope.row.nickname }} | {{scope.row.uid}}</span>
         </template>
       </el-table-column>
       <el-table-column label="实际支付" min-width="100">
@@ -980,14 +987,20 @@ img {
   color: #666;
 }
 
-.img {
+.tab {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
 
   img {
-    width: 30px;
-    height: 30px;
-    margin-right: 3px;
+    width: 36px;
+    height: 36px;
+    margin-right: 10px;
   }
+}
+.w-250 {
+  max-width: 250px;
+}
+.w-120 {
+  width: 120px;
 }
 </style>

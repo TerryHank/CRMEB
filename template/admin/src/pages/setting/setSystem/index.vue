@@ -4,7 +4,7 @@
       <span class="ivu-page-header-title">{{ $route.meta.title }}</span>
     </div>
     <div class="article-manager">
-      <el-card :bordered="false" shadow="never" class="ivu-mt fromBox">
+      <el-card :bordered="false" shadow="never" class="ivu-mt fromBox" :body-style="{ padding: '0 20px 20px' }">
         <el-tabs v-model="currentTab" @tab-click="changeTab" v-if="headerList.length">
           <el-tab-pane
             :icon="item.icon"
@@ -22,7 +22,7 @@
             :key="index"
           ></el-tab-pane>
         </el-tabs>
-        <form-create :option="option" :rule="rules" @submit="onSubmit" v-if="rules.length !== 0"></form-create>
+        <form-create :option="option" :rule="rules" @submit="onSubmit" v-if="rules.length" style="padding-top: 20px;"></form-create>
       </el-card>
     </div>
   </div>
@@ -217,6 +217,13 @@ export default {
 </script>
 
 <style scoped lang="stylus">
+/deep/ .el-tabs__header{
+  margin: unset;
+}
+/deep/ .el-tabs__item {
+  height: 54px !important;
+  line-height: 54px !important;
+}
 .ivu-tabs {
   margin-bottom: 18px;
 }

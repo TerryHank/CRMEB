@@ -1,6 +1,6 @@
 <template>
   <div class="message">
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{ padding: '0 20px 20px' }">
       <div>
         <el-tabs v-model="currentTab" @tab-click="changeTab">
           <el-tab-pane
@@ -11,7 +11,7 @@
           />
         </el-tabs>
       </div>
-      <el-row class="mb20" v-if="currentTab == 1">
+      <el-row class="mb20 mt20" v-if="currentTab == 1">
         <el-col>
           <el-button
             v-auth="['app-wechat-template-sync']"
@@ -222,9 +222,9 @@ export default {
 </script>
 
 <style scoped>
-.message /deep/ .ivu-table-header table {
-  /* border-top: 1px solid #e8eaec !important;
-  border-left: 1px solid #e8eaec !important; */
+/deep/ .el-tabs__item {
+  height: 54px !important;
+  line-height: 54px !important;
 }
 .message /deep/ .ivu-table-header thead tr th {
   padding: 8px 16px;

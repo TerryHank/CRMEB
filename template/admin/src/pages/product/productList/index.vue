@@ -27,7 +27,7 @@
         </el-form>
       </div>
     </el-card>
-    <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
+    <el-card :bordered="false" shadow="never" class="ivu-mt mt16" :body-style="{ padding: '0 20px 20px' }">
       <el-tabs  v-model="artFrom.type" @tab-click="onClickTab">
         <el-tab-pane
           :label="item.name + '(' + item.count + ')'"
@@ -793,6 +793,10 @@ export default {
 };
 </script>
 <style scoped lang="stylus">
+ /deep/ .el-tabs__item {
+   height: 54px !important;
+   line-height: 54px !important;
+ }
 /deep/.ivu-modal-mask {
   z-index: 999 !important;
 }

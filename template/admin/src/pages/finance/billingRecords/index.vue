@@ -27,7 +27,7 @@
         </el-form>
       </div>
     </el-card>
-    <el-card :bordered="false" shadow="never" class="mt16">
+    <el-card :bordered="false" shadow="never" class="mt16" :body-style="{ padding: '0 20px 20px' }">
       <div class="ivu-mt">
         <el-tabs v-model="tab" @tab-click="onClickTab">
           <el-tab-pane label="日账单" name="day" />
@@ -243,6 +243,10 @@ export default {
 </script>
 
 <style scoped lang="less">
+/deep/ .el-tabs__item {
+  height: 54px !important;
+  line-height: 54px !important;
+}
 /deep/.ivu-card-body {
   padding: 0;
 }

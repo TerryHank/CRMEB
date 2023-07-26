@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt listbox">
+    <el-card :bordered="false" :body-style="{ padding: '0 20px 20px' }">
       <el-tabs>
         <el-tab-pane label="数据库列表">
 <!--          <el-card :bordered="false" shadow="never" class="tableBox">-->
@@ -443,6 +443,10 @@ export default {
 </script>
 
 <style scoped lang="stylus">
+/deep/ .el-tabs__item {
+  height: 54px !important;
+  line-height: 54px !important;
+}
 .tableBox >>> .ivu-table-header table
    border none !important
 

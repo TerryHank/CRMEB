@@ -24,7 +24,7 @@
         </el-form>
       </div>
     </el-card>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{ padding: '0 20px 20px' }">
       <div v-if="headeNum.show.name">
         <el-tabs v-model="artFrom.type" @tab-click="onClickTab">
           <el-tab-pane :label="headeNum.show.name + '(' + headeNum.show.num + ')'" name="0" />
@@ -241,6 +241,10 @@ export default {
 </script>
 
 <style scoped lang="stylus">
+/deep/ .el-tabs__item {
+  height: 54px !important;
+  line-height: 54px !important;
+}
 .tabBox_img
     width 36px
     height 36px

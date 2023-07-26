@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{ padding: '0 20px 20px' }">
       <div>
         <el-tabs v-model="formValidate.factor" @tab-click="onClickTab">
           <el-tab-pane v-for="(item, index) in tabs" :label="item.name" :name="item.type" :key="index" />
@@ -946,6 +946,10 @@ export default {
 </script>
 
 <style scoped lang="stylus">
+/deep/ .el-tabs__item {
+  height: 54px !important;
+  line-height: 54px !important;
+}
 .custom-label {
   display: inline-flex;
   line-height: 1.5;

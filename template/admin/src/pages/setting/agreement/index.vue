@@ -1,7 +1,7 @@
 <template>
   <div class="agreemant">
-    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
-      <div class="padding-add">
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{ padding: '0 20px' }">
+      <div>
           <el-tabs v-model="currentTab" @tab-click="changeTab">
             <el-tab-pane :label="item.label" :name="item.value.toString()" v-for="(item, index) in headerList" :key="index" />
           </el-tabs>
@@ -107,6 +107,10 @@ export default {
 </script>
 
 <style lang="stylus" scoped>
+/deep/ .el-tabs__item {
+  height: 54px !important;
+  line-height: 54px !important;
+}
 .agreemant {
   background-color: #fff;
 }

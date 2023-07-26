@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="message">
-      <el-card :bordered="false" shadow="never" class="">
+      <el-card :bordered="false" shadow="never" :body-style="{ padding: '0 20px 20px' }">
         <div class="mb20">
           <el-tabs v-model="currentTab" @tab-click="changeTab">
             <el-tab-pane
@@ -740,6 +740,10 @@ export default {
 };
 </script>
 <style scoped lang="less">
+/deep/ .el-tabs__item {
+  height: 54px !important;
+  line-height: 54px !important;
+}
 .ivu-input-group > .ivu-input:last-child,
 /deep/.ivu-input-group-append {
   background: none;

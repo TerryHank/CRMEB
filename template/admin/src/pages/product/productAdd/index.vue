@@ -319,7 +319,7 @@
                               <img v-lazy="oneFormBatch[0].pic" />
                             </div>
                             <div class="upLoad pictrueTab acea-row row-center-wrapper" v-else>
-                              <i class="el-icon-upload2"></i>
+                              <i class="el-icon-camera" style="font-size: 24px;"></i>
                             </div>
                           </div>
                         </template>
@@ -441,7 +441,7 @@
                               <img v-lazy="manyFormValidate[scope.$index].pic" />
                             </div>
                             <div class="upLoad pictrueTab acea-row row-center-wrapper" v-else>
-                              <i class="el-icon-upload2"></i>
+                              <i class="el-icon-camera" style="font-size: 24px;"></i>
                             </div>
                           </div>
                         </template>
@@ -549,7 +549,7 @@
                   </div>
                   <div class="upLoad acea-row row-center-wrapper" v-else>
                     <el-input v-model="oneFormValidate[0].pic" style="display: none"></el-input>
-                    <i class="el-icon-upload2"></i>
+                    <i class="el-icon-camera" style="font-size: 24px;"></i>
                   </div>
                 </div>
               </el-form-item>

@@ -311,7 +311,7 @@
                 <div class="acea-row">
                   <div class="pictrue" v-if="formValidate.image">
                     <img v-lazy="formValidate.image" />
-                    <el-button shape="circle" icon="md-close" @click.native="handleRemove()" class="btndel"></el-button>
+                    <i class="el-icon-circle-close btndel" @click.native="handleRemove()"></i>
                   </div>
                   <div v-else class="upLoad acea-row row-center-wrapper" @click="modalPicTap('dan', 'danFrom')">
                     <i class="el-icon-camera" style="font-size: 24px"></i>
@@ -1005,8 +1005,7 @@ export default {
     .btndel {
       position: absolute;
       z-index: 9;
-      width: 20px !important;
-      height: 20px !important;
+      font-size 20px;
       left: 46px;
       top: -4px;
     }

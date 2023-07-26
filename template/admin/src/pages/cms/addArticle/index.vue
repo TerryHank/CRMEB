@@ -17,51 +17,39 @@
         <div class="goodsTitle acea-row">
           <div class="title">文章信息</div>
         </div>
-        <el-row :gutter="24">
-          <el-col v-bind="grid" class="mr50">
-            <el-form-item label="标题：" prop="title" label-for="title">
-              <el-input v-model="formValidate.title" placeholder="请输入" element-id="title" style="width: 90%" />
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid" class="mr50">
-            <el-form-item label="作者：" prop="author" label-for="author">
-              <el-input v-model="formValidate.author" placeholder="请输入" element-id="author" style="width: 90%" />
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid" class="mr50">
-            <el-form-item label="文章分类：" label-for="cid" prop="cid">
-              <div class="perW90">
-                <el-select v-model="formValidate.cid">
-                  <el-option
-                    v-for="item in treeData"
-                    :value="item.id"
-                    :disabled="item.disabled"
-                    :key="item.id"
-                    :label="item.html + item.title"
-                  ></el-option>
-                </el-select>
+        <div class="grid_box">
+          <el-form-item label="标题：" prop="title" label-for="title">
+            <el-input v-model="formValidate.title" placeholder="请输入" class="content_width"/>
+          </el-form-item>
+          <el-form-item label="作者：" prop="author" label-for="author">
+            <el-input v-model="formValidate.author" placeholder="请输入" class="content_width" />
+          </el-form-item>
+          <el-form-item label="文章分类：" label-for="cid" prop="cid">
+            <el-select v-model="formValidate.cid" class="content_width">
+              <el-option
+                  v-for="item in treeData"
+                  :value="item.id"
+                  :disabled="item.disabled"
+                  :key="item.id"
+                  :label="item.html + item.title"
+              ></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="文章简介：" prop="synopsis" label-for="synopsis">
+            <el-input v-model="formValidate.synopsis" type="textarea" placeholder="请输入" class="content_width"  />
+          </el-form-item>
+          <el-form-item label="图文封面：" prop="image_input">
+            <div class="picBox" @click="modalPicTap('单选')">
+              <div class="pictrue" v-if="formValidate.image_input">
+                <img :src="formValidate.image_input" />
               </div>
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid" class="mr50">
-            <el-form-item label="文章简介：" prop="synopsis" label-for="synopsis">
-              <el-input v-model="formValidate.synopsis" type="textarea" placeholder="请输入" style="width: 90%" />
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid" class="mr50">
-            <el-form-item label="图文封面：" prop="image_input">
-              <div class="picBox" @click="modalPicTap('单选')">
-                <div class="pictrue" v-if="formValidate.image_input">
-                  <img :src="formValidate.image_input" />
-                </div>
-                <div class="upLoad acea-row row-center-wrapper" v-else>
-                  <Icon type="ios-camera-outline" size="24" />
-                </div>
+              <div class="upLoad acea-row row-center-wrapper" v-else>
+                <Icon type="ios-camera-outline" size="24" />
               </div>
-              <div class="tip">建议尺寸：500 x 312 px</div>
-            </el-form-item>
-          </el-col>
-        </el-row>
+            </div>
+            <div class="tip">建议尺寸：500 x 312 px</div>
+          </el-form-item>
+        </div>
         <div class="goodsTitle acea-row">
           <div class="title">文章内容</div>
         </div>
@@ -203,7 +191,7 @@ export default {
   computed: {
     ...mapState('media', ['isMobile']),
     labelWidth() {
-      return this.isMobile ? undefined : '120px';
+      return this.isMobile ? undefined : '100px';
     },
     labelPosition() {
       return this.isMobile ? 'top' : 'right';
@@ -308,6 +296,15 @@ export default {
 };
 </script>
 <style scoped>
+.grid_box{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: auto;
+  grid-gap: 0;
+}
+.content_width{
+  width: 414px
+}
 /deep/.ivu-form-item-content {
   line-height: unset !important;
 }

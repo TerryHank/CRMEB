@@ -1,15 +1,10 @@
 <template>
   <div>
-    <div class="i-layout-page-header header-title">
-      <div class="fl_header">
-        <span>
-          <el-button icon="ios-arrow-back" size="small" type="text" @click="$router.go(-1)">返回</el-button>
-        </span>
-        <el-divider direction="vertical"></el-divider>
-        <span class="ivu-page-header-title">{{ $route.query.id ? '编辑渠道码' : '添加渠道码' }}</span>
-      </div>
-    </div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
+    <pages-header
+        ref="pageHeader"
+        :title="$route.meta.title"
+        :backUrl="$routeProStr + '/marketing/channel_code/channelCodeIndex'"></pages-header>
+    <el-card :bordered="false" shadow="never" class="mt16">
       <el-form :model="formData" label-width="150px" :rules="ruleValidate">
         <el-form-item label="二维码名称">
           <el-input v-model="formData.name" placeholder="请输入二维码名称"></el-input>

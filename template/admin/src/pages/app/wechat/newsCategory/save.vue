@@ -1,17 +1,10 @@
 <template>
   <div class="newsBox">
-    <div class="i-layout-page-header header-title">
-      <div class="fl_header">
-        <router-link :to="{ path: $routeProStr + '/app/wechat/news_category/index' }"
-          ><el-button icon="ios-arrow-back" size="small" type="text" v-show="$route.params.id"
-            >返回</el-button
-          ></router-link
-        >
-        <el-divider direction="vertical"></el-divider>
-        <span class="ivu-page-header-title mr20" style="padding: 0" v-text="$route.meta.title"></span>
-      </div>
-    </div>
-    <el-card :bordered="false" shadow="never" class="save_from ivu-mt">
+    <pages-header
+        ref="pageHeader"
+        :title="$route.meta.title"
+        :backUrl="$routeProStr + '/app/wechat/news_category/index'"></pages-header>
+    <el-card :bordered="false" shadow="never" class="save_from mt16">
       <el-row :gutter="24">
         <el-col :xl="6" :lg="6" :md="12" :sm="24" :xs="24">
           <!--                    v-if="list.length!=0"-->

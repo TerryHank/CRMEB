@@ -1,15 +1,10 @@
 <template>
   <div class="article-manager">
-    <div class="i-layout-page-header header-title">
-      <div class="fl_header">
-        <span>
-          <el-button icon="ios-arrow-back" size="small" type="text" @click="$router.go(-1)">返回</el-button>
-        </span>
-        <el-divider direction="vertical"></el-divider>
-        <span class="ivu-page-header-title">{{ $route.params.id ? '编辑文章' : '添加文章' }}</span>
-      </div>
-    </div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
+    <pages-header
+        ref="pageHeader"
+        :title="$route.params.id ? '编辑文章' : '添加文章'"
+        :backUrl="$routeProStr + '/cms/article/index'"></pages-header>
+    <el-card :bordered="false" shadow="never" class="mt16">
       <el-form
         class="form"
         ref="formValidate"
@@ -208,7 +203,7 @@ export default {
   computed: {
     ...mapState('media', ['isMobile']),
     labelWidth() {
-      return this.isMobile ? undefined : '80px';
+      return this.isMobile ? undefined : '120px';
     },
     labelPosition() {
       return this.isMobile ? 'top' : 'right';

@@ -1,19 +1,10 @@
 <template>
   <div>
-    <div class="i-layout-page-header header-title">
-      <div class="fl_header">
-        <router-link :to="{ path: $routeProStr + '/marketing/store_integral/index' }"
-          ><el-button icon="ios-arrow-back" size="small" type="text">返回</el-button></router-link
-        >
-        <el-divider direction="vertical"></el-divider>
-        <span
-          class="ivu-page-header-title mr20"
-          style="padding: 0"
-          v-text="$route.params.id ? '编辑积分商品' : '添加积分商品'"
-        ></span>
-      </div>
-    </div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
+    <pages-header
+        ref="pageHeader"
+        :title="$route.params.id ? '编辑积分商品' : '添加积分商品'"
+        :backUrl="$routeProStr + '/marketing/store_integral/index'"></pages-header>
+    <el-card :bordered="false" shadow="never" class="mt16">
       <el-row class="mt30 acea-row row-middle row-center" v-loading="spinShow">
         <el-col :span="20">
           <el-steps :active="current">

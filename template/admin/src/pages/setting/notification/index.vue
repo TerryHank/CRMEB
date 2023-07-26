@@ -11,7 +11,7 @@
           />
         </el-tabs>
       </div>
-      <el-row class="mb20 mt20" v-if="currentTab == 1">
+      <el-row class="mb20" v-if="currentTab == 1">
         <el-col>
           <el-button
             v-auth="['app-wechat-template-sync']"

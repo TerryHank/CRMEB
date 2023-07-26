@@ -121,7 +121,7 @@
             <a @click="promoters(scope.row, 'man')">推广人</a>
             <el-divider direction="vertical"></el-divider>
             <template>
-              <el-dropdown size="small" @command="changeMenu(scope.row, $event, index)" :transfer="true">
+              <el-dropdown size="small" @command="changeMenu(scope.row, $event, scope.$index)" :transfer="true">
                 <span class="el-dropdown-link">更多<i class="el-icon-arrow-down el-icon--right"></i> </span>
                 <el-dropdown-menu slot="dropdown">
                   <el-dropdown-item command="1">推广订单</el-dropdown-item>
@@ -184,7 +184,7 @@
         <el-button type="primary" @click="putSend('formInline')">提交</el-button>
       </span>
     </el-dialog>
-    <el-dialog :visible.sync="customerShow" title="请选择商城用户" :show-close="false" width="50%">
+    <el-dialog :visible.sync="customerShow" title="请选择商城用户" :show-close="false" width="900px">
       <customerInfo v-if="customerShow" @imageObject="imageObject"></customerInfo>
     </el-dialog>
   </div>
@@ -452,8 +452,9 @@ export default {
     spreadQR(row) {
       this.modals = true;
       this.rows = row;
-      // this.getWeChat(row);
-      // this.getXcx(row);
+      this.getWeChat();
+      this.getXcx();
+      this.getH5();
     },
     // 公众号推广二维码
     getWeChat() {

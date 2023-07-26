@@ -4,7 +4,7 @@
       :visible.sync="modals"
       :title="listTitle === 'man' ? '统计推广人列表' : '推广订单'"
       :close-on-click-modal="false"
-      width="900"
+      width="900px"
       @closed="onCancel"
     >
       <div class="table_box">
@@ -13,75 +13,50 @@
           :model="formValidate"
           :label-width="labelWidth"
           :label-position="labelPosition"
-          class="tabform"
           @submit.native.prevent
+          inline
         >
-          <el-row :gutter="24" justify="end">
-            <el-col :span="24" class="ivu-text-left">
-              <el-form-item label="时间选择：">
-                <el-radio-group
-                  v-model="formValidate.data"
-                  type="button"
-                  @input="selectChange(formValidate.data)"
-                  class="mr"
-                >
-                  <el-radio-button :label="item.val" v-for="(item, i) in fromList.fromTxt" :key="i">{{
-                    item.text
-                  }}</el-radio-button>
-                </el-radio-group>
-                <el-date-picker
-                  :editable="false"
-                  @change="onchangeTime"
-                  v-model="timeVal"
-                  value-format="yyyy/MM/dd"
-                  type="daterange"
-                  range-separator="至"
-                  start-placeholder="开始日期"
-                  end-placeholder="结束日期"
-                  style="width: 200px"
-                ></el-date-picker>
-              </el-form-item>
-            </el-col>
-            <el-col :span="24" class="ivu-text-left">
-              <el-col :xl="15" :lg="15" :md="20" :sm="24" :xs="24">
-                <el-form-item label="用户类型：">
-                  <el-radio-group v-model="formValidate.type" type="button" @input="userSearchs" class="mr">
-                    <el-radio-button
-                      :label="item.val"
-                      v-for="(item, i) in listTitle === 'man' ? fromList.fromTxt2 : fromList.fromTxt3"
-                      :key="i"
-                    >
-                      {{ item.text }}
-                    </el-radio-button>
-                  </el-radio-group>
-                </el-form-item>
-              </el-col>
-              <el-col :xl="15" :lg="15" :md="20" :sm="24" :xs="24" v-if="listTitle === 'man'">
-                <el-form-item label="搜索：">
-                  <el-input
-                    search
-                    enter-button
-                    placeholder="请输入请姓名、电话、UID"
-                    v-model="formValidate.nickname"
-                    style="width: 90%"
-                    @on-search="userSearchs"
-                  ></el-input>
-                </el-form-item>
-              </el-col>
-              <el-col :xl="15" :lg="15" :md="20" :sm="24" :xs="24" v-if="listTitle === 'order'">
-                <el-form-item label="订单号：">
-                  <el-input
-                    search
-                    enter-button
-                    placeholder="请输入请订单号"
-                    v-model="formValidate.order_id"
-                    style="width: 90%"
-                    @on-search="userSearchs"
-                  ></el-input>
-                </el-form-item>
-              </el-col>
-            </el-col>
-          </el-row>
+          <el-form-item label="时间选择：">
+            <el-date-picker
+                clearable
+                :editable="false"
+                @change="onchangeTime"
+                v-model="timeVal"
+                value-format="yyyy/MM/dd"
+                type="daterange"
+                start-placeholder="开始日期"
+                end-placeholder="结束日期"
+                style="width: 250px"
+            ></el-date-picker>
+          </el-form-item>
+          <el-form-item label="用户类型：">
+            <el-select v-model="formValidate.type" clearable class="form_content_width">
+              <el-option
+                  v-for="(item, i) in listTitle === 'man' ? fromList.fromTxt2 : fromList.fromTxt3"
+                  :value="item.val"
+                  :label="item.text"
+              ></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="搜索：" v-if="listTitle === 'man'">
+            <el-input
+                clearable
+                placeholder="请输入请姓名、电话、UID"
+                v-model="formValidate.nickname"
+                class="form_content_width"
+            ></el-input>
+          </el-form-item>
+          <el-form-item label="订单号：" v-if="listTitle === 'order'">
+            <el-input
+                clearable
+                placeholder="请输入请订单号"
+                v-model="formValidate.order_id"
+                class="form_content_width"
+            ></el-input>
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" @click="userSearchs">查询</el-button>
+          </el-form-item>
         </el-form>
       </div>
       <el-table

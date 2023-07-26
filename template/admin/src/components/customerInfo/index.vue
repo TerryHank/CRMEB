@@ -1,46 +1,31 @@
 <template>
   <div class="customer">
-    <el-form ref="formValidate" :model="formValidate" label-width="100px" @submit.native.prevent>
-      <el-row :gutter="24">
-        <el-col :span="24" class="ivu-text-left">
-          <el-form-item label="搜索日期：">
-            <el-radio-group
-              v-model="formValidate.data"
-              type="button"
-              @input="selectChange(formValidate.data)"
-              class="mr"
-            >
-              <el-radio-button :label="item.val" v-for="(item, i) in fromList.fromTxt" :key="i">{{
-                item.text
-              }}</el-radio-button>
-            </el-radio-group>
-            <el-date-picker
-              :editable="false"
-              @change="onchangeTime"
-              v-model="timeVal"
-              value-format="yyyy/MM/dd"
-              type="daterange"
-              placement="bottom-end"
-              range-separator="至"
-              start-placeholder="开始日期"
-              end-placeholder="结束日期"
-              style="width: 200px"
-            ></el-date-picker>
-          </el-form-item>
-        </el-col>
-        <el-col :span="12" class="ivu-text-left">
-          <el-form-item label="用户名称：">
-            <el-input
-              search
-              enter-button
-              placeholder="请输入用户名称"
-              v-model="formValidate.nickname"
-              style="width: 90%"
-              @on-search="userSearchs"
-            ></el-input>
-          </el-form-item>
-        </el-col>
-      </el-row>
+    <el-form ref="formValidate" :model="formValidate" label-width="80px" inline @submit.native.prevent>
+      <el-form-item label="搜索日期：">
+        <el-date-picker
+            :editable="false"
+            @change="onchangeTime"
+            v-model="timeVal"
+            value-format="yyyy/MM/dd"
+            type="daterange"
+            placement="bottom-end"
+            range-separator="至"
+            start-placeholder="开始日期"
+            end-placeholder="结束日期"
+            style="width: 250px"
+        ></el-date-picker>
+      </el-form-item>
+      <el-form-item label="用户名称：">
+        <el-input
+            clearable
+            placeholder="请输入用户名称"
+            v-model="formValidate.nickname"
+            class="form_content_width"
+        ></el-input>
+      </el-form-item>
+      <el-form-item>
+        <el-button type="primary" @click="userSearchs">查询</el-button>
+      </el-form-item>
     </el-form>
     <el-table
       v-loading="loading2"
@@ -97,14 +82,14 @@
           <span v-show="scope.row.sex === null">--</span>
         </template>
       </el-table-column>
-      <el-table-column label="地区" min-width="130">
-        <template slot-scope="scope">
-          <span v-if="scope.row.country || scope.row.province || scope.row.city">{{
-            scope.row.country + scope.row.province + scope.row.city
-          }}</span>
-          <span v-else>--</span>
-        </template>
-      </el-table-column>
+<!--      <el-table-column label="地区" min-width="130">-->
+<!--        <template slot-scope="scope">-->
+<!--          <span v-if="scope.row.country || scope.row.province || scope.row.city">{{-->
+<!--            scope.row.country + scope.row.province + scope.row.city-->
+<!--          }}</span>-->
+<!--          <span v-else>&#45;&#45;</span>-->
+<!--        </template>-->
+<!--      </el-table-column>-->
       <el-table-column label="是否关注公众号" min-width="130">
         <template slot-scope="scope">
           <span v-text="scope.row.subscribe === 1 ? '关注' : '未关注'"></span>
@@ -222,10 +207,7 @@ export default {
 </script>
 
 <style scoped lang="stylus">
-.customer
-  overflow-y auto
-  overflow-x hidden
-  height 500px
+
 .tabBox_img
     width 36px
     height 36px

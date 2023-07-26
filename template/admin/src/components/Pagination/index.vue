@@ -11,16 +11,6 @@
       @size-change="handleSizeChange"
       @current-change="handleCurrentChange"
     ></el-pagination>
-    <!-- <el-pagination
-        @size-change="limitChange"
-        @current-change="pageChange"
-        :current-page="4"
-        :page-sizes="[10, 15, 20, 30]"
-        :page-size="page.limit"
-        layout="total, sizes, prev, pager, next, jumper"
-        :total="page.total"
-      >
-      </el-pagination> -->
   </div>
 </template>
 
@@ -107,7 +97,6 @@ export default {
 <style scoped>
 .pagination-container {
   background: #fff;
-  padding: 32px 16px;
 }
 .pagination-container.hidden {
   display: none;

@@ -9,9 +9,6 @@
             <div>营业额</div>
             <div>商品支付金额、充值金额、购买付费会员金额、线下收银金额</div>
             <br />
-            <div>交易毛利金额</div>
-            <div>交易毛利金额 = 营业额 - 支出金额</div>
-            <br />
             <div>商品支付金额</div>
             <div>
               选定条件下，用户购买商品的实际支付金额，包括微信支付、余额支付、支付宝支付、线下支付金额（拼团商品在成团之后计入，线下支付订单在后台确认支付后计入）
@@ -78,7 +75,7 @@
             v-if="index === list.length - 1"
             v-text="item.money ? (parseInt(item.money * 100) / 100).toFixed(2) : '0.00'"
           ></span>
-          <span class="sp2" v-else v-text="item.money ? (parseInt(item.money * 100) / 100).toFixed(2) : '0.00'"></span>
+          <span class="sp2" v-else v-text="item.money ? item.money : '0.00'"></span>
           <span class="content-time spBlock"
             >环比增长：<i class="content-is" :class="Number(item.rate) >= 0 ? 'up' : 'down'">{{ item.rate }}%</i
             ><Icon

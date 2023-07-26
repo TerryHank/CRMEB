@@ -41,10 +41,10 @@
           <template>
             <div class="upload-list" v-for="item in productList" :key="item.product_id">
               <img :src="item.image" />
-              <Icon type="ios-close-circle" size="16" @click="remove(item.product_id)" />
+              <i class="el-icon-close" @click="remove(item.product_id)" style="font-size: 16px;"></i>
             </div>
           </template>
-          <Icon type="ios-camera-outline" size="26" @click="modals = true" />
+          <i class="el-icon-camera" @click="modals = true" style="font-size: 24px"></i>
           <div class="info">选择商品</div>
         </el-form-item>
         <el-form-item v-show="formData.type === 1">

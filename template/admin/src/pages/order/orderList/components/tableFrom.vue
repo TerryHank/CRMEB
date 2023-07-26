@@ -80,7 +80,6 @@
   <!--      <div class="ml20">-->
   <!--        <el-button v-auth="['order-dels']" class="mr10" type="primary" @click="delAll">批量删除订单</el-button>-->
   <!--        <el-button v-auth="['order-write']" type="success" class="mr10 greens" @click="writeOff">-->
-  <!--          <Icon type="md-list"></Icon>-->
   <!--          订单核销-->
   <!--        </el-button>-->
   <!--        <el-button v-auth="['export-storeOrder']" class="export" @click="exportList"-->

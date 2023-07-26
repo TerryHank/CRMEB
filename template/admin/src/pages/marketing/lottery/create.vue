@@ -214,7 +214,7 @@
                             <img v-lazy="scope.row.image" />
                           </div>
                           <div class="upLoad pictrueTab acea-row scope.row-center-wrapper" v-else>
-                            <Icon type="ios-camera-outline" size="21" class="iconfonts" />
+                            <i class="el-icon-camera" style="font-size: 24px"></i>
                           </div>
                         </div>
                       </template>
@@ -314,7 +314,7 @@
                     <el-button shape="circle" icon="md-close" @click.native="handleRemove()" class="btndel"></el-button>
                   </div>
                   <div v-else class="upLoad acea-row row-center-wrapper" @click="modalPicTap('dan', 'danFrom')">
-                    <Icon type="ios-camera-outline" size="26" class="iconfonts" />
+                    <i class="el-icon-camera" style="font-size: 24px"></i>
                   </div>
                 </div>
               </el-form-item>

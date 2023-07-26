@@ -67,7 +67,7 @@
               </el-form-item>
             </el-col>
             <el-col span="1">
-              <Icon type="ios-close-circle-outline" class="cur" @click="delGroup(index)" />
+              <i class="el-icon-close cur" @click="delGroup(index)"></i>
             </el-col>
             <el-col
               :span="24"

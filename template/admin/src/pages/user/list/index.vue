@@ -25,8 +25,8 @@
               <el-button type="primary" @click="userSearchs">搜索</el-button>
               <el-button class="ResetSearch" @click="reset('userFrom')">重置</el-button>
               <a class="ivu-ml-8 font14 ml10" @click="collapse = !collapse">
-                <template v-if="!collapse"> 展开 <Icon type="ios-arrow-down" /> </template>
-                <template v-else> 收起 <Icon type="ios-arrow-up" /> </template>
+                <template v-if="!collapse"> 展开 <i class="el-icon-arrow-down" /> </template>
+                <template v-else> 收起 <i class="el-icon-arrow-up" /> </template>
               </a>
             </el-form-item>
           </div>
@@ -138,8 +138,8 @@
               >搜索</el-button>
               <el-button class="ResetSearch" @click="reset('userFrom')">重置</el-button>
               <a class="ivu-ml-8 font14 ml10" @click="collapse = !collapse">
-                <template v-if="!collapse"> 展开 <Icon type="ios-arrow-down" /> </template>
-                <template v-else> 收起 <Icon type="ios-arrow-up" /> </template>
+                <template v-if="!collapse"> 展开 <i class="el-icon-arrow-down" /> </template>
+                <template v-else> 收起 <i class="el-icon-arrow-up" /> </template>
               </a>
             </el-form-item>
           </div>
@@ -163,7 +163,6 @@
             @click="onSendPic"
             v-if="userFrom.user_type === 'wechat'"
           >
-            <Icon type="md-list"></Icon>
             发送图文消息
           </el-button>
           <el-button v-auth="['admin-user-group_set']" class="mr10" @click="setGroup">批量设置分组</el-button>
@@ -218,9 +217,9 @@
         <el-table-column label="姓名" min-width="150">
           <template slot-scope="scope">
             <div class="acea-row">
-              <Icon type="md-male" v-show="scope.row.sex === '男'" color="#2db7f5" size="15" class="mr5" />
-              <Icon type="md-female" v-show="scope.row.sex === '女'" color="#ed4014" size="15" class="mr5" />
-              <div v-text="scope.row.nickname"></div>
+              <i class="el-icon-male" v-show="scope.row.sex === '男'" style="color:#2db7f5;font-size: 15px;"></i>
+              <i class="el-icon-female" v-show="scope.row.sex === '女'" style="color:#ed4014;font-size: 15px;"></i>
+              <div v-text="scope.row.nickname" class="ml10"></div>
             </div>
             <div v-if="scope.row.is_del == 1" style="color: red">用户已注销</div>
           </template>
@@ -319,7 +318,7 @@
               <img v-lazy="formInline.image" />
             </div>
             <div class="upLoad acea-row row-center-wrapper" v-else>
-              <Icon type="md-person" size="26" />
+              <i class="el-icon-user-solid" style="font-size: 24px"></i>
             </div>
           </div>
         </el-form-item>

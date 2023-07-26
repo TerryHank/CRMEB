@@ -19,7 +19,7 @@
               >
               <span>
                 <el-dropdown @command="(command) => clickMenu(data, command)">
-                  <Icon class="add" type="ios-more" />
+                  <i class="el-icon-arrow-down el-icon--right"></i>
                   <template slot="dropdown">
                     <el-dropdown-menu>
                       <el-dropdown-item command="1">编辑分类</el-dropdown-item>

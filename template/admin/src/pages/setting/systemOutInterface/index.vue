@@ -34,7 +34,9 @@
                     }
                   "
                 >
-                  <span class="el-dropdown-link"> <Icon class="add" type="ios-more" /></span>
+                  <span class="el-dropdown-link">
+                    <i class="el-icon-arrow-down el-icon--right"></i>
+                  </span>
                   <template slot="dropdown">
                     <el-dropdown-menu>
                       <el-dropdown-item command="1" v-if="!slotProps.model.method">新增接口</el-dropdown-item>
@@ -46,17 +48,10 @@
               </div>
             </template>
             <!-- 新建文件夹 -->
-
             <span class="icon" slot="addTreeNodeIcon"></span>
-            <span class="icon" slot="addLeafNodeIcon">
-              <!-- <Icon type="md-create" /> -->
-            </span>
-            <span class="icon" slot="editNodeIcon">
-              <!-- <Icon type="md-create" /> -->
-            </span>
-            <span class="icon" slot="delNodeIcon">
-              <!-- <Icon type="ios-cut" /> -->
-            </span>
+            <span class="icon" slot="addLeafNodeIcon"></span>
+            <span class="icon" slot="editNodeIcon"> </span>
+            <span class="icon" slot="delNodeIcon"></span>
             <template v-slot:treeNodeIcon="slotProps">
               <span
                 v-if="slotProps.model.method"

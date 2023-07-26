@@ -219,7 +219,7 @@
                           <img :src="formValidate.watermark_image" />
                         </div>
                         <div class="upLoad acea-row row-center-wrapper" v-else>
-                          <Icon type="ios-camera-outline" size="24" />
+                          <i class="el-icon-camera" style="font-size: 24px;"></i>
                         </div>
                       </div>
                     </el-form-item>

@@ -14,10 +14,10 @@
                   v-for="(item, index) in specs"
                   :key="index"
                 >
-                  <Icon type="md-close" slot="suffix" />
                 </el-input>
-                <el-input placeholder="请输入" v-model="specsVal" style="width: 10%" class="input">
-                  <Icon type="md-add" slot="suffix" @click="confirm" />
+                <el-input
+                    placeholder="请输入" v-model="specsVal" style="width: 10%" class="input">
+                  <i slot="suffix" class="el-input__icon el-icon-plus" @click="confirm"></i>
                 </el-input>
                 <!--<el-button type="primary" @click="confirm"></el-button>-->
               </el-form-item>
@@ -34,7 +34,7 @@
                   itemn
                 }}</el-tag>
                 <el-input placeholder="请输入" v-model="item.inputVal" style="width: 10%" class="input">
-                  <Icon type="md-add" slot="suffix" @click="confirmAttr(index)" />
+                  <i slot="suffix" class="el-input__icon el-icon-plus" @click="confirmAttr(index)"></i>
                 </el-input>
                 <!--<el-button type="primary" @click="confirm"></el-button>-->
               </el-form-item>

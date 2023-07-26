@@ -56,7 +56,7 @@
               <img v-lazy="formData.avatar" />
             </div>
             <div class="upLoad acea-row row-center-wrapper" v-else>
-              <Icon type="ios-camera-outline" size="26" />
+              <i class="el-icon-camera" style="font-size: 24px"></i>
             </div>
           </div>
           <div class="trip">扫码注册的新用户,将自动成为此推广员的下级,与分销推广功能一致</div>

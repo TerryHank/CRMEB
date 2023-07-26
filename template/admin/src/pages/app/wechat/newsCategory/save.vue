@@ -77,7 +77,7 @@
                       <img :src="saveForm.image_input" />
                     </div>
                     <div class="upLoad acea-row row-center-wrapper" v-else>
-                      <Icon type="ios-camera-outline" size="26" />
+                      <i class="el-icon-camera" style="font-size: 24px;"></i>
                     </div>
                   </div>
                 </el-form-item>
@@ -204,7 +204,7 @@ export default {
   computed: {
     ...mapState('media', ['isMobile']),
     labelWidth() {
-      return this.isMobile ? undefined : '80px';
+      return this.isMobile ? undefined : '100px';
     },
     labelPosition() {
       return this.isMobile ? 'top' : 'right';

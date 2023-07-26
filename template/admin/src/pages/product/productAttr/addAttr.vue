@@ -20,8 +20,8 @@
         <el-col :span="23" class="noForm" v-for="(item, index) in formDynamic.spec" :key="index">
           <el-form-item>
             <div class="acea-row row-middle">
-              <span class="mr5">{{ item.value }}</span
-              ><Icon type="ios-close-circle" @click="handleRemove(index)" />
+              <span class="mr5">{{ item.value }}</span>
+              <i class="el-icon-close" style="font-size: 14px;" @click="handleRemove(index)"></i>
             </div>
             <div class="rulesBox">
               <el-tag

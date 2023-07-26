@@ -59,7 +59,7 @@
                 <div @click="modalPicTap(0)" class="box">
                   <img :src="formValidate.cover_img" alt="" v-if="formValidate.cover_img" />
                   <div class="upload-box" v-else>
-                    <Icon type="ios-camera-outline" size="36" />
+                    <i class="el-icon-camera" style="font-size: 24px;"></i>
                   </div>
                 </div>
               </el-form-item>
@@ -72,7 +72,7 @@
                 <div @click="modalPicTap(1)" class="box">
                   <img :src="formValidate.share_img" alt="" v-if="formValidate.share_img" />
                   <div class="upload-box" v-else>
-                    <Icon type="ios-camera-outline" size="36" />
+                    <i class="el-icon-camera" style="font-size: 24px;"></i>
                   </div>
                 </div>
               </el-form-item>

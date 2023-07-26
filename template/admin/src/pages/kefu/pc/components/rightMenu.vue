@@ -39,7 +39,7 @@
               <div class="label-item">{{ activeUserInfo.group_name }}</div>
             </div>
             <div class="right-icon" @click.stop="isUserGroup = true">
-              <Icon type="ios-arrow-forward" size="14" />
+              <i class="el-icon-arrow-right" style="font-size: 14px;"></i>
             </div>
           </div>
           <div class="label-list">
@@ -50,7 +50,7 @@
               </div>
             </div>
             <div class="right-icon" @click.stop="isUserLabel = true">
-              <Icon type="ios-arrow-forward" size="14" />
+              <i class="el-icon-arrow-right" style="font-size: 14px;"></i>
             </div>
           </div>
         </div>

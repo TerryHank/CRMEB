@@ -178,7 +178,7 @@
                                 <img v-lazy="oneFormBatch[0].pic" />
                               </div>
                               <div class="upLoad pictrueTab acea-row row-center-wrapper" v-else>
-                                <Icon type="ios-camera-outline" size="21" class="iconfont" />
+                                <i class="el-icon-camera" style="font-size: 24px;"></i>
                               </div>
                             </div>
                           </template>
@@ -271,7 +271,7 @@
                                 <img v-lazy="formValidate.attrs[scope.$index].pic" />
                               </div>
                               <div class="upLoad upLoadTab acea-row row-center-wrapper" v-else>
-                                <Icon type="ios-camera-outline" size="26" class="iconfont" />
+                                <i class="el-icon-camera" style="font-size: 24px;"></i>
                               </div>
                             </div>
                           </template>

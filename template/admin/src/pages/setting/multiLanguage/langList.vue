@@ -54,7 +54,7 @@
     <el-card :bordered="false" shadow="never">
       <el-row class="mb15">
         <el-col>
-          <el-button type="primary" icon="md-add" @click="add">添加语句</el-button>
+          <el-button type="primary" @click="add">添加语句</el-button>
         </el-col>
       </el-row>
       <el-table ref="table" :data="tabList" class="ivu-mt" :loading="loading" empty-text="暂无数据">

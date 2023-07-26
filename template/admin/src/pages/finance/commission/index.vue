@@ -44,7 +44,7 @@
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never" class="mt16">
-      <el-button v-auth="['export-userCommission']" class="export" icon="ios-share-outline" @click="exports"
+      <el-button v-auth="['export-userCommission']" class="export" @click="exports"
       >导出</el-button>
       <el-table
         ref="table"

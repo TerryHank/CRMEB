@@ -36,13 +36,12 @@
         <el-card :bordered="false" shadow="never">
           <el-row class="mb20">
             <el-col :span="24">
-              <el-button v-auth="['setting-store_service-add']" type="primary" icon="md-add" @click="add" class="mr10"
+              <el-button v-auth="['setting-store_service-add']" type="primary" @click="add" class="mr10"
                 >添加话术</el-button
               >
               <el-button
                 v-auth="['setting-store_service-add']"
                 type="success"
-                icon="md-add"
                 @click="addSort"
                 style="margin-left: 10px"
                 >添加分类</el-button

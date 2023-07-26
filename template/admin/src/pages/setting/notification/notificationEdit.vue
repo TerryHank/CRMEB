@@ -2,7 +2,7 @@
   <div class="edit">
     <!-- <div class="i-layout-page-header">
       <router-link :to="{ path: '/admin/setting/notification/index' }"
-        ><el-button icon="ios-arrow-back" size="small" class="mr20"
+        ><el-button size="small" class="mr20"
           >返回</el-button
         ></router-link
       >
@@ -11,7 +11,7 @@
     <div class="i-layout-page-header header_top">
       <div class="i-layout-page-header fl_header">
         <router-link :to="{ path: $routeProStr + '/setting/notification/index' }"
-          ><el-button icon="ios-arrow-back" size="small" type="text">返回</el-button></router-link
+          ><el-button size="small" type="text">返回</el-button></router-link
         >
         <el-divider direction="vertical"></el-divider>
         <span class="ivu-page-header-title mr20" style="padding: 0" v-text="$route.meta.title"></span>

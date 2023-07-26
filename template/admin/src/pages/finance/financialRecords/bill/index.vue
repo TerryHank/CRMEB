@@ -46,8 +46,8 @@
           </el-col>
           <el-col :span="6">
             <el-form-item>
-              <el-button type="primary" icon="ios-search" @click="userSearchs">搜索</el-button>
-              <el-button v-auth="['export-userFinance']" class="export" icon="ios-share-outline" @click="exports"
+              <el-button type="primary" @click="userSearchs">搜索</el-button>
+              <el-button v-auth="['export-userFinance']" class="export" @click="exports"
                 >导出
               </el-button>
             </el-form-item>

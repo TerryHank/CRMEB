@@ -3,7 +3,7 @@
     <el-card :bordered="false" shadow="never" class="ivu-mt">
       <el-row class="mb20">
         <el-col :span="24">
-          <el-button type="primary" icon="md-add" @click="add" class="mr10">发布版本</el-button>
+          <el-button type="primary" @click="add" class="mr10">发布版本</el-button>
         </el-col>
       </el-row>
       <el-table

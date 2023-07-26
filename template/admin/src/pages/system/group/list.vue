@@ -3,7 +3,7 @@
 <!--    <div class="i-layout-page-header header-title">-->
 <!--      <div class="fl_header">-->
 <!--        <router-link v-if="$route.params.id != 49" :to="{ path: $routeProStr + '/system/config/system_group/index' }"-->
-<!--          ><el-button icon="ios-arrow-back" size="small" type="text">返回</el-button></router-link-->
+<!--          ><el-button size="small" type="text">返回</el-button></router-link-->
 <!--        >-->
 <!--        <el-divider direction="vertical" v-if="$route.params.id != 49" />-->
 <!--        <span class="ivu-page-header-title mr20" style="padding: 0" v-text="$route.meta.title"></span>-->
@@ -29,7 +29,7 @@
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
-          <el-button type="primary" icon="md-add" @click="groupAdd('添加数据')" class="mr20">添加数据</el-button>
+          <el-button type="primary" @click="groupAdd('添加数据')" class="mr20">添加数据</el-button>
           <el-table
             :data="tabList"
             ref="table"

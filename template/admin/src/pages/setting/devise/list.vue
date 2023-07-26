@@ -36,7 +36,7 @@
                 <el-row>
                   <el-col v-bind="grid">
                     <div class="button acea-row row-middle">
-                      <el-button type="primary" icon="md-add"
+                      <el-button type="primary"
                         ><a
                           class="target-add"
                           ref="target"

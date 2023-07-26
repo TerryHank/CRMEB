@@ -29,7 +29,7 @@
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
-      <el-button v-auth="['product-save-cate']" type="primary" class="bnt" icon="md-add" @click="addClass"
+      <el-button v-auth="['product-save-cate']" type="primary" class="bnt" @click="addClass"
       >添加分类</el-button>
       <vxe-table
         class="mt25"

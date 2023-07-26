@@ -31,7 +31,7 @@
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never" v-loading="spinShow">
-      <el-button v-auth="['setting-system_role-add']" type="primary" icon="md-add" @click="add('添加')"
+      <el-button v-auth="['setting-system_role-add']" type="primary" @click="add('添加')"
       >添加身份</el-button>
       <el-table
         :data="tableList"

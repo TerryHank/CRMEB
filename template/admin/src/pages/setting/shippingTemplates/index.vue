@@ -25,7 +25,7 @@
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-button type="primary" icon="md-add" @click="freight">添加运费模板</el-button>
+      <el-button type="primary" @click="freight">添加运费模板</el-button>
       <el-table
         :data="levelLists"
         ref="table"

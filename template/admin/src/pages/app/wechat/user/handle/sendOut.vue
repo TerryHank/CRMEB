@@ -25,7 +25,7 @@
     <el-divider direction="vertical" dashed />
     <el-row>
       <el-col v-bind="grid" class="mb15">
-        <el-button type="primary" icon="md-add" @click="add">添加等级任务</el-button>
+        <el-button type="primary" @click="add">添加等级任务</el-button>
       </el-col>
       <el-col :span="24" class="userAlert">
         <el-alert type="info" show-icon closable>

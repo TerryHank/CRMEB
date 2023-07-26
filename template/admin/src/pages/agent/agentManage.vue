@@ -40,7 +40,7 @@
     </el-card>
     <cards-data :cardLists="cardLists" v-if="cardLists.length >= 0"></cards-data>
     <el-card :bordered="false" shadow="never">
-      <el-button v-auth="['export-userAgent']" class="export" icon="ios-share-outline" @click="exports"
+      <el-button v-auth="['export-userAgent']" class="export" @click="exports"
       >导出</el-button>
       <el-table
         ref="selection"

@@ -54,7 +54,7 @@
               </el-col>
               <el-col :xl="3" :lg="4" :md="12" :sm="24" :xs="24" class="btn_box">
                 <el-form-item>
-                  <el-button type="primary" icon="ios-search" label="default" class="userSearch" @click="userSearchs"
+                  <el-button type="primary" label="default" class="userSearch" @click="userSearchs"
                     >搜索</el-button
                   >
                 </el-form-item>

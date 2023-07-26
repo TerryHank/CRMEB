@@ -19,7 +19,7 @@
                 <el-input placeholder="请输入" v-model="specsVal" style="width: 10%" class="input">
                   <Icon type="md-add" slot="suffix" @click="confirm" />
                 </el-input>
-                <!--<el-button type="primary" icon="md-add" @click="confirm"></el-button>-->
+                <!--<el-button type="primary" @click="confirm"></el-button>-->
               </el-form-item>
             </el-col>
             <el-col :xl="24" :lg="24" :md="24" :sm="24" :xs="24">
@@ -36,7 +36,7 @@
                 <el-input placeholder="请输入" v-model="item.inputVal" style="width: 10%" class="input">
                   <Icon type="md-add" slot="suffix" @click="confirmAttr(index)" />
                 </el-input>
-                <!--<el-button type="primary" icon="md-add" @click="confirm"></el-button>-->
+                <!--<el-button type="primary" @click="confirm"></el-button>-->
               </el-form-item>
             </el-col>
           </el-row>

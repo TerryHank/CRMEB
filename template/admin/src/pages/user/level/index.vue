@@ -38,7 +38,7 @@
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
-      <el-button v-auth="['admin-user-level_add']" type="primary" icon="md-add" @click="add"
+      <el-button v-auth="['admin-user-level_add']" type="primary" @click="add"
       >添加用户等级</el-button>
       <el-table
         :data="levelLists"

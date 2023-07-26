@@ -36,13 +36,12 @@
         <el-card :bordered="false" shadow="never">
           <el-row>
             <el-col>
-              <el-button v-auth="['admin-user-label_add']" type="primary" icon="md-add" @click="add"
+              <el-button v-auth="['admin-user-label_add']" type="primary" @click="add"
                 >添加标签</el-button
               >
               <el-button
                 v-auth="['admin-user-label_add']"
                 type="success"
-                icon="md-add"
                 @click="addSort"
                 style="margin-left: 10px"
                 >添加分类</el-button

@@ -3,7 +3,7 @@
     <div class="i-layout-page-header header-title">
       <div class="fl_header">
         <router-link :to="{ path: $routeProStr + '/system/config/system_config_tab/index' }"
-          ><el-button icon="ios-arrow-back" size="small" type="text">返回</el-button></router-link
+          ><el-button size="small" type="text">返回</el-button></router-link
         >
         <el-divider direction="vertical"></el-divider>
         <span class="ivu-page-header-title mr20" style="padding: 0" v-text="$route.meta.title"></span>
@@ -13,7 +13,7 @@
       <el-row>
         <el-col v-bind="grid">
           <el-button type="primary" @click="goIndex" class="mr20">配置分类</el-button>
-          <el-button type="primary" icon="md-add" @click="configureAdd">添加配置</el-button>
+          <el-button type="primary" @click="configureAdd">添加配置</el-button>
         </el-col>
       </el-row>
       <el-divider direction="vertical" dashed />

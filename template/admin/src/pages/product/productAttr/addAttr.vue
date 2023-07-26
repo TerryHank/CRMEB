@@ -63,7 +63,7 @@
           </el-col>
         </el-col>
       </el-row>
-      <el-button type="primary" icon="md-add" @click="addBtn" v-if="!isBtn" class="ml95">添加新规格</el-button>
+      <el-button type="primary" @click="addBtn" v-if="!isBtn" class="ml95">添加新规格</el-button>
     </el-form>
     <span slot="footer" class="dialog-footer">
       <el-button type="primary" :loading="modal_loading" @click="handleSubmit('formDynamic')">确定</el-button>

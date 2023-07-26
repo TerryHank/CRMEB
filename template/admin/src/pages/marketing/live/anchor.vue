@@ -3,7 +3,7 @@
     <el-card :bordered="false" shadow="never" class="ivu-mt">
       <el-row>
         <el-col v-bind="grid">
-          <el-button v-auth="['admin-user-label_add']" type="primary" icon="md-add" @click="add">添加主播</el-button>
+          <el-button v-auth="['admin-user-label_add']" type="primary" @click="add">添加主播</el-button>
         </el-col>
       </el-row>
       <el-table

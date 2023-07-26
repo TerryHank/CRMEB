@@ -23,7 +23,7 @@
           </el-form-item>
           <!-- <el-row >
             <el-col v-bind="grid">
-              <el-button type="primary" @click="menusAdd('添加规则')" icon="md-add">添加规则 </el-button>
+              <el-button type="primary" @click="menusAdd('添加规则')">添加规则 </el-button>
             </el-col>
           </el-row> -->
         </el-form>

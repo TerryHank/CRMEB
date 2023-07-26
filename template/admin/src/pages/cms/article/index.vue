@@ -38,7 +38,7 @@
     </el-card>
     <el-card :bordered="false" shadow="never" class="ivu-mt">
       <router-link :to="$routeProStr + '/cms/article/add_article'" v-auth="['cms-article-creat']"
-      ><el-button type="primary" class="bnt" icon="md-add">添加文章</el-button></router-link
+      ><el-button type="primary" class="bnt">添加文章</el-button></router-link
       >
       <el-table
         :data="cmsList"

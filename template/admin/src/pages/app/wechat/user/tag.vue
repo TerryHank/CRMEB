@@ -1,7 +1,7 @@
 <template>
   <div>
     <el-card :bordered="false" shadow="never" class="save_from ivu-mt">
-      <el-button type="primary" icon="md-add" @click="add">{{ '添加' + $route.meta.title }}</el-button>
+      <el-button type="primary" @click="add">{{ '添加' + $route.meta.title }}</el-button>
       <el-table
         :data="tabList"
         ref="table"

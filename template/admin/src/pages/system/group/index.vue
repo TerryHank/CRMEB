@@ -25,7 +25,7 @@
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-button type="primary" icon="md-add" @click="groupAdd('添加数据组')" class="mr20">添加数据组</el-button>
+      <el-button type="primary" @click="groupAdd('添加数据组')" class="mr20">添加数据组</el-button>
       <el-table
         :data="tabList"
         ref="table"

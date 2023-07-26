@@ -26,7 +26,7 @@
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
-      <el-button v-auth="['product-rule-save']" class="mr20" type="primary" icon="md-add" @click="addAttr"
+      <el-button v-auth="['product-rule-save']" class="mr20" type="primary" @click="addAttr"
       >添加商品规格</el-button
       >
       <el-button v-auth="['product-product-rule-delete']" @click="del(null, '批量删除规格')">批量删除</el-button>

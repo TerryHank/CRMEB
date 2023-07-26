@@ -3,7 +3,7 @@
     <el-card :bordered="false" shadow="never" class="ivu-mt">
       <el-row>
         <el-col v-bind="grid">
-          <el-button type="primary" icon="md-add" @click="add">添加语言</el-button>
+          <el-button type="primary" @click="add">添加语言</el-button>
         </el-col>
       </el-row>
       <el-table

@@ -64,7 +64,6 @@
               <el-input
                 v-model="formValidate.icon"
                 placeholder="请选择图标，点击右面图标"
-                icon="ios-appstore"
                 @on-click="iconClick"
               ></el-input>
             </el-form-item>

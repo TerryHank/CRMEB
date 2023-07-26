@@ -3,7 +3,7 @@
     <el-card :bordered="false" shadow="never" class="ivu-mt">
       <el-row class="mb20">
         <el-col :span="24">
-          <el-button v-auth="['setting-store_service-add']" type="primary" icon="md-add" @click="add" class="mr10"
+          <el-button v-auth="['setting-store_service-add']" type="primary" @click="add" class="mr10"
             >添加客服</el-button
           >
         </el-col>

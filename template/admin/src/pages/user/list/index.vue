@@ -134,7 +134,7 @@
               ></el-cascader>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="ios-search" label="default" @click="userSearchs"
+              <el-button type="primary" label="default" @click="userSearchs"
               >搜索</el-button>
               <el-button class="ResetSearch" @click="reset('userFrom')">重置</el-button>
               <a class="ivu-ml-8 font14 ml10" @click="collapse = !collapse">
@@ -168,7 +168,7 @@
           </el-button>
           <el-button v-auth="['admin-user-group_set']" class="mr10" @click="setGroup">批量设置分组</el-button>
           <el-button v-auth="['admin-user-set_label']" class="mr10" @click="setLabel">批量设置标签</el-button>
-          <el-button class="mr10" icon="ios-share-outline" @click="exportList">导出</el-button>
+          <el-button class="mr10" @click="exportList">导出</el-button>
 
           <!-- <el-button v-auth="['admin-user-synchro']" class="mr20" @click="synchro">同步公众号用户</el-button> -->
         </el-col>

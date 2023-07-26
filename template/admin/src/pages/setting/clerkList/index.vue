@@ -24,7 +24,7 @@
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never" class="ivu-mt">
-        <el-button v-auth="['merchant-store_staff-create']" type="primary" icon="md-add" @click="add"
+        <el-button v-auth="['merchant-store_staff-create']" type="primary" @click="add"
         >添加核销员</el-button>
       <el-table
         :data="storeLists"

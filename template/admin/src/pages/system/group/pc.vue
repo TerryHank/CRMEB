@@ -78,7 +78,7 @@
                           </div>
                           <div class="info-item">
                             <span>链接地址：</span>
-                            <!-- @click="link(index) icon="ios-arrow-forward" "-->
+                            <!-- @click="link(index)"-->
                             <div class="input-box">
                               <el-input v-model="item.url" placeholder="选择链接" />
                             </div>

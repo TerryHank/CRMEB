@@ -132,7 +132,6 @@
               <el-button
                 v-if="seletVideo == 1 && (upload_type !== '1' || videoLink) && !formValidate.video_link"
                 type="primary"
-                icon="ios-cloud-upload-outline"
                 class="ml10"
                 @click="zh_uploadFile"
                 >确认添加</el-button
@@ -263,7 +262,7 @@
             </el-col>
             <el-col :span="24" v-if="createBnt">
               <el-form-item>
-                <el-button type="primary" icon="md-add" @click="addBtn" class="mr15">添加新规格</el-button>
+                <el-button type="primary" @click="addBtn" class="mr15">添加新规格</el-button>
                 <el-button type="success" @click="generate(1)">立即生成</el-button>
               </el-form-item>
             </el-col>
@@ -1227,7 +1226,6 @@
                   <img v-lazy="item.image" />
                   <el-button
                     shape="circle"
-                    icon="md-close"
                     @click.native="handleRemoveRecommend(index)"
                     class="btndel"
                   ></el-button>
@@ -1418,9 +1416,9 @@
                 </div>
               </div>
               <div class="add-more" v-if="disk_type == 2">
-                <el-button type="primary" @click="handleAdd" icon="md-add">新增</el-button>
+                <el-button type="primary" @click="handleAdd">新增</el-button>
                 <el-upload class="ml10" :action="cardUrl" :data="uploadData" :headers="header" :on-success="upFile">
-                  <el-button icon="ios-cloud-upload-outline">导入卡密</el-button>
+                  <el-button>导入卡密</el-button>
                 </el-upload>
               </div>
             </el-form-item>

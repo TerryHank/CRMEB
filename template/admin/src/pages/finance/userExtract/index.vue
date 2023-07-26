@@ -145,12 +145,11 @@
             <div class="status" v-if="scope.row.status === 0">
               <div class="statusVal">申请中</div>
               <div>
-                <el-button type="error" icon="md-close" size="small" class="item" @click="invalid(scope.row)"
+                <el-button type="error" size="small" class="item" @click="invalid(scope.row)"
                   >驳回</el-button
                 >
                 <el-button
                   type="info"
-                  icon="md-checkmark"
                   size="small"
                   class="item"
                   @click="adopt(scope.row, '审核通过', index)"

@@ -33,7 +33,7 @@
             <el-input size="default" enter-button placeholder="请输入" clearable v-model="formValidate.account" class="form_content_width" />
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="ios-search" @click="userSearchs">搜索</el-button>
+            <el-button type="primary" @click="userSearchs">搜索</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -41,7 +41,7 @@
     <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
       <el-row>
         <el-col v-bind="grid">
-          <el-button v-auth="['product-reply-save_fictitious_reply']" type="primary" icon="md-add" @click="add"
+          <el-button v-auth="['product-reply-save_fictitious_reply']" type="primary" @click="add"
             >添加自评</el-button
           >
         </el-col>

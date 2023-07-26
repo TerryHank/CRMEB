@@ -35,12 +35,10 @@
           v-auth="['setting-system_menus-add']"
           type="primary"
           @click="menusAdd('添加直播间')"
-          icon="md-add"
       >添加直播间</el-button
       >
       <el-button
           v-auth="['setting-system_menus-add']"
-          icon="md-list"
           type="success"
           @click="syncRoom"
           style="margin-left: 20px"

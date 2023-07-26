@@ -34,7 +34,7 @@
       </div>
       <el-row v-auth="['setting-merchant-system_store-save']">
         <el-col v-bind="grid">
-          <el-button v-auth="['setting-merchant-system_store-save']" type="primary" icon="md-add" @click="add"
+          <el-button v-auth="['setting-merchant-system_store-save']" type="primary" @click="add"
             >添加提货点</el-button
           >
         </el-col>

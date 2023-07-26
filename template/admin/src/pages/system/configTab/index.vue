@@ -31,7 +31,7 @@
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-button type="primary" icon="md-add" @click="classAdd" class="mr20">添加配置分类</el-button>
+      <el-button type="primary" @click="classAdd" class="mr20">添加配置分类</el-button>
       <vxe-table
         :border="false"
         class="vxeTable mt16"

@@ -31,7 +31,7 @@
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-button type="primary" @click="menusAdd('添加规则')" icon="md-add">添加规则 </el-button>
+      <el-button type="primary" @click="menusAdd('添加规则')">添加规则 </el-button>
       <vxe-table
         :border="false"
         class="vxeTable mt16"

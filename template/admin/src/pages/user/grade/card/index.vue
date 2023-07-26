@@ -18,7 +18,7 @@
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
-      <el-button type="primary" icon="md-add" @click="addBatch" class="mr20">添加批次</el-button>
+      <el-button type="primary" @click="addBatch" class="mr20">添加批次</el-button>
       <el-button @click="getMemberScan">卡密使用页面二维码</el-button>
       <el-table
         class="mt16"

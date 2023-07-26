@@ -193,7 +193,6 @@
               <div class="title">签到天数设置</div>
               <el-button
                 type="primary"
-                icon="md-add"
                 @click="groupAdd('添加数据')"
                 style="margin-left: 14px; margin-top: 30px"
                 >添加数据</el-button
@@ -262,7 +261,6 @@
               <div class="title">充值金额设置</div>
               <el-button
                 type="primary"
-                icon="md-add"
                 @click="groupAdd('添加数据')"
                 style="margin-left: 14px; margin-top: 30px"
                 >添加数据</el-button
@@ -371,7 +369,7 @@
                       <div class="info-item">
                         <span>链接地址：</span>
                         <div class="input-box" @click="link(index)">
-                          <el-input v-model="item.link" icon="ios-arrow-forward" readonly placeholder="选择链接" />
+                          <el-input v-model="item.link" readonly placeholder="选择链接" />
                         </div>
                       </div>
                     </div>
@@ -457,7 +455,7 @@
                     <div class="info-item">
                       <span>链接地址：</span>
                       <div class="input-box" @click="link(index)">
-                        <el-input v-model="item.link" icon="ios-arrow-forward" readonly placeholder="选择链接" />
+                        <el-input v-model="item.link" readonly placeholder="选择链接" />
                       </div>
                     </div>
                   </div>

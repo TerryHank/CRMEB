@@ -70,7 +70,7 @@
           </el-col>
         </el-scope.row>
         <el-scope.row class="mb20">
-          <el-button v-auth="['marketing-store_bargain-create']" type="primary" icon="md-add" @click="add" class="mr10"
+          <el-button v-auth="['marketing-store_bargain-create']" type="primary" @click="add" class="mr10"
             >添加抽奖</el-button
           >
         </el-scope.row>

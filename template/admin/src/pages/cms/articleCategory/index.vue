@@ -32,7 +32,7 @@
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never">
-      <el-button v-auth="['cms-category-create']" type="primary" icon="md-add" @click="add"
+      <el-button v-auth="['cms-category-create']" type="primary" @click="add"
       >添加文章分类</el-button>
       <vxe-table
         class="vxeTable mt16"

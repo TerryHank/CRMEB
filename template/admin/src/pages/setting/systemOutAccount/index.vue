@@ -10,7 +10,7 @@
       >
         <el-row>
           <el-col v-bind="grid">
-            <el-button v-auth="['setting-system_admin-add']" type="primary" @click="add" icon="md-add"
+            <el-button v-auth="['setting-system_admin-add']" type="primary" @click="add"
               >添加账号</el-button
             >
           </el-col>

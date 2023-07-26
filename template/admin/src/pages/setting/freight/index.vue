@@ -33,7 +33,7 @@
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never" class="ivu-mt">
-      <el-button type="primary" icon="md-add" @click="syncExpress">同步物流公司</el-button>
+      <el-button type="primary" @click="syncExpress">同步物流公司</el-button>
       <el-table
         :data="levelLists"
         ref="table"

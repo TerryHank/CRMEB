@@ -56,34 +56,36 @@
           value-format="yyyy/MM/dd"
           start-placeholder="开始日期"
           end-placeholder="结束日期"
-          style="width:250px;"
+          style="width: 250px"
           class="mr10"
         ></el-date-picker>
         <el-button type="primary" @click="onSeach">查询</el-button>
         <el-button type="primary" @click="excel">导出</el-button>
       </div>
     </div>
-    <div class="acea-row mb20">
-      <div class="infoBox acea-row mb30" v-for="(item, index) in list" :key="index">
-        <div
-          class="iconCrl mr15"
-          :class="{ one: index % 4 == 0, two: index % 4 == 1, three: index % 4 == 2, four: index % 4 == 3 }"
-        >
-          <i :class="item.icon" class="iconfont"></i>
-        </div>
-        <div class="info">
-          <span class="sp1" v-text="item.name"></span>
-          <span class="sp2" v-if="index === list.length - 1" v-text="item.list.num"></span>
-          <span class="sp2" v-else v-text="item.list.num"></span>
-          <span class="content-time spBlock"
-            >环比增长：<i class="content-is" :class="Number(item.list.percent) >= 0 ? 'up' : 'down'"
-              >{{ item.list.percent }}%</i
-            ><Icon
-              :color="Number(item.list.percent) >= 0 ? '#F5222D' : '#39C15B'"
-              :type="Number(item.list.percent) >= 0 ? 'md-arrow-dropup' : 'md-arrow-dropdown'"
-          /></span>
-        </div>
-      </div>
+    <div class="mb20">
+      <el-row>
+        <el-col v-bind="grid" class="acea-row mb30" v-for="(item, index) in list" :key="index">
+          <div
+            class="iconCrl mr15"
+            :class="{ one: index % 4 == 0, two: index % 4 == 1, three: index % 4 == 2, four: index % 4 == 3 }"
+          >
+            <i :class="item.icon" class="iconfont"></i>
+          </div>
+          <div class="info">
+            <span class="sp1" v-text="item.name"></span>
+            <span class="sp2" v-if="index === list.length - 1" v-text="item.list.num"></span>
+            <span class="sp2" v-else v-text="item.list.num"></span>
+            <span class="content-time spBlock"
+              >环比增长：<i class="content-is" :class="Number(item.list.percent) >= 0 ? 'up' : 'down'"
+                >{{ item.list.percent }}%</i
+              ><Icon
+                :color="Number(item.list.percent) >= 0 ? '#F5222D' : '#39C15B'"
+                :type="Number(item.list.percent) >= 0 ? 'md-arrow-dropup' : 'md-arrow-dropdown'"
+            /></span>
+          </div>
+        </el-col>
+      </el-row>
     </div>
     <echarts-new :option-data="optionData" :styles="style" height="100%" width="100%" v-if="optionData"></echarts-new>
   </el-card>
@@ -102,8 +104,8 @@ export default {
     return {
       spinShow: false,
       grid: {
-        xl: 8,
-        lg: 8,
+        xl: 4,
+        lg: 4,
         md: 8,
         sm: 24,
         xs: 24,
@@ -163,16 +165,6 @@ export default {
               list: cardLists.user,
             },
             {
-              name: '加购件数',
-              icon: 'iconjiagoujianshu',
-              list: cardLists.cart,
-            },
-            {
-              name: '下单件数',
-              icon: 'iconxiadanjianshu',
-              list: cardLists.order,
-            },
-            {
               name: '支付件数',
               icon: 'iconzhifujianshu',
               list: cardLists.pay,
@@ -183,24 +175,14 @@ export default {
               list: cardLists.payPrice,
             },
             {
-              name: '成本金额',
-              icon: 'iconchengbenjine',
-              list: cardLists.cost,
-            },
-            {
-              name: '退款金额',
-              icon: 'icontuikuan',
-              list: cardLists.refundPrice,
-            },
-            {
               name: '退款件数',
               icon: 'icontuikuanjianshu',
               list: cardLists.refund,
             },
             {
-              name: '访客-支付转化率',
-              icon: 'iconfangke-zhifuzhuanhuashuai',
-              list: cardLists.payPercent,
+              name: '退款金额',
+              icon: 'icontuikuan',
+              list: cardLists.refundPrice,
             },
           ];
         })

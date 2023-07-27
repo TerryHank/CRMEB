@@ -19,9 +19,8 @@
             <div v-for="(item, index) in leftMenu" :key="index">
               <div class="tips" @click="item.isOpen = !item.isOpen">
                 {{ item.title }}
-
-                <Icon type="ios-arrow-forward" size="16" v-if="!item.isOpen" />
-                <Icon type="ios-arrow-down" size="16" v-else />
+                <i class="el-icon-arrow-right" style="font-size: 16px;" v-if="!item.isOpen" />
+                <i type="ios-el-icon-arrow-down" style="font-size: 16px;" v-else />
               </div>
               <draggable
                 class="dragArea list-group"

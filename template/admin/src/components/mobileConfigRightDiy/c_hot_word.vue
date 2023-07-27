@@ -8,11 +8,11 @@
       <draggable class="dragArea list-group" :list="configData.list" group="peoples" handle=".icon">
         <div class="input-item" v-for="(item, index) in configData.list" :key="index">
           <div class="icon">
-            <Icon type="ios-keypad" size="20" />
+            <i class="el-icon-s-grid" style="font-size: 20px;"></i>
           </div>
           <el-input v-model="item.val" maxlength="10" placeholder="选填，不超过十个字" />
           <div class="delete" @click.stop="bindDelete(index)">
-            <Icon type="ios-close-circle" size="20" />
+            <i class="el-icon-circle-close" style="font-size: 20px;"></i>
           </div>
         </div>
       </draggable>

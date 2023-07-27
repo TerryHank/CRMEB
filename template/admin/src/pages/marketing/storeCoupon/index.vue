@@ -89,8 +89,8 @@
         </el-table-column>
         <el-table-column label="是否有效" min-width="130">
           <template slot-scope="scope">
-            <Icon type="md-checkmark" v-if="scope.row.status === 1" color="#0092DC" size="14" />
-            <Icon type="md-close" v-else color="#ed5565" size="14" />
+            <i class="el-icon-check" v-if="scope.row.status === 1" style="color:#0092DC;font-size: 14px;"/>
+            <i class="el-icon-close" v-else style="color:#ed5565;font-size: 14px;"/>
           </template>
         </el-table-column>
         <el-table-column label="添加时间" min-width="130">

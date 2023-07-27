@@ -22,8 +22,7 @@
               placement="top-start"
               content="当前为最新线上版本!"
             >
-<!--              <i class="el-icon-s-opportunity" style="color:red;"></i>-->
-              <Icon size="16" type="ios-bookmark" color="red" style="margin-right: 10px" />
+              <i class="el-icon-s-promotion" style="font-size: 16px;color: red;"></i>
             </el-tooltip>
           </template>
         </el-table-column>

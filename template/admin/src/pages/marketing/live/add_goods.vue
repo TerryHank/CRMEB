@@ -19,10 +19,10 @@
               <div class="box">
                 <div class="box-item" v-for="(item, index) in goodsList" :key="index">
                   <img :src="item.image" alt="" />
-                  <Icon type="ios-close-circle" size="20" @click="bindDelete(index, item)" />
+                  <i class="el-icon-close" @click="bindDelete(index, item)" style="font-size: 16px;"></i>
                 </div>
                 <div class="upload-box" @click="selectGoods">
-                  <Icon type="ios-camera-outline" size="36" />
+                  <i class="el-icon-camera" style="font-size: 24px"></i>
                 </div>
               </div>
             </el-form-item>

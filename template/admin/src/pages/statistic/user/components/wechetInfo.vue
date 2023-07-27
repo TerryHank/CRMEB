@@ -4,7 +4,7 @@
       <div class="header-title mb20">
         公众号用户概括
         <el-tooltip effect="light" word-wrap width="500" trigger="hover" placement="right-start">
-          <Icon type="ios-information-circle-outline" />
+          <i class="el-icon-info"></i>
           <div slot="content">
             <div>新增关注用户数</div>
             <div>在选定条件下，关注公众号的用户数量，包括首次关注和再次关注的用户</div>

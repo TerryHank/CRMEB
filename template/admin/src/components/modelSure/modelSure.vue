@@ -1,7 +1,7 @@
 <template>
   <el-dialog :visible.sync="modals" class="paymentFooter" width="400" :destroy-on-close="true">
     <p slot="header" style="color: #f60">
-      <Icon type="md-alert" />
+      <i class="el-icon-warning"></i>
       <span>{{ `${delfromData.title}` }}</span>
     </p>
     <div>

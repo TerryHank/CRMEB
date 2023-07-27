@@ -7,10 +7,12 @@
     <div class="input-box">
       <draggable class="dragArea list-group" :list="datas[name].list" group="peoples" handle=".icon">
         <div class="input-item" v-for="(item, index) in datas[name].list" :key="index">
-          <div class="icon"><Icon type="ios-keypad" size="20" /></div>
+          <div class="icon">
+            <i class="el-icon-s-grid" style="font-size: 20px;"></i>
+          </div>
           <el-input v-model="item.val" placeholder="选填，不超过十个字" :maxlength="item.maxlength || 10" />
           <div class="close" @click="close(index)">
-            <Icon type="md-close" size="20" style="color: #d8d8d8" />
+            <i class="el-icon-close" style="color: #d8d8d8;font-size: 20px;"></i>
           </div>
         </div>
       </draggable>

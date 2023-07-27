@@ -214,7 +214,7 @@
                             <img v-lazy="scope.row.image" />
                           </div>
                           <div class="upLoad pictrueTab acea-row scope.row-center-wrapper" v-else>
-                            <Icon type="ios-camera-outline" size="21" class="iconfonts" />
+                            <i class="el-icon-camera" style="font-size: 24px"></i>
                           </div>
                         </div>
                       </template>
@@ -311,10 +311,10 @@
                 <div class="acea-row">
                   <div class="pictrue" v-if="formValidate.image">
                     <img v-lazy="formValidate.image" />
-                    <el-button shape="circle" icon="md-close" @click.native="handleRemove()" class="btndel"></el-button>
+                    <i class="el-icon-circle-close btndel" @click.native="handleRemove()"></i>
                   </div>
                   <div v-else class="upLoad acea-row row-center-wrapper" @click="modalPicTap('dan', 'danFrom')">
-                    <Icon type="ios-camera-outline" size="26" class="iconfonts" />
+                    <i class="el-icon-camera" style="font-size: 24px"></i>
                   </div>
                 </div>
               </el-form-item>
@@ -1005,8 +1005,7 @@ export default {
     .btndel {
       position: absolute;
       z-index: 9;
-      width: 20px !important;
-      height: 20px !important;
+      font-size 20px;
       left: 46px;
       top: -4px;
     }

@@ -84,7 +84,7 @@
                         <img v-lazy="formItem.image" />
                       </div>
                       <div class="upLoad acea-row row-center-wrapper" v-else>
-                        <Icon type="ios-camera-outline" size="26" />
+                        <i class="el-icon-camera" style="font-size: 24px;"></i>
                       </div>
                     </div>
                   </el-form-item>
@@ -98,7 +98,7 @@
                         <img v-lazy="formItem.oblong_image" />
                       </div>
                       <div class="upLoad acea-row row-center-wrapper" v-else>
-                        <Icon type="ios-camera-outline" size="26" />
+                        <i class="el-icon-camera" style="font-size: 24px;"></i>
                       </div>
                     </div>
                   </el-form-item>

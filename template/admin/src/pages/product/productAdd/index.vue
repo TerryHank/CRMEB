@@ -87,7 +87,7 @@
                   class="upLoad acea-row row-center-wrapper"
                   @click="modalPicTap('duo')"
                 >
-                  <Icon type="ios-camera-outline" size="26" />
+                  <i class="el-icon-camera" style="font-size: 24px;"></i>
                 </div>
                 <el-input v-model="formValidate.slider_image[0]" style="display: none"></el-input>
               </div>
@@ -157,7 +157,7 @@
                   您的浏览器不支持 video 标签。
                 </video>
                 <div class="mark"></div>
-                <Icon type="ios-trash-outline" class="iconv" @click="delVideo" />
+                <i class="el-icon-delete iconv" @click="delVideo"></i>
               </div>
               <Progress class="progress" :percent="progress" :stroke-width="5" v-if="upload.videoIng || videoIng" />
               <div class="titTip">建议时长：9～30秒，视频宽高比16:9</div>
@@ -225,7 +225,7 @@
                     <div style="width: 90%" :class="moveIndex === index ? 'borderStyle' : ''">
                       <div class="acea-row row-middle">
                         <span class="mr5">{{ item.value }}</span
-                        ><Icon type="ios-close-circle" size="14" class="curs" @click="handleRemoveRole(index)" />
+                        >
                       </div>
                       <div class="rulesBox">
                         <draggable :list="item.detail" handle=".drag">
@@ -319,7 +319,7 @@
                               <img v-lazy="oneFormBatch[0].pic" />
                             </div>
                             <div class="upLoad pictrueTab acea-row row-center-wrapper" v-else>
-                              <i class="el-icon-upload2"></i>
+                              <i class="el-icon-camera" style="font-size: 24px;"></i>
                             </div>
                           </div>
                         </template>
@@ -441,7 +441,7 @@
                               <img v-lazy="manyFormValidate[scope.$index].pic" />
                             </div>
                             <div class="upLoad pictrueTab acea-row row-center-wrapper" v-else>
-                              <i class="el-icon-upload2"></i>
+                              <i class="el-icon-camera" style="font-size: 24px;"></i>
                             </div>
                           </div>
                         </template>
@@ -549,7 +549,7 @@
                   </div>
                   <div class="upLoad acea-row row-center-wrapper" v-else>
                     <el-input v-model="oneFormValidate[0].pic" style="display: none"></el-input>
-                    <i class="el-icon-upload2"></i>
+                    <i class="el-icon-camera" style="font-size: 24px;"></i>
                   </div>
                 </div>
               </el-form-item>
@@ -1231,7 +1231,7 @@
                   ></el-button>
                 </div>
                 <div class="upLoad acea-row row-center-wrapper" @click="changeGoods">
-                  <Icon type="ios-add" size="26" class="iconfonts" />
+                  <i class=el-icon-camera"" style="font-size: 24px;"></i>
                 </div>
               </div>
             </el-form-item>
@@ -1276,7 +1276,7 @@
                 </div>
                 <div class="upLoad acea-row row-center-wrapper" v-else>
                   <el-input v-model.trim="formValidate.recommend_image" style="display: none"></el-input>
-                  <Icon type="ios-camera-outline" size="26" />
+                  <i class="el-icon-camera" style="font-size: 24px;"></i>
                 </div>
                 <div class="titTip">建议比例：5:2</div>
               </div>

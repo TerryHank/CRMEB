@@ -3,8 +3,8 @@
     <el-card :bordered="false" shadow="never" class="ivu-mt">
       <div class="auth acea-row row-between-wrapper">
         <div class="acea-row row-middle">
-          <Icon type="ios-bulb-outline" class="iconIos blue" v-if="status === 1" />
-          <Icon type="ios-bulb-outline" class="iconIos" v-else />
+          <i class="el-icon-s-opportunity iconIos blue" v-if="status === 1" />
+          <i class="el-icon-s-opportunity iconIos" v-else />
           <!--<div class="text" v-if="status === -1 || status === -9">-->
           <!--<div>体验时间剩余 {{dayNum}}天</div>-->
           <!--<div class="code">到期后后台将不能正常使用，如果您对我们的系统满意，请支持正版！</div>-->

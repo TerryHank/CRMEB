@@ -5,11 +5,13 @@
       <draggable class="dragArea list-group" :list="defaults.menu" group="people" handle=".move-icon">
         <div class="item" v-for="(item, index) in defaults.menu" :key="index">
           <div class="move-icon">
-            <Icon type="ios-keypad-outline" size="22" />
+            <i class="el-icon-s-grid" style="font-size: 22px;" />
           </div>
           <div class="img-box" @click="modalPicTap('单选', index)">
             <img :src="item.img" alt="" v-if="item.img" />
-            <div class="upload-box" v-else><Icon type="ios-camera-outline" size="36" /></div>
+            <div class="upload-box" v-else>
+              <i class="el-icon-camera" style="font-size: 24px;" />
+            </div>
             <div>
               <el-dialog :visible.sync="modalPic"
                 width="950px"

@@ -46,11 +46,11 @@
         <template v-if="formValidate.goods_image">
           <div class="upload-list">
             <img :src="formValidate.goods_image" />
-            <Icon type="ios-close-circle" size="16" @click="removeGoods()" />
+            <i class="el-icon-close" @click="removeGoods()" style="font-size: 16px;"></i>
           </div>
         </template>
         <div v-else class="upLoad pictrueTab acea-row row-center-wrapper">
-          <Icon type="ios-camera-outline" size="26" @click="changeGoods" />
+          <i class="el-icon-camera" style="font-size: 24px" @click="changeGoods"></i>
         </div>
       </el-form-item>
       <el-form-item label="奖品名称" prop="name">
@@ -65,11 +65,11 @@
         <template v-if="formValidate.image">
           <div class="upload-list">
             <img :src="formValidate.image" />
-            <Icon type="ios-close-circle" size="16" @click="remove()" />
+            <i class="el-icon-close" @click="remove()" style="font-size: 16px;"></i>
           </div>
         </template>
         <div v-else class="upLoad pictrueTab acea-row row-center-wrapper">
-          <Icon type="ios-camera-outline" size="26" @click="modalPic = true" />
+          <i class="el-icon-camera" style="font-size: 24px" @click="modalPic = true"></i>
         </div>
         <!-- <div class="info">选择商品</div> -->
       </el-form-item>

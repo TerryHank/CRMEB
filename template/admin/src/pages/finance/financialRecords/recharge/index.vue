@@ -54,7 +54,6 @@
     <el-card :bordered="false" shadow="never">
       <el-button v-auth="['export-userRecharge']" class="mr" @click="exports"
       >导出</el-button>
-      <!--  <span class="Refresh">刷新</span><Icon type="ios-refresh" />-->
       <el-table ref="table" :data="tabList" class="mt16" :loading="loading" empty-text="暂无数据"
         ><el-table-column label="ID" width="80">
           <template slot-scope="scope">

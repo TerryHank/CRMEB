@@ -17,7 +17,7 @@
                 <div class="li" v-for="(item, indx) in list" :key="indx" :class="{ active: item === formValidate }">
                   <div>
                     <div class="add" @click="add(item, indx)">
-                      <Icon type="ios-add" />
+                      <i class="el-icon-plus"></i>
                       <div class="arrow"></div>
                     </div>
                     <div class="tianjia">
@@ -35,7 +35,7 @@
                   <div class="text" @click="gettem(item, indx, null)">{{ item.name || '一级菜单' }}</div>
                 </div>
                 <div class="li" v-show="list.length < 3">
-                  <div class="text" @click="addtext"><Icon type="ios-add" /></div>
+                  <div class="text" @click="addtext"><i class="el-icon-plus"></i></div>
                 </div>
               </div>
             </el-col>
@@ -99,7 +99,7 @@
                     </div>
                   </el-col>
                 </el-tab-pane>
-                <el-button size="small" type="error" slot="extra" @click="deltMenus">删除</el-button>
+                <el-button size="small" type="danger" @click="deltMenus">删除</el-button>
               </el-tabs>
               <el-col :span="24" v-if="isTrue">
                 <el-button type="primary" style="display: block; margin: 10px auto" @click="submenus('formValidate')"
@@ -111,19 +111,6 @@
         </el-col>
       </el-row>
     </el-card>
-
-    <el-dialog :visible.sync="modal2" width="360">
-      <p slot="header" style="color: #f60; text-align: center">
-        <Icon type="ios-information-circle"></Icon>
-        <span>删除</span>
-      </p>
-      <div style="text-align: center">
-        <p>确定删除吗？</p>
-      </div>
-      <span slot="footer" class="dialog-footer">
-        <el-button type="error" size="large" long @click="del">确定</el-button>
-      </span>
-    </el-dialog>
   </div>
 </template>
 
@@ -285,7 +272,42 @@ export default {
     // 删除
     deltMenus() {
       if (this.isTrue) {
-        this.modal2 = true;
+        this.$confirm('确认删除此菜单吗?', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+          beforeClose(action, instance, done) {
+            if (action == 'confirm') {
+              instance.$refs.confirm.$el.onclick = a();
+              function a(e) {
+                e = e || window.event;
+                if (e.detail != 0) {
+                  done();
+                }
+              };
+            } else {
+              done();
+            }
+          },
+        }).then(() => {
+          this.parentMenuId === null
+              ? this.list.splice(this.checkedMenuId, 1)
+              : this.list[this.parentMenuId].sub_button.splice(this.checkedMenuId, 1);
+          this.parentMenuId = null;
+          this.formValidate = {
+            name: '',
+            type: 'click',
+            appid: '',
+            url: '',
+            key: '',
+            pagepath: '',
+            id: 0,
+          };
+          this.isTrue = true;
+          this.modal2 = false;
+          this.checkedMenuId = null;
+          this.$refs['formValidate'].resetFields();
+          }).catch(() => {});
       } else {
         this.$message.warning('请选择菜单!');
       }

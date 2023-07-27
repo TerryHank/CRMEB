@@ -336,10 +336,10 @@
                     <div class="img-box" @click="modalPicTap('单选', index)">
                       <img :src="item.slide" alt="" v-if="item.slide" />
                       <div class="upload-box" v-else>
-                        <Icon type="ios-camera-outline" size="36" />
+                        <i class="el-icon-camera" style="font-size: 24px;"></i>
                       </div>
                       <div class="delect-btn" @click.stop="bindDelete(item, index)">
-                        <Icon type="md-close-circle" size="26" />
+                        <i class="el-icon-circle-close" style="font-size: 24px;" />
                       </div>
                     </div>
                     <div class="info"></div>
@@ -353,10 +353,10 @@
                     <div class="img-box" @click="modalPicTap('单选', index)">
                       <img :src="item.img" alt="" v-if="item.img" />
                       <div class="upload-box" v-else>
-                        <Icon type="ios-camera-outline" size="36" />
+                        <i class="el-icon-camera" style="font-size: 24px;"></i>
                       </div>
                       <div class="delect-btn" @click.stop="bindDelete(item, index)">
-                        <Icon type="md-close-circle" size="26" />
+                        <i class="el-icon-circle-close" style="font-size: 24px;" />
                       </div>
                     </div>
                     <div class="info">
@@ -439,10 +439,10 @@
                   <div class="img-box" @click="modalPicTap('单选', index)">
                     <img :src="item.img" alt="" v-if="item.img" />
                     <div class="upload-box" v-else>
-                      <Icon type="ios-camera-outline" size="36" />
+                      <i class="el-icon-camera" style="font-size: 24px;"></i>
                     </div>
                     <div class="delect-btn" @click.stop="bindDelete(item, index)">
-                      <Icon type="md-close-circle" size="26" />
+                      <i class="el-icon-circle-close" style="font-size: 24px;" />
                     </div>
                   </div>
                   <div class="info">

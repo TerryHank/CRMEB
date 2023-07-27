@@ -4,8 +4,7 @@
       <div class="feedback-header acea-row">
         <span class="sp1">商城客服已离线</span>
         <div>
-          <!--<Icon type="md-remove" color="#fff" size="18" class="mr10"/>-->
-          <Icon type="md-close" color="#fff" size="18" @click="close" />
+          <i class="el-icon-close" style="font-size: 18px;" @click="close"></i>
         </div>
       </div>
       <div v-if="!isShow">
@@ -30,7 +29,7 @@
         </div>
       </div>
       <div class="sure" v-if="isShow">
-        <div class="sure-yuan"><Icon type="md-checkmark" color="#fff" size="30" /></div>
+        <div class="sure-yuan"></div>
         <div class="sp1 mb10">提交成功</div>
         <div class="sp2 mb30">您的信息提交成功，我们会尽快与您取得联系！</div>
         <el-button type="primary" @click="close">好的</el-button>

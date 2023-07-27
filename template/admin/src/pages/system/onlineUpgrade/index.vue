@@ -26,7 +26,7 @@
                       <el-collapse>
                           <el-collapse-item >
                             <template slot="title">
-                              {{item.title}} v{{item.first_version}}.{{item.second_version}}.{{item.third_version}}.{{item.fourth_version}}<Icon type="ios-arrow-down" />
+                              {{item.title}} v{{item.first_version}}.{{item.second_version}}.{{item.third_version}}.{{item.fourth_version}}<i class="el-icon-arrow-down" />
                             </template>
                             <p class="info">
                               <ul style="white-space: pre-wrap;">
@@ -54,7 +54,7 @@
                           <el-collapse>
                               <el-collapse-item>
                                 <template slot="title">
-                                  {{item.title}} v{{item.first_version}}.{{item.second_version}}.{{item.third_version}}.{{item.fourth_version}}<Icon type="ios-arrow-down" />
+                                  {{item.title}} v{{item.first_version}}.{{item.second_version}}.{{item.third_version}}.{{item.fourth_version}}<i type="el-icon-arrow-down" />
                                 </template>
                                 <p class="info">
                                   <ul style="white-space: pre-wrap;">
@@ -112,17 +112,9 @@
           <!-- <div v-if="upgradeProgress.speed == '100.0'"><el-button class="back" type="primary" shape="circle" @click="updateModal = false">确认</el-button></div> -->
         </div>
         <div v-if="upgradeProgress.speed == '100.0'" class="describe">
-          <i-circle :percent="100" stroke-color="#5cb85c">
-            <Icon type="ios-checkmark" size="90" style="color:#5cb85c"></Icon>
-          </i-circle>
+          <el-progress type="circle" :percentage="100" status="success"></el-progress>
           <div class="success">升级成功</div>
         </div>
-        <!-- <div v-if="upgradeProgress.speed == '100.0'" class="describe">
-          <i-circle :percent="100" stroke-color="#5cb85c">
-            <Icon type="md-close" size="90" style="color:#5cb85c">
-          </i-circle>
-          <div class="success">升级失败</div>
-        </div> -->
         <div v-if="upgradeProgress.speed == '100.0'" slot="footer" class="footer2">
           <el-button class="confirm" type="primary" shape="circle" @click="back()">确认</el-button>
           <!-- <div><el-button class="back" shape="circle" @click="backSure()">返回</el-button></div> -->

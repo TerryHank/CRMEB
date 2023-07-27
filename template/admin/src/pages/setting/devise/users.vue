@@ -126,15 +126,12 @@
             <el-col :span="20" class="slider-box">
               <el-radio-group v-model="userData.status">
                 <el-radio :label="1">
-                  <Icon></Icon>
                   <span>样式1</span>
                 </el-radio>
                 <el-radio :label="2">
-                  <Icon></Icon>
                   <span>样式2</span>
                 </el-radio>
                 <el-radio :label="3">
-                  <Icon></Icon>
                   <span>样式3</span>
                 </el-radio>
               </el-radio-group>
@@ -145,23 +142,18 @@
             <el-col :span="20" class="slider-box">
               <el-radio-group v-model="userData.order_status" @input="orderStyle">
                 <el-radio :label="1">
-                  <Icon></Icon>
                   <span>样式1</span>
                 </el-radio>
                 <el-radio :label="2">
-                  <Icon></Icon>
                   <span>样式2</span>
                 </el-radio>
                 <el-radio :label="3">
-                  <Icon></Icon>
                   <span>样式3</span>
                 </el-radio>
                 <el-radio :label="4">
-                  <Icon></Icon>
                   <span>样式4</span>
                 </el-radio>
                 <el-radio :label="5">
-                  <Icon></Icon>
                   <span>样式5</span>
                 </el-radio>
               </el-radio-group>

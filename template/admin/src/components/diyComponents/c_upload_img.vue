@@ -4,7 +4,7 @@
     <div class="box" @click="modalPicTap('单选')">
       <img :src="datas[name].url" alt="" v-if="datas[name].url" />
       <div class="upload-box" v-else>
-        <Icon type="ios-camera-outline" size="36" />
+        <i class="el-icon-camera" style="font-size: 24px;"></i>
       </div>
     </div>
     <div>

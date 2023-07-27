@@ -56,9 +56,9 @@
             <el-table-column label="姓名" min-width="130">
               <template slot-scope="scope">
                 <div class="acea-row">
-                  <Icon type="md-male" v-show="scope.row.sex === '男'" color="#2db7f5" size="15" class="mr5" />
-                  <Icon type="md-female" v-show="scope.row.sex === '女'" color="#ed4014" size="15" class="mr5" />
-                  <div v-text="scope.row.nickname"></div>
+                  <i class="el-icon-male" v-show="scope.row.sex === '男'" style="color:#2db7f5;font-size: 15px;"></i>
+                  <i class="el-icon-female" v-show="scope.row.sex === '女'" style="color:#ed4014;font-size: 15px;"></i>
+                  <div v-text="scope.row.nickname" class="ml10"></div>
                 </div>
               </template>
             </el-table-column>
@@ -142,9 +142,9 @@
         <el-table-column label="姓名" min-width="130">
           <template slot-scope="scope">
             <div class="acea-row">
-              <Icon type="md-male" v-show="scope.row.sex === '男'" color="#2db7f5" size="15" class="mr5" />
-              <Icon type="md-female" v-show="scope.row.sex === '女'" color="#ed4014" size="15" class="mr5" />
-              <div v-text="scope.row.nickname"></div>
+              <i class="el-icon-male" v-show="scope.row.sex === '男'" style="color:#2db7f5;font-size: 15px;"></i>
+              <i class="el-icon-female" v-show="scope.row.sex === '女'" style="color:#ed4014;font-size: 15px;"></i>
+              <div v-text="scope.row.nickname" class="ml10"></div>
             </div>
           </template>
         </el-table-column>

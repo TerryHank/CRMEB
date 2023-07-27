@@ -3,8 +3,8 @@
     <div class="acea-row row-between-wrapper mb20">
       <div class="header-title">
         商品概况
-        <el-tooltip effect="light" word-wrap width="500" trigger="hover" placement="right-start">
-          <Icon type="ios-information-circle-outline" />
+        <el-tooltip width="500" placement="right-start">
+          <i class="el-icon-question ml10"></i>
           <div slot="content">
             <div>商品浏览量</div>
             <div>在选定条件下，所有商品详情页被访问的次数，一个人在统计时间内访问多次记为多次</div>

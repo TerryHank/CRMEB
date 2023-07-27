@@ -72,7 +72,7 @@
         <el-form-item label="权益图标" prop="image">
           <div class="image-group" @click="callImage">
             <img v-if="form.image" v-lazy="form.image" />
-            <Icon v-else type="ios-camera-outline" size="26" />
+            <i class="el-icon-camera" style="font-size: 24px;"></i>
           </div>
           <el-input v-model="form.image" style="display: none"></el-input>
         </el-form-item>

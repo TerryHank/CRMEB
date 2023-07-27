@@ -393,6 +393,14 @@ export default {
       component: () => import('@/pages/marketing/sign/index'),
     },
     {
+      path: 'sign_rewards',
+      name: `${pre}sign_rewards`,
+      meta: {
+        title: '签到奖励',
+      },
+      component: () => import('@/pages/marketing/sign/rewards'),
+    },
+    {
       path: `member_config/:type?/:tab_id?`,
       name: `${pre}member_config`,
       meta: {

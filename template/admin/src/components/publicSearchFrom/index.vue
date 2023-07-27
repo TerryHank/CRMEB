@@ -33,7 +33,7 @@
         </el-col>
         <el-col>
           <el-button class="mr">导出</el-button>
-          <span class="Refresh">刷新</span><Icon type="ios-refresh" />
+          <span class="Refresh">刷新</span>
         </el-col>
       </el-row>
       <el-row :gutter="24" class="withdrawal" v-if="isExist.existTwo">

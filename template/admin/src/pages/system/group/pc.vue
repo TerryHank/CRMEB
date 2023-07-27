@@ -66,7 +66,7 @@
                             <i class="el-icon-camera" style="font-size: 24px;"></i>
                           </div>
                           <div class="delect-btn" style="line-height: 0px" @click.stop="bindDelete(item, index)">
-                            <Icon type="md-close-circle" size="26" />
+                            <i class="el-icon-circle-close" style="font-size: 24px;" />
                           </div>
                         </div>
                         <div class="info">

@@ -34,7 +34,7 @@
           您的浏览器不支持 video 标签。
         </video>
         <div class="mark"></div>
-        <Icon type="ios-trash-outline" class="iconv" @click="delVideo" />
+        <i class="el-icon-delete iconv" @click="delVideo"></i>
       </div>
     </div>
     <div class="mt50 ml20">

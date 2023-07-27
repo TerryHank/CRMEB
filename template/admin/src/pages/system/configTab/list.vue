@@ -62,7 +62,7 @@
                   v-for="(item, index) in scope.row.value"
                   :key="index"
                 >
-                  <div class="valPicbox_pic"><Icon type="md-document" /></div>
+                  <div class="valPicbox_pic"><i class="el-icon-document" /></div>
                   <span class="valPicbox_sp">{{ item.filename }}</span>
                 </div>
               </div>

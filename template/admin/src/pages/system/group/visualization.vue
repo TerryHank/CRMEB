@@ -339,7 +339,7 @@
                         <i class="el-icon-camera" style="font-size: 24px;"></i>
                       </div>
                       <div class="delect-btn" @click.stop="bindDelete(item, index)">
-                        <Icon type="md-close-circle" size="26" />
+                        <i class="el-icon-circle-close" style="font-size: 24px;" />
                       </div>
                     </div>
                     <div class="info"></div>
@@ -356,7 +356,7 @@
                         <i class="el-icon-camera" style="font-size: 24px;"></i>
                       </div>
                       <div class="delect-btn" @click.stop="bindDelete(item, index)">
-                        <Icon type="md-close-circle" size="26" />
+                        <i class="el-icon-circle-close" style="font-size: 24px;" />
                       </div>
                     </div>
                     <div class="info">
@@ -442,7 +442,7 @@
                       <i class="el-icon-camera" style="font-size: 24px;"></i>
                     </div>
                     <div class="delect-btn" @click.stop="bindDelete(item, index)">
-                      <Icon type="md-close-circle" size="26" />
+                      <i class="el-icon-circle-close" style="font-size: 24px;" />
                     </div>
                   </div>
                   <div class="info">

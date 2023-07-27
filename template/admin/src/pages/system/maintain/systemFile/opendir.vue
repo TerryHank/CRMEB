@@ -3,13 +3,17 @@
     <el-card :bordered="false" shadow="never" class="ivu-mt" v-loading="spinShow">
       <div v-if="isShowList" class="backs-box">
         <div class="backs">
-          <span class="back" @click="goBack(false)"><Icon type="md-arrow-round-back" class="icon" /></span>
+          <span class="back" @click="goBack(false)">
+            <i class="el-icon-back icon" />
+          </span>
           <span class="item" v-for="(item, index) in routeList" :key="index" @click="jumpRoute(item)">
             <span class="key">{{ item.key }}</span>
-            <Icon class="forward" v-if="index < routeList.length - 1" type="ios-arrow-forward" />
+            <i class="forward el-icon-arrow-right" v-if="index < routeList.length - 1" />
           </span>
         </div>
-        <span class="refresh" @click="refreshRoute"><Icon type="md-refresh" class="icon" /></span>
+        <span class="refresh" @click="refreshRoute">
+          <i class="el-icon-refresh-right icon" />
+        </span>
       </div>
       <el-table
         v-if="isShowList"
@@ -22,8 +26,8 @@
         <el-table-column label="文件/文件夹名" min-width="150">
           <template slot-scope="scope">
             <div @click="currentChange(scope.row)">
-              <Icon type="ios-folder-outline" v-if="scope.row.isDir" class="mr5" />
-              <Icon type="ios-document-outline" v-else class="mr5" />
+              <i v-if="scope.row.isDir" class="el-icon-folder mr5" />
+              <i v-else class="el-icon-document mr5" />
               <span>{{ scope.row.filename }}</span>
             </div>
           </template>
@@ -65,11 +69,11 @@
     >
       <p slot="header" class="diy-header" ref="diyHeader">
         <span>{{ title }}</span>
-        <Icon
+        <i
           @click="winChanges"
           class="diy-header-icon"
-          :type="className ? 'ios-contract' : 'ios-qr-scanner'"
-          size="20"
+          :class="className ? 'el-icon-cpu' : 'el-icon-full-screen'"
+          style="font-size: 20px;"
         />
       </p>
       <div style="height: 100%">
@@ -142,7 +146,7 @@
       <el-form ref="formInline" :model="formFile" :rules="ruleInline" inline>
         <el-form-item prop="filename" class="diy-file">
           <el-input type="text" class="diy-file" v-model="formFile.filename" placeholder="请输入名字">
-            <Icon type="ios-folder-open-outline" slot="prepend"></Icon>
+            <i class="el-icon-folder-opened" slot="prepend"></i>
           </el-input>
         </el-form-item>
         <el-form-item>

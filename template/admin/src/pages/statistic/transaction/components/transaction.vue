@@ -3,8 +3,8 @@
     <div class="acea-row row-between-wrapper mb20">
       <div class="header-title">
         交易概况
-        <el-tooltip effect="light" word-wrap width="500" trigger="hover" placement="right-start">
-          <Icon type="ios-information-circle-outline" />
+        <el-tooltip placement="right-start">
+          <i class="el-icon-question ml10"></i>
           <div slot="content">
             <div>营业额</div>
             <div>商品支付金额、充值金额、购买付费会员金额、线下收银金额</div>

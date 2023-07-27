@@ -31,7 +31,7 @@
                   >
                   <span>
                     <el-dropdown @command="(command) => clickMenu(data, command)">
-                      <Icon class="add" type="ios-more" />
+                      <i class="el-icon-arrow-down el-icon--right"></i>
                       <template slot="dropdown">
                         <el-dropdown-menu>
                           <el-dropdown-item command="1">新增分类</el-dropdown-item>
@@ -102,7 +102,7 @@
         <div class="pictrueList acea-row" :class="{ 'is-modal': !isPage }">
           <div v-if="lietStyle == 'list'" style="width: 100%">
             <div v-show="isShowPic" class="imagesNo">
-              <Icon type="ios-images" size="60" color="#dbdbdb" />
+              <i class="el-icon-picture" style="color:#dbdbdb;font-size: 60px;"></i>
               <span class="imagesNo_sp">图片库为空</span>
             </div>
             <div class="acea-row mb10">

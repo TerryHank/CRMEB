@@ -3,8 +3,8 @@
     <div class="acea-row row-between-wrapper">
       <div class="header-title mb20">
         用户概况
-        <el-tooltip effect="light" word-wrap width="500" trigger="hover" placement="right-start">
-          <Icon type="ios-information-circle-outline" />
+        <el-tooltip placement="right-start">
+          <i class="el-icon-question ml10"></i>
           <div slot="content">
             <div>累积用户数</div>
             <div>商城的总用户</div>

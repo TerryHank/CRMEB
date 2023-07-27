@@ -34,7 +34,7 @@
             </div>
           </div>
           <div class="delete" @click.stop="bindDelete(index)">
-            <Icon type="ios-close-circle" size="26" />
+            <i class="el-icon-circle-close" style="font-size: 24px;"></i>
           </div>
         </div>
       </draggable>

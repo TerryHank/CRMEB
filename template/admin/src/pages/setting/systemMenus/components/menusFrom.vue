@@ -43,7 +43,6 @@
             <el-form-item label="是否显示：">
               <el-radio-group v-model="formValidate.is_show_path">
                 <el-radio :label="item.value" v-for="(item, i) in isShowPathRadio" :key="i">
-                  <Icon type="social-apple"></Icon>
                   <span>{{ item.label }}</span>
                 </el-radio>
               </el-radio-group>

@@ -104,7 +104,7 @@
                   :label="item.label"
                 ></el-option>
               </el-select>
-              <Icon class="create" type="md-create" @click="eidtOptions(scope.$index)" />
+              <i class="el-icon-edit create" @click="eidtOptions(scope.$index)" />
             </div>
             <div v-else>--</div>
           </template>
@@ -127,8 +127,8 @@
         <div class="item" v-for="(item, index) in optionsList" :key="index">
           <el-input class="mr10" v-model="item.label" placeholder="label" style="width: 150px" />
           <el-input class="mr10" v-model="item.value" placeholder="value" style="width: 150px" />
-          <Icon v-if="index == optionsList.length - 1" class="add" type="md-add-circle" @click="addOneOptions" />
-          <Icon v-if="index > 0" class="add" type="md-remove-circle" @click="delOneOptions(index)" />
+          <i v-if="index == optionsList.length - 1" class="el-icon-edit-outline add" @click="addOneOptions" />
+          <i v-if="index > 0" class="el-icon-remove-outline add" @click="delOneOptions(index)" />
         </div>
       </div>
       <span slot="footer" class="dialog-footer">

@@ -711,5 +711,14 @@ export default {
       },
       component: () => import('@/pages/setting/setSystem/index'),
     },
+    {
+      path: 'sign_config/:type?/:tab_id?',
+      name: `${pre}sign_config`,
+      meta: {
+        ...meta,
+        title: '签到配置',
+      },
+      component: () => import('@/pages/setting/setSystem/index'),
+    },
   ],
 };

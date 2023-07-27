@@ -78,6 +78,21 @@ class SystemConfigServices extends BaseServices
      * @var array[]
      */
     protected $relatedRule = [
+        'sign_status' => [
+            'son_type' => [
+                'sign_mode' => '',
+                'sign_remind' => [
+                    'son_type' => [
+                        'sign_remind_time' => '',
+                        'sign_remind_type' => '',
+                    ],
+                    'show_value' => 1
+                ],
+                'sign_give_point' => '',
+                'sign_give_exp' => '',
+            ],
+            'show_value' => 1
+        ],
         'brokerage_func_status' => [
             'son_type' => [
                 'store_brokerage_statu' => [
@@ -112,7 +127,6 @@ class SystemConfigServices extends BaseServices
         'member_func_status' => [
             'son_type' => [
                 'order_give_exp' => '',
-                'sign_give_exp' => '',
                 'invite_user_exp' => ''
             ],
             'show_value' => 1

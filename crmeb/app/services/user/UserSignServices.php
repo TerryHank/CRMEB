@@ -129,38 +129,38 @@ class UserSignServices extends BaseServices
      */
     public function sign(int $uid)
     {
-        $sign_list = \crmeb\services\GroupDataService::getData('sign_day_num') ?: [];
-        if (!count($sign_list)) {
-            throw new ApiException(410292);
-        }
         /** @var UserServices $userServices */
         $userServices = app()->make(UserServices::class);
+
+        //检测用户是否存在
         $user = $userServices->getUserInfo($uid);
         if (!$user) {
             throw new ApiException(410032);
         }
-//        if ($this->getIsSign($uid, 'today')) {
-//            throw new ApiException(410293);
-//        }
-        $sign_num = 0;
-        //检测昨天是否签到
-//        if (!$this->getIsSign($uid, 'yesterday')) {
-//            $user->sign_num = 0;
-//        }
 
-        foreach ($sign_list as $key => $item) {
-            if ($key == $user->sign_num || ($user->sign_num > 6 && $key == 6)) {
-                $sign_num = $item['sign_num'];
-                break;
-            }
+        //检测今天是否已经签到
+        if ($this->getIsSign($uid, 'today')) {
+            throw new ApiException(410293);
         }
+
+        //检测昨天是否签到，如果没有签到，连续签到清0
+        if (!$this->getIsSign($uid, 'yesterday')) {
+            $title = '签到奖励';
+            $user->sign_num = 0;
+        } else {
+            $title = '连续签到奖励';
+        }
+
+        //获取签到周期配置，如果周签到，每周一清空连续签到记录，如果月签到，没月一日清空连续签到记录
+        $sign_mode = sys_config('sign_mode', 1);
+        if ($sign_mode == 1 && date('w') == 1) $user->sign_num = 0;
+        if ($sign_mode == 0 && date('d') == 1) $user->sign_num = 0;
 
         $user->sign_num += 1;
-        if ($user->sign_num == count($sign_list)) {
-            $title = '连续签到奖励';
-        } else {
-            $title = '签到奖励';
-        }
+
+        $sign_point = sys_config('sign_give_point', 0);
+        $sign_exp = sys_config('member_func_status', 1) ? sys_config('sign_give_exp', 0) : 0;
+
 
         //会员签到积分会员奖励
         if ($user->is_money_level > 0) {
@@ -169,32 +169,25 @@ class UserSignServices extends BaseServices
             $memberCardService = app()->make(MemberCardServices::class);
             $sign_rule_number = $memberCardService->isOpenMemberCard('sign');
             if ($sign_rule_number) {
-                $old_num = $sign_num;
-                $sign_num = (int)$sign_rule_number * $sign_num;
-                $up_num = $sign_num - $old_num;
-                if ($user->sign_num == count($sign_list)) {
-                    $title = '连续签到奖励(SVIP+' . $up_num . ')';
-                } else {
+                $up_num = (int)$sign_rule_number * $sign_point - $sign_point;
+                if (!$this->getIsSign($uid, 'yesterday')) {
                     $title = '签到奖励(SVIP+' . $up_num . ')';
+                } else {
+                    $title = '连续签到奖励(SVIP+' . $up_num . ')';
                 }
             }
         }
 
-        //用户等级是否开启
-        $exp_num = 0;
-        if (sys_config('member_func_status', 1)) {
-            $exp_num = sys_config('sign_give_exp');
-        }
         //增加签到数据
-        $this->transaction(function () use ($uid, $title, $sign_num, $user, $exp_num) {
-            $this->setSignData($uid, $title, $sign_num, $user['integral'], (int)$user['exp'], $exp_num);
-            $user->integral = (int)$user->integral + (int)$sign_num;
-            if ($exp_num) $user->exp = (int)$user->exp + (int)$exp_num;
+        $this->transaction(function () use ($uid, $title, $sign_point, $user, $sign_exp) {
+            $this->setSignData($uid, $title, $sign_point, $user['integral'], (int)$user['exp'], $sign_exp);
+            $user->integral = (int)$user->integral + (int)$sign_point;
+            if ($sign_exp) $user->exp = (int)$user->exp + (int)$sign_exp;
             if (!$user->save()) {
                 throw new ApiException(410287);
             }
         });
-        return $sign_num;
+        return $sign_point;
     }
 
     /**

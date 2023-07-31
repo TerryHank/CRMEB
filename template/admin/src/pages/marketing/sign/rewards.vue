@@ -4,84 +4,132 @@
       <el-tabs v-model="signFrom.type" @tab-click="onClickTab" class="mb10">
         <el-tab-pane :label="item.name" :name="item.type" v-for="(item, index) in tabList" :key="index" />
       </el-tabs>
-      <el-button type="primary">添加</el-button>
+      <el-button @click="add" type="primary">{{
+        signFrom.type == 0 ? '添加连续签到奖励' : '添加累计签到奖励'
+      }}</el-button>
       <el-table
-          :data="tableData"
-          ref="table"
-          class="mt16"
-          :loading="loading"
-          highlight-current-row
-          no-userFrom-text="暂无数据"
-          no-filtered-userFrom-text="暂无筛选结果"
+        :data="tableData"
+        ref="table"
+        class="mt16"
+        :loading="loading"
+        highlight-current-row
+        no-userFrom-text="暂无数据"
+        no-filtered-userFrom-text="暂无筛选结果"
       >
-        <el-table-column label="编号" width="80">
+        <el-table-column label="类型" min-width="80">
           <template slot-scope="scope">
-            <span>{{ scope.row.id }}</span>
+            <span>{{
+              scope.row.type == 0 ? `连续签到${scope.row.days}天奖励` : `累计签到${scope.row.days}天奖励`
+            }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="第几天" min-width="80">
+        <el-table-column label="天数" min-width="80">
           <template slot-scope="scope">
-            <span>{{ scope.row.day }}</span>
+            <span>{{ scope.row.days }} (天)</span>
           </template>
         </el-table-column>
-        <el-table-column label="获取积分" min-width="80">
+        <el-table-column label="奖励积分" min-width="80">
           <template slot-scope="scope">
-            <span>{{ scope.row.sign_num }}</span>
+            <span>{{ scope.row.point }} (积分)</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="奖励经验" min-width="80">
+          <template slot-scope="scope">
+            <span>{{ scope.row.exp }} (经验)</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="操作" fixed="right" width="100">
+          <template slot-scope="scope">
+            <a @click="edit(scope.row)">编辑</a>
+            <el-divider direction="vertical"></el-divider>
+            <a @click="del(scope.row)">删除</a>
           </template>
         </el-table-column>
       </el-table>
       <div class="acea-row row-right page">
         <pagination
-            v-if="total"
-            :total="total"
-            :page.sync="signFrom.page"
-            :limit.sync="signFrom.limit"
-            @pagination="pageChange"
+          v-if="total"
+          :total="total"
+          :page.sync="signFrom.page"
+          :limit.sync="signFrom.limit"
+          @pagination="pageChange"
         />
       </div>
     </el-card>
   </div>
 </template>
 <script>
+import { addSignRewards, signRewards, editSignRewards } from '@/api/marketing.js';
 export default {
-  name:'',
-  data(){
+  name: '',
+  data() {
     return {
-      signFrom:{
-        type:'',
-        page:1,
-        limit:20
+      signFrom: {
+        type: 0,
+        page: 1,
+        limit: 20,
       },
       tabList: [
-        { type: '', name: '全部' },
-        { type: 'wechat', name: '微信公众号' },
-        { type: 'routine', name: '微信小程序' },
-        { type: 'h5', name: 'H5' },
-        { type: 'pc', name: 'PC' },
-        { type: 'app', name: 'APP' },
+        { type: '0', name: '连续签到奖励' },
+        { type: '1', name: '累计签到奖励' },
       ],
-      total:0,
-      tableData:[],
-      loading:false
-    }
+      total: 0,
+      tableData: [],
+      loading: false,
+    };
   },
-  mounted(){
-
+  created() {
+    this.getList();
   },
-  methods:{
+  mounted() {},
+  methods: {
     onClickTab() {
       this.signFrom.page = 1;
       this.getList();
     },
-    getList(){
-
+    getList() {
+      signRewards(this.signFrom)
+        .then((res) => {
+          this.tableData = res.data.list;
+          this.total = res.data.count;
+          this.loading = false;
+        })
+        .catch((err) => {
+          this.$message.error(err);
+          this.loading = false;
+        });
     },
-    pageChange(val){
+    pageChange(val) {
       this.signFrom.page = 1;
       this.getList();
-    }
-  }
-}
+    },
+    add() {
+      this.$modalForm(addSignRewards({ type: this.signFrom.type })).then((res) => {
+        this.getList();
+      });
+    },
+    edit(row) {
+      this.$modalForm(editSignRewards(row.id)).then((res) => {
+        this.getList();
+      });
+    },
+    del(row) {
+      let delfromData = {
+        title: row.type == 0 ? `删除连续签到${row.days}天奖励` : `删除累计签到${row.days}天奖励`,
+        url: `/marketing/sign/del_rewards/${row.id}`,
+        method: 'DELETE',
+      };
+      this.$modalSure(delfromData)
+        .then((res) => {
+          this.$message.success(res.msg);
+          this.getList();
+        })
+        .catch((res) => {
+          this.$message.error(res.msg);
+        });
+    },
+  },
+};
 </script>
 <style scoped lang="stylus">
 /deep/ .el-tabs__item {

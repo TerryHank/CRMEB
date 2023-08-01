@@ -224,6 +224,15 @@ export default {
   height: 54px !important;
   line-height: 54px !important;
 }
+/deep/ .el-input-number{
+  width: 414px;
+}
+/deep/ .el-input{
+  width: 414px;
+}
+/deep/ .el-input-number .el-input__inner {
+  text-align: unset;
+}
 .ivu-tabs {
   margin-bottom: 18px;
 }

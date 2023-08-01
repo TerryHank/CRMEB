@@ -62,7 +62,6 @@ import exportExcel from '@/utils/newToExcel.js';
 import videoCloud from '@/utils/videoCloud';
 import { modalSure } from '@/utils/public';
 import { authLapse } from '@/utils/authLapse';
-import auth from '@/utils/auth';
 import VueCodeMirror from 'vue-codemirror';
 import schema from 'async-validator';
 import dialog from '@/libs/dialog';
@@ -119,7 +118,6 @@ Vue.use(ViewUI, {
 });
 
 Vue.use(Element, { i18n: (key, value) => i18n.t(key, value), size: 'small' });
-Vue.use(auth);
 Vue.use(formCreate);
 Vue.use(VueCodeMirror);
 Vue.use(VueDND);

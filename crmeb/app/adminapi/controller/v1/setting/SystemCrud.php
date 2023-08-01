@@ -17,6 +17,7 @@ namespace app\adminapi\controller\v1\setting;
 use app\adminapi\controller\AuthController;
 use app\Request;
 use app\services\system\log\SystemFileServices;
+use app\services\system\SystemCrudDataService;
 use app\services\system\SystemCrudServices;
 use app\services\system\SystemMenusServices;
 use crmeb\services\CacheService;
@@ -643,40 +644,51 @@ class SystemCrud extends AuthController
     }
 
     /**
-     * @return string
+     * 修改或者保存字典数据
+     * @param SystemCrudDataService $service
+     * @param int $id
+     * @return Response
      * @author 等风来
      * @email 136327134@qq.com
-     * @date 2023/4/14
+     * @date 2023/8/1
      */
-    public function npm()
+    public function saveDataDictionary(SystemCrudDataService $service, $id = 0)
     {
-        $terminal = new Terminal();
+        $data = $this->request->postMore([
+            ['name', ''],
+            ['value', []],
+        ]);
 
-        $adminPath = $terminal->adminTemplatePath();
-
-        $adminPath = dirname($adminPath);
-
-        try {
-            $dir = $adminPath . DS . 'node_modules';
-            if (!is_dir($dir)) {
-//                $terminal->run('npm-install');
-            }
-
-//            $res = $terminal->run('npm-build');
-        } catch (\Throwable $e) {
-            $terminal->echoOutputFlag($e->getMessage());
+        if (!$data['name']) {
+            return app('json')->fail('数据字段名不能为空');
+        }
+        if (!$data['value']) {
+            return app('json')->fail('数据字段内容不能为空');
+        }
+        $data['value'] = json_encode($data['value']);
+        if ($id) {
+            $service->update($id, $data);
+        } else {
+            $service->save($data);
         }
 
-        if (!is_dir($adminPath . DS . 'dist')) {
-            echo Response::create([
-                'message' => '打包失败',
-            ], 'json')->getContent();
-        }
+        return app('json')->success($id ? '修改成功' : '添加成功');
+    }
 
-        $build = public_path() . config('app.admin_prefix');
-
-//        $this->app->make(FileService::class)->copyDir($adminPath . DS . 'dist', $build);
-
-//        echo $res;
+    /**
+     * 获取数据字典列表
+     * @param SystemCrudDataService $service
+     * @return Response
+     * @throws \ReflectionException
+     * @throws \think\db\exception\DataNotFoundException
+     * @throws \think\db\exception\DbException
+     * @throws \think\db\exception\ModelNotFoundException
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/1
+     */
+    public function getDataDictionary(SystemCrudDataService $service)
+    {
+        return app('json')->success($service->getlistAll());
     }
 }

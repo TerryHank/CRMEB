@@ -34,4 +34,9 @@ class SystemCrudData extends BaseModel
      * @var string
      */
     protected $pk = 'id';
+
+    public function getValueAttr($value)
+    {
+        return json_decode($value, true);
+    }
 }

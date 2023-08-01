@@ -19,7 +19,7 @@ import ViewUI from 'view-design';
 Vue.prototype.bus = new Vue();
 import Router from 'vue-router';
 import Auth from '@/libs/wechat';
-import 'view-design/dist/styles/iview.css';
+// import 'view-design/dist/styles/iview.css';
 import { i18n } from '@/i18n/index.js';
 
 import config from '@/config';
@@ -119,8 +119,6 @@ Vue.use(ViewUI, {
 });
 
 Vue.use(Element, { i18n: (key, value) => i18n.t(key, value), size: 'small' });
-
-// Vue.use(ViewUI);
 Vue.use(auth);
 Vue.use(formCreate);
 Vue.use(VueCodeMirror);

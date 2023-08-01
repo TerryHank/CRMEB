@@ -61,6 +61,7 @@
         </el-form-item>
         <el-form-item label="搜索：" prop="real_name" label-for="real_name">
           <el-input
+              clearable
               v-model="orderData.real_name"
               placeholder="请输入"
           >
@@ -77,43 +78,8 @@
         <el-form-item>
           <el-button type="primary" @click="orderSearch">查询</el-button>
         </el-form-item>
-  <!--      <div class="ml20">-->
-  <!--        <el-button v-auth="['order-dels']" class="mr10" type="primary" @click="delAll">批量删除订单</el-button>-->
-  <!--        <el-button v-auth="['order-write']" type="success" class="mr10 greens" @click="writeOff">-->
-  <!--          订单核销-->
-  <!--        </el-button>-->
-  <!--        <el-button v-auth="['export-storeOrder']" class="export" @click="exportList"-->
-  <!--        >导出</el-button-->
-  <!--        >-->
-  <!--      </div>-->
       </el-form>
     </div>
-    <!--订单核销模态框-->
-    <el-dialog
-      :visible.sync="modals2"
-      title="订单核销"
-      class="paymentFooter"
-      :show-close="false"
-      width="400px"
-      @closed="changeModal"
-    >
-      <el-form
-        ref="writeOffFrom"
-        :model="writeOffFrom"
-        :rules="writeOffRules"
-        label-position="right"
-        class="tabform"
-        @submit.native.prevent
-      >
-        <el-form-item prop="code" label-for="code">
-          <el-input style="width: 100%" type="text" placeholder="请输入12位核销码" v-model.number="writeOffFrom.code" />
-        </el-form-item>
-      </el-form>
-      <div slot="footer">
-        <el-button type="primary" @click="ok('writeOffFrom')">立即核销</el-button>
-        <el-button @click="del('writeOffFrom')">取消</el-button>
-      </div>
-    </el-dialog>
   </div>
 </template>
 
@@ -124,22 +90,6 @@ import { exportOrderList } from '@/api/export';
 export default {
   name: 'table_from',
   data() {
-    const codeNum = (rule, value, callback) => {
-      if (!value) {
-        return callback(new Error('请填写核销码'));
-      }
-      // 模拟异步验证效果
-      if (!Number.isInteger(value)) {
-        callback(new Error('请填写12位数字'));
-      } else {
-        const reg = /\b\d{12}\b/;
-        if (!reg.test(value)) {
-          callback(new Error('请填写12位数字'));
-        } else {
-          callback();
-        }
-      }
-    };
     return {
       fromList: {
         title: '选择时间',
@@ -175,82 +125,8 @@ export default {
       statusType: '',
       time: '',
       value2: [],
-      writeOffRules: {
-        code: [{ validator: codeNum, trigger: 'blur', required: true }],
-      },
-      writeOffFrom: {
-        code: '',
-        confirm: 0,
-      },
       modals2: false,
       timeVal: [],
-      options: {
-        shortcuts: [
-          {
-            text: '今天',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()));
-              return [start, end];
-            },
-          },
-          {
-            text: '昨天',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(
-                start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 1)),
-              );
-              end.setTime(
-                end.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()) - 1),
-              );
-              return [start, end];
-            },
-          },
-          {
-            text: '最近7天',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(
-                start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 6)),
-              );
-              return [start, end];
-            },
-          },
-          {
-            text: '最近30天',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(
-                start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 29)),
-              );
-              return [start, end];
-            },
-          },
-          {
-            text: '本月',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), 1)));
-              return [start, end];
-            },
-          },
-          {
-            text: '本年',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(start.setTime(new Date(new Date().getFullYear(), 0, 1)));
-              return [start, end];
-            },
-          },
-        ],
-      },
       payList: [
         { label: '全部', val: '' },
         { label: '微信支付', val: '1' },
@@ -289,14 +165,11 @@ export default {
     }
   },
   methods: {
-    ...mapMutations('order', ['getOrderStatus', 'getOrderType', 'getOrderTime', 'getOrderNum', 'getfieldKey']),
+    ...mapMutations('order', ['getOrderStatus', 'getOrderType', 'getOrderTime', 'setOrderKeyword', 'getfieldKey']),
     getPath() {
       this.orderData.status = this.$route.query.status.toString();
       this.getOrderStatus(this.orderData.status);
       this.$emit('getList', 1);
-    },
-    changeModal() {
-      this.writeOffFrom.code = '';
     },
     // 导出
     async exportList() {
@@ -360,8 +233,8 @@ export default {
       this.$emit('getList');
     },
     // 订单号搜索
-    orderSearch(num) {
-      this.getOrderNum(num);
+    orderSearch() {
+      this.setOrderKeyword(this.orderData.real_name);
       this.getfieldKey(this.orderData.field_key);
       this.$emit('getList', 1);
     },
@@ -402,64 +275,6 @@ export default {
         }
       }
     },
-    // 订单核销
-    writeOff() {
-      this.modals2 = true;
-    },
-    // 验证
-    search(name) {
-      this.$refs[name].validate((valid) => {
-        if (valid) {
-          this.writeOffFrom.confirm = 0;
-          putWrite(this.writeOffFrom)
-            .then(async (res) => {
-              if (res.status === 200) {
-                this.$message.success(res.msg);
-                // this.modals2 = false
-                // this.$refs[name].resetFields()
-                // this.$emit('getList')
-              } else {
-                this.$message.error(res.msg);
-              }
-            })
-            .catch((res) => {
-              this.$message.error(res.msg);
-            });
-        } else {
-          this.$message.error('请填写正确的核销码');
-        }
-      });
-    },
-    // 订单核销
-    ok(name) {
-      if (!this.writeOffFrom.code) {
-        this.$message.warning('请先验证订单！');
-      } else {
-        this.writeOffFrom.confirm = 1;
-        putWrite(this.writeOffFrom)
-          .then(async (res) => {
-            if (res.status === 200) {
-              this.$message.success(res.msg);
-              this.modals2 = false;
-              this.$refs[name].resetFields();
-              this.$emit('getList', 1);
-            } else {
-              this.$message.error(res.msg);
-            }
-          })
-          .catch((res) => {
-            this.$message.error(res.msg);
-          });
-      }
-    },
-    del(name) {
-      this.modals2 = false;
-      this.writeOffFrom.code = '';
-      this.$refs[name].resetFields();
-    },
-    handleSubmit() {
-      this.$emit('on-submit', this.data);
-    },
     // 刷新
     Refresh() {
       this.$emit('getList');
@@ -472,27 +287,3 @@ export default {
   },
 };
 </script>
-
-<style scoped lang="stylus">
-.tab_data >>> .ivu-form-item-content {
-  margin-left: 0 !important;
-}
-
-.table_box >>> .ivu-divider-horizontal {
-  margin-top: 0px !important;
-}
-
-.table_box >>> .ivu-form-item {
-  margin-bottom: 15px !important;
-}
-
-.tabform {
-  margin-bottom: 10px;
-}
-
-.Refresh {
-  font-size: 12px;
-  color: #1890FF;
-  cursor: pointer;
-}
-</style>

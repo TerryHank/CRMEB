@@ -128,7 +128,7 @@ class SystemCrudServices extends BaseServices
                 'text',
                 'longtext',
                 'tinytext',
-//                'enum',
+                'enum',
                 'blob',
                 'binary',
                 'varbinary',
@@ -146,9 +146,6 @@ class SystemCrudServices extends BaseServices
                 'float',
 
                 'json',
-
-//                'addTimestamps',
-//                'addSoftDelete',
             ],
             'form' => [
                 [
@@ -171,14 +168,14 @@ class SystemCrudServices extends BaseServices
                     'value' => 'dateTime',
                     'label' => '单选日期时间',
                 ],
-//                [
-//                    'value' => 'dateTimeRange',
-//                    'label' => '日期时间区间选择',
-//                ],
-//                [
-//                    'value' => 'checkbox',
-//                    'label' => '多选框',
-//                ],
+                [
+                    'value' => 'dateTimeRange',
+                    'label' => '日期时间区间选择',
+                ],
+                [
+                    'value' => 'checkbox',
+                    'label' => '多选框',
+                ],
                 [
                     'value' => 'radio',
                     'label' => '单选框',
@@ -315,6 +312,13 @@ class SystemCrudServices extends BaseServices
         $default = addslashes($default);
         if (in_array(strtolower($type), ['text', 'longtext', 'tinytext'])) {
             $sql = "ALTER TABLE `$tableName` CHANGE `$field` `$changeFiled` $type CHARACTER SET utf8mb4 COLLATE " . self::TABLR_COLLATION . " NULL COMMENT '$comment';";
+        } else if (strtolower($type) == 'enum') {
+            $enum = [];
+            foreach ($options as $option) {
+                $enum[] = "'$option'";
+            }
+            $enumStr = implode(',', $enum);
+            $sql = "ALTER TABLE `$tableName` CHANGE `$field` `$changeFiled` $type($enumStr) NOT NULL DEFAULT '$default' COMMENT '$comment';";
         } else {
             $sql = "ALTER TABLE `$tableName` CHANGE `$field` `$changeFiled` $type($limit) NOT NULL DEFAULT '$default' COMMENT '$comment';";
         }
@@ -365,7 +369,20 @@ class SystemCrudServices extends BaseServices
                         break;
                 }
             }
-            $limitSql = $limit ? '(' . $limit . ')' : '';
+
+            //兼容枚举字段
+            if (strtolower($type) == 'enum') {
+                $enum = [];
+                foreach ($options as $option) {
+                    $enum[] = "'$option'";
+                }
+                $enumStr = implode(',', $enum);
+
+                $limitSql = $enumStr ? '(' . $enumStr . ')' : '';
+            } else {
+                $limitSql = $limit ? '(' . $limit . ')' : '';
+            }
+
             $sql = "ALTER TABLE `$tableName` ADD `$field` $type$limitSql $defaultSql COMMENT '$comment' $after;";
         }
         return Db::execute($sql);
@@ -457,6 +474,7 @@ class SystemCrudServices extends BaseServices
                         'type' => $item['field_type'],
                         'comment' => $item['comment'],
                         'default' => $item['default'],
+                        'values' => $item['field_type'] == 'enum' ? $item['values'] : [],
                     ];
                     continue;
                 }
@@ -479,16 +497,17 @@ class SystemCrudServices extends BaseServices
                     'type' => $item['field_type'],
                     'comment' => $item['comment'],
                     'default' => $item['default'],
+                    'values' => $item['field_type'] == 'enum' ? $item['values'] : [],
                 ];
             }
         }
         //更新数据库字段
         foreach ($updateAlter as $item) {
-            $this->updateAlter($tableName, $item['default_field'], $item['field'], $item['type'], $item['limit'], $item['default'], $item['comment']);
+            $this->updateAlter($tableName, $item['default_field'], $item['field'], $item['type'], $item['limit'], $item['default'], $item['comment'], $item['values']);
         }
         //添加字段
         foreach ($addAlter as $item) {
-            $this->addAlter($tableName, $item['field'], $item['prev_filed'], $item['type'], $item['limit'], $item['default'], $item['comment']);
+            $this->addAlter($tableName, $item['field'], $item['prev_filed'], $item['type'], $item['limit'], $item['default'], $item['comment'], $item['values']);
         }
         //删除多余字段
         foreach ($deleteField as $item) {
@@ -827,6 +846,11 @@ class SystemCrudServices extends BaseServices
                 //判断字段类型
                 if ($fieldType == 'boolean' && isset($option['default']) && $option['default'] === '') {
                     unset($option['default']);
+                }
+                //兼容枚举字段
+                if ($fieldType == 'enum') {
+                    unset($option['default']);
+                    $option['values'] = $item['values'];
                 }
                 $table->addColumn($item['field'], $this->changeTabelRule($item['field_type']), $option);
             }

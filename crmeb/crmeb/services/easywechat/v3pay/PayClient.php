@@ -180,7 +180,7 @@ class PayClient extends BaseClient
             if (!empty($payer['openid'])) {
                 $data['payer']['sp_openid'] = $payer['openid'];
             }
-            
+
             $url = '';
             switch ($type) {
                 case 'h5':
@@ -345,6 +345,12 @@ class PayClient extends BaseClient
 
         if ($refundReason) {
             $data['reason'] = $refundReason;
+        }
+
+        //服务商支付退款
+        $merType = $this->app['config']['v3_payment']['mer_type'];
+        if ($merType) {
+            $data['sub_mchid'] = $this->app['config']['v3_payment']['sub_mch_id'];
         }
 
         $res = $this->request(self::API_REFUND_URL, 'POST', ['json' => $data]);

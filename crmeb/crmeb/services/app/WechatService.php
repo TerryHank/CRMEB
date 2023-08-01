@@ -26,7 +26,9 @@ use EasyWeChat\Message\News;
 use EasyWeChat\Message\Text;
 use EasyWeChat\Message\Video;
 use EasyWeChat\Message\Voice;
+use EasyWeChat\Payment\MerchantPay\MerchantPay;
 use EasyWeChat\Payment\Order;
+use EasyWeChat\Payment\Payment;
 use EasyWeChat\Server\Guard;
 use Symfony\Component\HttpFoundation\Request;
 use think\facade\Event;
@@ -51,7 +53,16 @@ class WechatService
     public static function options()
     {
         $wechat = SystemConfigService::more(['wechat_appid', 'wechat_app_appid', 'wechat_app_appsecret', 'wechat_appsecret', 'wechat_token', 'wechat_encodingaeskey', 'wechat_encode']);
-        $payment = SystemConfigService::more(['pay_weixin_mchid', 'pay_weixin_client_cert', 'pay_weixin_client_key', 'pay_weixin_key', 'pay_weixin_open']);
+        $payment = SystemConfigService::more(['pay_weixin_mchid',
+            'pay_weixin_client_cert',
+            'pay_weixin_client_key',
+            'pay_weixin_key',
+            'pay_weixin_open',
+            'pay_sub_app_id',
+            'pay_sub_merchant_id',
+            'mer_type'
+        ]);
+
         if (request()->isApp()) {
             $appId = isset($wechat['wechat_app_appid']) ? trim($wechat['wechat_app_appid']) : '';
             $appsecret = isset($wechat['wechat_app_appsecret']) ? trim($wechat['wechat_app_appsecret']) : '';
@@ -79,6 +90,10 @@ class WechatService
                 'key_path' => substr(public_path(parse_url($payment['pay_weixin_client_key'])['path']), 0, strlen(public_path(parse_url($payment['pay_weixin_client_key'])['path'])) - 1),
                 'notify_url' => trim(sys_config('site_url')) . '/api/pay/notify/wechat'
             ];
+
+            if (isset($payment['mer_type']) && $payment['mer_type']) {
+                $config['payment']['sub_merchant_id'] = trim($payment['pay_sub_merchant_id']);
+            }
         }
         return $config;
     }
@@ -290,31 +305,11 @@ class WechatService
 
     /**
      * 支付
-     * @return \EasyWeChat\Payment\Payment
+     * @return Payment
      */
     public static function paymentService()
     {
         return self::application()->payment;
-    }
-
-    public static function downloadBill($day, $type = 'ALL')
-    {
-//        $payment = self::paymentService();
-//        $merchant = $payment->getMerchant();
-//        $params = [
-//            'appid' => $merchant->app_id,
-//            'bill_date'=>$day,
-//            'bill_type'=>strtoupper($type),
-//            'mch_id'=> $merchant->merchant_id,
-//            'nonce_str' => uniqid()
-//        ];
-//        $params['sign'] = \EasyWeChat\Payment\generate_sign($params, $merchant->key, 'md5');
-//        $xml = XML::build($params);
-//        dump(self::paymentService()->downloadBill($day)->getContents());
-//        dump($payment->getHttp()->request('https://api.mch.weixin.qq.com/pay/downloadbill','POST',[
-//            'body' => $xml,
-//            'stream'=>true
-//        ])->getBody()->getContents());
     }
 
     public static function userTagService()

@@ -37,7 +37,7 @@ class SystemSignRewardServices extends BaseServices
     public function getList($type = 0)
     {
         [$page, $limit] = $this->getPageValue();
-        $list = $this->dao->selectList(['type' => $type], '*', $page, $limit,'days');
+        $list = $this->dao->selectList(['type' => $type], '*', $page, $limit, 'days');
         $count = $this->dao->count(['type' => $type]);
         return compact('list', 'count');
     }
@@ -59,9 +59,9 @@ class SystemSignRewardServices extends BaseServices
     {
         $info = $this->dao->get($id);
         $field[] = Form::radio('type', '奖励类型', (int)($info['type'] ?? $type))->options([['label' => '连续签到奖励', 'value' => 0], ['label' => '累计签到奖励', 'value' => 1]]);
-        $field[] = Form::number('days', '签到天数', (int)($info['days'] ?? 0));
-        $field[] = Form::number('point', '积分', (int)($info['point'] ?? 0));
-        $field[] = Form::number('exp', '经验', (int)($info['exp'] ?? 0));
+        $field[] = Form::number('days', '签到天数', (int)($info['days'] ?? 0))->controls(false);
+        $field[] = Form::number('point', '积分', (int)($info['point'] ?? 0))->controls(false);
+        $field[] = Form::number('exp', '经验', (int)($info['exp'] ?? 0))->controls(false);
         return create_form('添加签到奖励', $field, Url::buildUrl('/marketing/sign/save_rewards/' . $id), 'POST');
     }
 
@@ -77,10 +77,30 @@ class SystemSignRewardServices extends BaseServices
     public function saveRewards($id, $data)
     {
         if ($id) {
-            $this->dao->update($id,$data);
+            $this->dao->update($id, $data);
         } else {
             $this->dao->save($data);
         }
         return true;
+    }
+
+
+    /**
+     * 获取累积或者连续签到奖励数据
+     * @param $type
+     * @param $days
+     * @return array|\think\Model|null
+     * @throws \think\db\exception\DataNotFoundException
+     * @throws \think\db\exception\DbException
+     * @throws \think\db\exception\ModelNotFoundException
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/1
+     */
+    public function getSignRewards($type, $days)
+    {
+        $info = $this->dao->get(['type' => $type, 'days' => $days]);
+        if ($info) return [$info['point'], $info['exp']];
+        return [0, 0];
     }
 }

@@ -360,7 +360,7 @@ class SystemConfigServices extends BaseServices
         switch ($type) {
             case 'number':
                 $data['value'] = isset($data['value']) ? json_decode($data['value'], true) : 0;
-                $formbuider[] = $this->builder->number($data['menu_name'], $data['info'], (float)$data['value'])->appendRule('suffix', [
+                $formbuider[] = $this->builder->number($data['menu_name'], $data['info'], (float)$data['value'])->controls(false)->appendRule('suffix', [
                     'type' => 'div',
                     'class' => 'tips-info',
                     'domProps' => ['innerHTML' => $data['desc']]

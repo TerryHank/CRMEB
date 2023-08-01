@@ -46,7 +46,7 @@
         </el-form>
       </div>
     </el-card>
-    <el-card :bordered="false" shadow="never">
+    <el-card :bordered="false" shadow="never" :body-style="{ padding: '0 20px 20px' }">
       <el-tabs v-model="currentTab" @tab-click="onClickTab" v-if="tablists">
         <el-tab-pane :label="'全部发票（' + tablists.all + '）'" name=" " />
         <el-tab-pane :label="'待开发票（' + tablists.noOpened + '）'" name="1" />
@@ -480,7 +480,10 @@ export default {
   margin-left: 10px;
   margin-right: 10px;
 }
-
+/deep/ .el-tabs__item {
+  height: 54px !important;
+  line-height: 54px !important;
+}
 /deep/.ivu-form-item-label {
   text-align: left;
   width: 83px !important;

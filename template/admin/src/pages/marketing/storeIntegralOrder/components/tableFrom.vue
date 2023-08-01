@@ -34,7 +34,6 @@
             start-placeholder="开始日期"
             end-placeholder="结束日期"
             style="width: 250px"
-            :options="options"
         ></el-date-picker>
       </el-form-item>
       <el-form-item label="搜索：" prop="real_name" label-for="real_name">
@@ -76,11 +75,7 @@ import {
 import autoSend from '../handle/autoSend';
 import queueList from '../handle/queueList';
 import Setting from '@/setting';
-// import util from "@/libs/util";
 import QueueList from '../handle/queueList.vue';
-// import exportExcel from "@/utils/newToExcel.js";
-// import XLSX from 'xlsx';
-// const make_cols = refstr => Array(XLSX.utils.decode_range(refstr).e.c + 1).fill(0).map((x,i) => ({name:XLSX.utils.encode_col(i), key:i}));
 export default {
   name: 'table_from',
   components: {
@@ -89,44 +84,7 @@ export default {
   },
   props: ['formSelection', 'autoDisabled', 'isAll'],
   data() {
-    const codeNum = (rule, value, callback) => {
-      if (!value) {
-        return callback(new Error('请填写核销码'));
-      }
-      // 模拟异步验证效果
-      if (!Number.isInteger(value)) {
-        callback(new Error('请填写12位数字'));
-      } else {
-        // const reg = /[0-9]{12}/;
-        const reg = /\b\d{12}\b/;
-        if (!reg.test(value)) {
-          callback(new Error('请填写12位数字'));
-        } else {
-          callback();
-        }
-      }
-    };
     return {
-      grid: {
-        xl: 7,
-        lg: 7,
-        md: 12,
-        sm: 24,
-        xs: 24,
-      },
-      fromList: {
-        title: '选择时间',
-        custom: true,
-        fromTxt: [
-          { text: '全部', val: '' },
-          { text: '今天', val: 'today' },
-          { text: '昨天', val: 'yesterday' },
-          { text: '最近7天', val: 'lately7' },
-          { text: '最近30天', val: 'lately30' },
-          { text: '本月', val: 'month' },
-          { text: '本年', val: 'year' },
-        ],
-      },
       currentTab: '',
       // 搜索条件
       orderData: {
@@ -143,73 +101,6 @@ export default {
       isDelIdList: [],
       modals2: false,
       timeVal: [],
-      options: {
-        shortcuts: [
-          {
-            text: '今天',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()));
-              return [start, end];
-            },
-          },
-          {
-            text: '昨天',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(
-                  start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 1)),
-              );
-              end.setTime(
-                  end.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 1)),
-              );
-              return [start, end];
-            },
-          },
-          {
-            text: '最近7天',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(
-                  start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 6)),
-              );
-              return [start, end];
-            },
-          },
-          {
-            text: '最近30天',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(
-                  start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 29)),
-              );
-              return [start, end];
-            },
-          },
-          {
-            text: '本月',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), 1)));
-              return [start, end];
-            },
-          },
-          {
-            text: '本年',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(start.setTime(new Date(new Date().getFullYear(), 0, 1)));
-              return [start, end];
-            },
-          },
-        ],
-      },
       payList: [
         { label: '全部', val: '' },
         { label: '微信支付', val: '1' },
@@ -380,8 +271,8 @@ export default {
       this.$emit('getList');
     },
     // 订单号搜索
-    orderSearch(num) {
-      this.getOrderNum(num);
+    orderSearch() {
+      this.getOrderNum(this.orderData.real_name);
       this.getfieldKey(this.orderData.field_key);
       this.$emit('getList', 1);
     },

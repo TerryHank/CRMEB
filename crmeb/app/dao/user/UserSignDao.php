@@ -63,4 +63,24 @@ class UserSignDao extends BaseDao
     {
         return $this->search($where)->field($field)->order('id desc')->group($group)->page($page, $limit)->select()->toArray();
     }
+
+    /**
+     * 获取周或者月的累积签到次数
+     * @param $type
+     * @param $uid
+     * @return int
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/1
+     */
+    public function getCumulativeDays($type, $uid)
+    {
+        return $this->getModel()->where('uid', $uid)->where(function ($query) use ($type) {
+            if ($type == 1) {
+                $query->whereWeek('add_time');
+            } else {
+                $query->whereMonth('add_time');
+            }
+        })->count();
+    }
 }

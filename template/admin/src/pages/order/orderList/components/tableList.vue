@@ -375,7 +375,7 @@ export default {
       'orderPayType',
       'orderStatus',
       'orderTime',
-      'orderNum',
+      'real_name',
       'fieldKey',
       'orderType',
       'delIdList',
@@ -537,7 +537,7 @@ export default {
         status: this.orderStatus,
         pay_type: this.orderPayType,
         data: this.orderTime,
-        real_name: this.orderNum,
+        real_name: this.real_name,
         field_key: this.fieldKey,
         type: this.orderType === 0 ? '' : this.orderType,
       })

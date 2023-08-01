@@ -122,7 +122,7 @@ class WechatPay extends BasePay implements PayInterface
             if ($result['errcode'] != 0) throw new AdminException($result['errmsg']);
         } else {
             if (isset($result['return_code']) && $result['return_code'] != 'SUCCESS') throw new AdminException($result['return_msg']);
-            if (isset($result['result code']) && $result['result code'] != 'SUCCESS') throw new AdminException($result['err_code_des']);
+            if (isset($result['result_code']) && $result['result_code'] != 'SUCCESS') throw new AdminException($result['err_code_des']);
             if (isset($result['status']) && $result['status'] != 'SUCCESS') throw new AdminException($result['status']);
         }
     }

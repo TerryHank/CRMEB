@@ -14,6 +14,7 @@ namespace app\services\user;
 
 use app\services\BaseServices;
 use app\dao\user\UserSignDao;
+use app\services\system\SystemSignRewardServices;
 use app\services\user\member\MemberCardServices;
 use crmeb\exceptions\ApiException;
 use think\facade\Log;
@@ -151,15 +152,26 @@ class UserSignServices extends BaseServices
             $title = '连续签到奖励';
         }
 
-        //获取签到周期配置，如果周签到，每周一清空连续签到记录，如果月签到，没月一日清空连续签到记录
+        //获取签到周期配置，如果周签到，每周一清空连续签到记录，如果月签到，每月一日清空连续签到记录
         $sign_mode = sys_config('sign_mode', 1);
         if ($sign_mode == 1 && date('w') == 1) $user->sign_num = 0;
         if ($sign_mode == 0 && date('d') == 1) $user->sign_num = 0;
 
+        //连续签到天数
         $user->sign_num += 1;
+        $continuousDays = $user->sign_num;
+        //累积签到天数
+        $cumulativeDays = $this->dao->getCumulativeDays($sign_mode, $uid);
 
-        $sign_point = sys_config('sign_give_point', 0);
-        $sign_exp = sys_config('member_func_status', 1) ? sys_config('sign_give_exp', 0) : 0;
+
+        //连续签到和累积签到奖励
+        $signRewardsServices = app()->make(SystemSignRewardServices::class);
+        [$continuousRewardPoint, $continuousRewardExp] = $signRewardsServices->getSignRewards(0, $continuousDays);
+        [$cumulativeRewardPoint, $cumulativeRewardExp] = $signRewardsServices->getSignRewards(1, $cumulativeDays);
+
+
+        $sign_point = sys_config('sign_give_point', 0) + $continuousRewardPoint + $cumulativeRewardPoint;
+        $sign_exp = sys_config('member_func_status', 1) ? sys_config('sign_give_exp', 0) + $continuousRewardExp + $cumulativeRewardExp : 0;
 
 
         //会员签到积分会员奖励

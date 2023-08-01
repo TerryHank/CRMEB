@@ -160,6 +160,16 @@ class PayClient extends BaseClient
             $data['payer'] = $payer;
         }
 
+        //服务商支付模式
+        if ($this->app['config']['v3_payment']['mer_type']) {
+
+            $mchid = $data['mchid'];
+            unset($data['mchid']);
+            $data['sp_mchid'] = $mchid;
+            $data['sub_mchid'] = $this->app['config']['v3_payment']['sub_mch_id'];
+
+        }
+
         $url = '';
         switch ($type) {
             case 'h5':

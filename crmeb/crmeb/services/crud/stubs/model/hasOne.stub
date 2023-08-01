@@ -1,0 +1,9 @@
+    /**
+     * {%name%}一对一关联
+     * @date {%date%}
+     * @return \think\model\relation\HasOne
+     */
+    public function {%field%}hasOne()
+    {
+        return $this->hasOne({%class%},{%foreignKey%},{%localKey%});
+    }

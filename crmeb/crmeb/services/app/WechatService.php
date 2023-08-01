@@ -92,7 +92,7 @@ class WechatService
             ];
 
             if (isset($payment['mer_type']) && $payment['mer_type']) {
-                $config['payment']['sub_merchant_id'] = trim($payment['pay_sub_merchant_id']);
+                $config['payment']['sub_mch_id'] = trim($payment['pay_sub_merchant_id']);
             }
         }
         return $config;

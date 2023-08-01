@@ -287,27 +287,3 @@ export default {
   },
 };
 </script>
-
-<style scoped lang="stylus">
-.tab_data >>> .ivu-form-item-content {
-  margin-left: 0 !important;
-}
-
-.table_box >>> .ivu-divider-horizontal {
-  margin-top: 0px !important;
-}
-
-.table_box >>> .ivu-form-item {
-  margin-bottom: 15px !important;
-}
-
-.tabform {
-  margin-bottom: 10px;
-}
-
-.Refresh {
-  font-size: 12px;
-  color: #1890FF;
-  cursor: pointer;
-}
-</style>

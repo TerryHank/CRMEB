@@ -172,7 +172,9 @@ class PayClient extends BaseClient
         if ($this->app['config']['v3_payment']['mer_type']) {
 
             $mchid = $data['mchid'];
-            unset($data['mchid']);
+            $appid = $data['appid'];
+            unset($data['mchid'], $data['appid']);
+            $data['sp_appid'] = $appid;
             $data['sp_mchid'] = $mchid;
             $data['sub_mchid'] = $this->app['config']['v3_payment']['sub_mch_id'];
 

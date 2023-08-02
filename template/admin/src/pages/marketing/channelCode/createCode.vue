@@ -7,10 +7,10 @@
     <el-card :bordered="false" shadow="never" class="mt16">
       <el-form :model="formData" label-width="150px" :rules="ruleValidate">
         <el-form-item label="二维码名称">
-          <el-input v-model="formData.name" placeholder="请输入二维码名称"></el-input>
+          <el-input clearable v-model="formData.name" placeholder="请输入二维码名称" class="content_width"></el-input>
         </el-form-item>
         <el-form-item label="二维码分组" label-width="150px">
-          <el-select v-model="formData.cate_id" style="width: 320px">
+          <el-select clearable v-model="formData.cate_id" class="content_width">
             <el-option
               :value="item.id"
               v-for="(item, index) in labelSort"
@@ -74,7 +74,7 @@
               :precision="0"
               v-model="formData.time"
               placeholder="请输入天数"
-              style="width: 100px"
+              class="content_width"
             ></el-input-number>
             天
           </span>
@@ -88,13 +88,12 @@
             <el-radio label="news">图文消息</el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-row>
-          <el-col span="24">
             <el-form-item label="消息内容：" prop="content" v-if="formData.type === 'text' || formData.type === 'url'">
               <textarea
+                  clearable
                 v-model="formData.content.content"
                 :placeholder="formData.type === 'text' ? '请填写消息内容' : '请填写网址链接'"
-                style="width: 50%"
+                  class="content_width"
               ></textarea>
             </el-form-item>
             <el-form-item label="选取图文：" v-if="formData.type === 'news'">
@@ -113,8 +112,7 @@
                 <el-input
                   readonly="readonly"
                   placeholder="请填入链接地址"
-                  style="width: 75%"
-                  class="mr15"
+                  class="content_width mr15"
                   v-model="formData.content.src"
                 />
                 <el-upload
@@ -135,8 +133,6 @@
               <span v-show="formData.type === 'image'">文件最大2Mb，支持bmp/png/jpeg/jpg/gif格式</span>
               <span v-show="formData.type === 'voice'">文件最大2Mb，支持mp3格式,播放长度不超过60s</span>
             </el-form-item>
-          </el-col>
-        </el-row>
       </el-form>
       <el-button class="submit" type="primary" @click="save" :loading="loading" :disabled="disabled"
         >立即提交</el-button
@@ -157,7 +153,7 @@
       ></news-category>
     </el-dialog>
     <el-dialog
-      v-model="labelShow"
+        :visible.sync="labelShow"
       scrollable
       title="请选择用户标签"
       :closable="false"
@@ -196,7 +192,6 @@ export default {
       customerShow: false,
       labelShow: false,
       disabled: false,
-      modals: false,
       maxCols: 4,
       labelSelect: [],
 
@@ -268,7 +263,7 @@ export default {
     },
     openLabel(row) {
       this.labelShow = true;
-      this.$refs.userLabel.userLabel(JSON.parse(JSON.stringify(this.dataLabel)));
+      if(this.dataLabel.length) this.$refs.userLabel.userLabel(JSON.parse(JSON.stringify(this.dataLabel)));
     },
     closeLabel(label) {
       let index = this.dataLabel.indexOf(this.dataLabel.filter((d) => d.id == label.id)[0]);
@@ -407,6 +402,9 @@ export default {
 </script>
 
 <style scoped lang="stylus">
+.content_width{
+  width:460px;
+}
 .info {
   color: #888;
   font-size: 12px;
@@ -572,7 +570,7 @@ textarea {
 
 .labelInput {
   border: 1px solid #dcdee2;
-  width: 320px;
+  width: 460px;
   padding: 0 8px;
   border-radius: 5px;
   min-height: 30px;

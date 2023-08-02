@@ -125,7 +125,7 @@
                 v-paste="handleParse"
                 v-model="chatCon"
                 type="textarea"
-                :rows="8"
+                :rows="7"
                 @on-keydown="listen($event)"
                 placeholder="请输入文字内容"
                 style="font-size: 14px; height: 150px"

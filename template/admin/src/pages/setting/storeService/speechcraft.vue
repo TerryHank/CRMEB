@@ -19,7 +19,7 @@
               >
               <span>
                 <el-dropdown @command="(command) => clickMenu(data, command)">
-                  <i class="el-icon-arrow-down el-icon--right"></i>
+                  <i class="el-icon-more el-icon--right"></i>
                   <template slot="dropdown">
                     <el-dropdown-menu>
                       <el-dropdown-item command="1">编辑分类</el-dropdown-item>
@@ -66,12 +66,18 @@
             </el-table-column>
             <el-table-column label="标题" min-width="120">
               <template slot-scope="scope">
-                <span>{{ scope.row.title }}</span>
+                <el-tooltip placement="top" :open-delay="600">
+                  <div slot="content">{{ scope.row.title }}</div>
+                  <span class="line2">{{ scope.row.title }}</span>
+                </el-tooltip>
               </template>
             </el-table-column>
             <el-table-column label="详情" min-width="120">
               <template slot-scope="scope">
-                <span>{{ scope.row.message }}</span>
+                <el-tooltip placement="top" :open-delay="600">
+                  <div slot="content">{{ scope.row.message }}</div>
+                  <span class="line2">{{ scope.row.message }}</span>
+                </el-tooltip>
               </template>
             </el-table-column>
             <el-table-column label="排序" min-width="120">
@@ -79,7 +85,7 @@
                 <span>{{ scope.row.sort }}</span>
               </template>
             </el-table-column>
-            <el-table-column label="添加时间" min-width="120">
+            <el-table-column label="添加时间" min-width="150">
               <template slot-scope="scope">
                 <span>{{ scope.row.add_time }}</span>
               </template>

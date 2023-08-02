@@ -98,9 +98,7 @@
         :limit.sync="formValidate.limit"
         @pagination="pageChange"
       />
-    </div>
-    <div class="footer" slot="footer" v-if="many === 'many' && !diy">
-      <el-button type="primary" size="large" :loading="modal_loading" long @click="ok">提交</el-button>
+      <el-button type="primary" @click="ok" v-if="many === 'many' && !diy" class="ml15">提交</el-button>
     </div>
   </div>
 </template>
@@ -283,7 +281,6 @@ export default {
         });
     },
     getTemplateRow(row) {
-      console.log('111');
       let images = [];
       let imageObject = {
         image: row.image,

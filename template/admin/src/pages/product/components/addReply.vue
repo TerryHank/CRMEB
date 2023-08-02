@@ -4,7 +4,7 @@
       <el-form-item label="商品">
         <div class="upload-box" @click="callGoods">
           <img v-if="goods.id" :src="goods.image" class="image" />
-          <i class=el-icon-camera"" style="font-size: 24px;"></i>
+          <i class="el-icon-camera" style="font-size: 24px;"></i>
         </div>
       </el-form-item>
       <el-form-item v-if="goods.id" label="商品规格">
@@ -24,7 +24,7 @@
             class="btn"
             @click.stop="removeUser"
           ></el-button>
-          <i v-else class="el-icon-plus" />
+          <i v-else class="el-icon-camera" style="font-size: 24px;" />
         </div>
       </el-form-item>
       <el-form-item label="用户名称">
@@ -45,7 +45,7 @@
           <el-button shape="circle" icon="md-close" class="btn" @click="removePicture(item.att_id)"></el-button>
         </div>
         <div v-if="picture.length < 8" class="upload-box" @click="callPicture('多选')">
-          <i class=el-icon-camera"" style="font-size: 24px;"></i>
+          <i class="el-icon-camera" style="font-size: 24px;"></i>
         </div>
       </el-form-item>
       <el-form-item label="评价时间">

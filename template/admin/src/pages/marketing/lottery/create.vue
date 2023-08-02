@@ -21,7 +21,7 @@
             <el-row>
               <el-col :span="24">
                 <el-form-item label="活动名称：" prop="name" label-for="name">
-                  <el-input class="perW30" placeholder="请输入活动名称" element-id="name" v-model="formValidate.name" />
+                  <el-input placeholder="请输入活动名称" v-model="formValidate.name" class="content_width"  />
                 </el-form-item>
               </el-col>
               <el-col :span="24">
@@ -36,7 +36,7 @@
                       start-placeholder="开始日期"
                       end-placeholder="结束日期"
                       @change="onchangeTime"
-                      class="perW30"
+                      style="width: 460px;"
                       v-model="formValidate.period"
                     ></el-date-picker>
                   </div>
@@ -53,7 +53,7 @@
               <el-col :span="24" v-if="formValidate.attends_user == 2">
                 <el-form-item label="" :prop="formValidate.attends_user == 2 ? 'user_level' : ''">
                   <div class="acea-row row-middle">
-                    <el-select multiple v-model="formValidate.user_level" class="perW30" placeholder="请选择用户等级">
+                    <el-select multiple v-model="formValidate.user_level" class="content_width"  placeholder="请选择用户等级">
                       <el-option
                         v-for="item in userLevelListApi"
                         :value="item.id"
@@ -69,9 +69,9 @@
                   <div class="acea-row row-middle">
                     <el-select
                       v-model="formValidate.is_svip"
-                      class="perW30"
                       clearable
                       placeholder="请选择是否是付费会员"
+                      class="content_width"
                     >
                       <el-option
                         v-for="item in templateList"
@@ -145,7 +145,7 @@
                       :min="1"
                       :precision="0"
                       v-model="formValidate.lottery_num"
-                      class="perW20"
+                      class="content_width"
                     />
                     <div class="ml10 grey">次</div>
                   </div>
@@ -166,7 +166,7 @@
                       :min="1"
                       :precision="0"
                       v-model="formValidate.spread_num"
-                      class="perW20"
+                      class="content_width"
                     />
                     <div class="ml10 grey">次</div>
                   </div>
@@ -192,7 +192,7 @@
                       :min="1"
                       :precision="0"
                       v-model="formValidate.factor_num"
-                      class="perW20"
+                      class="content_width"
                     />
                     <div class="ml10 grey" v-if="formValidate.factor !== 1">次</div>
                   </div>
@@ -275,7 +275,7 @@
                     </el-table-column>
                     <el-table-column label="操作" fixed="right" width="120">
                       <template slot-scope="scope">
-                        <el-button class="submission mr15" @click="editGoods(index)">编辑</el-button>
+                        <el-button class="submission mr15" @click="editGoods(scope.$index)">编辑</el-button>
                       </template></el-table-column
                     >
                   </el-table>
@@ -311,7 +311,7 @@
                 <div class="acea-row">
                   <div class="pictrue" v-if="formValidate.image">
                     <img v-lazy="formValidate.image" />
-                    <i class="el-icon-circle-close btndel" @click.native="handleRemove()"></i>
+                    <i class="el-icon-circle-close btndel" @click="handleRemove()"></i>
                   </div>
                   <div v-else class="upLoad acea-row row-center-wrapper" @click="modalPicTap('dan', 'danFrom')">
                     <i class="el-icon-camera" style="font-size: 24px"></i>
@@ -383,11 +383,11 @@
     </el-card>
 
     <!-- 上传图片-->
-    <el-dialog :visible.sync="modalPic" width="950px" title="上传商品图" :close-on-click-modal="false">
+    <el-dialog :visible.sync="modalPic" width="900px" title="上传商品图" :close-on-click-modal="false">
       <uploadPictures :isChoice="isChoice" @getPic="getPic" v-if="modalPic"></uploadPictures>
     </el-dialog>
     <!-- 上传图片-->
-    <el-dialog v-model="addGoodsModel" width="60%" :title="title" :close-on-click-modal="false">
+    <el-dialog :visible.sync="addGoodsModel" width="700px" :title="title" :close-on-click-modal="false">
       <addGoods v-if="addGoodsModel" @addGoodsData="addGoodsData" :editData="editData"></addGoods>
     </el-dialog>
     <!-- 用户标签 -->
@@ -946,6 +946,9 @@ export default {
 </script>
 
 <style scoped lang="stylus">
+.content_width{
+  width:460px;
+}
 /deep/ .el-tabs__item {
   height: 54px !important;
   line-height: 54px !important;
@@ -1025,7 +1028,7 @@ export default {
 .labelInput {
   border: 1px solid #dcdee2;
   padding: 0 6px;
-  width: 30%;
+  width: 460px;
   border-radius: 5px;
   min-height: 30px;
   cursor: pointer;

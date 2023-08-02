@@ -90,7 +90,7 @@
               <el-col :span="24">
                 <el-col v-bind="grid">
                   <el-form-item label="商品标题：" prop="title" label-for="title">
-                    <el-input placeholder="请输入商品标题" element-id="title" v-model="formValidate.title" />
+                    <el-input placeholder="请输入商品标题" v-model="formValidate.title" class="content_width" />
                   </el-form-item>
                 </el-col>
               </el-col>
@@ -105,7 +105,7 @@
                       element-id="num"
                       :precision="0"
                       v-model="formValidate.num"
-                      class="perW20"
+                      class="content_width"
                     />
                     <div class="ml10 grey">
                       每个用户可购买该商品总数限制。例如设置为4，表示本活动,每个用户最多可兑换总数4个
@@ -119,7 +119,7 @@
                     placeholder="请输入单位"
                     element-id="unit_name"
                     v-model="formValidate.unit_name"
-                    class="perW20"
+                    class="content_width"
                   />
                 </el-form-item>
               </el-col>
@@ -132,7 +132,7 @@
                     element-id="sort"
                     :precision="0"
                     v-model="formValidate.sort"
-                    class="perW10"
+                    class="content_width"
                   />
                 </el-form-item>
               </el-col>
@@ -674,6 +674,9 @@ export default {
 </script>
 
 <style scoped lang="stylus">
+.content_width{
+  width:460px;
+}
 .custom-label {
   display: inline-flex;
   line-height: 1.5;

@@ -195,7 +195,7 @@
             <el-col :span="24">
               <el-form-item label="选择规格：" prop="">
                 <div class="acea-row row-middle">
-                  <el-select v-model="formValidate.selectRule" class="content_width">
+                  <el-select v-model="formValidate.selectRule" class="content_width mr14">
                     <el-option
                       v-for="(item, index) in ruleList"
                       :value="item.rule_name"
@@ -203,7 +203,7 @@
                       :label="item.rule_name"
                     ></el-option>
                   </el-select>
-                  <el-button type="primary" class="mr20" @click="confirm">确认</el-button>
+                  <el-button type="primary" @click="confirm">确认</el-button>
                   <el-button @click="addRule">添加规格模板</el-button>
                 </div>
               </el-form-item>
@@ -240,11 +240,9 @@
                           >
                         </draggable>
                         <el-input
-                          search
-                          enter-button="添加"
                           placeholder="请输入属性名称"
                           v-model="item.detail.attrsVal"
-                          @on-search="createAttr(item.detail.attrsVal, index)"
+                          @keyup.enter.native="createAttr(item.detail.attrsVal, index)"
                           style="width: 150px"
                         />
                       </div>

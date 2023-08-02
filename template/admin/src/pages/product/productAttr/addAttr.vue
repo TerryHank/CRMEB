@@ -25,7 +25,7 @@
             </div>
             <div class="rulesBox">
               <el-tag
-                class=""
+                class="mr14"
                 closable
                 color="primary"
                 v-for="(j, indexn) in item.detail"
@@ -34,11 +34,9 @@
                 >{{ j }}</el-tag
               >
               <el-input
-                search
-                enter-button="添加"
                 placeholder="请输入属性名称"
                 v-model.trim="item.detail.attrsVal"
-                @on-search="createAttr(item.detail.attrsVal, index)"
+                @keyup.enter.native="createAttr(item.detail.attrsVal, index)"
                 style="width: 200px"
               />
             </div>

@@ -77,7 +77,7 @@
               <el-col :span="24">
                 <el-col v-bind="grid">
                   <el-form-item label="砍价活动名称：" prop="title" label-for="title">
-                    <el-input placeholder="请输入砍价活动名称" element-id="title" v-model="formValidate.title" />
+                    <el-input placeholder="请输入砍价活动名称" v-model="formValidate.title" class="content_width" />
                   </el-form-item>
                 </el-col>
               </el-col>
@@ -88,15 +88,15 @@
                       placeholder="请输入砍价活动简介"
                       type="textarea"
                       :rows="4"
-                      element-id="info"
                       v-model="formValidate.info"
+                      class="content_width"
                     />
                   </el-form-item>
                 </el-col>
               </el-col>
               <el-col :span="24">
                 <el-form-item label="活动时间：" prop="section_time">
-                  <div class="acea-row row-middle">
+                  <div>
                     <el-date-picker
                       :editable="false"
                       type="datetimerange"
@@ -106,10 +106,10 @@
                       start-placeholder="开始日期"
                       end-placeholder="结束日期"
                       @change="onchangeTime"
-                      style="width: 380px"
+                      style="width: 460px"
                       v-model="formValidate.section_time"
                     ></el-date-picker>
-                    <div class="ml10 grey">设置活动开启结束时间，用户可以在设置时间内发起参与砍价</div>
+                    <div class="grey">设置活动开启结束时间，用户可以在设置时间内发起参与砍价</div>
                   </div>
                 </el-form-item>
               </el-col>
@@ -137,11 +137,11 @@
                   <div class="acea-row">
                     <el-input-number
                       :controls="false"
-                      min="0.01"
-                      max="9999999999"
+                      :min="0.01"
+                      :max="9999999999"
                       v-model="formValidate.postage"
                       placeholder="请输入金额"
-                      class="perW20 maxW"
+                      class="content_width"
                     />
                   </div>
                 </el-form-item>
@@ -153,7 +153,7 @@
                       v-model="formValidate.temp_id"
                       clearable
                       placeholder="请选择运费模板"
-                      class="perW20 maxW"
+                      class="content_width"
                     >
                       <el-option
                         v-for="(item, index) in templateList"
@@ -168,7 +168,7 @@
               </el-col>
               <el-col :span="24">
                 <el-form-item label="砍价人数：" prop="people_num" label-for="people_num">
-                  <div class="acea-row row-middle">
+                  <div>
                     <el-input-number
                       :controls="false"
                       placeholder="请输入砍价人数"
@@ -177,26 +177,25 @@
                       :max="10000"
                       :precision="0"
                       v-model="formValidate.people_num"
-                      class="perW20"
+                      class="content_width"
                     />
-                    <div class="ml10 grey">需要多少人砍价成功</div>
+                    <div class="grey">需要多少人砍价成功</div>
                   </div>
                 </el-form-item>
               </el-col>
               <el-col :span="24">
                 <el-form-item label="帮砍次数：" prop="bargain_num" label-for="bargain_num">
-                  <div class="acea-row row-middle">
+                  <div>
                     <el-input-number
                       :controls="false"
                       placeholder="请输入帮砍次数"
-                      element-id="bargain_num"
                       :min="1"
                       :max="10000"
                       :precision="0"
                       v-model="formValidate.bargain_num"
-                      class="perW20"
+                      class="content_width"
                     />
-                    <div class="ml10 grey">
+                    <div class="grey">
                       单个商品用户可以帮砍的次数，例：次数设置为1，甲和乙同时将商品A的砍价链接发给丙，丙只能帮甲或乙其中一个人砍价
                     </div>
                   </div>
@@ -204,7 +203,7 @@
               </el-col>
               <el-col :span="24">
                 <el-form-item label="购买数量限制：" prop="num">
-                  <div class="acea-row row-middle">
+                  <div>
                     <el-input-number
                       :controls="false"
                       placeholder="购买数量限制"
@@ -212,9 +211,9 @@
                       :max="10000"
                       :precision="0"
                       v-model="formValidate.num"
-                      class="perW20"
+                      class="content_width"
                     />
-                    <div class="ml10 grey">单个活动每个用户发起砍价次数限制</div>
+                    <div class="grey">单个活动每个用户发起砍价次数限制</div>
                   </div>
                 </el-form-item>
               </el-col>
@@ -224,7 +223,7 @@
                     placeholder="请输入单位"
                     element-id="unit_name"
                     v-model="formValidate.unit_name"
-                    class="perW20"
+                    class="content_width"
                   />
                 </el-form-item>
               </el-col>
@@ -238,7 +237,7 @@
                     :max="10000"
                     :precision="0"
                     v-model="formValidate.sort"
-                    class="perW10"
+                    class="content_width"
                   />
                 </el-form-item>
               </el-col>
@@ -258,8 +257,8 @@
                         <el-radio
                           type="index"
                           v-model="templateRadio"
-                          :label="index"
-                          @change.native="getTemplateRow(scope.row, index)"
+                          :label="scope.$index"
+                          @input="getTemplateRow"
                           >&nbsp;</el-radio
                         >
                       </template>
@@ -468,7 +467,6 @@ export default {
         sort: 0,
         num: 1,
         give_integral: 0,
-        postage: 0,
         is_postage: 0,
         is_hot: 0,
         status: 0,
@@ -637,11 +635,9 @@ export default {
           that.$Message.error(res.msg);
         });
     },
-    getTemplateRow(row, index) {
+    getTemplateRow(index) {
       this.currentid = index;
-      let attrs = [];
-      this.push(row);
-      this.formValidate.attrs = attrs;
+      this.formValidate.attrs[0] = this.specsData[index];
     },
     // 获取运费模板；
     productGetTemplate() {
@@ -656,6 +652,7 @@ export default {
       this.modals = false;
       setTimeout(() => {
         this.formValidate = {
+          // attrs: row.attrs,
           images: row.slider_image,
           info: row.store_info,
           title: row.store_name,
@@ -674,7 +671,6 @@ export default {
           sort: row.sort,
           num: 1,
           give_integral: row.give_integral,
-          postage: row.postage,
           is_postage: row.is_postage,
           is_hot: row.is_hot,
           status: 0,
@@ -785,10 +781,10 @@ export default {
               return this.$message.error('请选择属性规格');
             } else {
               let val = this.specsData[this.currentid];
-              let formValidate = this.formValidate.attrs[0];
-              formValidate.price = val.price;
-              formValidate.min_price = val.min_price;
-              formValidate.quota = val.quota;
+              // let formValidate = this.formValidate.attrs[0];
+              // formValidate.price = val.price;
+              // formValidate.min_price = val.min_price;
+              // formValidate.quota = val.quota;
               if (this.formValidate.attrs[0].quota <= 0) {
                 return this.$message.error('砍价限量必须大于0');
               }
@@ -914,8 +910,12 @@ export default {
 </script>
 
 <style scoped lang="stylus">
+.content_width{
+  width:460px;
+}
 .grey {
   color: #999;
+  font-size 12px
 }
 
 .maxW /deep/.ivu-select-dropdown {

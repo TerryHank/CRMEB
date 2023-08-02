@@ -90,44 +90,6 @@ export default {
   },
   data() {
     return {
-      columns1: [
-        {
-          title: 'ID',
-          key: 'id',
-          width: 80,
-        },
-        {
-          title: '头像',
-          slot: 'avatar',
-          minWidth: 60,
-        },
-        {
-          title: '名称',
-          key: 'nickname',
-          minWidth: 120,
-        },
-        {
-          title: '手机号码',
-          key: 'phone',
-          minWidth: 120,
-        },
-        {
-          title: '是否显示',
-          slot: 'status',
-          minWidth: 120,
-        },
-        {
-          title: '添加时间',
-          key: 'add_time',
-          minWidth: 120,
-        },
-        {
-          title: '操作',
-          slot: 'action',
-          fixed: 'right',
-          minWidth: 150,
-        },
-      ],
       data1: [],
       total: 0,
       tableOptions: {

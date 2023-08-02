@@ -44,6 +44,7 @@
             </el-col>
             <el-col v-bind="grid" class="goupBox">
               <el-form-item
+                  label-width="0"
                 :prop="'typelist.' + index + '.title.value'"
                 :rules="{ required: true, message: '请输入字段配置名', trigger: 'blur' }"
               >
@@ -54,6 +55,7 @@
               <el-form-item
                 :prop="'typelist.' + index + '.type.value'"
                 :rules="{ required: true, message: '请选择字段类型', trigger: 'change' }"
+                label-width="0"
               >
                 <i-select placeholder="字段类型" v-model="item.type.value">
                   <i-option value="input">文本框</i-option>

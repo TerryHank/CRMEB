@@ -64,6 +64,7 @@
               clearable
               v-model="orderData.real_name"
               placeholder="请输入"
+              class="form_content_width"
           >
             <el-select v-model="orderData.field_key" slot="prepend" style="width: 80px">
               <el-option value="all" label="全部"></el-option>

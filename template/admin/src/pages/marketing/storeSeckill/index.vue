@@ -33,13 +33,9 @@
       <el-button
           v-auth="['marketing-store_seckill-create']"
           type="primary"
-          icon="md-add"
           @click="add"
-          class="mr10"
-      >添加秒杀商品</el-button
-      >
-      <el-button v-auth="['export-storeSeckill']" class="export" icon="ios-share-outline" @click="exports"
-      >导出</el-button>
+      >添加秒杀商品</el-button>
+      <el-button v-auth="['export-storeSeckill']" class="export" @click="exports">导出</el-button>
       <el-table
         :data="tableList"
         v-loading="loading"

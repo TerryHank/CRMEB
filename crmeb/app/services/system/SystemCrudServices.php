@@ -52,31 +52,36 @@ class SystemCrudServices extends BaseServices
         'system_crud', 'wechat_key', 'user_label_relation', 'user_brokerage_frozen',
         'user_brokerage', 'store_product_cate', 'store_bargain_user_help', 'shipping_templates_region',
         'shipping_templates_no_delivery', 'shipping_templates_free', 'other_order_status', 'lang_code',
-        'lang_country', 'app_version', 'user', 'wechat_user', 'template_message', 'store_order', 'other_order',
-        'store_order_cart_info', 'store_order_economize', 'store_order_invoice', 'store_order_refund',
+        'lang_country', 'app_version', 'user', 'wechat_user', 'template_message', 'store_order',
+        'other_order', 'store_order_cart_info', 'store_order_economize', 'store_order_invoice', 'store_order_refund',
         'store_order_status', 'store_pink', 'agent_level', 'agent_level_task', 'agent_level_task_record',
         'agreement', 'app_version', 'article', 'article_category', 'article_content', 'auxiliary', 'cache',
         'capital_flow', 'category', 'diy', 'express', 'lang_type', 'live_anchor', 'live_goods', 'live_room',
-        'live_room_goods', 'luck_lottery', 'luck_lottery_record', 'luck_prize', 'member_card', 'member_card_batch',
-        'member_right', 'member_ship', 'message_system', 'other_order', 'other_order_status', 'out_account', 'out_interface',
-        'page_categroy', 'page_link', 'qrcode', 'shipping_templates', 'shipping_templates_free', 'shipping_templates_no_delivery',
-        'shipping_templates_region', 'sms_record', 'store_advance', 'store_bargain', 'store_bargain_user', 'store_bargain_user_help',
-        'store_cart', 'store_category', 'store_combination', 'store_coupon_issue', 'store_coupon_issue_user', 'store_coupon_product',
-        'store_coupon_user', 'store_integral', 'store_integral_order', 'store_integral_order_status', 'store_order', 'store_order_cart_info',
-        'store_order_economize', 'store_order_invoice', 'store_order_refund', 'store_order_status', 'store_pink', 'store_product',
-        'store_product_attr', 'store_product_attr_result', 'store_product_attr_value', 'store_product_cate', 'store_product_coupon',
-        'store_product_description', 'store_product_log', 'store_product_relation', 'store_service', 'store_service_feedback',
+        'live_room_goods', 'luck_lottery', 'luck_lottery_record', 'luck_prize', 'member_card',
+        'member_card_batch', 'member_right', 'member_ship', 'message_system', 'other_order',
+        'other_order_status', 'out_account', 'out_interface', 'page_categroy', 'page_link', 'qrcode',
+        'shipping_templates', 'shipping_templates_free', 'shipping_templates_no_delivery',
+        'shipping_templates_region', 'sms_record', 'store_advance', 'store_bargain', 'store_bargain_user',
+        'store_bargain_user_help', 'store_cart', 'store_category', 'store_combination', 'store_coupon_issue',
+        'store_coupon_issue_user', 'store_coupon_product', 'store_coupon_user', 'store_integral',
+        'store_integral_order', 'store_integral_order_status', 'store_order', 'store_order_cart_info',
+        'store_order_economize', 'store_order_invoice', 'store_order_refund', 'store_order_status',
+        'store_pink', 'store_product', 'store_product_attr', 'store_product_attr_result',
+        'store_product_attr_value', 'store_product_cate', 'store_product_coupon', 'store_product_description',
+        'store_product_log', 'store_product_relation', 'store_service', 'store_service_feedback',
         'store_product_reply', 'store_product_rule', 'store_product_virtual', 'store_seckill', 'store_seckill_time',
-        'store_service_log', 'store_service_record', 'store_service_speechcraft', 'store_visit', 'system_attachment',
-        'system_attachment_category', 'system_city', 'system_config', 'system_config_tab', 'system_file', 'system_file_info',
-        'system_group', 'system_group_data', 'system_log', 'system_notice', 'system_notice_admin', 'system_notification',
-        'system_role', 'system_route', 'system_route_cate', 'system_storage', 'system_store', 'system_store_staff',
-        'system_timer', 'system_user_level', 'template_message', 'upgrade_log', 'user', 'user_address',
-        'user_bill', 'user_brokerage', 'user_brokerage_frozen', 'user_cancel', 'user_enter', 'user_extract',
-        'user_friends', 'user_group', 'user_invoice', 'user_label', 'user_label_relation', 'user_level', 'user_money',
-        'user_notice', 'user_notice_see', 'user_recharge', 'user_search', 'user_sign', 'user_spread',
-        'user_visit', 'wechat_key', 'wechat_media', 'wechat_message', 'wechat_news_category', 'wechat_qrcode',
-        'wechat_qrcode_cate', 'wechat_qrcode_record', 'wechat_reply', 'wechat_user'
+        'store_service_log', 'store_service_record', 'store_service_speechcraft', 'store_visit',
+        'system_attachment', 'system_attachment_category', 'system_city', 'system_config',
+        'system_config_tab', 'system_file', 'system_file_info', 'system_group', 'system_group_data',
+        'system_log', 'system_notice', 'system_notice_admin', 'system_notification',
+        'system_role', 'system_route', 'system_route_cate', 'system_storage', 'system_store',
+        'system_store_staff', 'system_timer', 'system_user_level', 'template_message', 'upgrade_log',
+        'user', 'user_address', 'user_bill', 'user_brokerage', 'user_brokerage_frozen', 'user_cancel',
+        'user_enter', 'user_extract', 'user_friends', 'user_group', 'user_invoice', 'user_label',
+        'user_label_relation', 'user_level', 'user_money', 'user_notice', 'user_notice_see',
+        'user_recharge', 'user_search', 'user_sign', 'user_spread', 'user_visit', 'wechat_key',
+        'wechat_media', 'wechat_message', 'wechat_news_category', 'wechat_qrcode', 'wechat_qrcode_cate',
+        'wechat_qrcode_record', 'wechat_reply', 'wechat_user', 'system_crud_data', 'admins',
     ];
 
     //表字符集
@@ -263,6 +268,33 @@ class SystemCrudServices extends BaseServices
         }
 
         return $columns;
+    }
+
+    /**
+     * 获取当前数据库所有表名
+     * @return mixed
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/2
+     */
+    public function getTableAll()
+    {
+        $sql = "SELECT TABLE_NAME, TABLE_COMMENT FROM information_schema.TABLES WHERE TABLE_SCHEMA = ?";
+
+        $tableAll = Db::query($sql, [config('database.connections.mysql.database')]);
+
+        $data = [];
+        foreach ($tableAll as $item) {
+            $item['TABLE_NAME'] = str_replace(config('database.connections.mysql.prefix'), '', $item['TABLE_NAME']);
+            if (!in_array($item['TABLE_NAME'], self::NOT_CRUD_TABANAME)) {
+                $data[] = [
+                    'value' => $item['TABLE_NAME'],
+                    'label' => $item['TABLE_COMMENT'] ?: $item['TABLE_NAME'],
+                ];
+            }
+        }
+
+        return $data;
     }
 
     /**

@@ -34,9 +34,7 @@
       <el-button
           v-auth="['marketing-store_bargain-create']"
           type="primary"
-          icon="md-add"
           @click="add"
-          class="mr10"
       >添加砍价商品</el-button
       >
       <el-button v-auth="['export-storeBargain']" class="export" icon="ios-share-outline" @click="exportList"

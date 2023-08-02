@@ -153,10 +153,10 @@
       </el-tabs>
       <el-row :gutter="24" justify="space-between">
         <el-col :span="24">
-          <el-button v-auth="['admin-user-save']" type="primary" class="mr10" @click="edit({ uid: 0 })"
+          <el-button v-auth="['admin-user-save']" type="primary" @click="edit({ uid: 0 })"
             >添加用户</el-button
           >
-          <el-button v-auth="['admin-user-coupon']" class="mr10" @click="onSend">发送优惠券</el-button>
+          <el-button v-auth="['admin-user-coupon']" @click="onSend">发送优惠券</el-button>
           <el-button
             v-auth="['admin-wechat-news']"
             class="greens mr10"
@@ -165,8 +165,8 @@
           >
             发送图文消息
           </el-button>
-          <el-button v-auth="['admin-user-group_set']" class="mr10" @click="setGroup">批量设置分组</el-button>
-          <el-button v-auth="['admin-user-set_label']" class="mr10" @click="setLabel">批量设置标签</el-button>
+          <el-button v-auth="['admin-user-group_set']" @click="setGroup">批量设置分组</el-button>
+          <el-button v-auth="['admin-user-set_label']" @click="setLabel">批量设置标签</el-button>
           <el-button class="mr10" @click="exportList">导出</el-button>
 
           <!-- <el-button v-auth="['admin-user-synchro']" class="mr20" @click="synchro">同步公众号用户</el-button> -->

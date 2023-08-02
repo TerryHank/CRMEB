@@ -428,6 +428,46 @@ class SystemCrud extends AuthController
     }
 
     /**
+     * 获取可以进行关联的表名
+     * @return Response
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/2
+     */
+    public function getAssociationTable()
+    {
+        return app('json')->success($this->services->getTableAll());
+    }
+
+    /**
+     * 获取表的详细信息
+     * @param string $tableName
+     * @return Response
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/2
+     */
+    public function getAssociationTableInfo(string $tableName)
+    {
+        if (!$tableName) {
+            return app('json')->fail('缺少表名');
+        }
+        if (in_array($tableName, SystemCrudServices::NOT_CRUD_TABANAME)) {
+            return app('json')->fail('不允许查看当前表明细');
+        }
+        $tableInfo = $this->services->getColumnNamesList($tableName);
+
+        $data = [];
+        foreach ($tableInfo as $key => $item) {
+            $data[] = [
+                'label' => $item['comment'] ?: $key,
+                'value' => $key
+            ];
+        }
+        return app('json')->success($data);
+    }
+
+    /**
      * 获取创建表数据类型
      * @return \think\Response
      * @author 等风来

@@ -9,8 +9,8 @@
       <el-tab-pane :label="'预售订单（' + (tablists.advance || 0) + '）'" name="5" />
     </el-tabs>
     <div class="acea-row">
-      <el-button v-auth="['order-write']" type="primary" class="mr10" @click="writeOff"> 订单核销 </el-button>
-      <el-upload class="mr10" :action="expressUrl" :headers="header" :on-success="upExpress">
+      <el-button v-auth="['order-write']" type="primary" class="mr14" @click="writeOff"> 订单核销 </el-button>
+      <el-upload class="mr14" :action="expressUrl" :headers="header" :on-success="upExpress">
         <el-button class="export" type="primary">批量发货</el-button>
       </el-upload>
       <el-button v-auth="['order-dels']" @click="delAll">批量删除</el-button>

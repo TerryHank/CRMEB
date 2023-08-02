@@ -39,17 +39,13 @@
               <el-button
                 v-auth="['marketing-channel_code-create']"
                 type="primary"
-                icon="md-add"
                 @click="add"
-                class="mr10"
                 >新建二维码</el-button
               >
               <el-button
                 v-auth="['marketing-channel_code-create']"
                 type="success"
-                icon="md-add"
                 @click="addSort"
-                style="margin-left: 10px"
                 >添加分组</el-button
               >
             </el-col>

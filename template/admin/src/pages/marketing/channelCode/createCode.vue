@@ -153,7 +153,7 @@
       ></news-category>
     </el-dialog>
     <el-dialog
-      v-model="labelShow"
+        :visible.sync="labelShow"
       scrollable
       title="请选择用户标签"
       :closable="false"
@@ -192,7 +192,6 @@ export default {
       customerShow: false,
       labelShow: false,
       disabled: false,
-      modals: false,
       maxCols: 4,
       labelSelect: [],
 
@@ -264,7 +263,7 @@ export default {
     },
     openLabel(row) {
       this.labelShow = true;
-      this.$refs.userLabel.userLabel(JSON.parse(JSON.stringify(this.dataLabel)));
+      if(this.dataLabel.length) this.$refs.userLabel.userLabel(JSON.parse(JSON.stringify(this.dataLabel)));
     },
     closeLabel(label) {
       let index = this.dataLabel.indexOf(this.dataLabel.filter((d) => d.id == label.id)[0]);

@@ -70,8 +70,8 @@
         </el-table-column>
       </el-table>
     </el-card>
-    <el-dialog :visible.sync="modal" :title="`${rowModelType}${rowEdit && rowEdit.title}会员`" @closed="cancel">
-      <form-create v-model="fapi" :rule="rule" @submit="onSubmit"></form-create>
+    <el-dialog :visible.sync="modal" :title="`${rowModelType}${rowEdit && rowEdit.title}会员`" width="540px" @closed="cancel">
+      <form-create v-model="fapi" :rule="rule" :option="options" @submit="onSubmit"></form-create>
     </el-dialog>
   </div>
 </template>
@@ -88,6 +88,11 @@ export default {
       modal: false,
       rowEdit: {},
       rowModelType: '编辑',
+      options: {
+        form: {
+          labelWidth: '100px'
+        }
+      },
       rule: [
         {
           type: 'hidden',
@@ -128,6 +133,10 @@ export default {
             disabled: false,
             type: 'text',
             placeholder: '输入有限期',
+            controls: false
+          },
+          style:{
+            width:'100%'
           },
           validate: [
             {
@@ -148,6 +157,10 @@ export default {
             min: 0,
             disabled: false,
             placeholder: '输入原价',
+            controls: false
+          },
+          style:{
+            width:'100%'
           },
           validate: [
             {
@@ -168,6 +181,10 @@ export default {
             min: 0,
             disabled: false,
             placeholder: '输入优惠价',
+            controls: false
+          },
+          style:{
+            width:'100%'
           },
           validate: [
             {
@@ -189,6 +206,10 @@ export default {
             max: 1000000,
             disabled: false,
             placeholder: '请输入排序',
+            controls: false
+          },
+          style:{
+            width:'100%'
           },
           validate: [
             {
@@ -335,12 +356,6 @@ export default {
   },
 };
 </script>
-<style scoped>
-/deep/ .ivu-modal {
-  top: 20% !important;
-}
+<style scoped lang="stylus">
 
-/deep/ .ivu-input {
-  width: 80px;
-}
 </style>

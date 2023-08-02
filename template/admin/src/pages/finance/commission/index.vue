@@ -19,21 +19,17 @@
           </el-form-item>
           <el-form-item label="佣金范围：" class="tab_data">
             <el-input-number
+                :controls="false"
                 type="number"
                 :min="0"
-                enter-button
-                placeholder="￥"
-                element-id="price_min"
                 class="mr10"
                 v-model="formValidate.price_min"
             />
             <span class="mr10">一</span>
             <el-input-number
+                :controls="false"
                 type="number"
                 :min="0"
-                enter-button
-                placeholder="￥"
-                element-id="price_max"
                 v-model="formValidate.price_max"
             />
           </el-form-item>

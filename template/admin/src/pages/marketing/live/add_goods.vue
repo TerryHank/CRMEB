@@ -19,9 +19,9 @@
               <div class="box">
                 <div class="box-item" v-for="(item, index) in goodsList" :key="index">
                   <img :src="item.image" alt="" />
-                  <i class="el-icon-close" @click="bindDelete(index, item)" style="font-size: 16px;"></i>
+                  <i class="el-icon-circle-close" @click="bindDelete(index, item)" style="font-size: 16px;"></i>
                 </div>
-                <div class="upload-box" @click="selectGoods">
+                <div class="upload-box acea-row row-center-wrapper" @click="selectGoods">
                   <i class="el-icon-camera" style="font-size: 24px"></i>
                 </div>
               </div>
@@ -119,14 +119,15 @@ export default {
       tabList: [],
       disabled: false,
       loadings: false,
+      selectIds:[]
     };
   },
   methods: {
     selectGoods() {
       this.modals = true;
-      this.selectIds = this.goodsList.map((i) => {
-        return i.product_id;
-      });
+      // this.goodsList.forEach((i) => {
+      //   this.selectIds.push(i.product_id)
+      // });
     },
     // 生成直播商品
     liveGoods() {
@@ -146,7 +147,13 @@ export default {
         });
     },
     getProductId(data) {
-      this.goodsList = data;
+      let arr = [];
+      this.goodsList.forEach(item=>{
+        arr.push(item.id)
+      })
+      if(!arr.includes(data[0].id)){
+        this.goodsList.push(data[0]);
+      }
       this.$nextTick((res) => {
         setTimeout(() => {
           this.modals = false;
@@ -194,12 +201,13 @@ export default {
 
 <style lang="stylus" scoped>
 .upload-box {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 60px;
-  height: 60px;
-  background: #ccc;
+  width: 58px;
+  height: 58px;
+  line-height: 58px;
+  border: 1px dotted rgba(0,0,0,0.1);
+  border-radius: 4px;
+  background: rgba(0,0,0,0.02);
+  cursor: pointer;
 }
 
 .box {
@@ -210,7 +218,7 @@ export default {
     position: relative;
     margin-right: 20px;
 
-    .ivu-icon {
+    .el-icon-circle-close {
       position: absolute;
       right: -10px;
       top: -8px;
@@ -227,6 +235,7 @@ export default {
     img {
       width: 100%;
       height: 100%;
+      cursor: pointer;
     }
   }
 }

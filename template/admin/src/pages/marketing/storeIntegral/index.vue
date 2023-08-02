@@ -80,7 +80,10 @@
         </el-table-column>
         <el-table-column label="活动标题" min-width="130">
           <template slot-scope="scope">
-            <span>{{ scope.row.title }}</span>
+            <el-tooltip placement="top" :open-delay="600">
+              <div slot="content">{{ scope.row.title }}</div>
+              <span class="line2">{{ scope.row.title }}</span>
+            </el-tooltip>
           </template>
         </el-table-column>
         <el-table-column label="兑换积分" min-width="60">

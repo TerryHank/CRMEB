@@ -58,12 +58,18 @@
         </el-table-column>
         <el-table-column label="活动标题" min-width="130">
           <template slot-scope="scope">
-            <span>{{ scope.row.title }}</span>
+            <el-tooltip placement="top" :open-delay="600">
+              <div slot="content">{{ scope.row.title }}</div>
+              <span class="line2">{{ scope.row.title }}</span>
+            </el-tooltip>
           </template>
         </el-table-column>
         <el-table-column label="活动简介" min-width="100">
           <template slot-scope="scope">
-            <span>{{ scope.row.info }}</span>
+            <el-tooltip placement="top" :open-delay="600">
+              <div slot="content">{{ scope.row.info }}</div>
+              <span class="line2">{{ scope.row.info }}</span>
+            </el-tooltip>
           </template>
         </el-table-column>
         <el-table-column label="原价" min-width="100">

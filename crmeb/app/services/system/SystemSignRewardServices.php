@@ -58,6 +58,7 @@ class SystemSignRewardServices extends BaseServices
     public function rewardsForm($id = 0, $type = 0)
     {
         $info = $this->dao->get($id);
+        if ($info) $type = $info['type'];
         $form[] = Form::hidden('type', $type);
         $form[] = Form::number('days', $type == 1 ? '累积签到天数' : '连续签到天数', (int)($info['days'] ?? 0))->controls(false);
         $form[] = Form::number('point', '赠送积分', (int)($info['point'] ?? 0))->controls(false);

@@ -58,11 +58,11 @@ class SystemSignRewardServices extends BaseServices
     public function rewardsForm($id = 0, $type = 0)
     {
         $info = $this->dao->get($id);
-        $field[] = Form::radio('type', '奖励类型', (int)($info['type'] ?? $type))->options([['label' => '连续签到奖励', 'value' => 0], ['label' => '累计签到奖励', 'value' => 1]]);
-        $field[] = Form::number('days', '签到天数', (int)($info['days'] ?? 0))->controls(false);
-        $field[] = Form::number('point', '积分', (int)($info['point'] ?? 0))->controls(false);
-        $field[] = Form::number('exp', '经验', (int)($info['exp'] ?? 0))->controls(false);
-        return create_form('添加签到奖励', $field, Url::buildUrl('/marketing/sign/save_rewards/' . $id), 'POST');
+        $form[] = Form::hidden('type', $type);
+        $form[] = Form::number('days', '签到天数', (int)($info['days'] ?? 0))->controls(false);
+        $form[] = Form::number('point', '积分', (int)($info['point'] ?? 0))->controls(false);
+        $form[] = Form::number('exp', '经验', (int)($info['exp'] ?? 0))->controls(false);
+        return create_form('添加签到奖励', $form, Url::buildUrl('/marketing/sign/save_rewards/' . $id), 'POST');
     }
 
     /**

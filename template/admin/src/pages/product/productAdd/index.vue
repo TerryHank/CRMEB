@@ -1061,9 +1061,10 @@
           <el-col :span="24">
             <el-form-item label="起购数量：">
               <el-input-number
-                  :controls="false"
-                :min="0"
+                :controls="false"
+                :min="1"
                 :max="9999999999"
+                :precision="0"
                 v-model="formValidate.min_qty"
                 placeholder="请输入起购数量"
                   class="content_width"
@@ -3035,13 +3036,15 @@ export default {
 };
 </script>
 <style scoped lang="stylus">
- /deep/ .el-tabs__item {
-   height: 54px !important;
-   line-height: 54px !important;
- }
-.content_width{
-  width:460px;
+/deep/ .el-tabs__item {
+  height: 54px !important;
+  line-height: 54px !important;
 }
+
+.content_width {
+  width: 460px;
+}
+
 .list-group {
   margin-left: -8px;
 }
@@ -3465,6 +3468,7 @@ export default {
   min-height: 30px;
   cursor: pointer;
   font-size: 14px;
+
   .span {
     color: #c5c8ce;
   }

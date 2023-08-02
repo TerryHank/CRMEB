@@ -56,7 +56,7 @@
               </div>
             </el-col>
             <el-col :span="4" v-if="[2, 3, 4, 5, 6, 7].includes(formValidate.type)">
-              <div class="input-number-wrapper">
+              <div class="input-number-wrapper ml15">
                 <el-input-number
                     controls-position="right"
                   v-model="formValidate.minute"
@@ -67,7 +67,7 @@
               </div>
             </el-col>
             <el-col :span="4" v-if="[1, 5, 6, 7].includes(formValidate.type)">
-              <div class="input-number-wrapper">
+              <div class="input-number-wrapper ml30">
                 <el-input-number
                     controls-position="right"
                   v-model="formValidate.second"
@@ -106,7 +106,7 @@
         </el-form-item>
       </el-form>
       <span slot="footer" class="dialog-footer">
-        <el-button @click="modal = true">取 消</el-button>
+        <el-button @click="modal = false">取 消</el-button>
         <el-button type="primary" @click="handleSubmit">提 交</el-button>
       </span>
     </el-dialog>
@@ -329,4 +329,7 @@ export default {
 /deep/ .el-input-number__increase,/deep/ .el-input-number__decrease{
   display none
 }
+  .ml30{
+    margin-left 30px;
+  }
 </style>

@@ -76,7 +76,7 @@
               <el-col :span="24">
                 <el-col v-bind="grid">
                   <el-form-item label="拼团名称：" prop="title" label-for="title">
-                    <el-input placeholder="请输入拼团名称" element-id="title" v-model="formValidate.title" />
+                    <el-input elearable placeholder="请输入拼团名称" v-model="formValidate.title" class="content_width" />
                   </el-form-item>
                 </el-col>
               </el-col>
@@ -87,15 +87,15 @@
                       placeholder="请输入拼团简介"
                       type="textarea"
                       :rows="4"
-                      element-id="info"
                       v-model="formValidate.info"
+                      class="content_width"
                     />
                   </el-form-item>
                 </el-col>
               </el-col>
               <el-col :span="24">
                 <el-form-item label="拼团时间：" prop="section_time">
-                  <div class="acea-row row-middle">
+                  <div>
                     <el-date-picker
                       :editable="false"
                       type="datetimerange"
@@ -105,10 +105,10 @@
                       start-placeholder="开始日期"
                       end-placeholder="结束日期"
                       @change="onchangeTime"
-                      class="perW30"
+                      class="content_width"
                       v-model="formValidate.section_time"
                     ></el-date-picker>
-                    <div class="ml10 grey">设置活动开启结束时间，用户可以在设置时间内发起参与拼团</div>
+                    <div class="grey">设置活动开启结束时间，用户可以在设置时间内发起参与拼团</div>
                   </div>
                 </el-form-item>
               </el-col>
@@ -140,7 +140,7 @@
                       :max="9999999999"
                       v-model="formValidate.postage"
                       placeholder="请输入金额"
-                      class="perW20 maxW"
+                      class="content_width"
                     />
                   </div>
                 </el-form-item>
@@ -152,7 +152,7 @@
                       v-model="formValidate.temp_id"
                       clearable
                       placeholder="请选择运费模板"
-                      class="perW20 maxW"
+                      class="content_width"
                     >
                       <el-option
                         v-for="(item, index) in templateList"
@@ -167,15 +167,14 @@
               </el-col>
               <el-col :span="24">
                 <el-form-item label="拼团时效(单位 小时)：" prop="effective_time">
-                  <div class="acea-row row-middle">
+                  <div>
                     <el-input-number
                       :controls="false"
                       placeholder="请输入拼团时效(单位 小时)"
-                      class="perW20"
-                      element-id="effective_time"
+                      class="content_width"
                       v-model="formValidate.effective_time"
                     />
-                    <div class="ml10 grey">
+                    <div class="grey">
                       用户发起拼团后开始计时，需在设置时间内邀请到规定好友人数参团，超过时效时间，则系统判定拼团失败，自动发起退款
                     </div>
                   </div>
@@ -183,24 +182,23 @@
               </el-col>
               <el-col :span="24">
                 <el-form-item label="拼团人数：" prop="people">
-                  <div class="acea-row row-middle">
+                  <div>
                     <el-input-number
                       :controls="false"
                       :min="2"
                       :max="10000"
                       placeholder="请输入拼团人数"
                       :precision="0"
-                      element-id="people"
                       v-model="formValidate.people"
-                      class="perW20"
+                      class="content_width"
                     />
-                    <div class="ml10 grey">单次拼团需要参与的用户数</div>
+                    <div class="grey">单次拼团需要参与的用户数</div>
                   </div>
                 </el-form-item>
               </el-col>
               <el-col :span="24">
                 <el-form-item label="虚拟成团补齐人数：" prop="virtualPeople">
-                  <div class="acea-row row-middle">
+                  <div>
                     <el-input-number
                       :controls="false"
                       placeholder="设置虚拟成团的补齐人数"
@@ -208,10 +206,9 @@
                       :max="10000"
                       :min="0"
                       v-model="formValidate.virtualPeople"
-                      element-id="virtualPeople"
-                      class="perW20"
+                      class="content_width"
                     />
-                    <div class="ml10 grey">
+                    <div class="grey">
                       设置虚拟成团的补齐人数，如：5人团设置补齐2人，当团队成员大于等于3人时，拼团结束时自动补齐剩余最多2个位置，不开启虚拟成团请设置为0
                     </div>
                   </div>
@@ -219,18 +216,17 @@
               </el-col>
               <el-col :span="24">
                 <el-form-item label="总购买数量限制：" prop="num">
-                  <div class="acea-row row-middle">
+                  <div>
                     <el-input-number
                       :controls="false"
                       :min="1"
                       placeholder="请输入总数量限制"
                       :precision="0"
                       :max="10000"
-                      element-id="num"
                       v-model="formValidate.num"
-                      class="perW20"
+                      class="content_width"
                     />
-                    <div class="ml10 grey">
+                    <div class="grey">
                       该商品活动期间内，用户可购买的最大数量。例如设置为4，表示本次活动有效期内，每个用户最多可购买4件
                     </div>
                   </div>
@@ -238,18 +234,17 @@
               </el-col>
               <el-col :span="24">
                 <el-form-item label="单次购买数量限制：" prop="once_num">
-                  <div class="acea-row row-middle">
+                  <div>
                     <el-input-number
                       :controls="false"
                       :min="1"
                       placeholder="请输入单次购买数量限制"
                       :precision="0"
                       :max="10000"
-                      element-id="once_num"
                       v-model="formValidate.once_num"
-                      class="perW20"
+                      class="content_width"
                     />
-                    <div class="ml10 grey">
+                    <div class="grey">
                       用户参与拼团时，一次购买最大数量限制。例如设置为2，表示每次参与拼团时，用户一次购买数量最大可选择2个
                     </div>
                   </div>
@@ -258,27 +253,26 @@
               <el-col :span="24">
                 <el-form-item label="单位：" prop="unit_name" label-for="unit_name">
                   <el-input
+                      clearable
                     placeholder="请输入单位"
-                    element-id="unit_name"
                     v-model="formValidate.unit_name"
-                    class="perW20"
+                    class="content_width"
                   />
                 </el-form-item>
               </el-col>
               <el-col :span="24">
                 <el-form-item label="团长返佣比例：" prop="head_commission">
-                  <div class="acea-row row-middle">
+                  <div>
                     <el-input-number
                       :controls="false"
                       :min="0"
                       :max="100"
                       placeholder="团长返佣比例"
                       :precision="0"
-                      element-id="head_commission"
                       v-model="formValidate.head_commission"
-                      class="perW20"
+                      class="content_width"
                     />
-                    <div class="ml10 grey">
+                    <div class="grey">
                       拼团成功后，如果团长是分销员，则在订单确认收货时会给团长返一定的佣金，佣金比例是实际支付金额的0-100%
                     </div>
                   </div>
@@ -286,12 +280,12 @@
               </el-col>
               <el-col :span="24">
                 <el-form-item label="拼团是否参与分销：" props="is_commission" label-for="is_commission">
-                  <div class="acea-row row-middle">
+                  <div>
                     <el-radio-group element-id="is_commission" v-model="formValidate.is_commission">
                       <el-radio :label="1" class="radio">开启</el-radio>
                       <el-radio :label="0">关闭</el-radio>
                     </el-radio-group>
-                    <div class="ml10 grey">拼团商品是否参与商城分销返佣</div>
+                    <div class="grey">拼团商品是否参与商城分销返佣</div>
                   </div>
                 </el-form-item>
               </el-col>
@@ -300,12 +294,11 @@
                   <el-input-number
                     :controls="false"
                     placeholder="请输入排序"
-                    element-id="sort"
                     :precision="0"
                     :max="10000"
                     :min="0"
                     v-model="formValidate.sort"
-                    class="perW10"
+                    class="content_width"
                   />
                 </el-form-item>
               </el-col>
@@ -364,7 +357,7 @@
                             :active-change="false"
                           ></el-input-number>
                         </template>
-                        <template v-else-if="item.slot === 'quota'">
+                        <template v-if="item.slot === 'quota'">
                           <el-input-number
                             :controls="false"
                             v-model="scope.row.quota"
@@ -940,7 +933,11 @@ export default {
 </script>
 
 <style scoped lang="stylus">
+.content_width{
+  width:460px;
+}
 .grey {
+  font-size 12px
   color: #999;
 }
 

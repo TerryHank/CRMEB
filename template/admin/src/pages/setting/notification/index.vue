@@ -23,7 +23,6 @@
             v-auth="['app-wechat-template-sync']"
             type="success"
             @click="wechatTemplate"
-            class="ml15"
             >同步微信模版消息</el-button
           >
         </el-col>

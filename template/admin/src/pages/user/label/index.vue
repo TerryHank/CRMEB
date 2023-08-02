@@ -43,7 +43,6 @@
                 v-auth="['admin-user-label_add']"
                 type="success"
                 @click="addSort"
-                style="margin-left: 10px"
                 >添加分类</el-button
               >
             </el-col>

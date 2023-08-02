@@ -38,9 +38,9 @@
       </el-tabs>
       <div class="Button">
         <router-link v-auth="['product-product-save']" :to="$routeProStr + '/product/add_product'"
-          ><el-button type="primary" class="bnt mr15">添加商品</el-button></router-link
+          ><el-button type="primary" class="mr14">添加商品</el-button></router-link
         >
-        <el-button v-auth="['product-crawl-save']" type="success" class="bnt mr15" @click="onCopy">商品采集</el-button>
+        <el-button v-auth="['product-crawl-save']" type="success" class="mr14" @click="onCopy">商品采集</el-button>
         <el-dropdown class="bnt mr15" @command="batchSelect">
           <el-button type="primary">批量修改<i class="el-icon-arrow-down el-icon--right"></i> </el-button>
           <el-dropdown-menu slot="dropdown">
@@ -54,7 +54,6 @@
         </el-dropdown>
         <el-button
           v-auth="['product-product-product_show']"
-          class="bnt mr15"
           type="info"
           @click="onDismount"
           v-show="artFrom.type === '1'"
@@ -62,7 +61,6 @@
         >
         <el-button
           v-auth="['product-product-product_show']"
-          class="bnt mr15"
           @click="onShelves"
           v-show="artFrom.type === '2'"
           >批量上架</el-button

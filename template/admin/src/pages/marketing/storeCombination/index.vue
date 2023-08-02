@@ -34,12 +34,10 @@
       <el-button
           v-auth="['marketing-store_combination-create']"
           type="primary"
-          class="bnt mr15"
-          icon="md-add"
           @click="add"
       >添加拼团商品</el-button
       >
-      <el-button v-auth="['export-storeCombination']" class="export" icon="ios-share-outline" @click="exports"
+      <el-button v-auth="['export-storeCombination']" class="export" @click="exports"
       >导出</el-button
       >
       <el-table

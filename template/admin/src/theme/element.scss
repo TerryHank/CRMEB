@@ -22,6 +22,9 @@
 
 /* Button 按钮
 ------------------------------- */
+.el-button+.el-button{
+  margin-left: 14px !important;
+}
 // 第三方字体图标大小
 .el-button i.iconfont,
 .el-button i.fa {
@@ -62,6 +65,24 @@
   // max-height: calc(90vh - 111px) !important;
   overflow-y: auto;
   overflow-x: hidden;
+}
+
+.el-dialog {
+  top: -20%;
+  box-shadow:unset !important;
+  border-radius: 6px !important;
+}
+
+.el-dialog__header {
+  border-bottom: 1px solid #eee;
+}
+
+.el-dialog__title {
+  height: 16px;
+  line-height: 16px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
 }
 
 /* Alert 警告

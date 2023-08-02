@@ -53,7 +53,7 @@
             <div>{{ scope.row.id }}</div>
           </template>
         </el-table-column>
-        <el-table-column label="砍价图片" min-width="60">
+        <el-table-column label="砍价图片" min-width="80">
           <template slot-scope="scope">
             <div class="tabBox_img" v-viewer>
               <img v-lazy="scope.row.image" />
@@ -62,7 +62,10 @@
         </el-table-column>
         <el-table-column label="砍价名称" min-width="150">
           <template slot-scope="scope">
-            <div>{{ scope.row.title }}</div>
+            <el-tooltip placement="top" :open-delay="600">
+              <div slot="content">{{ scope.row.title }}</div>
+              <span class="line2">{{ scope.row.title }}</span>
+            </el-tooltip>
           </template>
         </el-table-column>
         <el-table-column label="砍价价格" min-width="100">

@@ -113,7 +113,7 @@
         <template v-if="!formValidate.id">
           <el-form-item label="制卡数量：">
             <el-input-number
-              controls-position="right"
+              :controls="false"
               placeholder="请输入制卡数量"
               element-id="sort"
               :precision="0"
@@ -125,7 +125,7 @@
           </el-form-item>
           <el-form-item label="体验天数：">
             <el-input-number
-              controls-position="right"
+              :controls="false"
               placeholder="请输入体验天数"
               element-id="sort"
               :precision="0"
@@ -142,7 +142,7 @@
             </el-radio-group>
           </el-form-item>
           <el-form-item label="备注：">
-            <el-input type="textarea" placeholder="请输入备注" :max="100000" v-model="formValidate.remark" class="w414" />
+            <el-input type="textarea" placeholder="请输入备注"  v-model="formValidate.remark" class="w414" />
           </el-form-item>
         </template>
       </el-form>
@@ -349,6 +349,9 @@ export default {
 </script>
 
 <style lang="less" scoped>
+.el-input-number--small{
+  width:100%;
+}
 .QRpic {
   width: 180px;
   height: 180px;

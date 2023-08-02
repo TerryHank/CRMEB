@@ -19,9 +19,9 @@
 								<image src="../../static/images/svip.gif"></image>
 							</view>
 						</view>
-						<text class="stock" v-if='isShow && !type'>{{$t(`库存`)}}: {{ attr.productSelect.stock }}</text>
-						<text class='stock'
-							v-if="limitNum">{{type ? $t(`库存`) : $t(`限量`)}}:{{type ? attr.productSelect.quota : limitNum + unitName}}</text>
+						<text class="stock" v-if='isShow && !type'>{{$t(`库存`)}}: {{ attr.productSelect.stock + unitName }}</text>
+						<text class='stock' v-if="limitNum">{{type ? $t(`库存`) : $t(`限量`)}}: {{type ? attr.productSelect.quota : limitNum + unitName}}</text>
+						<text class="stock" v-if='minQty > 1'>{{$t(`起购`)}}: {{ minQty + unitName }}</text>
 					</view>
 				</view>
 				<view class="iconfont icon-guanbi" @click="closeAttr"></view>
@@ -32,8 +32,7 @@
 						<view class="title">{{ $t(item.attr_name) }}</view>
 						<view class="listn acea-row row-middle">
 							<view class="itemn" :class="item.index === itemn.attr ? 'on' : ''"
-								v-for="(itemn, indexn) in item.attr_value" @click="tapAttr(indexw, indexn)"
-								:key="indexn">
+								v-for="(itemn, indexn) in item.attr_value" @click="tapAttr(indexw, indexn)" :key="indexn">
 								{{ $t(itemn.attr) }}
 							</view>
 						</view>
@@ -43,8 +42,7 @@
 					<view class="title">{{$t(`数量`)}}</view>
 					<view class="carnum acea-row row-left">
 						<view class="item reduce acea-row row-center-wrapper"
-							:class="attr.productSelect.cart_num <= minQty ? 'on' : ''"
-							v-if="attr.productSelect.cart_num <= minQty">
+							:class="attr.productSelect.cart_num <= minQty ? 'on' : ''" v-if="attr.productSelect.cart_num <= minQty">
 							<text class="iconfont icon-shangpinshuliang-jian"></text>
 						</view>
 						<view class="item reduce acea-row row-center-wrapper"
@@ -52,8 +50,7 @@
 							<text class="iconfont icon-shangpinshuliang-jian"></text>
 						</view>
 						<view class='item num acea-row row-middle'>
-							<input type="number" v-model="attr.productSelect.cart_num"
-								data-name="productSelect.cart_num"
+							<input type="number" v-model="attr.productSelect.cart_num" data-name="productSelect.cart_num"
 								@input="bindCode(attr.productSelect.cart_num)"></input>
 						</view>
 						<view v-if="iSplus" class="item plus acea-row row-center-wrapper" :class="
@@ -69,8 +66,8 @@
 					</view>
 				</view>
 			</view>
-			<view class="joinBnt bg-color"
-				v-if="iSbnt && attr.productSelect.product_stock>0 &&attr.productSelect.quota>0" @click="goCat">
+			<view class="joinBnt bg-color" v-if="iSbnt && attr.productSelect.product_stock>0 &&attr.productSelect.quota>0"
+				@click="goCat">
 				{{$t(`我要参团`)}}
 			</view>
 			<view class="joinBnt on"
@@ -254,7 +251,7 @@
 	}
 
 	.product-window .textpic {
-		padding: 0 130rpx 0 30rpx;
+		padding: 0 80rpx 0 30rpx;
 		margin-top: 29rpx;
 		position: relative;
 	}
@@ -271,7 +268,7 @@
 	}
 
 	.product-window .textpic .text {
-		width: 410rpx;
+		width: 470rpx;
 		font-size: 32rpx;
 		color: #202020;
 	}

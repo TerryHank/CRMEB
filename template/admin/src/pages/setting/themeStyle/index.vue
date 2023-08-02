@@ -11,13 +11,22 @@
     <el-card :bordered="false" shadow="never" class="ivu-mt" :style="'min-height:' + clientHeight + 'px'">
       <el-form :label-width="labelWidth">
         <el-form-item label="选择配色方案：">
-          <el-radio-group v-model="current" @input="changeColor">
-            <el-radio :label="1" border class="box">天空蓝<i class="iconfont iconxuanzhong6"></i></el-radio>
-            <el-radio :label="2" border class="box green">生鲜绿<i class="iconfont iconxuanzhong6"></i></el-radio>
-            <el-radio :label="3" border class="box red">热情红<i class="iconfont iconxuanzhong6"></i></el-radio>
-            <el-radio :label="4" border class="box pink">魅力粉<i class="iconfont iconxuanzhong6"></i></el-radio>
-            <el-radio :label="5" border class="box orange">活力橙<i class="iconfont iconxuanzhong6"></i></el-radio>
-          </el-radio-group>
+          <div class="acea-row">
+            <div
+                class="tab_color"
+                v-for="(item, index) in tabList"
+                :key="index"
+                :class="current === index + 1 ? 'active' : ''"
+                @click="selected(index)"
+            >
+              <div class="color_cont flex align-center">
+                <div class="main_c mr-2" :class="item.class">
+                  <span class="iconfont iconxuanzhong6" v-show="current == index + 1"></span>
+                </div>
+                <div style="line-height: 24px;">{{ item.tit }}</div>
+              </div>
+            </div>
+          </div>
         </el-form-item>
         <el-form-item label="当前风格示例：">
           <div class="acea-row row-top">
@@ -48,6 +57,13 @@ export default {
         sm: 24,
         xs: 24,
       },
+      tabList: [
+        { tit: '天空蓝', class: 'blue' },
+        { tit: '生鲜绿', class: 'green' },
+        { tit: '热情红', class: 'red' },
+        { tit: '魅力粉', class: 'pink' },
+        { tit: '活力橙', class: 'orange' },
+      ],
       picList: [],
       picListBule: [{ image: require('@/assets/images/bule.jpg') }],
       picListGreen: [{ image: require('@/assets/images/green.jpg') }],
@@ -82,6 +98,20 @@ export default {
     });
   },
   methods: {
+    selected(index) {
+      this.current = index + 1;
+      if (index == 0) {
+        this.$set(this, 'picList', this.picListBule);
+      } else if (index == 1) {
+        this.$set(this, 'picList', this.picListGreen);
+      } else if (index == 2) {
+        this.$set(this, 'picList', this.picListRed);
+      } else if (index == 3) {
+        this.$set(this, 'picList', this.picListPink);
+      } else if (index == 4) {
+        this.$set(this, 'picList', this.picListOrange);
+      }
+    },
     getInfo() {
       getColorChange('color_change')
         .then((res) => {
@@ -159,50 +189,59 @@ export default {
   left: 0;
   z-index: 9;
 }
-
-/deep/.i-layout-content-main {
-  margin-bottom: 0 !important;
+.main_c {
+  width: 25px;
+  height: 25px;
+  border-radius: 5px;
+  text-align: center;
+  line-height: 25px;
+  font-size: 14px;
 }
-
-/deep/.ivu-card-body {
-  padding-bottom: 0 !important;
+.tab_color {
+  width: 114px;
+  height: 45px;
+  border: 1px solid #e5e5e5;
+  margin-right: 20px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
 }
-
-/deep/.ivu-radio-inner {
-  background-color: #1db0fc;
-  border: 0;
-  border-radius: 3px;
+.color_cont {
+  font-size: 14px;
+}
+.mr-2 {
+  margin-right: 10px;
+}
+.color_bdg {
+  display: block;
   width: 18px;
   height: 18px;
+  border-top: 1px solid #fff;
+  border-bottom: 1px solid #fff;
+}
+.blue{
+  background-color: #1ca5e9;
 }
 
-/deep/.ivu-radio-wrapper-checked .iconfont {
-  display: inline-block;
-}
-
-/deep/.ivu-radio-focus {
-  box-shadow: unset;
-  z-index: unset;
-}
-
-/deep/.ivu-radio-wrapper {
-  margin-right: 18px;
-}
-
-.green /deep/.ivu-radio-inner {
+.green {
   background-color: #42CA4D;
 }
 
-.red /deep/.ivu-radio-inner {
+.red {
   background-color: #E93323;
 }
 
-.pink/deep/.ivu-radio-inner {
+.pink {
   background-color: #FF448F;
 }
 
-.orange/deep/.ivu-radio-inner {
+.orange {
   background-color: #FE5C2D;
+}
+.active {
+  border: 1px solid #1ca5e9;
 }
 
 /deep/.ivu-radio-border {
@@ -210,11 +249,7 @@ export default {
 }
 
 .iconfont {
-  position: absolute;
-  top: 0px;
-  left: 21px;
   font-size: 12px;
-  display: none;
   color: #fff;
 }
 

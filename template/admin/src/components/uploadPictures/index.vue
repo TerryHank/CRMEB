@@ -31,7 +31,7 @@
                   >
                   <span>
                     <el-dropdown @command="(command) => clickMenu(data, command)">
-                      <i class="el-icon-arrow-down el-icon--right"></i>
+                      <i class="el-icon-more el-icon--right"></i>
                       <template slot="dropdown">
                         <el-dropdown-menu>
                           <el-dropdown-item command="1">新增分类</el-dropdown-item>
@@ -686,6 +686,7 @@ export default {
     },
     // 选中图片
     changImage(item, index, row) {
+      if(this.$route.path == '/admin/system/file') return
       let activeIndex = 0;
       if (!item.isSelect) {
         item.isSelect = true;

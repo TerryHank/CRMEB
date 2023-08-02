@@ -76,7 +76,7 @@
               <el-col :span="24">
                 <el-col v-bind="grid">
                   <el-form-item label="商品标题：" prop="title" label-for="title">
-                    <el-input placeholder="请输入商品标题" element-id="title" v-model="formValidate.title" />
+                    <el-input clearable placeholder="请输入商品标题" v-model="formValidate.title" class="content_width" />
                   </el-form-item>
                 </el-col>
               </el-col>
@@ -87,15 +87,15 @@
                       placeholder="请输入秒杀活动简介"
                       type="textarea"
                       :rows="4"
-                      element-id="info"
                       v-model="formValidate.info"
+                      class="content_width"
                     />
                   </el-form-item>
                 </el-col>
               </el-col>
               <el-col :span="24">
                 <el-form-item label="活动时间：" prop="section_time">
-                  <div class="acea-row row-middle">
+                  <div>
                     <el-date-picker
                       :editable="false"
                       type="daterange"
@@ -105,10 +105,10 @@
                       start-placeholder="开始日期"
                       end-placeholder="结束日期"
                       @change="onchangeTime"
-                      class="perW30"
+                      class="content_width"
                       v-model="formValidate.section_time"
                     ></el-date-picker>
-                    <div class="ml10 grey">设置活动开启结束时间，用户可以在有效时间内参与秒杀</div>
+                    <div class="grey">设置活动开启结束时间，用户可以在有效时间内参与秒杀</div>
                   </div>
                 </el-form-item>
               </el-col>
@@ -140,7 +140,7 @@
                       :max="9999999999"
                       v-model="formValidate.postage"
                       placeholder="请输入金额"
-                      class="perW20 maxW"
+                      class="content_width"
                     />
                   </div>
                 </el-form-item>
@@ -152,7 +152,7 @@
                       v-model="formValidate.temp_id"
                       clearable
                       placeholder="请选择运费模板"
-                      class="perW20 maxW"
+                      class="content_width"
                     >
                       <el-option
                         v-for="(item, index) in templateList"
@@ -168,8 +168,8 @@
 
               <el-col :span="24">
                 <el-form-item label="开始时间：" prop="time_id">
-                  <div class="acea-row row-middle">
-                    <el-select v-model="formValidate.time_id" class="perW20">
+                  <div>
+                    <el-select v-model="formValidate.time_id" class="content_width">
                       <el-option
                         v-for="item in timeList"
                         :value="item.id"
@@ -177,7 +177,7 @@
                         :label="`${item.time}点开始,持续${item.continued}小时`"
                       ></el-option>
                     </el-select>
-                    <div class="ml10 grey">
+                    <div class="grey">
                       选择产品开始时间段，该时间段内用户可参与购买；其它时间段会显示活动未开始或已结束。如活动超过一天，则活动期内，每天都会定时开启
                     </div>
                   </div>
@@ -185,7 +185,7 @@
               </el-col>
               <el-col :span="24">
                 <el-form-item label="总购买数量限制：" prop="num">
-                  <div class="acea-row row-middle">
+                  <div>
                     <el-input-number
                       :controls="false"
                       :min="1"
@@ -194,9 +194,9 @@
                       :precision="0"
                       :max="10000"
                       v-model="formValidate.num"
-                      class="perW20"
+                      class="content_width"
                     />
-                    <div class="ml10 grey">
+                    <div class="grey">
                       活动有效期内每个用户可购买该商品总数限制。例如设置为4，表示本次活动有效期内，每个用户最多可购买总数4个
                     </div>
                   </div>
@@ -204,7 +204,7 @@
               </el-col>
               <el-col :span="24">
                 <el-form-item label="单次购买数量限制：" prop="once_num">
-                  <div class="acea-row row-middle">
+                  <div>
                     <el-input-number
                       :controls="false"
                       :min="1"
@@ -213,9 +213,9 @@
                       :precision="0"
                       :max="10000"
                       v-model="formValidate.once_num"
-                      class="perW20"
+                      class="content_width"
                     />
-                    <div class="ml10 grey">
+                    <div class="grey">
                       用户参与秒杀时，一次购买最大数量限制。例如设置为2，表示参与秒杀时，用户一次购买数量最大可选择2个
                     </div>
                   </div>
@@ -227,7 +227,7 @@
                     placeholder="请输入单位"
                     element-id="unit_name"
                     v-model="formValidate.unit_name"
-                    class="perW20"
+                    class="content_width"
                   />
                 </el-form-item>
               </el-col>
@@ -241,7 +241,7 @@
                     :max="10000"
                     :min="0"
                     v-model="formValidate.sort"
-                    class="perW10"
+                    class="content_width"
                   />
                 </el-form-item>
               </el-col>
@@ -849,10 +849,16 @@ export default {
 </script>
 
 <style scoped lang="stylus">
+.content_width{
+  width: 460px;
+}
 .maxW /deep/.ivu-select-dropdown {
   max-width: 600px;
 }
-
+.grey{
+  color: #999;
+  font-size: 12px;
+}
 .tabBox_img {
   width: 50px;
   height: 50px;

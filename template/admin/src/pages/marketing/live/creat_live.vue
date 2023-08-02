@@ -30,7 +30,7 @@
                 v-model="formValidate.anchor_wechat"
                 filterable
                 clearable
-                style="width: 300px"
+                class="content_width"
                 @change="anchorName"
               >
                 <el-option
@@ -49,7 +49,7 @@
                 placeholder="请输入直播间名称"
                 element-id="name"
                 v-model="formValidate.name"
-                style="width: 300px"
+                class="content_width"
               />
             </el-form-item>
           </el-col>
@@ -58,12 +58,12 @@
               <el-form-item label="背景图：" prop="name">
                 <div @click="modalPicTap(0)" class="box">
                   <img :src="formValidate.cover_img" alt="" v-if="formValidate.cover_img" />
-                  <div class="upload-box" v-else>
+                  <div class="upload-box acea-row row-center-wrapper" v-else>
                     <i class="el-icon-camera" style="font-size: 24px;"></i>
                   </div>
                 </div>
+                <div class="desc">尺寸：1080*1920px</div>
               </el-form-item>
-              <span style="margin-left: 20px; color: #b0bac5">尺寸：1080*1920px</span>
             </div>
           </el-col>
           <el-col :span="24">
@@ -71,12 +71,12 @@
               <el-form-item label="分享图：" prop="name">
                 <div @click="modalPicTap(1)" class="box">
                   <img :src="formValidate.share_img" alt="" v-if="formValidate.share_img" />
-                  <div class="upload-box" v-else>
+                  <div class="upload-box acea-row row-center-wrapper" v-else>
                     <i class="el-icon-camera" style="font-size: 24px;"></i>
                   </div>
                 </div>
+                <div class="desc">尺寸：800*640px<</div>
               </el-form-item>
-              <span style="margin-left: 20px; color: #b0bac5">尺寸：800*640px</span>
             </div>
           </el-col>
           <!--<el-col :span="24">-->
@@ -87,11 +87,9 @@
           <el-col :span="24">
             <el-form-item label="联系电话：">
               <el-input
-                enter-button
                 placeholder="请输入主播联系电话"
-                element-id="phone"
                 v-model="formValidate.phone"
-                style="width: 300px"
+                class="content_width"
               />
             </el-form-item>
           </el-col>
@@ -101,7 +99,7 @@
                 type="datetimerange"
                 format="yyyy-MM-dd HH:mm"
                 placeholder="请选择直播时间"
-                style="width: 380px"
+                class="content_width"
                 v-model="timeVal"
                 @change="selectDate"
                 value-format="yyyy-MM-dd HH:mm"
@@ -115,11 +113,9 @@
             <el-form-item label="排序：">
               <el-input
                 type="number"
-                enter-button
                 placeholder="0"
-                element-id="phone"
                 v-model="formValidate.sort"
-                style="width: 300px"
+                class="content_width"
               />
             </el-form-item>
           </el-col>
@@ -401,6 +397,9 @@ export default {
 </script>
 
 <style scoped lang="stylus">
+.content_width{
+  width: 460px;
+}
 .QRpic {
   width: 180px;
   height: 180px;
@@ -410,20 +409,25 @@ export default {
     height: 100%;
   }
 }
-
+.desc{
+  font-size: 12px;
+  color: #999;
+}
 .upload-box {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 60px;
-  height: 60px;
-  background: #ccc;
+  width: 58px;
+  height: 58px;
+  line-height: 58px;
+  border: 1px dotted rgba(0,0,0,0.1);
+  border-radius: 4px;
+  background: rgba(0,0,0,0.02);
+  cursor: pointer;
 }
 
 .box {
   width: 60px;
   height: 60px;
-  margin-bottom: 10px;
+  border-radius: 4px;
+  cursor: pointer;
 
   img {
     width: 100%;

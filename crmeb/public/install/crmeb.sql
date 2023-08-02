@@ -33774,7 +33774,15 @@ INSERT INTO `eb_system_config` (`id`, `menu_name`, `type`, `input_type`, `config
 (444, 'ty_secretKey', 'text', 'input', 112, '', 1, '', 100, 0, '\"\"', '天翼云secretKey', '天翼云secretKey', 0, 1),
 (445, 'ty_accessKey', 'text', 'input', 112, '', 1, '', 100, 0, '\"\"', '天翼云accessKey', '天翼云accessKey', 0, 1),
 (446, 'coupon_return_open', 'radio', 'input', 121, '1=>退还\n0=>不退还', 1, '', 0, 0, '\"0\"', '优惠券退还状态', '优惠券是否退回开关，商品成功退款后，退回/不退回使用的优惠券', 0, 1),
-(447, 'jd_storageRegion', 'text', 'input', 110, '', 1, '', 100, 0, '\"\"', '京东云storageRegion', '京东云storageRegion', 0, 1);
+(447, 'jd_storageRegion', 'text', 'input', 110, '', 1, '', 100, 0, '\"\"', '京东云storageRegion', '京东云storageRegion', 0, 1),
+(449, 'sign_status', 'radio', 'input', 126, '1=>开启\n0=>关闭', 1, '', 0, 0, '1', '签到开关', '签到开关，商城是否开启签到功能，关闭后隐藏签到入口', 100, 1),
+(450, 'sign_mode', 'radio', 'input', 126, '1=>周签到\n0=>月签到', 1, '', 0, 0, '0', '签到模式', '签到模式，包含周签到和月签到，只有在周期内的连续签到和累积签到才能获取对应奖励', 95, 1),
+(451, 'sign_remind', 'radio', 'input', 126, '1=>开启\n0=>关闭', 1, '', 0, 0, '1', '签到提醒', '是否开启签到提醒，提醒方式为模版消息，短信以及站内信', 90, 1),
+(452, 'sign_remind_time', 'text', 'number', 126, '', 1, '', 0, 0, '9', '提醒时间', '每天的签到提示时间，只能设置整点', 85, 1),
+(453, 'sign_remind_type', 'checkbox', 'input', 126, '1=>短信\n2=>模版消息\n3=>站内信', 1, '', 0, 0, '[\"1\",\"2\",\"3\"]', '提醒方式', '签到每日提醒的提醒方式，支持短信，模版消息以及站内信', 80, 1),
+(454, 'sign_give_point', 'text', 'number', 126, '', 1, '', 0, 0, '10', '签到赠送积分', '签到赠送积分，每日签到赠送的积分值', 75, 1),
+(455, 'mer_type', 'radio', 'input', 4, '0=>微信支付商户模式\n1=>微信支付服务商模式', 1, '', 0, 0, '0', '商户类型', '商户类型，目前支持普通微信商户模式和普通微信服务商模式；', 0, 1),
+(456, 'pay_sub_merchant_id', 'text', 'input', 4, '', 1, '', 0, 0, '\"\"', '子商户商户号', '微信支付服务商子商户商户号', 0, 1);
 
 -- --------------------------------------------------------
 
@@ -33868,7 +33876,8 @@ INSERT INTO `eb_system_config_tab` (`id`, `pid`, `title`, `eng_title`, `status`,
 (122, 0, 'LOGO配置', 'site_logo_config', 1, 0, '', 0, 0),
 (123, 0, '统计配置', 'statistics_config', 1, 0, '', 0, 0),
 (124, 0, '地图配置', 'map_config', 1, 0, '', 0, 0),
-(125, 0, '备案配置', 'beian_config', 1, 0, '', 0, 0);
+(125, 0, '备案配置', 'beian_config', 1, 0, '', 0, 0),
+(126, 100, '用户签到配置', 'user_sign_config', 1, 0, '', 3, 0);
 
 -- --------------------------------------------------------
 
@@ -48492,7 +48501,10 @@ INSERT INTO `eb_system_menus` (`id`, `pid`, `icon`, `menu_name`, `module`, `cont
 (3421, 165, '', '客服配置', 'admin', '', '', '', '', '[]', 0, 1, 1, 1, '/setting/kefu_config/3/69', '165', 1, '', 0, 'setting-kefu-config', 0, ''),
 (3422, 3420, '', '充值配置', 'admin', '', '', '', '', '[]', 0, 1, 1, 1, '/setting/recharge_config/3/28', '27/3420', 1, '', 0, 'setting-recharge-config', 0, ''),
 (3423, 9, '', '用户配置', 'admin', '', '', '', '', '[]', 0, 1, 1, 1, '/setting/user_config/2/100', '9', 1, '', 0, '', 0, ''),
-(3424, 4, '', '订单配置', 'admin', '', '', '', '', '[]', 0, 1, 1, 1, '/setting/order_config/2/113', '4', 1, '', 0, '', 0, '');
+(3424, 4, '', '订单配置', 'admin', '', '', '', '', '[]', 0, 1, 1, 1, '/setting/order_config/2/113', '4', 1, '', 0, '', 0, ''),
+(3425, 27, '', '每日签到', 'admin', '', '', '', '', '[]', 57, 1, 1, 1, '/markering/sign', '27', 1, '', 0, 'admin-marketing-sign', 0, ''),
+(3426, 3425, '', '签到配置', 'admin', '', '', '', '', '[]', 0, 1, 1, 1, '/setting/sign_config/3/126', '27/3425', 1, '', 0, '', 0, ''),
+(3427, 3425, '', '签到奖励', 'admin', '', '', '', '', '[]', 0, 1, 1, 1, '/marketing/sign_rewards', '27/3425', 1, '', 0, '', 0, '');
 
 -- --------------------------------------------------------
 
@@ -49991,6 +50003,21 @@ INSERT INTO `eb_system_route_cate` (`id`, `pid`, `app_name`, `name`, `mark`, `pa
 (181, 0, 'api', '微信授权', '', '', 0, 1683360771),
 (182, 0, 'api', 'DIY', '', '', 0, 1683360771),
 (183, 0, 'api', '发票', '', '', 0, 1683360771);
+
+-- --------------------------------------------------------
+
+--
+-- 表的结构 `eb_system_sign_reward`
+--
+
+CREATE TABLE IF NOT EXISTS `eb_system_sign_reward` (
+  `id` int(11) NOT NULL AUTO_INCREMENT COMMENT '编号',
+  `type` tinyint(1) NOT NULL DEFAULT '0' COMMENT '类型，0连续签到奖励，1累计签到奖励',
+  `days` int(11) NOT NULL DEFAULT '0' COMMENT '天数',
+  `point` int(11) NOT NULL DEFAULT '0' COMMENT '赠送积分',
+  `exp` int(11) NOT NULL DEFAULT '0' COMMENT '赠送经验',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8 COMMENT='系统签到奖励表';
 
 -- --------------------------------------------------------
 

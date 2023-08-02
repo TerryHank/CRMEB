@@ -21,29 +21,35 @@
           :key="index"
           v-if="item.isShow"
         >
-          <div @mouseenter="enter(index)" @mouseleave="leave()">
-            <el-checkbox v-model="item.checked" :label="item.name" @change="checkedClick(index)">{{
-              item.name
-            }}</el-checkbox
-            ><span class="red">({{ (item.count || 0) + '/' + item.childNum }})</span>
-            <div class="city" v-show="activeCity === index">
-              <div class="checkBox">
-                <div class="arrow"></div>
-                <div>
-                  <el-checkbox
-                    v-model="city.checked"
-                    :label="city.name"
-                    @change="primary(index, indexn)"
-                    class="itemn"
-                    v-for="(city, indexn) in item.children"
-                    :key="indexn"
-                    v-show="city.isShow"
+          <el-popover
+              placement="top-start"
+              width="600"
+              trigger="hover"
+              :open-delay="600">
+            <div>
+              <div class="city">
+                <div class="checkBox">
+                  <div class="arrow"></div>
+                  <div>
+                    <el-checkbox
+                        v-model="city.checked"
+                        :label="city.name"
+                        @change="primary(index, indexn)"
+                        class="itemn"
+                        v-for="(city, indexn) in item.children"
+                        :key="indexn"
+                        v-show="city.isShow"
                     >{{ city.name }}</el-checkbox
-                  >
+                    >
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+            <el-checkbox slot="reference" v-model="item.checked" :label="item.name" @change="checkedClick(index)">{{
+                item.name
+              }}</el-checkbox
+            ><span class="red">({{ (item.count || 0) + '/' + item.childNum }})</span>
+          </el-popover>
         </el-col>
       </el-row>
       <div slot="footer">
@@ -286,7 +292,7 @@ export default {
 }
 
 .modal .item .city .checkBox .itemn {
-  margin-bottom: 10px;
+  margin-bottom: 14px;
 }
 
 .radio {

@@ -22,31 +22,16 @@ use crmeb\exceptions\AdminException;
  */
 class Express extends BaseExpress
 {
-    /**
-     * 注册服务
-     */
+    //注册服务
     const EXPRESS_OPEN = 'v2/expr/open';
-
-    /**
-     * 电子面单模版
-     */
+    //电子面单模版
     const EXPRESS_TEMP = 'v2/expr_dump/temp';
-
-    /**
-     * 快递公司
-     */
+    //快递公司
     const EXPRESS_LIST = 'v2/expr/express';
-
-    /**
-     * 快递查询
-     */
+    //快递查询
     const EXPRESS_QUERY = 'v2/expr/query';
-
-    /**
-     * 面单打印
-     */
+    //面单打印
     const EXPRESS_DUMP = 'v2/expr/dump';
-
     //获取物流公司信息
     const SHIPMENT_KUAIDI_NUMS = 'v2/shipment/get_kuaidi_coms';
     //创建商家寄件订单

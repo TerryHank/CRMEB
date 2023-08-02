@@ -73,11 +73,11 @@ export default function modalForm(formRequestPromise, config = {}) {
                                     request[data.method.toLowerCase()](data.action, formData)
                                         .then((res) => {
                                             done();
-                                            this.$message.success(res.message || '提交成功');
+                                            this.$message.success(res.msg || '提交成功');
                                             resolve(res);
                                         })
                                         .catch((err) => {
-                                            this.$message.error(err.message || '提交失败');
+                                            this.$message.error(err.msg || '提交失败');
                                             reject(err);
                                         })
                                         .finally(() => {

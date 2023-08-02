@@ -1,28 +1,23 @@
 <template>
   <div>
-    <div class="i-layout-page-header header-title">
-      <div class="fl_header">
-        <router-link :to="{ path: $routeProStr + '/system/config/system_config_tab/index' }"
-          ><el-button size="small" type="text">返回</el-button></router-link
-        >
-        <el-divider direction="vertical"></el-divider>
-        <span class="ivu-page-header-title mr20" style="padding: 0" v-text="$route.meta.title"></span>
-      </div>
-    </div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
+    <pages-header
+        ref="pageHeader"
+        title="配置列表"
+        :backUrl="$routeProStr + '/system/config/system_config_tab/index'"></pages-header>
+    <el-card :bordered="false" shadow="never" class="mt16">
       <el-row>
         <el-col v-bind="grid">
-          <el-button type="primary" @click="goIndex" class="mr20">配置分类</el-button>
+          <el-button type="primary" @click="goIndex">配置分类</el-button>
           <el-button type="primary" @click="configureAdd">添加配置</el-button>
         </el-col>
       </el-row>
-      <el-divider direction="vertical" dashed />
       <el-table
         :data="classList"
         ref="table"
         :loading="loading"
         no-userFrom-text="暂无数据"
         no-filtered-userFrom-text="暂无筛选结果"
+        class="mt16"
       >
         <el-table-column label="ID" width="80">
           <template slot-scope="scope">
@@ -108,7 +103,7 @@
       :visible.sync="modals2"
       title="添加配置字段"
       :close-on-click-modal="false"
-      :show-close="false"
+      :show-close="true"
       width="700px"
     >
       <el-tabs v-model="typeFrom.type" @tab-click="onhangeTab" class="tabsName">

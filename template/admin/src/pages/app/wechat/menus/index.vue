@@ -99,10 +99,10 @@
                     </div>
                   </el-col>
                 </el-tab-pane>
-                <el-button size="small" type="danger" @click="deltMenus">删除</el-button>
               </el-tabs>
               <el-col :span="24" v-if="isTrue">
-                <el-button type="primary" style="display: block; margin: 10px auto" @click="submenus('formValidate')"
+                <el-button size="small" type="danger" @click="deltMenus">删除</el-button>
+                <el-button type="primary" @click="submenus('formValidate')"
                   >保存并发布</el-button
                 >
               </el-col>
@@ -363,7 +363,7 @@ export default {
 .textbot {
   position: absolute;
   bottom: 0px;
-  left: 82px;
+  left: 55px;
   width: 100%;
 }
 .active {

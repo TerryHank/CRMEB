@@ -41,6 +41,7 @@
                       :value="formItem.address"
                       v-model="formItem.address"
                       @change="handleChange"
+                      style="width: 100%;"
                     ></el-cascader>
                   </el-form-item>
                 </el-col>
@@ -72,6 +73,7 @@
                       start-placeholder="开始时间"
                       end-placeholder="结束时间"
                       placeholder="选择时间范围"
+                      style="width: 100%;"
                     ></el-time-picker>
                   </el-form-item>
                 </el-col>
@@ -129,7 +131,7 @@
 
         <el-dialog
           :visible.sync="modalPic"
-          width="950px"
+          width="1050px"
           :title="modalTitle"
           :close-on-click-modal="false"
           :z-index="888"

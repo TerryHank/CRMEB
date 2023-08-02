@@ -26,7 +26,7 @@
           </el-col>
           <el-col v-bind="grid">
             <el-form-item label="父级分类：">
-              <el-cascader :options="menuList" change-on-select v-model="formValidate.path" filterable></el-cascader>
+              <el-cascader :options="menuList" change-on-select v-model="formValidate.path" filterable style="width: 100%;"></el-cascader>
             </el-form-item>
           </el-col>
           <el-col v-bind="grid" v-if="authType != 2">
@@ -64,8 +64,9 @@
               <el-input
                 v-model="formValidate.icon"
                 placeholder="请选择图标，点击右面图标"
-                @on-click="iconClick"
-              ></el-input>
+              >
+                <el-button slot="append" icon="el-icon-upload2" @click="iconClick"></el-button>
+              </el-input>
             </el-form-item>
           </el-col>
           <el-col v-bind="grid">
@@ -94,7 +95,7 @@
         <el-button type="primary" @click="handleSubmit('formValidate')">提 交</el-button>
       </span>
     </el-dialog>
-    <el-dialog :visible.sync="modal12" width="600px" title="图标选择">
+    <el-dialog :visible.sync="modal12" width="700px" title="图标选择">
       <el-input
         v-model="iconVal"
         placeholder="输入关键词搜索,注意全是英文"

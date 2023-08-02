@@ -462,7 +462,7 @@ class UserExtractServices extends BaseServices
         if ($data['money'] <= 0) {
             throw new ApiException(400664);
         }
-        $data['extract_fee'] = bcmul((string)$data['money'], bcdiv((string)sys_config('withdrawal_fee', '0'), '100', 2), 2);
+        $data['extract_fee'] = bcmul((string)$data['money'], bcdiv((string)sys_config('withdrawal_fee', '0'), '100', 4), 2);
         $data['extract_price'] = bcsub((string)$data['money'], $data['extract_fee'], 2);
         $insertData = [
             'uid' => $user['uid'],

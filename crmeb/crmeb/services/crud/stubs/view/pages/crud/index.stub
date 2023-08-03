@@ -1,32 +1,32 @@
 <template>
   <div>
-    <Card :bordered="false" dis-hover class="ivu-mt">
-      <Row type="flex">
-        <Col v-bind="grid">
-          <Button v-auth="['{%auth%}-add']" type="primary" icon="md-add" @click="add">添加{%menus%}</Button>
-        </Col>
-      </Row>
-      <Table
-          :columns="columns"
+{%content-search-vue%}
+    <el-card dis-hover class="ivu-mt">
+      <el-row type="flex">
+        <el-col v-bind="grid">
+          <el-button v-auth="['{%auth%}-add']" type="primary" icon="md-add" @click="add">添加{%menus%}</el-button>
+        </el-col>
+      </el-row>
+      <el-table
           :data="dataList"
           ref="table"
           class="mt25"
           :loading="loading"
-          highlight-row
-          no-userFrom-text="暂无数据"
-          no-filtered-userFrom-text="暂无筛选结果"
+          highlight-current-row
       >
 {%content-table-vue%}
-        <template slot-scope="{ row, index }" slot="action">
-          <a @click="edit(row.id)">修改</a>
-          <Divider type="vertical" />
-          <a @click="del(row, '删除{%menus%}', index)">删除</a>
-        </template>
-      </Table>
+        <el-table-column label="操作">
+            <template slot-scope="scope">
+              <a @click="edit(scope.row.id)">修改</a>
+              <Divider type="vertical" />
+              <a @click="del(scope.row, '删除{%menus%}', scope.$index)">删除</a>
+            </template>
+        </el-table-column>
+      </el-table>
       <div class="acea-row row-right page">
-        <Page :total="total" show-elevator show-total @on-change="pageChange" :page-size="from.limit" />
+        <pagination :total="total"  @pagination="pageChange"  :limit.sync="from.limit" :page.sync="from.page" />
       </div>
-    </Card>
+    </el-card>
   </div>
 </template>
 
@@ -82,6 +82,11 @@ export default {
     // 添加
     add() {
       this.$modalForm(get{%nameStudly%}CreateApi()).then(() => this.getList());
+    },
+    // 表格搜索
+    searchs() {
+      this.from.page = 1;
+      this.getList();
     },
     //列表
     getList() {

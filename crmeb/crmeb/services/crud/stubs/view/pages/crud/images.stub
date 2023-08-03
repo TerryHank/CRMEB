@@ -1,5 +1,7 @@
-<template slot-scope="{ row, index }" slot="{%field%}">
-  <div class="tabBox_img" v-viewer>
-    <img v-lazy="img" v-for="img in row.{%field%}" />
-  </div>
-</template>
+<el-table-column label="{%name%}">
+  <template slot-scope="scope">
+    <div class="tabBox_img" v-viewer>
+      <img v-lazy="img" v-for="img in scope.row.{%field%}" />
+    </div>
+  </template>
+</el-table-column>

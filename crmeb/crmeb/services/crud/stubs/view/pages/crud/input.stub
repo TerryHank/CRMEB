@@ -1,0 +1,8 @@
+          <el-form-item label="{%name%}：" label-for="{%field%}">
+            <el-input
+                clearable
+                v-model="from.{%field%}"
+                placeholder="请输入{%name%}"
+                class="form_content_width"
+            />
+          </el-form-item>

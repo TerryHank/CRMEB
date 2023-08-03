@@ -20,7 +20,7 @@
         </div>
       </div>
     </el-card>
-    <el-card :bordered="false" shadow="never" class="ivu-mt" v-if="!copyright && status == 1">
+    <el-card :bordered="false" shadow="never" class="mt16" v-if="!copyright && status == 1">
       <!-- v-if="copyright == '0' && status == 1" -->
       <div class="auth acea-row row-between-wrapper">
         <div class="acea-row row-middle">

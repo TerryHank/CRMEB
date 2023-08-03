@@ -1811,7 +1811,7 @@ export default {
   min-height: 600px;
 }
 
-.iview-video-style {
+.box-video-style {
   width: 100%;
   height: 180px;
   border-radius: 10px;
@@ -1821,7 +1821,7 @@ export default {
   overflow: hidden;
 }
 
-.iview-video-style .iconv {
+.box-video-style .iconv {
   color: #fff;
   line-height: 180px;
   width: 50px;
@@ -1834,7 +1834,7 @@ export default {
   margin-left: -25px;
 }
 
-.iview-video-style .mark {
+.box-video-style .mark {
   position: absolute;
   width: 100%;
   height: 30px;

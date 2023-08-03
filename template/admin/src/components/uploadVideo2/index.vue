@@ -25,7 +25,7 @@
         <el-button type="primary" icon="ios-cloud-upload-outline">上传视频</el-button>
       </el-upload>
       <Progress :percent="progress" :stroke-width="5" v-if="upload.videoIng" />
-      <div class="iview-video-style" v-if="formValidate.video_link">
+      <div class="video-style" v-if="formValidate.video_link">
         <video
           style="width: 100%; height: 100% !important; border-radius: 10px"
           :src="formValidate.video_link"
@@ -166,7 +166,7 @@ export default {
 </script>
 
 <style scoped>
-.iview-video-style {
+.video-style {
   width: 40%;
   height: 180px;
   border-radius: 10px;
@@ -175,7 +175,7 @@ export default {
   position: relative;
   overflow: hidden;
 }
-.iview-video-style .iconv {
+.video-style .iconv {
   color: #fff;
   line-height: 180px;
   width: 50px;
@@ -187,7 +187,7 @@ export default {
   left: 50%;
   margin-left: -25px;
 }
-.iview-video-style .mark {
+.video-style .mark {
   position: absolute;
   width: 100%;
   height: 30px;

@@ -65,7 +65,10 @@
         </el-table-column>
         <el-table-column label="文章名称" min-width="130">
           <template slot-scope="scope">
-            <span>{{ ' [ ' + scope.row.catename + ' ] ' + scope.row.title }}</span>
+            <el-tooltip placement="top" :open-delay="600">
+              <div slot="content">{{ ' [ ' + scope.row.catename + ' ] ' + scope.row.title }}</div>
+              <span class="line2">{{ scope.row.title }}</span>
+            </el-tooltip>
           </template>
         </el-table-column>
         <el-table-column label="关联商品" min-width="130">

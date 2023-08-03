@@ -148,7 +148,7 @@
               >
                 <div v-if="seletVideo === 0 && !formValidate.video_link" class="videbox">+</div>
               </el-upload>
-              <div class="iview-video-style" v-if="formValidate.video_link">
+              <div class="box-video-style" v-if="formValidate.video_link">
                 <video
                   style="width: 100%; height: 100% !important; border-radius: 10px"
                   :src="formValidate.video_link"
@@ -3097,7 +3097,7 @@ export default {
   font-size: 12px;
 }
 
-.iview-video-style {
+.box-video-style {
   width: 40%;
   height: 180px;
   border-radius: 10px;
@@ -3107,7 +3107,7 @@ export default {
   overflow: hidden;
 }
 
-.iview-video-style .iconv {
+.box-video-style .iconv {
   color: #fff;
   line-height: 180px;
   width: 50px;
@@ -3120,7 +3120,7 @@ export default {
   margin-left: -25px;
 }
 
-.iview-video-style .mark {
+.box-video-style .mark {
   position: absolute;
   width: 100%;
   height: 30px;

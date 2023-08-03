@@ -7,15 +7,12 @@
 </template>
 
 <script>
-import { on, off } from 'iview/src/utils/dom';
-import { setMatchMedia } from 'iview/src/utils/assist';
 import { mapMutations } from 'vuex';
 import Setings from '@/layout/navBars/breadcrumb/setings.vue';
 import Upgrade from '@/layout/upgrade/index.vue';
 import setting from './setting';
 import { Local } from '@/utils/storage.js';
 import config from '../package.json';
-setMatchMedia();
 
 export default {
   name: 'app',
@@ -79,17 +76,12 @@ export default {
     },
   },
   mounted() {
-    on(window, 'resize', this.handleWindowResize);
     this.handleMatchMedia();
     this.openSetingsDrawer();
     this.getLayoutThemeConfig();
     this.$nextTick((e) => {
       // this.getVersion();
     });
-  },
-
-  beforeDestroy() {
-    off(window, 'resize', this.handleWindowResize);
   },
   destroyed() {
     this.bus.$off('openSetingsDrawer');

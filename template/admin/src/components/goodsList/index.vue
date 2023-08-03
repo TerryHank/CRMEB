@@ -155,7 +155,6 @@ export default {
   data() {
     return {
       templateRadio: 0,
-
       modal_loading: false,
       treeSelect: [],
       formValidate: {
@@ -178,41 +177,6 @@ export default {
       tableList: [],
       currentid: 0,
       productRow: {},
-      columns4: [
-        {
-          title: '商品ID',
-          key: 'id',
-        },
-        {
-          title: '图片',
-          slot: 'image',
-        },
-        {
-          title: '商品名称',
-          key: 'store_name',
-          minWidth: 250,
-        },
-        {
-          title: '商品分类',
-          key: 'cate_name',
-          minWidth: 150,
-        },
-      ],
-      columns5: [
-        {
-          title: '商品ID',
-          key: 'id',
-        },
-        {
-          title: '图片',
-          slot: 'image',
-        },
-        {
-          title: '商品名称',
-          key: 'name',
-          minWidth: 250,
-        },
-      ],
       images: [],
       many: '',
       goodType: '',

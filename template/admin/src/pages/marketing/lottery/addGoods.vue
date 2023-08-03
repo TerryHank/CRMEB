@@ -46,11 +46,11 @@
         <template v-if="formValidate.goods_image">
           <div class="upload-list">
             <img :src="formValidate.goods_image" />
-            <i class="el-icon-close" @click="removeGoods()" style="font-size: 16px;"></i>
+            <i class="el-icon-error" @click="removeGoods()" style="font-size: 16px;"></i>
           </div>
         </template>
-        <div v-else class="upLoad pictrueTab acea-row row-center-wrapper">
-          <i class="el-icon-camera" style="font-size: 24px" @click="changeGoods"></i>
+        <div v-else class="upLoad pictrueTab acea-row row-center-wrapper" @click="changeGoods">
+          <i class="el-icon-camera" style="font-size: 24px"></i>
         </div>
       </el-form-item>
       <el-form-item label="奖品名称" prop="name">
@@ -65,7 +65,7 @@
         <template v-if="formValidate.image">
           <div class="upload-list">
             <img :src="formValidate.image" />
-            <i class="el-icon-close" @click="remove()" style="font-size: 16px;"></i>
+            <i class="el-icon-error" @click="remove()" style="font-size: 16px;"></i>
           </div>
         </template>
         <div v-else class="upLoad pictrueTab acea-row row-center-wrapper">
@@ -108,10 +108,10 @@
       </el-form-item>
     </el-form>
     <!-- 上传图片-->
-    <el-dialog :visible.sync="modalPic" width="950px" title="上传图片" :close-on-click-modal="false">
+    <el-dialog :visible.sync="modalPic" :modal="false" width="950px" title="上传图片" :close-on-click-modal="false">
       <uploadPictures :isChoice="isChoice" @getPic="getPic" v-if="modalPic"></uploadPictures>
     </el-dialog>
-    <el-dialog :visible.sync="modals" title="商品列表" class="paymentFooter" width="900px">
+    <el-dialog :visible.sync="modals" :modal="false" title="商品列表" class="paymentFooter" width="900px">
       <goods-list ref="goodslist" @getProductId="getProductId"></goods-list>
     </el-dialog>
     <coupon-list ref="couponTemplates" :luckDraw="true" @getCouponId="getCouponId"></coupon-list>
@@ -231,8 +231,6 @@ export default {
     // 选择商品
     changeGoods() {
       this.modals = true;
-      this.$refs.goodslist.formValidate.is_presale = 0;
-      this.$refs.goodslist.formValidate.is_virtual = 0;
       this.$refs.goodslist.getList();
       this.$refs.goodslist.goodsCategory();
     },
@@ -342,6 +340,11 @@ export default {
   background: rgba(0, 0, 0, 0.02);
   cursor: pointer;
   position: relative;
+  .el-icon-error{
+    position absolute;
+    right -8px;
+    top -8px
+  }
 }
 
 .upload-list img {

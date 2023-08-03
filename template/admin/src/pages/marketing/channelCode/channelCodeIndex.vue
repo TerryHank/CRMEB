@@ -17,7 +17,7 @@
                 <i class="icon el-icon-folder-remove"></i>
                 {{ data.cate_name }}</span
               >
-              <span>
+              <span v-if="data.id">
                 <el-dropdown @command="(command) => clickMenu(data, command)">
                   <i class="el-icon-more el-icon--right"></i>
                   <template slot="dropdown">
@@ -510,7 +510,6 @@ export default {
     },
     // 点击菜单
     clickMenu(data, name) {
-      console.log(name, data);
       if (name == 1) {
         this.labelEdit(data);
       } else if (name == 2) {

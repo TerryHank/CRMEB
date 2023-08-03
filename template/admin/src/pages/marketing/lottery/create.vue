@@ -276,8 +276,8 @@
                     <el-table-column label="操作" fixed="right" width="120">
                       <template slot-scope="scope">
                         <el-button class="submission mr15" @click="editGoods(scope.$index)">编辑</el-button>
-                      </template></el-table-column
-                    >
+                      </template>
+                    </el-table-column>
                   </el-table>
                   <el-button v-if="specsData.length < 8" type="primary" class="submission mr15 mt20" @click="addGoods"
                     >添加商品</el-button

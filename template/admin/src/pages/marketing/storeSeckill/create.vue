@@ -255,8 +255,8 @@
               </el-col>
               <el-col :span="24">
                 <el-form-item label="规格选择：">
-                  <el-table :data="specsData" border @selection-change="changeCheckbox">
-                    <el-table-column type="selection" width="55"> </el-table-column>
+                  <el-table ref="multipleTable" :row-key="getRowKeys" :data="specsData" border @selection-change="changeCheckbox">
+                    <el-table-column type="selection" :reserve-selection="true" width="55"> </el-table-column>
                     <el-table-column
                       :label="item.title"
                       :min-width="item.minWidth"
@@ -706,12 +706,18 @@ export default {
             }
           }
           that.formValidate.attrs = attr;
+          attr.forEach(row => {
+            that.$refs.multipleTable.toggleRowSelection(row, true)
+          });
           this.spinShow = false;
         })
         .catch((res) => {
           this.spinShow = false;
           this.$message.error(res.msg);
         });
+    },
+    getRowKeys(row){
+      return row.id;
     },
     changePrice(e, index) {
       this.$set(this.specsData[index], 'price', e);

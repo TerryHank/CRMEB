@@ -50841,6 +50841,7 @@ CREATE TABLE IF NOT EXISTS `eb_wechat_key` (
   `id` mediumint(8) NOT NULL AUTO_INCREMENT COMMENT '自增ID',
   `reply_id` mediumint(8) NOT NULL DEFAULT '0' COMMENT '回复内容id',
   `keys` varchar(64) NOT NULL DEFAULT '' COMMENT '关键词',
+  `key_type` tinyint(1) NOT NULL DEFAULT '0' COMMENT '回复类型，0公众号自动回复，1客服自动回复',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8 COMMENT='微信回复关键词辅助表' ROW_FORMAT=DYNAMIC;
 

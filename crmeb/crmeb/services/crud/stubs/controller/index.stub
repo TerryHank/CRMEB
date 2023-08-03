@@ -4,6 +4,6 @@
      * @return \think\Response
      */
     public function index()
-    {
+    {{%content-controller-php%}
         return app('json')->success($this->service->getCrudListIndex());
     }

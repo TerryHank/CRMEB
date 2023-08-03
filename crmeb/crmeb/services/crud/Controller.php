@@ -13,7 +13,6 @@
 
 namespace crmeb\services\crud;
 
-
 use think\helper\Str;
 
 /**
@@ -52,6 +51,8 @@ class Controller extends Make
     public function handle(string $name, array $options = [])
     {
         $path = $options['path'] ?? '';
+        $fields = $options['field'] ?? [];
+
         $contentPhp = '';
         $var = ["{%date%}", '{%validateName%}'];
         $fieldPhp = [$this->value['date'], $options['validateName'] ?? ''];
@@ -77,7 +78,14 @@ class Controller extends Make
                 $res = true;
             }
             [$class, $stub] = $this->getStubContent($name, $item);
-            $contentPhp .= $stub . "\r\n";
+            //搜索替换控制器中代码
+            if ($item === 'index') {
+                $str = $this->getSearchPhpContent($fields);
+                $stub = $str ? str_replace(['{%content-controller-php%}'], [$str], $stub) : '';
+                $contentPhp .= $stub . "\r\n";
+            } else {
+                $contentPhp .= $stub . "\r\n";
+            }
         }
 
         if ($res) {
@@ -104,6 +112,31 @@ class Controller extends Make
         $this->setPathname($filePath);
         $this->setContent($contentStr);
         return $this;
+    }
+
+    /**
+     * 获取控制器中搜索内容
+     * @param array $fields
+     * @return array|string|string[]
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/3
+     */
+    protected function getSearchPhpContent(array $fields)
+    {
+        $whereContent = <<<CONTENT
+        \$where = \$this->request->postMore([
+{%field-php%}
+        ]);
+CONTENT;
+        $fieldStr = '';
+        foreach ($fields as $item) {
+            if (!empty($item['search'])) {
+                $fieldStr .= $this->tab(2) . "['$item[field]', ''],\n";
+            }
+        }
+
+        return $fields ? str_replace(['{%field-php%}'], [$fieldStr], $whereContent) : '';
     }
 
     /**

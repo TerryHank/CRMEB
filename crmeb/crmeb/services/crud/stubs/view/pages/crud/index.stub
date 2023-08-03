@@ -45,19 +45,6 @@ export default {
         xs: 24,
       },
       loading: false,
-      columns: [
-        {
-          title: 'ID',
-          key: '{%key%}',
-          width: 80,
-        },{%content-vue%}
-        {
-          title: '操作',
-          slot: 'action',
-          fixed: 'right',
-          minWidth: 120,
-        },
-      ],
       from: {
         page: 1,
         limit: 15,

@@ -126,6 +126,15 @@ CONTENT;
         return $content;
     }
 
+    protected function getHasPhpContent(array $fields)
+    {
+        $hasOneStub = file_get_contents($this->getStub('hasOne'));
+        $date = date('Y/m/d');
+        foreach ($fields as $item) {
+
+        }
+    }
+
     /**
      * @param string $path
      * @param string $name
@@ -156,6 +165,8 @@ CONTENT;
         $stubs = [
             'model' => $routePath . 'crudModel.stub',
             'attr' => $routePath . 'getattr.stub',
+            'hasOne' => $routePath . 'hasOne.stub',
+            'hasMany' => $routePath . 'hasMany.stub',
         ];
 
         return $type ? $stubs[$type] : $stubs['model'];

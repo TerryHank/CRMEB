@@ -95,7 +95,7 @@ class SystemCrud extends AuthController
                 if (isset($item['primaryKey']) && !$item['primaryKey']) {
                     $columnField[] = [
                         'field' => $item['field'],
-                        'name' => $item['table_name'],
+                        'name' =>$item['table_name'] ?: $item['comment'],
                         'type' => $item['from_type'],
                     ];
                 }

@@ -1,0 +1,11 @@
+<el-form-item label="{%name%}：" label-for="{%field%}">
+    <el-select
+        v-model="from.{%field%}"
+        placeholder="请选择"
+        clearable
+        @change="searchs"
+        class="form_content_width"
+    >
+{%content-select-option-vue%}
+    </el-select>
+</el-form-item>

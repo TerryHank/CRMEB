@@ -39,4 +39,5 @@ class {%nameCamel%}Dao extends BaseDao
     {
         return {%nameCamel%}::class;
     }
+{%content-php%}
 }

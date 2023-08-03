@@ -126,6 +126,7 @@ class SystemCrudServices extends BaseServices
             'biginteger' => 'bigint',
             'tinyint' => 'boolean',
         ];
+
         return [
             'types' => [
                 'varchar',
@@ -196,6 +197,32 @@ class SystemCrudServices extends BaseServices
                 [
                     'value' => 'frameImages',
                     'label' => '多图选择'
+                ],
+            ],
+            'search_type' => [
+                [
+                    'value' => Service::SEARCH_TYPE_EQ,
+                    'label' => '等于搜索',
+                ],
+                [
+                    'value' => Service::SEARCH_TYPE_LTEQ,
+                    'label' => '小于等于搜索',
+                ],
+                [
+                    'value' => Service::SEARCH_TYPE_GTEQ,
+                    'label' => '大于等于搜索',
+                ],
+                [
+                    'value' => Service::SEARCH_TYPE_NEQ,
+                    'label' => '不等于搜索',
+                ],
+                [
+                    'value' => Service::SEARCH_TYPE_LIKE,
+                    'label' => '模糊搜索',
+                ],
+                [
+                    'value' => Service::SEARCH_TYPE_BETWEEN,
+                    'label' => '用来时间区间搜索',
                 ],
             ],
             'rule' => $rule

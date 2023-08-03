@@ -35,6 +35,69 @@ class Dao extends Make
     }
 
     /**
+     * 执行替换
+     * @param string $name
+     * @param array $options
+     * @return Dao
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/3
+     */
+    public function handle(string $name, array $options = [])
+    {
+        $fields = $options['field'] ?? [];
+        $this->value['content-php'] = $this->getSearchDaoPhpContent($fields);
+        return parent::handle($name, $options);
+    }
+
+    /**
+     * 获取搜索dao的php代码
+     * @param array $fields
+     * @return array|false|string|string[]
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/3
+     */
+    protected function getSearchDaoPhpContent(array $fields)
+    {
+        $templateContent = file_get_contents($this->getStub('search'));
+        $contentSearchPhp = '';
+        foreach ($fields as $item) {
+            $contentStr = <<<CONTENT
+->when(!empty(\$where['$item[field]']), function(\$query) use (\$where) {
+    \$query->{%where%}('$item[field]', '{%search%}', \$where['$item[field]']);
+})
+CONTENT;
+            if (isset($item['search']) && $item['search']) {
+                switch ($item['search']) {
+                    case Service::SEARCH_TYPE_EQ:
+                    case Service::SEARCH_TYPE_GTEQ:
+                    case Service::SEARCH_TYPE_LTEQ:
+                    case Service::SEARCH_TYPE_NEQ:
+                        $contentSearchPhp .= str_replace(['{%where%}', '{%search%}'], ['where', $item['search']], $contentStr);
+                        break;
+                    case Service::SEARCH_TYPE_LIKE:
+                        $contentSearchPhp .= <<<CONTENT
+->when(!empty(\$where['$item[field]']), function(\$query) use (\$where) {
+    \$query->whereLike('$item[field]', '%'.\$where['$item[field]'].'%');
+})
+CONTENT;
+                        break;
+                    case Service::SEARCH_TYPE_BETWEEN:
+                        $contentSearchPhp .= <<<CONTENT
+->when(!empty(\$where['$item[field]']), function(\$query) use (\$where) {
+    \$query->whereBetween('$item[field]', \$where['$item[field]']);
+})
+CONTENT;
+                        break;
+                }
+            }
+        }
+
+        return str_replace(['{%content-search-php%}'], [$contentSearchPhp . ';'], $templateContent);
+    }
+
+    /**
      * 模板文件
      * @param string $type
      * @return string
@@ -44,6 +107,13 @@ class Dao extends Make
      */
     protected function getStub(string $type = '')
     {
-        return __DIR__ . DS . 'stubs' . DS . 'dao' . DS . 'crudDao.stub';
+        $daoPath = __DIR__ . DS . 'stubs' . DS . 'dao' . DS;
+
+        $stubs = [
+            'dao' => $daoPath . 'crudDao.stub',
+            'search' => $daoPath . 'search.stub',
+        ];
+
+        return $type ? $stubs[$type] : $stubs['dao'];
     }
 }

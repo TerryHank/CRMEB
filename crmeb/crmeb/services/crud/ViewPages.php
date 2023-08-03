@@ -71,39 +71,87 @@ class ViewPages extends Make
         $field = $options['field'] ?? [];
         $route = $options['route'] ?? '';
 
-        $columnStr = [];
         $contentVue = [];
-        foreach ($field as $key => $item) {
-            $keyName = 'key';
+        $contentSearchVue = [];
+        foreach ($field as $item) {
             $fieldValue = $item['field'];
             if (isset($item['type'])) {
-                switch ($item['type']) {
-                    case 'frameImageOne':
-                        $keyName = 'slot';
-                        $templateContent = file_get_contents($this->getStub('image'));
-                        $contentVue[] = str_replace(['{%field%}'], [$item['field']], $templateContent);
-                        break;
-                    case 'frameImages':
-                        $keyName = 'slot';
-                        $templateContent = file_get_contents($this->getStub('images'));
-                        $contentVue[] = str_replace(['{%field%}'], [$item['field']], $templateContent);
-                        break;
-                }
-                if (in_array($item['type'], ['radio', 'select', 'checkbox'])) {
+
+                if (in_array($item['type'], ['radio', 'select', 'checkbox', 'frameImages'])) {
                     $fieldValue = $fieldValue . $this->attrPrefix;
                 }
+                //组合表单展示数据
+                switch ($item['type']) {
+                    case 'frameImageOne':
+                        $templateContent = file_get_contents($this->getStub('image'));
+                        $contentVue[] = str_replace(['{%field%}', '{%name%}'], [$item['field'], $item['name']], $templateContent);
+                        break;
+                    case 'frameImages':
+                        $templateContent = file_get_contents($this->getStub('images'));
+                        $contentVue[] = str_replace(['{%field%}', '{%name%}'], [$fieldValue, $item['name']], $templateContent);
+                        break;
+                    default:
+                        $tab = $this->tab(2);
+                        $contentVue[] = <<<CONTENT
+$tab<el-table-column prop="$fieldValue" label="$item[name]">
+$tab</el-table-column>
+CONTENT;
+                }
             }
-            $columnStr[] = ($key == 0 ? $this->tab(2) : '') . "{\n" . $this->tab(3) . "title:\"{$item['name']}\"," . $this->tab(2) . "\n" . $this->tab(3) . "$keyName:\"{$fieldValue}\"\n" . $this->tab(2) . "}\n";
+
+            //页面顶部搜索
+            if (isset($item['search']) && $item['search']) {
+                switch ($item['type']) {
+                    case 'dateTime':
+                    case 'dateTimeRange':
+                        $templateContent = file_get_contents($this->getStub('dataPicker'));
+                        $contentSearchVue[] = str_replace(['{%field%}', '{%name%}'], [$fieldValue, $item['name']], $templateContent);
+                        break;
+                    case 'checkbox':
+                    case 'radio':
+                    case 'select':
+                        $optionContentVue = [];
+                        if (!empty($item['options'])) {
+                            $tab = $this->tab(2);
+                            foreach ($item['options'] as $option) {
+                                $optionContentVue[] = <<<CONTENT
+$tab<el-option value="$option[value]" label="$option[name]"></el-option>
+CONTENT;
+                            }
+                        }
+                        if ($optionContentVue) {
+                            $templateContent = file_get_contents($this->getStub('select'));
+                            $contentSearchVue[] = str_replace(
+                                ['{%field%}', '{%name%}', '{%content-select-option-vue%}'],
+                                [$fieldValue, $item['name'], implode("\n", $optionContentVue)],
+                                $templateContent
+                            );
+                        }
+                        break;
+                    default:
+                        $templateContent = file_get_contents($this->getStub('input'));
+                        $contentSearchVue[] = $this->tab(2) . str_replace(['{%field%}', '{%name%}'], [$fieldValue, $item['name']], $templateContent);
+                        break;
+                }
+            }
         }
+
         $this->value['auth'] = Str::snake($name);
         $this->value['componentName'] = $this->value['auth'];
         $this->value['key'] = $options['key'] ?? 'id';
         $this->value['route'] = $route;
-        $this->value['content-vue'] = $columnStr ? "\n" . implode($this->tab(2) . ',', $columnStr) . $this->tab(2) . ',' : '';
         $this->value['pathApiJs'] = $options['pathApiJs'] ?? '';
         $this->value['nameStudly'] = Str::studly($name);
         $this->value['nameCamel'] = Str::camel($name);
         $this->value['content-table-vue'] = $contentVue ? implode("\n", $contentVue) : '';
+
+        if ($contentSearchVue) {
+            $templateContent = file_get_contents($this->getStub('form'));
+            $this->value['content-search-vue'] = str_replace(
+                ['{%content-form-vue%}'],
+                [implode("\n", $contentSearchVue)],
+                $templateContent);
+        }
 
         return parent::handle($name, $options);
     }
@@ -123,6 +171,7 @@ class ViewPages extends Make
     }
 
     /**
+     * 获取模板内容
      * @param string $type
      * @return string
      * @author 等风来
@@ -137,6 +186,10 @@ class ViewPages extends Make
             'index' => $pagesPath . 'index.stub',
             'image' => $pagesPath . 'image.stub',
             'images' => $pagesPath . 'images.stub',
+            'input' => $pagesPath . 'input.stub',
+            'form' => $pagesPath . 'form.stub',
+            'select' => $pagesPath . 'select.stub',
+            'dataPicker' => $pagesPath . 'data-picker.stub',
         ];
 
         return $type ? $stubs[$type] : $stubs['index'];

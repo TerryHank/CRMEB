@@ -18,6 +18,28 @@ use think\helper\Str;
  */
 class Service extends Make
 {
+    //等于
+    const SEARCH_TYPE_EQ = '=';
+    //小于等于
+    const SEARCH_TYPE_LTEQ = '<=';
+    //大于等于
+    const SEARCH_TYPE_GTEQ = '>=';
+    //不等于
+    const SEARCH_TYPE_NEQ = '<>';
+    //模糊搜索
+    const SEARCH_TYPE_LIKE = 'LIKE';
+    //区间-用来时间区间搜索
+    const SEARCH_TYPE_BETWEEN = 'BETWEEN';
+
+    //搜索类型
+    const SEARCH_TYPE = [
+        self::SEARCH_TYPE_EQ,
+        self::SEARCH_TYPE_LTEQ,
+        self::SEARCH_TYPE_GTEQ,
+        self::SEARCH_TYPE_NEQ,
+        self::SEARCH_TYPE_LIKE,
+        self::SEARCH_TYPE_BETWEEN,
+    ];
     /**
      * @var string
      */

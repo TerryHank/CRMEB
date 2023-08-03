@@ -1,0 +1,11 @@
+    /**
+     * 搜索
+     * @param array $where
+     * @return \crmeb\basic\BaseModel
+     * @throws \ReflectionException
+     * @date {%date%}
+     */
+    public function searchCrudModel(array $where = [])
+    {
+        return $this->getModel(){%content-search-php%}
+    }

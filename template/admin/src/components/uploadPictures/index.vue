@@ -2,16 +2,6 @@
   <div class="Modal">
     <div class="colLeft">
       <div class="Nav">
-        <!-- <div class="input">
-            <Input
-              search
-              enter-button
-              placeholder="请输入分类名称"
-              v-model="uploadName.name"
-              style="width: 90%"
-              @on-search="changePage"
-            />
-          </div> -->
         <div class="trees-coadd">
           <div class="scollhide">
             <div class="tree">
@@ -197,6 +187,7 @@
           <pagination
             v-if="total"
             :total="total"
+            :pageCount="6"
             :page.sync="fileData.page"
             @pagination="pageChange"
             :limit.sync="fileData.limit"

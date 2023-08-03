@@ -6,6 +6,7 @@
       :page-size.sync="pageSize"
       :layout="layout"
       :page-sizes="pageSizes"
+      :pager-count="pageCount"
       :total="total"
       v-bind="$attrs"
       @size-change="handleSizeChange"
@@ -54,6 +55,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    pageCount:{
+      type: Number,
+      default: 7,
+    }
   },
   computed: {
     currentPage: {

@@ -583,7 +583,7 @@ export default {
           },
         ],
       },
-      currentid: '',
+      currentid: 0,
       picTit: '',
       tableIndex: 0,
       copy: 0,
@@ -630,6 +630,7 @@ export default {
           // that.columns.unshift(radio);
           that.specsData = data.attrs;
           that.formValidate.items = data.items;
+          that.$set(that.formValidate,'attrs',[that.specsData[0]]);
         })
         .catch((res) => {
           that.$Message.error(res.msg);
@@ -637,7 +638,7 @@ export default {
     },
     getTemplateRow(index) {
       this.currentid = index;
-      this.formValidate.attrs[0] = this.specsData[index];
+      this.$set(this.formValidate,'attrs',[this.specsData[index]]);
     },
     // 获取运费模板；
     productGetTemplate() {
@@ -647,7 +648,6 @@ export default {
     },
     // 商品id
     getProductId(row) {
-      console.log(row, '1');
       this.modal_loading = false;
       this.modals = false;
       setTimeout(() => {
@@ -736,6 +736,7 @@ export default {
             if (item.opt) {
               defaultAttrs.push(item);
               that.$set(that, 'currentid', index);
+              that.$set(that, 'templateRadio', index);
               that.$set(that.formValidate, 'attrs', defaultAttrs);
             }
           });

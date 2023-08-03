@@ -343,8 +343,8 @@
     </el-dialog>
     <el-drawer :visible.sync="modals" :wrapperClosable="false" size="700" title="用户信息填写">
       <userEdit ref="userEdit" v-if="modals" :userData="userData"></userEdit>
-      <div class="demo-drawer__footer">
-        <el-button style="margin-right: 8px" @click="modals = false">取消</el-button>
+      <div class="acea-row row-center">
+        <el-button @click="modals = false">取消</el-button>
         <el-button type="primary" @click="setUser">提交</el-button>
       </div>
     </el-drawer>
@@ -398,7 +398,6 @@ import editFrom from '../../../components/from/from';
 import sendFrom from '@/components/sendCoupons/index';
 import userDetails from './handle/userDetails';
 import newsCategory from '@/components/newsCategory/index';
-// import city from '@/utils/city';
 import customerInfo from '@/components/customerInfo';
 import { cityList } from '@/api/app';
 

@@ -270,6 +270,7 @@
                 :min="0"
                 :max="9999999999"
                 placeholder="请输入积分"
+                style="width: 100%;"
               />
             </el-form-item>
             <el-form-item label="赠送优惠券：" v-if="batchType == 4">

@@ -220,7 +220,7 @@ class Express extends BaseExpress
             $param = [];
         }
 
-        return $this->accessToken->httpRequest(self::EXPRESS_LIST, $param);
+        return $this->accessToken->httpRequest(self::EXPRESS_LIST, $param, 'GET');
     }
 
     /**

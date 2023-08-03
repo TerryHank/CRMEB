@@ -52,8 +52,8 @@
         </el-table-column>
         <el-table-column label="操作" fixed="right" width="60">
           <template slot-scope="scope">
-            <a @click="open(scope.row)" v-if="scope.row.isDir">打开</a>
-            <a @click="edit(scope.row)" v-else>编辑</a>
+            <el-button type="text" @click="open(scope.row)" v-if="scope.row.isDir">打开</el-button>
+            <el-button type="text" @click="edit(scope.row)" v-else>编辑</el-button>
           </template>
         </el-table-column>
       </el-table>

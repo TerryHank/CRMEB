@@ -19,7 +19,6 @@ import ViewUI from 'view-design';
 Vue.prototype.bus = new Vue();
 import Router from 'vue-router';
 import Auth from '@/libs/wechat';
-// import 'view-design/dist/styles/iview.css';
 import { i18n } from '@/i18n/index.js';
 
 import config from '@/config';

@@ -105,9 +105,9 @@
         </el-table-column>
         <el-table-column label="活动状态" min-width="100">
           <template slot-scope="scope">
-            <el-tag color="blue" v-show="scope.row.start_name === '进行中'">进行中</el-tag>
-            <el-tag color="volcano" v-show="scope.row.start_name === '未开始'">未开始</el-tag>
-            <el-tag color="cyan" v-show="scope.row.start_name === '已结束'">已结束</el-tag>
+            <el-tag size="medium" v-show="scope.row.start_name === '进行中'">进行中</el-tag>
+            <el-tag size="medium" type="warning" v-show="scope.row.start_name === '未开始'">未开始</el-tag>
+            <el-tag size="medium" type="info" v-show="scope.row.start_name === '已结束'">已结束</el-tag>
           </template>
         </el-table-column>
         <el-table-column label="结束时间" min-width="120">

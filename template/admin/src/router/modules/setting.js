@@ -442,6 +442,15 @@ export default {
       component: () => import('@/pages/setting/storeService/feedback'),
     },
     {
+      path: 'store_service/auto_reply',
+      name: `${pre}auto_reply`,
+      meta: {
+        auth: ['admin-setting-store_service-auto_reply'],
+        title: '自动回复',
+      },
+      component: () => import('@/pages/setting/storeService/autoReply'),
+    },
+    {
       path: 'system_group_data/pc/:id',
       name: `${pre}groupDataPc`,
       meta: {

@@ -40,6 +40,7 @@ class Service extends Make
         self::SEARCH_TYPE_LIKE,
         self::SEARCH_TYPE_BETWEEN,
     ];
+
     /**
      * @var string
      */
@@ -83,10 +84,11 @@ class Service extends Make
 
         if ($field) {
             //生成form表单
-            $var = ['{%key%}', '{%date%}', '{%route%}', '{%form-php%}', '{%modelName%}', '{%field%}'];
+            $var = ['{%key%}', '{%date%}', '{%route%}', '{%form-php%}', '{%modelName%}', '{%field%}', '{%with%}'];
             $value = [$options['key'] ?? 'id', $this->value['date'], Str::snake($options['route'] ?? $name)];
             $from = [];
             $select = [];
+            $with = [];
             foreach ($field as $item) {
                 //处理查询字段
                 if (in_array($item['type'], ['radio', 'select', 'checkbox'])) {
@@ -117,7 +119,13 @@ class Service extends Make
                         $from[] = $this->tab(2) . '$rule[] = FormBuilder::' . $item['type'] . '("' . $item['field'] . '", "' . $item['name'] . '",  ' . $input . ')' . $this->getOptionContent(in_array($item['type'], ['radio', 'select', 'checkbox']), $item['option'] ?? []) . ';';
                         break;
                 }
+
+                if (isset($item['hasOne'])) {
+                    $with[] = "'" . $item['field'] . 'hasOne' . "'";
+                }
             }
+
+
             if ($from) {
                 $this->value['use-php'] .= "\n" . 'use crmeb\services\FormBuilder;';
                 $value[] = implode("\n", $from);
@@ -129,6 +137,13 @@ class Service extends Make
                 array_push($select, $options['key']);
             }
             $value[] = implode(',', $select);
+            //替换参数
+            if ($with) {
+                $value[] = '[' . implode(',', $with) . ']';
+            } else {
+                $value[] = '[]';
+            }
+            //替换模板中的变量
             if ($value && $var) {
                 $contentAction = str_replace($var, $value, $contentAction);
             }

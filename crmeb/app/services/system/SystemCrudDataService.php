@@ -49,6 +49,7 @@ class SystemCrudDataService extends BaseServices
      */
     public function getlistAll()
     {
-        return $this->dao->selectList([])->toArray();
+        [$page, $limit] = $this->getPageValue();
+        return $this->dao->selectList([], '*', $page, $limit)->toArray();
     }
 }

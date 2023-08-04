@@ -7,7 +7,7 @@
     public function getCrudListIndex(array $where = [])
     {
         [$page, $limit] = $this->getPageValue();
-        $model = $this->dao->selectModel($where, '{%field%}', 0, 0, '{%key%} desc');
+        $model = $this->dao->searchCrudModel($where, '{%field%}', '{%key%} desc', {%with%});
 
         return ['count' => $model->count(), 'list' => $model->page($page ?: 1, $limit ?: 10)->select()->toArray()];
     }

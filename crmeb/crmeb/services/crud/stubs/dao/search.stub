@@ -5,7 +5,11 @@
      * @throws \ReflectionException
      * @date {%date%}
      */
-    public function searchCrudModel(array $where = [])
+    public function searchCrudModel(array $where = [], array $field = ['*'], string $order = '', array $with = [])
     {
-        return $this->getModel(){%content-search-php%}
+        return $this->getModel()->field($field)->when($order !== '', function ($query) use ($order) {
+            $query->order($order);
+        })->when($with, function ($query) use ($with) {
+            $query->with($with);
+        }){%content-search-php%}
     }

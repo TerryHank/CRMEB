@@ -71,6 +71,11 @@ class Model extends Make
             $this->value['attr-php'] = "\n" . implode("\n", $attrFnContent);
         }
 
+        $hasOneContent = $this->getHasPhpContent($field);
+        if ($hasOneContent) {
+            $this->value['attr-php'] .= "\n" . $hasOneContent;
+        }
+
         return parent::handle($name, $options);
     }
 
@@ -126,13 +131,32 @@ CONTENT;
         return $content;
     }
 
+    /**
+     * 获取关联数据模板
+     * @param array $fields
+     * @return string
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/4
+     */
     protected function getHasPhpContent(array $fields)
     {
         $hasOneStub = file_get_contents($this->getStub('hasOne'));
         $date = date('Y/m/d');
-        foreach ($fields as $item) {
 
+        $content = '';
+        foreach ($fields as $item) {
+            if (isset($item['hasOne'])) {
+                [$modelName, $foreignKey] = is_array($item['hasOne']) ? $item['hasOne'] : [$item['hasOne'], 'id'];
+                $content .= "\n" . str_replace(
+                        ['{%name%}', '{%date%}', '{%field%}', '{%class%}', '{%foreignKey%}', '{%localKey%}'],
+                        [$item['name'], $date, $item['field'], $modelName, $foreignKey, $item['field']],
+                        $hasOneStub
+                    );
+            }
         }
+
+        return $content;
     }
 
     /**

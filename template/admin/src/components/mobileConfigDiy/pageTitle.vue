@@ -46,7 +46,7 @@
       </el-col>
     </div>
     <div>
-      <el-dialog :visible.sync="modalPic" width="950px" title="上传背景图" :close-on-click-modal="false" :z-index="1">
+      <el-dialog :visible.sync="modalPic" width="1024px" title="上传背景图" :close-on-click-modal="false" :z-index="1">
         <uploadPictures
           :isChoice="isChoice"
           @getPic="getPic"

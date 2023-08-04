@@ -360,7 +360,7 @@
     </el-form>
     <el-dialog
       :visible.sync="modalPic"
-      width="950px"
+      width="1024px"
       title="上传商品图"
       :mask-closable="false"
       :close-on-click-modal="false"

@@ -41,7 +41,7 @@
     <div>
       <el-dialog
         :visible.sync="modalPic"
-        width="950px"
+        width="1024px"
         title="上传底部菜单"
         :close-on-click-modal="false"
         :z-index="1"

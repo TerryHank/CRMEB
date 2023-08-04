@@ -89,7 +89,7 @@
                     <div>
                       <el-dialog
                         :visible.sync="modalPic"
-                        width="950px"
+                        width="1024px"
                         title="上传商品图"
                         :close-on-click-modal="false"
                       >
@@ -134,7 +134,7 @@
                     <div>
                       <el-dialog
                         :visible.sync="modalPic"
-                        width="950px"
+                        width="1024px"
                         title="上传商品图"
                         :close-on-click-modal="false"
                       >

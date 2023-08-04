@@ -101,7 +101,7 @@
         </el-form-item>
       </el-form>
     </el-dialog>
-    <el-dialog :visible.sync="modal2" width="950px" title="选择权益图标">
+    <el-dialog :visible.sync="modal2" width="1024px" title="选择权益图标">
       <uploadPictures
         v-if="modal2"
         isChoice="单选"

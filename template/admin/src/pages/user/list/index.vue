@@ -202,11 +202,6 @@
             <span>{{ scope.row.uid }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="用户ID" min-width="80">
-          <template slot-scope="scope">
-            <span>{{ scope.row.uid }}</span>
-          </template>
-        </el-table-column>
         <el-table-column label="头像" min-width="60">
           <template slot-scope="scope">
             <div class="tabBox_img" v-viewer>
@@ -1221,6 +1216,7 @@ img {
 }
 
 .labelInput {
+  width: 250px;
   border: 1px solid #dcdee2;
   padding: 0 6px;
   border-radius: 5px;

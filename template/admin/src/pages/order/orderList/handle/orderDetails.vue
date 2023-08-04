@@ -36,7 +36,7 @@
             </li>
             <li class="item">
               <div class="title">实际支付</div>
-              <div>¥ {{ orderDatalist.orderInfo.payPrice || '0.0' }}</div>
+              <div>¥ {{ orderDatalist.orderInfo.pay_price || '0.0' }}</div>
             </li>
             <li class="item">
               <div class="title">支付方式</div>
@@ -54,8 +54,8 @@
               <div class="title">用户信息</div>
               <ul class="list">
                 <li class="item">
-                  <div>用户昵称：</div>
-                  <div class="value">{{ orderDatalist.userInfo.nickname }}</div>
+                  <div>用户名称：</div>
+                  <div class="value">{{ orderDatalist.userInfo.real_name }}</div>
                 </li>
                 <li class="item">
                   <div>绑定电话：</div>
@@ -130,7 +130,7 @@
               <ul class="list">
                 <li class="item">
                   <div>物流公司：</div>
-                  <div class="value">{{ orderDatalist.delivery_name ? orderDatalist.delivery_name : '-' }}</div>
+                  <div class="value">{{ orderDatalist.orderInfo.delivery_name ? orderDatalist.orderInfo.delivery_name : '-' }}</div>
                 </li>
                 <li class="item">
                   <div>物流单号：</div>

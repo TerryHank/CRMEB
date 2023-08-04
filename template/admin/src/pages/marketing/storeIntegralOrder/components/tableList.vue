@@ -372,12 +372,7 @@ export default {
             this.$message.error(res.msg);
           });
       } else {
-        const title = '错误！';
-        const content = '<p>您选择的的订单存在用户未删除的订单，无法删除用户未删除的订单！</p>';
-        this.$Modal.error({
-          title: title,
-          content: content,
-        });
+        this.$message.error('您选择的的订单存在用户未删除的订单，无法删除用户未删除的订单！');
       }
     },
     // 获取编辑表单数据

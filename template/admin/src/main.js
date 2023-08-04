@@ -14,8 +14,6 @@ import Vue from 'vue';
 import App from './App';
 import router from './router';
 import store from './store';
-
-import ViewUI from 'view-design';
 Vue.prototype.bus = new Vue();
 import Router from 'vue-router';
 import Auth from '@/libs/wechat';
@@ -112,9 +110,6 @@ Vue.prototype.$validator = function (rule) {
   return new schema(rule);
 };
 Vue.prototype.$tools = tools;
-Vue.use(ViewUI, {
-  i18n: (key, value) => i18n.t(key, value),
-});
 
 Vue.use(Element, { i18n: (key, value) => i18n.t(key, value), size: 'small' });
 Vue.use(formCreate);

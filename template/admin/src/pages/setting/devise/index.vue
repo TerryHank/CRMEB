@@ -767,17 +767,22 @@ export default {
       if (this.pageId == 0) {
         this.$message.error('新增页面，无法重置');
       } else {
-        this.$Modal.confirm({
+        this.$msgbox({
           title: '提示',
-          content: '<p>重置会恢复到上次保存的数据，确定不保存当前操作吗？</p>',
-          onOk: () => {
-            this.mConfig = [];
-            this.rConfig = [];
-            this.activeIndex = -99;
-            this.getDefaultConfig();
-          },
-          onCancel: () => {},
-        });
+          message:'重置会恢复到上次保存的数据，确定不保存当前操作吗？',
+          showCancelButton: true,
+          cancelButtonText: '取消',
+          confirmButtonText: '确定',
+          iconClass: 'el-icon-warning',
+          confirmButtonClass: 'btn-custom-cancel'
+        }).then(() => {
+          this.mConfig = [];
+          this.rConfig = [];
+          this.activeIndex = -99;
+          this.getDefaultConfig();
+        }).catch(() => {
+
+        })
       }
     },
   },

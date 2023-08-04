@@ -388,29 +388,26 @@ export default {
     // 保存成功操作
     operation() {
       if (this.$route.params.id && this.$route.params.id === '0') {
-        this.$Modal.confirm({
+        this.$msgbox({
           title: '提示',
-          content: '<p>是否继续添加？</p>',
-          okText: '是',
-          cancelText: '否',
-          loading: true,
-          onOk: () => {
-            setTimeout(() => {
-              this.$Modal.remove();
-              this.labelarr = [];
-              this.val = '';
-              this.$refs['formValidate'].resetFields();
-            }, 1000);
-          },
-          onCancel: () => {
-            setTimeout(() => {
-              this.$Modal.remove();
-              this.$router.push({ path: this.$routeProStr + '/app/wechat/reply/keyword' });
-            }, 500);
-          },
-        });
+          message:'是否继续添加',
+          showCancelButton: true,
+          cancelButtonText: '否',
+          confirmButtonText: '是',
+          iconClass: 'el-icon-warning',
+          confirmButtonClass: 'btn-custom-cancel'
+        }).then(() => {
+          setTimeout(() => {
+            this.labelarr = [];
+            this.val = '';
+            this.$refs['formValidate'].resetFields();
+          }, 1000);
+        }).catch(() => {
+          setTimeout(() => {
+            this.$router.push({ path: this.$routeProStr + '/app/wechat/reply/keyword' });
+          }, 500);
+        })
       } else if (this.$route.params.id && this.$route.params.id !== '0') {
-        this.$Modal.remove();
         this.$router.push({ path: this.$routeProStr + '/app/wechat/reply/keyword' });
       }
     },

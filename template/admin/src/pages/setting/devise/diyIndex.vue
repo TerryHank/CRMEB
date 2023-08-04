@@ -253,6 +253,7 @@ import footPage from '@/components/pagesFoot';
 import { mapState } from 'vuex';
 import html2canvas from 'html2canvas';
 import QRCode from 'qrcodejs2';
+import {writeUpdate} from "@api/order";
 
 let idGlobal = 0;
 export default {
@@ -411,23 +412,22 @@ export default {
       });
     },
     closeWindow() {
-      this.$Modal.confirm({
-        title: '确定关闭当前页吗？',
-        content: '关闭页面前请先保存数据，未保存的话数据会丢失',
-        okText: '确定',
-        cancelText: '取消',
-        loading: true,
-        onOk: () => {
-          setTimeout(() => {
-            // this.saveConfig();
-            this.$Modal.remove();
-            window.close();
-          }, 1000);
-        },
-        onCancel: () => {
-          this.$Modal.remove();
-        },
-      });
+      this.$msgbox({
+        title: '提示',
+        message:'关闭页面前请先保存数据，未保存的话数据会丢失',
+        showCancelButton: true,
+        cancelButtonText: '取消',
+        confirmButtonText: '确定',
+        iconClass: 'el-icon-warning',
+        confirmButtonClass: 'btn-custom-cancel'
+      }).then(() => {
+        setTimeout(() => {
+          // this.saveConfig();
+          window.close();
+        }, 1000);
+      }).catch(() => {
+
+      })
     },
     leftRemove({ to, from, item, clone, oldIndex, newIndex }) {
       if (this.isSearch && newIndex == 0) {
@@ -461,38 +461,48 @@ export default {
     },
     //设置默认数据
     setmoren() {
-      this.$Modal.confirm({
+      this.$msgbox({
         title: '保存为默认数据',
-        content: '您确定将当前设计设为默认数据吗？',
-        onOk: () => {
-          setDefault(this.pageId)
-            .then((res) => {
-              this.$message.success(res.msg);
-            })
-            .catch((err) => {
-              this.$message.error(err.msg);
-            });
-        },
-        onCancel: () => {},
-      });
+        message:'您确定将当前设计设为默认数据吗',
+        showCancelButton: true,
+        cancelButtonText: '取消',
+        confirmButtonText: '确定',
+        iconClass: 'el-icon-warning',
+        confirmButtonClass: 'btn-custom-cancel'
+      }).then(() => {
+        setDefault(this.pageId)
+          .then((res) => {
+            this.$message.success(res.msg);
+          })
+          .catch((err) => {
+            this.$message.error(err.msg);
+          });
+      }).catch(() => {
+
+      })
     },
     //恢复默认
     getmoren() {
-      this.$Modal.confirm({
+      this.$msgbox({
         title: '恢复默认数据',
-        content: '您确定恢复为之前保存的默认数据吗？',
-        onOk: () => {
-          recovery(this.pageId)
-            .then((res) => {
-              this.$message.success(res.msg);
-              this.reload();
-            })
-            .catch((err) => {
-              this.$message.error(err.msg);
-            });
-        },
-        onCancel: () => {},
-      });
+        message:'您确定恢复为之前保存的默认数据吗',
+        showCancelButton: true,
+        cancelButtonText: '取消',
+        confirmButtonText: '确定',
+        iconClass: 'el-icon-warning',
+        confirmButtonClass: 'btn-custom-cancel'
+      }).then(() => {
+        recovery(this.pageId)
+          .then((res) => {
+            this.$message.success(res.msg);
+            this.reload();
+          })
+          .catch((err) => {
+            this.$message.error(err.msg);
+          });
+      }).catch(() => {
+
+      })
     },
     // 获取url
     getUrlList() {
@@ -915,17 +925,22 @@ export default {
       if (this.pageId == 0) {
         this.$message.error('新增页面，无法重置');
       } else {
-        this.$Modal.confirm({
+        this.$msgbox({
           title: '提示',
-          content: '<p>重置会恢复到上次保存的数据，确定不保存当前操作吗？</p>',
-          onOk: () => {
-            this.mConfig = [];
-            this.rConfig = [];
-            this.activeIndex = -99;
-            this.getDefaultConfig();
-          },
-          onCancel: () => {},
-        });
+          message:'重置会恢复到上次保存的数据，确定不保存当前操作吗？',
+          showCancelButton: true,
+          cancelButtonText: '取消',
+          confirmButtonText: '确定',
+          iconClass: 'el-icon-warning',
+          confirmButtonClass: 'btn-custom-cancel'
+        }).then(() => {
+          this.mConfig = [];
+          this.rConfig = [];
+          this.activeIndex = -99;
+          this.getDefaultConfig();
+        }).catch(() => {
+
+        })
       }
     },
   },

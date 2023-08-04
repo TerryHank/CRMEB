@@ -650,25 +650,26 @@ export default {
     },
     changeSwitch(row, item) {
       return new Promise((resolve) => {
-        this.$Modal.confirm({
+        this.$msgbox({
           title: '切换状态',
-          content: '您确认要切换使用状态吗？',
-          onOk: () => {
-            // resolve();
-            storageStatusApi(row.id)
-              .then((res) => {
-                this.$message.success(res.msg);
-                this.getlist();
-              })
-              .catch((err) => {
-                this.$message.error(err.msg);
-              });
-          },
-          onCancel: () => {
-            this.$message.info('已取消');
-            this.getlist();
-          },
-        });
+          message:'您确认要切换使用状态吗',
+          showCancelButton: true,
+          cancelButtonText: '取消',
+          confirmButtonText: '确定',
+          iconClass: 'el-icon-warning',
+          confirmButtonClass: 'btn-custom-cancel'
+        }).then(() => {
+          storageStatusApi(row.id)
+            .then((res) => {
+              this.$message.success(res.msg);
+              this.getlist();
+            })
+            .catch((err) => {
+              this.$message.error(err.msg);
+            });
+        }).catch(() => {
+
+        })
       });
     },
     getlist() {

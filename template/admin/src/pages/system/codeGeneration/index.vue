@@ -233,10 +233,6 @@ export default {
           this.$message.success(res.msg);
           this.getMenusUnique();
           this.reqloading = false;
-
-          if (loading) {
-            this.$Modal.remove();
-          }
           this.$router.push({
             name: 'system_code_generation_list',
           });

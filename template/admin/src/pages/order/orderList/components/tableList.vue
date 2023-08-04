@@ -293,6 +293,7 @@ import orderShipment from '../handle/orderShipment';
 import { exportOrderList, exportOrderDeliveryList } from '@api/export';
 import Setting from '@/setting';
 import { getCookies } from '@/libs/util';
+import {serveOpnOtherApi} from "@api/setting";
 
 export default {
   name: 'table_list',
@@ -626,12 +627,7 @@ export default {
             this.$message.error(res.msg);
           });
       } else {
-        const title = '错误！';
-        const content = '<p>您选择的的订单存在用户未删除的订单，无法删除用户未删除的订单！</p>';
-        this.$Modal.error({
-          title: title,
-          content: content,
-        });
+        this.$message.error('您选择的的订单存在用户未删除的订单，无法删除用户未删除的订单！');
       }
     },
     splitOrderDetail(row) {
@@ -738,23 +734,26 @@ export default {
     // 核销订单
     bindWrite(row) {
       let self = this;
-      this.$Modal.confirm({
+      this.$msgbox({
         title: '提示',
-        content: '确定要核销该订单吗？',
-        cancelText: '取消',
-        closable: true,
-        maskClosable: true,
-        onOk: function () {
-          writeUpdate(row.order_id)
-            .then((res) => {
-              self.$Message.success(res.msg);
-              self.getList();
-            })
-            .catch((res) => {
-              self.$Message.error(res.msg);
-            });
-        },
-      });
+        message:'确定要核销该订单吗？',
+        showCancelButton: true,
+        cancelButtonText: '取消',
+        confirmButtonText: '确定',
+        iconClass: 'el-icon-warning',
+        confirmButtonClass: 'btn-custom-cancel'
+      }).then(() => {
+        writeUpdate(row.order_id)
+          .then((res) => {
+            self.$Message.success(res.msg);
+            self.getList();
+          })
+          .catch((res) => {
+            self.$Message.error(res.msg);
+          });
+      }).catch(() => {
+
+      })
     },
     // 订单类型  @on-changeTabs="getChangeTabs"
     getTabs() {
@@ -801,12 +800,7 @@ export default {
               this.$message.error(res.msg);
             });
         } else {
-          const title = '错误！';
-          const content = '<p>您选择的的订单存在用户未删除的订单，无法删除用户未删除的订单！</p>';
-          this.$Modal.error({
-            title: title,
-            content: content,
-          });
+          this.$message.error('您选择的的订单存在用户未删除的订单，无法删除用户未删除的订单！');
         }
       }
     },

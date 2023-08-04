@@ -402,6 +402,7 @@ import { interfaceList, interfaceDet, interfaceSave, interfaceEditName, interfac
 import { VueTreeList, Tree, TreeNode } from 'vue-tree-list';
 import debugging from './debugging.vue';
 import { mapState } from 'vuex';
+import {storageStatusApi} from "@api/setting";
 export default {
   name: 'systemOutInterface',
   components: {
@@ -784,26 +785,28 @@ export default {
     onMouseOver(root, node, data, e, d) {
       console.log(root, node, data);
     },
-    onMouseOver(root, node, data, e, d) {
-      console.log(root, node, data, e, d);
-    },
     //
     onDel(node) {
-      this.$Modal.confirm({
-        title: '警告',
-        content: '<p>删除后无法恢复，请确认后删除！</p>',
-        onOk: () => {
-          interfaceDel(node.id)
-            .then((res) => {
-              this.$message.success(res.msg);
-              node.remove();
-            })
-            .catch((err) => {
-              this.$message.error(err);
-            });
-        },
-        onCancel: () => {},
-      });
+      this.$msgbox({
+        title: '提示',
+        message:'删除后无法恢复，请确认后删除！',
+        showCancelButton: true,
+        cancelButtonText: '取消',
+        confirmButtonText: '确定',
+        iconClass: 'el-icon-warning',
+        confirmButtonClass: 'btn-custom-cancel'
+      }).then(() => {
+        interfaceDel(node.id)
+          .then((res) => {
+            this.$message.success(res.msg);
+            node.remove();
+          })
+          .catch((err) => {
+            this.$message.error(err);
+          });
+      }).catch(() => {
+
+      })
     },
 
     onChangeName(params) {

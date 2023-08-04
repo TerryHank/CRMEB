@@ -451,6 +451,7 @@ import { VueTreeList, Tree, TreeNode } from 'vue-tree-list';
 import debugging from './debugging.vue';
 
 import { mapState } from 'vuex';
+import {interfaceDel} from "@api/systemOutAccount";
 export default {
   name: 'systemOutInterface',
   components: {
@@ -603,17 +604,22 @@ export default {
   },
   methods: {
     syncRoute() {
-      this.$Modal.confirm({
+      this.$msgbox({
         title: '立即同步',
-        content: '同步之后，路由文件中新增的接口添加到接口列表中，路由文件中删除的路由会同步的在接口列表中删除',
-        onOk: () => {
-          syncRoute(this.apiType).then((res) => {
-            this.getInterfaceList('one');
-            this.$message.success(res.msg);
-            this.$Modal.remove();
-          });
-        },
-      });
+        message:'同步之后，路由文件中新增的接口添加到接口列表中，路由文件中删除的路由会同步的在接口列表中删除',
+        showCancelButton: true,
+        cancelButtonText: '取消',
+        confirmButtonText: '确定',
+        iconClass: 'el-icon-warning',
+        confirmButtonClass: 'btn-custom-cancel'
+      }).then(() => {
+        syncRoute(this.apiType).then((res) => {
+          this.getInterfaceList('one');
+          this.$message.success(res.msg);
+        });
+      }).catch(() => {
+
+      })
     },
     debugging() {
       this.debuggingModal = true;
@@ -917,27 +923,29 @@ export default {
     onMouseOver(root, node, data, e, d) {
       console.log(root, node, data);
     },
-    onMouseOver(root, node, data, e, d) {
-      console.log(root, node, data, e, d);
-    },
     //
     onDel(node) {
       let method = node.cate_id ? routeDel : routeCateDel;
-      this.$Modal.confirm({
-        title: '警告',
-        content: '<p>删除后无法恢复，请确认后删除！</p>',
-        onOk: () => {
-          method(node.id)
-            .then((res) => {
-              this.$message.success(res.msg);
-              node.remove();
-            })
-            .catch((err) => {
-              this.$message.error(err.msg);
-            });
-        },
-        onCancel: () => {},
-      });
+      this.$msgbox({
+        title: '提示',
+        message:'删除后无法恢复，请确认后删除！',
+        showCancelButton: true,
+        cancelButtonText: '取消',
+        confirmButtonText: '确定',
+        iconClass: 'el-icon-warning',
+        confirmButtonClass: 'btn-custom-cancel'
+      }).then(() => {
+        method(node.id)
+          .then((res) => {
+            this.$message.success(res.msg);
+            node.remove();
+          })
+          .catch((err) => {
+            this.$message.error(err.msg);
+          });
+      }).catch(() => {
+
+      })
     },
 
     onChangeName(params) {

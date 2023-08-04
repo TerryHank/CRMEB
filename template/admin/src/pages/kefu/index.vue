@@ -277,10 +277,7 @@ export default {
           }
         })
         .catch((error) => {
-          this.$Modal.error({
-            title: '提示',
-            content: error.msg,
-          });
+          this.$message.error(error.msg);
           this.timeNum = 0;
           window.clearInterval(this.scanTime);
           this.rxpired = true;

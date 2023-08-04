@@ -678,41 +678,49 @@ export default {
     },
     // 开通物流
     onDumpOpen() {
-      this.$Modal.confirm({
+      this.$msgbox({
         title: '开通物流查询吗',
-        content: '<p>确定要开通物流查询吗</p>',
-        onOk: () => {
-          serveOpen().then((res) => {
-            this.getRecordList();
-            this.isLogistics = true;
-            this.$message.info(res.msg);
-            this.$emit('openService', 'query');
-          });
-        },
-        onCancel: () => {},
-      });
+        message:'确定要开通物流查询吗？',
+        showCancelButton: true,
+        cancelButtonText: '取消',
+        confirmButtonText: '确定',
+        iconClass: 'el-icon-warning',
+        confirmButtonClass: 'btn-custom-cancel'
+      }).then(() => {
+        serveOpen().then((res) => {
+          this.getRecordList();
+          this.isLogistics = true;
+          this.$message.info(res.msg);
+          this.$emit('openService', 'query');
+        });
+      }).catch(() => {
+
+      })
     },
     // 开通其他
     openOther() {
-      this.$Modal.confirm({
+      this.$msgbox({
         title: '开通商品采集吗',
-        content: '<p>确定要开通商品采集吗</p>',
-        loading: true,
-        onOk: () => {
-          this.$Modal.remove();
-          setTimeout(() => {
-            serveOpnOtherApi({ type: 1 })
-              .then(async (res) => {
-                this.getRecordList();
-                this.$emit('openService', 'copy');
-              })
-              .catch((res) => {
-                this.$message.error(res.msg);
-              });
-          }, 300);
-        },
-        onCancel: () => {},
-      });
+        message:'确定要开通商品采集吗？',
+        showCancelButton: true,
+        cancelButtonText: '取消',
+        confirmButtonText: '确定',
+        iconClass: 'el-icon-warning',
+        confirmButtonClass: 'btn-custom-cancel'
+      }).then(() => {
+        setTimeout(() => {
+          serveOpnOtherApi({ type: 1 })
+            .then(async (res) => {
+              this.getRecordList();
+              this.$emit('openService', 'copy');
+            })
+            .catch((res) => {
+              this.$message.error(res.msg);
+            });
+        }, 300);
+      }).catch(() => {
+
+      })
     },
     // 开通电子面单
     openDump() {

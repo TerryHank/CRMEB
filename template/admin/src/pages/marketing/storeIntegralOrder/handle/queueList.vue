@@ -479,13 +479,19 @@ export default {
           break;
         // 停止任务
         case '3':
-          this.$Modal.confirm({
+          this.$msgbox({
             title: '谨慎操作',
-            content: '<p>确认停止该任务？</p>',
-            onOk: () => {
-              this.stopQueue(row.id);
-            },
-          });
+            message:'确认停止该任务？',
+            showCancelButton: true,
+            cancelButtonText: '取消',
+            confirmButtonText: '确定',
+            iconClass: 'el-icon-warning',
+            confirmButtonClass: 'btn-custom-cancel'
+          }).then(() => {
+            this.stopQueue(row.id);
+          }).catch(() => {
+
+          })
           break;
         // 清除异常任务
         case '4':

@@ -199,7 +199,7 @@ export default {
             message:'重新提交会重新生成文件,删除、新增、修改的字段将直接从改表中进行修改,请慎重操作！！',
             showCancelButton: true,
             cancelButtonText: '取消',
-            confirmButtonText: '删除',
+            confirmButtonText: '确定',
             iconClass: 'el-icon-warning',
             confirmButtonClass: 'btn-custom-cancel'
           }).then(() => {
@@ -213,7 +213,7 @@ export default {
             message:'生成后本地开发调试会直接加载生成的vue页面；如果是上线后进行生成,可以进行浏览，代码生成列表中的修改文件将不生效。需要重新打包上线！',
             showCancelButton: true,
             cancelButtonText: '取消',
-            confirmButtonText: '删除',
+            confirmButtonText: '确定',
             iconClass: 'el-icon-warning',
             confirmButtonClass: 'btn-custom-cancel'
           }).then(() => {

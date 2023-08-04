@@ -95,7 +95,7 @@ class SystemCrud extends AuthController
                 if (isset($item['primaryKey']) && !$item['primaryKey']) {
                     $columnField[] = [
                         'field' => $item['field'],
-                        'name' =>$item['table_name'] ?: $item['comment'],
+                        'name' => $item['table_name'] ?: $item['comment'],
                         'type' => $item['from_type'],
                     ];
                 }
@@ -730,5 +730,27 @@ class SystemCrud extends AuthController
     public function getDataDictionary(SystemCrudDataService $service)
     {
         return app('json')->success($service->getlistAll());
+    }
+
+    /**
+     * 删除数据字典
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/4
+     * @param SystemCrudDataService $service
+     * @param $id
+     * @return Response
+     */
+    public function deleteDataDictionary(SystemCrudDataService $service, $id)
+    {
+        if (!$id) {
+            return app('json')->fail('缺少参数');
+        }
+        if ($service->delete($id)) {
+            return app('json')->success('删除成功');
+        } else {
+            return app('json')->fail('删除失败');
+        }
+
     }
 }

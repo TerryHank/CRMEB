@@ -187,7 +187,8 @@
           <pagination
             v-if="total"
             :total="total"
-            :pageCount="6"
+            :pageCount="9"
+            layout="total, prev, pager, next, jumper"
             :page.sync="fileData.page"
             @pagination="pageChange"
             :limit.sync="fileData.limit"

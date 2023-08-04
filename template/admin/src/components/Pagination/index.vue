@@ -81,16 +81,13 @@ export default {
   },
   methods: {
     handleSizeChange(val) {
-      console.log(val);
       this.$emit('pagination');
       if (this.autoScroll) {
         scrollTo(0, 800);
       }
     },
     handleCurrentChange(val) {
-      console.log(val);
-
-      this.$emit('pagination');
+      this.$emit('pagination', val);
       if (this.autoScroll) {
         scrollTo(0, 800);
       }

@@ -256,6 +256,8 @@ class DivisionServices extends BaseServices
             'division_change_time' => time(),
             'division_end_time' => strtotime($data['division_end_time']),
             'division_type' => 2,
+            'is_agent' => 1,
+            'agent_id' => $uid
         ];
         $division_info = $userServices->getUserInfo($data['division_id'], 'division_end_time,division_percent');
         if ($division_info) {

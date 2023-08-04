@@ -221,7 +221,7 @@ import {
   writeUpdate,
 } from '@/api/order';
 import editFrom from '@/components/from/from';
-import detailsFrom from '../orderList/handle/orderDetails';
+import detailsFrom from '../orderList/handle/orderDetails1';
 import orderRemark from '../orderList/handle/orderRemark';
 import orderRecord from '../orderList/handle/orderRecord';
 export default {

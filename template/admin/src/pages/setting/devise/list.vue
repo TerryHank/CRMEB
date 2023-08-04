@@ -198,6 +198,7 @@ import QRCode from 'qrcodejs2';
 import goodClass from './goodClass';
 import users from './users';
 import { getCookies, setCookies } from '@/libs/util';
+import {tableDelApi} from "@api/common";
 export default {
   name: 'devise_list',
   computed: {
@@ -421,25 +422,29 @@ export default {
     },
     // 使用模板
     async setStatus(row) {
-      this.$Modal.confirm({
+      this.$msgbox({
         title: '提示',
-        content: '<p>是否把该模板设为首页</p>',
-        onOk: () => {
-          setStatus(row.id, {
-            type: 1,
+        message:'是否把该模板设为首页',
+        showCancelButton: true,
+        cancelButtonText: '取消',
+        confirmButtonText: '删除',
+        iconClass: 'el-icon-warning',
+        confirmButtonClass: 'btn-custom-cancel'
+      }).then(() => {
+        setStatus(row.id, {
+          type: 1,
+        })
+          .then((res) => {
+            this.refreshFrame();
+            this.$message.success(res.msg);
+            this.getList();
           })
-            .then((res) => {
-              this.refreshFrame();
-              this.$message.success(res.msg);
-              this.$Modal.remove();
-              this.getList();
-            })
-            .catch((res) => {
-              this.$Modal.remove();
-              this.$message.error(res.msg);
-            });
-        },
-      });
+          .catch((res) => {
+            this.$message.error(res.msg);
+          });
+      }).catch(() => {
+
+      })
     },
     recovery(row) {
       recovery(row.id).then((res) => {

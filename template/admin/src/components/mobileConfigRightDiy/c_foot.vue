@@ -150,14 +150,19 @@ export default {
       this.footConfig.push(obj);
     },
     deleteMenu(index) {
-      this.$Modal.confirm({
+      this.$msgbox({
         title: '提示',
-        content: '是否确定删除该菜单',
-        onOk: () => {
-          this.footConfig.splice(index, 1);
-        },
-        onCancel: () => {},
-      });
+        message:'是否确定删除该菜单',
+        showCancelButton: true,
+        cancelButtonText: '取消',
+        confirmButtonText: '删除',
+        iconClass: 'el-icon-warning',
+        confirmButtonClass: 'btn-custom-cancel'
+      }).then(() => {
+        this.footConfig.splice(index, 1);
+      }).catch(() => {
+
+      })
     },
   },
 };

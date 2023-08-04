@@ -1,297 +1,243 @@
 <template>
   <div>
-    <el-drawer :visible.sync="modals" title="订单详情" :wrapperClosable="false" :size="700">
-      <el-card v-if="orderDatalist" :bordered="false" shadow="never" class="i-table-no-border">
-        <div class="ivu-description-list-title">收货信息</div>
-        <el-row class="mb10">
-          <el-col :span="12">用户昵称：{{ orderDatalist.userInfo.nickname }}</el-col>
-          <el-col :span="12">收货人：{{ orderDatalist.orderInfo.real_name }}</el-col>
-        </el-row>
-        <el-row class="mb10">
-          <el-col :span="12">联系电话：{{ orderDatalist.orderInfo.user_phone || '' }}</el-col>
-          <el-col :span="12">收货地址：{{ orderDatalist.orderInfo.user_address || '' }}</el-col>
-        </el-row>
-        <el-divider direction="vertical" style="margin: 20px 0 !important" />
-        <div class="ivu-description-list-title">订单信息</div>
-        <el-row class="mb10">
-          <el-col :span="12">订单ID：{{ orderDatalist.orderInfo.order_id }}</el-col>
-          <el-col :span="12" class="fontColor1"
-            >订单状态：{{ orderDatalist.orderInfo._status._title }}
-            {{
-              orderDatalist.orderInfo.refund &&
-              orderDatalist.orderInfo.refund.length &&
-              orderDatalist.orderInfo.refund_status < 2
-                ? orderDatalist.orderInfo.is_all_refund
-                  ? '退款中'
-                  : '部分退款中'
-                : ''
-            }}
-          </el-col>
-        </el-row>
-        <el-row class="mb10">
-          <el-col :span="12">商品总数：{{ orderDatalist.orderInfo.total_num }}</el-col>
-          <el-col :span="12">商品总价：{{ orderDatalist.orderInfo.total_price }}</el-col>
-        </el-row>
-        <el-row class="mb10">
-          <el-col :span="12">交付邮费：{{ orderDatalist.orderInfo.pay_postage }}</el-col>
-          <el-col :span="12">优惠券金额：{{ orderDatalist.orderInfo.coupon_price }}</el-col>
-        </el-row>
-        <el-row class="mb10">
-          <el-col :span="12">用户等级优惠：{{ orderDatalist.orderInfo.levelPrice || 0.0 }}</el-col>
-          <el-col :span="12">付费会员优惠：{{ orderDatalist.orderInfo.memberPrice || 0.0 }}</el-col>
-        </el-row>
-        <el-row class="mb10">
-          <el-col :span="12">积分抵扣：{{ orderDatalist.orderInfo.deduction_price || 0.0 }}</el-col>
-          <el-col :span="12">实际支付：{{ orderDatalist.orderInfo.pay_price }}</el-col>
-        </el-row>
-        <el-row class="mb10">
-          <el-col
-            :span="12"
-            class="fontColor3 mb10"
-            v-if="parseFloat(orderDatalist.orderInfo.refunded_price) && orderDatalist.orderInfo.refund_type != 3"
-            >退款金额：{{ parseFloat(orderDatalist.orderInfo.refunded_price) }}</el-col
-          >
-          <el-col :span="12" class="fontColor3 mb10" v-if="parseFloat(orderDatalist.orderInfo.use_integral)"
-            >使用积分：{{ parseFloat(orderDatalist.orderInfo.use_integral) }}</el-col
-          >
-          <el-col :span="12" class="fontColor3 mb10" v-if="parseFloat(orderDatalist.orderInfo.back_integral)"
-            >退回积分：{{ parseFloat(orderDatalist.orderInfo.back_integral) }}</el-col
-          >
-          <el-col
-            :span="12"
-            class="fontColor3 mb10"
-            v-if="parseFloat(orderDatalist.orderInfo.gain_integral) && orderDatalist.orderInfo.paid == 1"
-            >赠送积分：{{ parseFloat(orderDatalist.orderInfo.gain_integral) }}</el-col
-          >
-          <el-col :span="12" class="mb10">创建时间：{{ orderDatalist.orderInfo._add_time }}</el-col>
-          <el-col :span="12" class="mb10">支付时间：{{ orderDatalist.orderInfo._pay_time }}</el-col>
-          <el-col :span="12" class="mb10">支付方式：{{ orderDatalist.orderInfo._status._payType }}</el-col>
-          <el-col :span="12" class="mb10" v-if="is_refund != 1"
-            >推广人：{{ orderDatalist.orderInfo.spread_name + '/' + orderDatalist.orderInfo.spread_uid }}</el-col
-          >
-          <el-col
-            :span="12"
-            class="mb10"
-            v-if="
-              orderDatalist.orderInfo.shipping_type === 2 &&
-              orderDatalist.orderInfo.refund_status === 0 &&
-              orderDatalist.orderInfo.paid === 1
-            "
-            >门店名称：{{ orderDatalist.orderInfo._store_name }}</el-col
-          >
-          <el-col
-            :span="12"
-            class="mb10"
-            v-if="
-              orderDatalist.orderInfo.shipping_type === 2 &&
-              orderDatalist.orderInfo.refund_status === 0 &&
-              orderDatalist.orderInfo.paid === 1
-            "
-            >核销码：{{ orderDatalist.orderInfo.verify_code }}</el-col
-          >
-          <el-col :span="24" class="mb10" v-if="orderDatalist.orderInfo.remark"
-            >商家备注：{{ orderDatalist.orderInfo.remark }}</el-col
-          >
-          <el-col :span="24" class="mb10" v-if="orderDatalist.orderInfo.fictitious_content"
-            >虚拟发货备注：{{ orderDatalist.orderInfo.fictitious_content }}</el-col
-          >
-        </el-row>
-        <el-divider></el-divider>
-        <div class="ivu-description-list-title">商品信息</div>
-        <el-row class="mb10">
-          <div class="tabBox" v-for="(val, i) in orderDatalist.orderInfo.cartInfo" :key="i">
-            <div class="tabBox_img" v-viewer>
-              <img v-lazy="val.productInfo.attrInfo ? val.productInfo.attrInfo.image : val.productInfo.image" />
-            </div>
-            <span class="tabBox_tit"
-              >{{ val.productInfo.store_name + ' | '
-              }}{{ val.productInfo.attrInfo ? val.productInfo.attrInfo.suk : '' }}</span
-            >
-            <span class="tabBox_pice">{{ '￥' + val.truePrice + ' x ' + val.cart_num }}</span>
-          </div>
-        </el-row>
-        <el-divider></el-divider>
-        <div v-if="orderDatalist.orderInfo.invoice">
-          <el-divider></el-divider>
-          <div class="ivu-description-list-title">发票信息</div>
-          <el-row class="mb10">
-            <el-col span="12">发票抬头：{{ orderDatalist.orderInfo.invoice.name }}</el-col>
-            <el-col
-              span="12"
-              v-if="orderDatalist.orderInfo.invoice.header_type === 2 && orderDatalist.orderInfo.invoice.type === 1"
-              >企业税号：{{ orderDatalist.orderInfo.invoice.duty_number }}</el-col
-            >
-          </el-row>
-          <el-row
-            class="mb10"
-            v-if="orderDatalist.orderInfo.invoice.header_type === 2 && orderDatalist.orderInfo.invoice.type === 1"
-          >
-            <el-col span="12">发票类型: 电子普通发票</el-col>
-            <el-col span="12">发票抬头类型: 企业</el-col>
-          </el-row>
-          <el-row
-            class="mb10"
-            v-if="orderDatalist.orderInfo.invoice.header_type === 1 && orderDatalist.orderInfo.invoice.type === 1"
-          >
-            <el-col span="12">发票类型: 电子普通发票</el-col>
-            <el-col span="12">发票抬头类型: 个人</el-col>
-          </el-row>
-          <div class="ivu-description-list-title">联系信息</div>
-          <el-row
-            class="mb10"
-            v-if="orderDatalist.orderInfo.invoice.header_type === 1 && orderDatalist.orderInfo.invoice.type === 1"
-          >
-            <el-col span="12">真实姓名：{{ orderDatalist.orderInfo.invoice.name || '' }}</el-col>
-            <el-col span="12">联系电话：{{ orderDatalist.orderInfo.invoice.drawer_phone || '' }}</el-col>
-          </el-row>
-          <el-row
-            class="mb10"
-            v-if="orderDatalist.orderInfo.invoice.header_type === 1 && orderDatalist.orderInfo.invoice.type === 1"
-          >
-            <el-col span="12">联系邮箱：{{ orderDatalist.orderInfo.invoice.email || '' }}</el-col>
-          </el-row>
-          <el-row
-            class="mb10"
-            v-if="orderDatalist.orderInfo.invoice.header_type === 2 && orderDatalist.orderInfo.invoice.type === 1"
-          >
-            <el-col span="12">真实姓名：{{ orderDatalist.orderInfo.invoice.real_name || '' }}</el-col>
-            <el-col span="12">联系电话：{{ orderDatalist.orderInfo.invoice.user_phone || '' }}</el-col>
-          </el-row>
-          <el-row
-            class="mb10"
-            v-if="orderDatalist.orderInfo.invoice.header_type === 2 && orderDatalist.orderInfo.invoice.type === 1"
-          >
-            <el-col span="12">联系邮箱：{{ orderDatalist.orderInfo.invoice.email || '' }}</el-col>
-            <el-col span="12">联系电话：{{ orderDatalist.orderInfo.invoice.user_phone || '' }}</el-col>
-          </el-row>
-          <div v-if="orderDatalist.orderInfo.invoice.header_type === 2 && orderDatalist.orderInfo.invoice.type === 2">
-            <el-row class="mb10">
-              <el-col span="12"
-                >发票抬头: <span class="info">{{ orderDatalist.orderInfo.invoice.name }}</span></el-col
-              >
-              <el-col span="12"
-                >企业税号: <span class="info">{{ orderDatalist.orderInfo.invoice.duty_number }}</span></el-col
-              >
-            </el-row>
-            <el-row class="mb10">
-              <el-col span="12">发票类型: 纸质专用发票</el-col>
-              <el-col span="12">发票抬头类型: 企业</el-col>
-            </el-row>
-            <el-row class="mb10">
-              <el-col span="12"
-                >开户银行: <span class="info">{{ orderDatalist.orderInfo.invoice.bank }}</span></el-col
-              >
-              <el-col span="12"
-                >银行账号: <span class="info">{{ orderDatalist.orderInfo.invoice.card_number }}</span></el-col
-              >
-            </el-row>
-            <el-row class="mb10">
-              <el-col span="12">企业地址: {{ orderDatalist.orderInfo.invoice.address }}</el-col>
-              <el-col span="12">企业电话: {{ orderDatalist.orderInfo.invoice.tell }}</el-col>
-            </el-row>
-          </div>
-          <el-row class="mb10" v-if="orderDatalist.orderInfo.invoice.is_invoice">
-            <el-col span="12">发票编号: {{ orderDatalist.orderInfo.invoice.invoice_number }}</el-col>
-          </el-row>
-          <el-row class="mb10" v-if="orderDatalist.orderInfo.invoice.is_invoice">
-            <el-col span="12">发票备注: {{ orderDatalist.orderInfo.invoice.remark }}</el-col>
-          </el-row>
-          <el-row class="mb10 fontColor1">
-            <el-col span="12">开票状态：{{ orderDatalist.orderInfo.invoice.is_invoice ? '已开票' : '未开票' }}</el-col>
-          </el-row>
-        </div>
-        <el-divider v-if="orderDatalist.orderInfo.custom_form.length"></el-divider>
-        <div class="ivu-description-list-title" v-if="orderDatalist.orderInfo.custom_form.length">表单信息</div>
-        <el-row class="mb10" v-if="orderDatalist.orderInfo.custom_form.length">
-          <el-col
-            class="mb10"
-            :span="item.label !== 'text' ? 12 : 24"
-            v-if="item.label !== 'img'"
-            v-for="(item, index) in orderDatalist.orderInfo.custom_form"
-            :key="index"
-            >{{ item.title }}：{{ item.value }}</el-col
-          >
-          <el-col :span="24" v-else>
-            <div>{{ item.title }}：</div>
-            <div class="pic">
-              <div v-for="(img, i) in item.value" :key="i" class="img">
-                <img v-viewer :src="img" alt="" />
+    <el-drawer
+        :with-header="false"
+        :size="1000"
+        :visible.sync="modals"
+        direction="rtl"
+        :before-close="handleClose"
+    >
+      <div>
+        <div class="head">
+          <div class="full">
+            <img class="order_icon" :src="orderImg" alt="" />
+            <div class="text">
+              <div class="title">普通订单</div>
+              <div>
+                <span class="mr20">订单号：{{ orderDatalist.orderInfo.order_id }}</span>
               </div>
             </div>
-          </el-col>
-        </el-row>
-        <div v-if="orderDatalist.orderInfo.delivery_type === 'express'">
-          <el-divider direction="vertical" style="margin: 20px 0 !important" />
-          <div class="ivu-description-list-title">物流信息</div>
-          <el-row class="mb10">
-            <el-col :span="12">快递公司：{{ orderDatalist.orderInfo.delivery_name }}</el-col>
-            <el-col :span="12"
-              >快递单号：{{ orderDatalist.orderInfo.delivery_id }}
-              <el-button type="info" size="small" @click="openLogistics">物流查询</el-button></el-col
-            >
-          </el-row>
+          </div>
+          <ul class="list">
+            <li class="item">
+              <div class="title">订单状态</div>
+              <div>
+                {{ orderDatalist.orderInfo._status._title }}
+                {{
+                  orderDatalist.orderInfo.refund &&
+                  orderDatalist.orderInfo.refund.length &&
+                  orderDatalist.orderInfo.refund_status < 2
+                      ? orderDatalist.orderInfo.is_all_refund
+                          ? '退款中'
+                          : '部分退款中'
+                      : ''
+                }}
+              </div>
+            </li>
+            <li class="item">
+              <div class="title">实际支付</div>
+              <div>¥ {{ orderDatalist.orderInfo.payPrice || '0.0' }}</div>
+            </li>
+            <li class="item">
+              <div class="title">支付方式</div>
+              <div>{{orderDatalist.orderInfo.pay_type | payType}}</div>
+            </li>
+            <li class="item">
+              <div class="title">支付时间</div>
+              <div>{{orderDatalist.orderInfo._pay_time}}</div>
+            </li>
+          </ul>
         </div>
-        <div v-if="orderDatalist.orderInfo.delivery_type === 'send'">
-          <el-divider direction="vertical" style="margin: 20px 0 !important" />
-          <div class="ivu-description-list-title">配送信息</div>
-          <el-row class="mb10">
-            <el-col :span="12">送货人姓名：{{ orderDatalist.orderInfo.delivery_name }}</el-col>
-            <el-col :span="12">送货人电话：{{ orderDatalist.orderInfo.delivery_id }}</el-col>
-          </el-row>
-        </div>
-        <div v-if="orderDatalist.orderInfo.mark">
-          <el-divider direction="vertical" style="margin: 20px 0 !important" v-if="orderDatalist.orderInfo.mark" />
-          <div class="ivu-description-list-title" v-if="orderDatalist.orderInfo.mark">备注信息</div>
-          <el-row class="mb10">
-            <el-col :span="12" class="fontColor2">{{ orderDatalist.orderInfo.mark }}</el-col>
-          </el-row>
-        </div>
-        <div v-if="orderDatalist.orderInfo.refund_type > 0">
-          <el-divider style="margin: 20px 0 !important" />
-          <div class="ivu-description-list-title">售后信息</div>
-          <el-row class="mb10">
-            <el-col span="12">备注：{{ orderDatalist.orderInfo.refund_reason }}</el-col>
-          </el-row>
-          <el-row class="mb10">
-            <el-col span="12">
-              <div class="pic">
-                <div v-for="(img, i) in orderDatalist.orderInfo.refund_img" :key="i" class="img">
-                  <img v-viewer :src="img" alt="" />
-                </div></div
-            ></el-col>
-          </el-row>
-        </div>
-      </el-card>
+        <el-tabs type="border-card" v-model="activeName" @tab-click="tabClick">
+          <el-tab-pane label="订单信息" name="detail">
+            <div class="section">
+              <div class="title">用户信息</div>
+              <ul class="list">
+                <li class="item">
+                  <div>用户昵称：</div>
+                  <div class="value">{{ orderDatalist.userInfo.nickname }}</div>
+                </li>
+                <li class="item">
+                  <div>绑定电话：</div>
+                  <div class="value">{{ orderDatalist.orderInfo.user_phone || '' }}</div>
+                </li>
+              </ul>
+            </div>
+            <div class="section">
+              <div class="title">收货信息</div>
+              <ul class="list">
+                <li class="item">
+                  <div>收货信息：</div>
+                  <div class="value">{{ orderDatalist.orderInfo.user_address || '' }}</div>
+                </li>
+<!--                <li class="item">-->
+<!--                  <div>收货人：</div>-->
+<!--                  <div class="value">{{ orderDetailList.real_name ? orderDetailList.real_name : '-' }}</div>-->
+<!--                </li>-->
+<!--                <li class="item">-->
+<!--                  <div>收货电话：</div>-->
+<!--                  <div class="value">{{ orderDetailList.user_phone ? orderDetailList.user_phone : '-' }}</div>-->
+<!--                </li>-->
+<!--                <li class="item">-->
+<!--                  <div>收货地址：</div>-->
+<!--                  <div class="value">{{ orderDetailList.user_address ? orderDetailList.user_address : '-' }}</div>-->
+<!--                </li>-->
+              </ul>
+            </div>
+            <div class="section">
+              <div class="title">订单信息</div>
+              <ul class="list">
+                <li class="item">
+                  <div>创建时间：</div>
+                  <div class="value">{{ orderDatalist.orderInfo._add_time }}</div>
+                </li>
+                <li class="item">
+                  <div>商品总数：</div>
+                  <div class="value">{{ orderDatalist.orderInfo.total_num }}</div>
+                </li>
+                <li class="item">
+                  <div>商品总价：</div>
+                  <div class="value">{{ orderDatalist.orderInfo.total_price }}</div>
+                </li>
+                <li class="item">
+                  <div>优惠券金额：</div>
+                  <div class="value">{{ orderDatalist.orderInfo.coupon_price }}</div>
+                </li>
+                <li class="item">
+                  <div>积分抵扣：</div>
+                  <div class="value">{{ orderDatalist.orderInfo.deduction_price || '0.0' }}</div>
+                </li>
+                <li class="item">
+                  <div>交付邮费：</div>
+                  <div class="value">{{ orderDatalist.orderInfo.pay_postage }}</div>
+                </li>
+                <li class="item">
+                  <div>用户等级优惠：</div>
+                  <div class="value">{{ orderDatalist.orderInfo.levelPrice || '0.0' }}</div>
+                </li>
+                <li class="item">
+                  <div>付费会员优惠：</div>
+                  <div class="value">{{ orderDatalist.orderInfo.memberPrice || '0.0' }}</div>
+                </li>
+                <li class="item">
+                  <div>实际支付：</div>
+                  <div class="value">{{ orderDatalist.orderInfo.payPrice || '0.0' }}</div>
+                </li>
+              </ul>
+            </div>
+            <div class="section">
+              <div class="title">物流信息</div>
+              <ul class="list">
+                <li class="item">
+                  <div>物流公司：</div>
+                  <div class="value">{{ orderDatalist.delivery_name ? orderDatalist.delivery_name : '-' }}</div>
+                </li>
+                <li class="item">
+                  <div>物流单号：</div>
+                  <div class="value">{{ orderDatalist.orderInfo.delivery_id }}</div>
+                </li>
+              </ul>
+            </div>
+            <div class="section">
+              <div class="title">买家留言</div>
+              <ul class="list">
+                <li class="item">
+                  <div>{{ orderDatalist.orderInfo.mark ? orderDatalist.orderInfo.mark : '-' }}</div>
+                </li>
+              </ul>
+            </div>
+            <div class="section">
+              <div class="title">订单备注</div>
+              <ul class="list">
+                <li class="item">
+                  <div>{{ orderDatalist.orderInfo.remark ? orderDatalist.orderInfo.remark : '-' }}</div>
+                </li>
+              </ul>
+            </div>
+          </el-tab-pane>
+          <el-tab-pane label="商品信息" name="goods">
+            <el-table :data="orderDatalist.orderInfo.cartInfo">
+              <el-table-column label="商品信息" min-width="300">
+                <template slot-scope="scope">
+                  <div class="tab">
+                    <div class="demo-image__preview">
+                      <el-image
+                        :src="scope.row.productInfo.attrInfo ? scope.row.productInfo.attrInfo.image : scope.row.productInfo.image"
+                        :preview-src-list="[scope.row.productInfo.attrInfo.image]"
+                      />
+                    </div>
+                    <div>
+                      <div class="line">{{ scope.row.productInfo.store_name }}</div>
+                      <div class="line1 gary">
+                        规格：{{
+                          scope.row.productInfo.attrInfo ? scope.row.productInfo.attrInfo.suk : '默认'
+                        }}
+                      </div>
+                    </div>
+                  </div>
+                </template>
+              </el-table-column>
+              <el-table-column label="售价" min-width="90">
+                <template slot-scope="scope">
+                  <div class="tab">
+                    <div class="line1">
+                      {{ scope.row.truePrice }}
+                    </div>
+                  </div>
+                </template>
+              </el-table-column>
+              <el-table-column label="购买数量" min-width="90">
+                <template slot-scope="scope">
+                  <div class="tab">
+                    <div class="line1">
+                      {{ scope.row.cart_num }}
+                    </div>
+                  </div>
+                </template>
+              </el-table-column>
+              <el-table-column label="库存" min-width="70">
+                <template slot-scope="scope">
+                  <div class="tab">
+                    <div class="line1">
+                      {{ scope.row.productInfo.stock }}
+                    </div>
+                  </div>
+                </template>
+              </el-table-column>
+            </el-table>
+          </el-tab-pane>
+          <el-tab-pane label="订单记录" name="orderList">
+            <el-table :data="recordData" v-loading="loading" empty-text="暂无数据" highlight-current-row>
+              <el-table-column label="订单ID" min-width="100">
+                <template slot-scope="scope">
+                  <span>{{ scope.row.oid }}</span>
+                </template>
+              </el-table-column>
+              <el-table-column label="操作记录" min-width="100">
+                <template slot-scope="scope">
+                  <span>{{ scope.row.change_message }}</span>
+                </template>
+              </el-table-column>
+              <el-table-column label="操作时间" min-width="100">
+                <template slot-scope="scope">
+                  <span>{{ scope.row.change_time }}</span>
+                </template>
+              </el-table-column>
+            </el-table>
+          </el-tab-pane>
+        </el-tabs>
+      </div>
     </el-drawer>
-    <el-dialog :visible.sync="modal2" title="物流查询" width="350px" class="order_box2">
-      <div class="logistics acea-row row-top" v-if="orderDatalist">
-        <div class="logistics_img">
-          <img src="../../../../assets/images/expressi.jpg" />
-        </div>
-        <div class="logistics_cent">
-          <span>物流公司：{{ orderDatalist.orderInfo.delivery_name }}</span>
-          <span>物流单号：{{ orderDatalist.orderInfo.delivery_id }}</span>
-        </div>
-      </div>
-      <div class="acea-row row-column-around trees-coadd">
-        <div class="scollhide">
-          <el-timeline>
-            <el-timeline-item v-for="(item, i) in result" :key="i" :timestamp="item.time">
-              {{ item.status }}
-            </el-timeline-item>
-          </el-timeline>
-        </div>
-      </div>
-    </el-dialog>
   </div>
 </template>
-
 <script>
 import { getExpress } from '@/api/order';
+import { getOrderRecord } from '@/api/order';
 export default {
   name: 'orderDetails',
   data() {
     return {
+      activeName: 'detail',
       modal2: false,
       modals: false,
       grid: {
@@ -302,17 +248,36 @@ export default {
         xs: 24,
       },
       result: [],
+      orderImg: require('@/assets/images/order_icon.png'),
+      recordData: [],
+      page: {
+        page: 1, // 当前页
+        limit: 10, // 每页显示条数
+      },
+      loading:false
     };
   },
   props: {
+    //orderDatalist
     orderDatalist: {
       type: Object,
       default:()=>{
-        return undefined
+        orderInfo:{}
       }
     },
     orderId: Number,
     is_refund: Number,
+  },
+  filters:{
+    payType(val){
+      let obj = {
+        'yue':'余额',
+        'weixin':'微信支付',
+        'alipay':'支付宝支付',
+        'offline':'线下支付'
+      };
+      return obj[val]
+    }
   },
   methods: {
     openLogistics() {
@@ -322,139 +287,177 @@ export default {
     // 获取订单物流信息
     getOrderData() {
       getExpress(this.orderId)
-        .then(async (res) => {
-          this.result = res.data.result;
-        })
-        .catch((res) => {
-          this.$message.error(res.msg);
-        });
+          .then(async (res) => {
+            this.result = res.data.result;
+          })
+          .catch((res) => {
+            this.$message.error(res.msg);
+          });
+    },
+    tabClick(tab){
+      if(tab.name == 'orderList'){
+        this.getRecordList();
+      }
+    },
+    handleClose(){
+      this.modals = false;
+    },
+    getRecordList() {
+      let data = {
+        id: this.orderDatalist.orderInfo.id,
+        datas: this.page,
+      };
+      this.loading = true;
+      getOrderRecord(data)
+          .then(async (res) => {
+            this.recordData = res.data;
+            this.loading = false;
+          })
+          .catch((res) => {
+            this.loading = false;
+            this.$message.error(res.msg);
+          });
     },
   },
   computed: {},
 };
 </script>
-
-<style scoped lang="stylus">
-.ivu-description-list-title {
-  margin-bottom: 16px;
-  color: #17233d;
-  font-weight: 500;
-  font-size: 14px;
-}
-
-.logistics {
-  align-items: center;
-  padding: 10px 0px;
-
-  .logistics_img {
-    width: 45px;
-    height: 45px;
-    margin-right: 12px;
-
-    img {
-      width: 100%;
-      height: 100%;
+<style lang="less" scoped>
+.head {
+  padding: 30px 35px 25px;
+  .full {
+    display: flex;
+    align-items: center;
+    .order_icon {
+      width: 60px;
+      height: 60px;
+    }
+    .iconfont {
+      color: #1890ff;
+      &.sale-after {
+        color: #90add5;
+      }
+    }
+    .text {
+      align-self: center;
+      flex: 1;
+      min-width: 0;
+      padding-left: 12px;
+      font-size: 13px;
+      color: #606266;
+      .title {
+        margin-bottom: 10px;
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 16px;
+        color: rgba(0, 0, 0, 0.85);
+      }
+      .order-num {
+        padding-top: 10px;
+        white-space: nowrap;
+      }
     }
   }
+  .list {
+    display: flex;
+    margin-top: 20px;
+    overflow: hidden;
+    list-style: none;
+    padding: 0;
+    .item {
+      flex: none;
+      width: 200px;
+      font-size: 14px;
+      line-height: 14px;
+      color: rgba(0, 0, 0, 0.85);
+      .title {
+        margin-bottom: 12px;
+        font-size: 13px;
+        line-height: 13px;
+        color: #666666;
+      }
+      .value1 {
+        color: #f56022;
+      }
 
-  .logistics_cent {
-    span {
-      display: block;
-      font-size: 12px;
+      .value2 {
+        color: #1bbe6b;
+      }
+
+      .value3 {
+        color: #1890ff;
+      }
+
+      .value4 {
+        color: #6a7b9d;
+      }
+
+      .value5 {
+        color: #f5222d;
+      }
     }
   }
 }
-
-.trees-coadd {
-  width: 100%;
-  height: 400px;
-  border-radius: 4px;
-  overflow: hidden;
-
-  .scollhide {
-    width: 100%;
-    height: 100%;
-    overflow: auto;
-    margin-left: 18px;
-    padding: 10px 0 10px 0;
-    box-sizing: border-box;
-
-    .content {
-      font-size: 12px;
+.section {
+  padding: 25px 0;
+  border-bottom: 1px dashed #eeeeee;
+  .title {
+    padding-left: 10px;
+    border-left: 3px solid #1890ff;
+    font-size: 15px;
+    line-height: 15px;
+    color: #303133;
+  }
+  .list {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+  }
+  .item {
+    flex: 0 0 calc(100% / 3);
+    display: flex;
+    margin-top: 16px;
+    font-size: 13px;
+    color: #606266;
+    &:nth-child(3n + 1) {
+      padding-right: 20px;
     }
 
-    .time {
-      font-size: 12px;
-      color: #2d8cf0;
+    &:nth-child(3n + 2) {
+      padding-right: 10px;
+      padding-left: 10px;
+    }
+
+    &:nth-child(3n + 3) {
+      padding-left: 20px;
+    }
+  }
+  .value {
+    flex: 1;
+    image {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      margin: 0 12px 12px 0;
+      vertical-align: middle;
     }
   }
 }
-
-.order_box2 {
-  position: absolute;
-  z-index: 999999999;
-}
-
-.order_box >>> .ivu-modal-header {
-  padding: 30x 16px !important;
-}
-
-.order_box >>> .ivu-card {
-  font-size: 12px !important;
-}
-
-.fontColor1 {
-  color: red !important;
-}
-
-.fontColor2 {
-  color: #733AF9 !important;
-}
-
-.order_box >>> .ivu-description-term {
-  padding-bottom: 10px !important;
-}
-
-.order_box >>> .ivu-description-detail {
-  padding-bottom: 10px !important;
-}
-
-.order_box >>> .ivu-modal-body {
-  padding: 0 16px !important;
-}
-
-.fontColor3 {
-  color: #f1a417 !important;
-}
-
-.fontColor3 {
-  color: #f1a417 !important;
-}
-
-.pic {
+.tab {
   display: flex;
-  flex-wrap: wrap;
-}
-
-.img {
-  width: 100px;
-  height: 100px;
-  margin: 10px 10px;
-
-  img {
-    width: 100%;
-    height: 100%;
+  align-items: center;
+  .el-image {
+    width: 36px;
+    height: 36px;
+    margin-right: 10px;
   }
 }
-.tabBox{
-  display:flex;
-  align-items center
-  .tabBox_img{
-    margin-right 10px
-  }
-  .tabBox_tit{
-    margin-right 20px
-
-  }
+/deep/.el-drawer__body {
+  padding: 0;
+  overflow: auto;
+}
+.gary {
+  color: #aaa;
 }
 </style>

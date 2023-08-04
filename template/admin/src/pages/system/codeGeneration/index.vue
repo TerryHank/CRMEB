@@ -58,6 +58,7 @@ import { getMenusUnique } from '@/api/systemMenus';
 import { formatFlatteningRoutes } from '@/libs/system';
 import { crudFilePath } from '@/api/systemCodeGeneration';
 import { crudDet } from '@/api/systemCodeGeneration';
+import {setStatus} from "@api/diy";
 
 export default {
   name: 'system_code_generation',
@@ -193,25 +194,33 @@ export default {
         };
         if (this.id) {
           data.id = this.id;
-          this.$Modal.confirm({
+          this.$msgbox({
             title: '生成提醒',
-            content:
-              '重新提交会重新生成文件,<span style="color: red">删除、新增、修改</span>的字段将直接从改表中进行修改,请慎重操作！！',
-            loading: true,
-            onOk: () => {
-              this.saveCodeCrud(data, true);
-            },
-          });
+            message:'重新提交会重新生成文件,删除、新增、修改的字段将直接从改表中进行修改,请慎重操作！！',
+            showCancelButton: true,
+            cancelButtonText: '取消',
+            confirmButtonText: '删除',
+            iconClass: 'el-icon-warning',
+            confirmButtonClass: 'btn-custom-cancel'
+          }).then(() => {
+            this.saveCodeCrud(data, true);
+          }).catch(() => {
+
+          })
         } else {
-          this.$Modal.confirm({
+          this.$msgbox({
             title: '生成提醒',
-            content:
-              '生成后本地开发调试会直接加载生成的vue页面；如果是上线后进行生成,可以进行浏览，代码生成列表中的修改文件将不生效。需要重新打包上线！',
-            loading: true,
-            onOk: () => {
-              this.saveCodeCrud(data, true);
-            },
-          });
+            message:'生成后本地开发调试会直接加载生成的vue页面；如果是上线后进行生成,可以进行浏览，代码生成列表中的修改文件将不生效。需要重新打包上线！',
+            showCancelButton: true,
+            cancelButtonText: '取消',
+            confirmButtonText: '删除',
+            iconClass: 'el-icon-warning',
+            confirmButtonClass: 'btn-custom-cancel'
+          }).then(() => {
+            this.saveCodeCrud(data, true);
+          }).catch(() => {
+
+          })
         }
       } else {
         if (this.currentTab < 3) this.currentTab++;

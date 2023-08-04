@@ -200,8 +200,6 @@
     <details-from ref="detailss" :orderDatalist="orderDatalist" :orderId="orderId" :is_refund="1"></details-from>
     <!-- 备注 -->
     <order-remark ref="remarks" remarkType="refund" :orderId="orderId" @submitFail="submitFail"></order-remark>
-    <!-- 记录 -->
-    <order-record ref="record"></order-record>
   </div>
 </template>
 
@@ -223,9 +221,8 @@ import {
 import editFrom from '@/components/from/from';
 import detailsFrom from '../orderList/handle/orderDetails';
 import orderRemark from '../orderList/handle/orderRemark';
-import orderRecord from '../orderList/handle/orderRecord';
 export default {
-  components: { editFrom, detailsFrom, orderRemark, orderRecord },
+  components: { editFrom, detailsFrom, orderRemark },
   data() {
     return {
       grid: {
@@ -372,10 +369,6 @@ export default {
           break;
         case '2':
           this.getData(row.order_id);
-          break;
-        case '3':
-          this.$refs.record.modals = true;
-          this.$refs.record.getList(row.id);
           break;
         case '4':
           this.$refs.remarks.modals = true;

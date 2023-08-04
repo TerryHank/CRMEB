@@ -316,21 +316,26 @@ export default {
     },
     onDel(node) {
       let method = node.cate_id ? routeDel : routeCateDel;
-      this.$Modal.confirm({
-        title: '警告',
-        content: '<p>删除后无法恢复，请确认后删除！</p>',
-        onOk: () => {
-          method(node.id)
-            .then((res) => {
-              this.$message.success(res.msg);
-              node.remove();
-            })
-            .catch((err) => {
-              this.$message.error(err);
-            });
-        },
-        onCancel: () => {},
-      });
+      this.$msgbox({
+        title: '提示',
+        message:'是否确定删除该菜单',
+        showCancelButton: true,
+        cancelButtonText: '取消',
+        confirmButtonText: '删除',
+        iconClass: 'el-icon-warning',
+        confirmButtonClass: 'btn-custom-cancel'
+      }).then(() => {
+        method(node.id)
+          .then((res) => {
+            this.$message.success(res.msg);
+            node.remove();
+          })
+          .catch((err) => {
+            this.$message.error(err);
+          });
+      }).catch(() => {
+
+      })
     },
 
     onChangeName(params) {

@@ -177,7 +177,6 @@
                   >确认付款</el-dropdown-item
                 >
                 <el-dropdown-item command="2">订单详情</el-dropdown-item>
-                <el-dropdown-item command="3">订单记录</el-dropdown-item>
                 <el-dropdown-item command="11" v-show="scope.row._status >= 3 && scope.row.express_dump"
                   >电子面单打印</el-dropdown-item
                 >
@@ -224,8 +223,6 @@
     <order-remark ref="remarks" :orderId="orderId" @submitFail="submitFail"></order-remark>
     <!-- 取消寄件 -->
     <order-shipment ref="shipment" :orderId="orderId" @submitFail="submitFail"></order-shipment>
-    <!-- 记录 -->
-    <order-record ref="record"></order-record>
     <!-- 发送货 -->
     <order-send
       ref="send"
@@ -291,7 +288,6 @@ import { mapState, mapMutations } from 'vuex';
 import editFrom from '../../../../components/from/from';
 import detailsFrom from '../handle/orderDetails';
 import orderRemark from '../handle/orderRemark';
-import orderRecord from '../handle/orderRecord';
 import orderSend from '../handle/orderSend';
 import orderShipment from '../handle/orderShipment';
 import { exportOrderList, exportOrderDeliveryList } from '@api/export';
@@ -305,7 +301,6 @@ export default {
     editFrom,
     detailsFrom,
     orderRemark,
-    orderRecord,
     orderSend,
     orderShipment,
   },
@@ -422,10 +417,6 @@ export default {
           break;
         case '2':
           this.getData(row.id);
-          break;
-        case '3':
-          this.$refs.record.modals = true;
-          this.$refs.record.getList(row.id);
           break;
         case '4':
           this.$refs.remarks.modals = true;

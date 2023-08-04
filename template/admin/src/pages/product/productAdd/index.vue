@@ -80,7 +80,7 @@
                   @dragend="handleDragEnd($event, item)"
                 >
                   <img v-lazy="item" />
-                  <i class="el-icon-circle-close btndel" @click="handleRemove(index)"></i>
+                  <i class="el-icon-error btndel" @click="handleRemove(index)"></i>
                 </div>
                 <div
                   v-if="formValidate.slider_image.length < 10"
@@ -1223,14 +1223,10 @@
               <div class="picBox">
                 <div class="pictrue" v-for="(item, index) in formValidate.recommend_list" :key="index">
                   <img v-lazy="item.image" />
-                  <el-button
-                    shape="circle"
-                    @click.native="handleRemoveRecommend(index)"
-                    class="btndel"
-                  ></el-button>
+                  <i class="el-icon-error btndel" @click="handleRemoveRecommend(index)"></i>
                 </div>
                 <div class="upLoad acea-row row-center-wrapper" @click="changeGoods">
-                  <i class=el-icon-camera"" style="font-size: 24px;"></i>
+                  <i class="el-icon-camera" style="font-size: 24px;"></i>
                 </div>
               </div>
             </el-form-item>
@@ -1450,7 +1446,7 @@
     >
       <tao-bao ref="taobaos" v-if="modals" @on-close="onClose"></tao-bao>
     </el-dialog>
-    <el-dialog v-model="goods_modals" title="商品列表" footerHide class="paymentFooter" scrollable width="900px">
+    <el-dialog :visible.sync="goods_modals" title="商品列表" footerHide class="paymentFooter" scrollable width="900px">
       <goods-list v-if="goods_modals" ref="goodslist" :ischeckbox="true" @getProductId="getProductId"></goods-list>
     </el-dialog>
     <!-- 用户标签 -->
@@ -2988,10 +2984,15 @@ export default {
       return newContent;
     },
     // 商品id
-    getProductId(row) {
+    getProductId(data) {
       this.goods_modals = false;
-      let arr = this.formValidate.recommend_list.concat(row);
-      this.formValidate.recommend_list = this.uniques(arr);
+      let arr = [];
+      this.formValidate.recommend_list.forEach(item=>{
+        arr.push(item.id)
+      })
+      if(!arr.includes(data[0].id)){
+        this.formValidate.recommend_list.push(data[0]);
+      }
     },
     // 选择推荐商品
     changeGoods() {

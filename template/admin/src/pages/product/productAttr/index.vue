@@ -100,7 +100,7 @@ export default {
       loading: false,
       artFrom: {
         page: 1,
-        limit: 1,
+        limit: 20,
         rule_name: '',
       },
       columns4: [

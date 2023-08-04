@@ -940,7 +940,7 @@ export default {
   // width: 100%;
   overflow-x: hidden;
   overflow-y: auto;
-  // height: 300px;
+   min-height: 463px;
 }
 .right-col {
   // flex: 1;

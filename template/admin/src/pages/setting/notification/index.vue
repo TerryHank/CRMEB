@@ -64,7 +64,7 @@
               :inactive-value="0"
               v-model="scope.row.is_system"
               :value="scope.row.is_system"
-              @change="changeSwitch(scope.row, item)"
+              @change="changeSwitch($event, scope.row, 'is_system')"
               size="large"
               :disabled="scope.row.is_system > 0 && currentTab !== 1"
             >
@@ -78,7 +78,7 @@
               :inactive-value="0"
               v-model="scope.row.is_wechat"
               :value="scope.row.is_wechat"
-              @change="changeSwitch(scope.row, item)"
+              @change="changeSwitch($event,scope.row,'is_wechat')"
               size="large"
               :disabled="scope.row.is_wechat > 0 && currentTab !== 1"
             >
@@ -93,7 +93,7 @@
               :inactive-value="0"
               v-model="scope.row.is_sms"
               :value="scope.row.is_sms"
-              @change="changeSwitch(scope.row, item)"
+              @change="changeSwitch($event, scope.row, 'is_sms')"
               size="large"
               :disabled="scope.row.is_sms > 0 && currentTab !== 1"
             >
@@ -107,7 +107,7 @@
               :inactive-value="0"
               v-model="scope.row.is_ent_wechat"
               :value="scope.row.is_ent_wechat"
-              @change="changeSwitch(scope.row, item)"
+              @change="changeSwitch($event, scope.row, 'is_ent_wechat')"
               size="large"
               :disabled="scope.row.is_ent_wechat > 0 && currentTab !== 1"
             >
@@ -121,7 +121,7 @@
               :inactive-value="0"
               v-model="scope.row.is_routine"
               :value="scope.row.is_routine"
-              @change="changeSwitch(scope.row, item)"
+              @change="changeSwitch($event, scope.row, 'is_routine')"
               size="large"
               :disabled="scope.row.is_routine > 0 && currentTab !== 1"
             >
@@ -160,8 +160,8 @@ export default {
     this.changeTab(this.currentTab);
   },
   methods: {
-    changeSwitch(row, item) {
-      noticeStatus(item, row[item], row.id)
+    changeSwitch(e,row,type) {
+      noticeStatus(type, row[type], row.id)
         .then((res) => {
           this.$message.success(res.msg);
         })

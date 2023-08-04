@@ -1,23 +1,10 @@
 <template>
   <div class="edit">
-    <!-- <div class="i-layout-page-header">
-      <router-link :to="{ path: '/admin/setting/notification/index' }"
-        ><el-button size="small" class="mr20"
-          >返回</el-button
-        ></router-link
-      >
-      <span class="ivu-page-header-title">{{ $route.meta.title }}</span>
-    </div> -->
-    <div class="i-layout-page-header header_top">
-      <div class="i-layout-page-header fl_header">
-        <router-link :to="{ path: $routeProStr + '/setting/notification/index' }"
-          ><el-button size="small" type="text">返回</el-button></router-link
-        >
-        <el-divider direction="vertical"></el-divider>
-        <span class="ivu-page-header-title mr20" style="padding: 0" v-text="$route.meta.title"></span>
-      </div>
-    </div>
-    <div class="tabs">
+    <pages-header
+        ref="pageHeader"
+        :title="$route.meta.title"
+        :backUrl="$routeProStr + '/setting/notification/index'"></pages-header>
+    <div class="tabs mt16">
       <el-row :gutter="32">
         <el-col span="32" class="demo-tabs-style1" style="padding: 16px">
           <el-tabs v-model="tagName" @tab-click="changeTabs">

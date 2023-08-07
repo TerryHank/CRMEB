@@ -19,7 +19,7 @@
       </div>
       <el-row justify="space-between" class="mt25">
         <el-col :span="24">
-          <el-tabs class="mb20" :value="activeName" @tab-click="changeType">
+          <el-tabs v-model="activeName" @tab-click="changeTab">
             <el-tab-pane :name="item.val" v-for="(item, index) in list" :key="index" :label="item.label"></el-tab-pane>
           </el-tabs>
         </el-col>
@@ -142,6 +142,10 @@ export default {
           this.spinShow = false;
           this.$message.error(res.msg);
         });
+    },
+    changeTab(tab){
+      this.activeName = tab.name;
+      this.changeType();
     },
     // tab选项
     changeType() {

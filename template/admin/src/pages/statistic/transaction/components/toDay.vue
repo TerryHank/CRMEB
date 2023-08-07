@@ -29,9 +29,9 @@
               <i class="content-is" :class="Number(statisticsData.right.today.series[0].rate) >= 0 ? 'up' : 'down'"
                 >{{ Math.floor(statisticsData.right.today.series[0].rate) }}%</i
               >
-              <Icon
-                :color="Number(statisticsData.right.today.series[0].rate) >= 0 ? '#F5222D' : '#39C15B'"
-                :type="Number(statisticsData.right.today.series[0].rate) >= 0 ? 'md-arrow-dropup' : 'md-arrow-dropdown'"
+              <i
+                  :style="{'color':Number(statisticsData.right.today.series[0].rate) >= 0 ? '#F5222D' : '#39C15B'}"
+                  :class="[Number(statisticsData.right.today.series[0].rate) >= 0 ? 'el-icon-caret-top' : 'el-icon-caret-bottom']"
               />
             </span>
             <echarts-new
@@ -51,9 +51,9 @@
               <i class="content-is" :class="Number(statisticsData.right.month[0].rate) >= 0 ? 'up' : 'down'"
                 >{{ Math.floor(statisticsData.right.month[0].rate) }}%</i
               >
-              <Icon
-                :color="Number(statisticsData.right.month[0].rate) >= 0 ? '#F5222D' : '#39C15B'"
-                :type="Number(statisticsData.right.month[0].rate) >= 0 ? 'md-arrow-dropup' : 'md-arrow-dropdown'"
+              <i
+                  :style="{'color':Number(statisticsData.right.month[0].rate) >= 0 ? '#F5222D' : '#39C15B'}"
+                  :class="[Number(statisticsData.right.month[0].rate) >= 0 ? 'el-icon-caret-top' : 'el-icon-caret-bottom']"
               />
             </span>
           </div>
@@ -66,9 +66,9 @@
               <i class="content-is" :class="Number(statisticsData.right.today.series[1].rate) >= 0 ? 'up' : 'down'"
                 >{{ Math.floor(statisticsData.right.today.series[1].rate) }}%</i
               >
-              <Icon
-                :color="Number(statisticsData.right.today.series[1].rate) >= 0 ? '#F5222D' : '#39C15B'"
-                :type="Number(statisticsData.right.today.series[1].rate) >= 0 ? 'md-arrow-dropup' : 'md-arrow-dropdown'"
+              <i
+                  :style="{'color':Number(statisticsData.right.today.series[1].rate) >= 0 ? '#F5222D' : '#39C15B'}"
+                  :class="[Number(statisticsData.right.today.series[1].rate) >= 0 ? 'el-icon-caret-top' : 'el-icon-caret-bottom']"
               />
             </span>
             <echarts-new
@@ -88,9 +88,9 @@
               <i class="content-is" :class="Number(statisticsData.right.month[1].rate) >= 0 ? 'up' : 'down'"
                 >{{ Math.floor(statisticsData.right.month[1].rate) }}%</i
               >
-              <Icon
-                :color="Number(statisticsData.right.month[1].rate) >= 0 ? '#F5222D' : '#39C15B'"
-                :type="Number(statisticsData.right.month[1].rate) >= 0 ? 'md-arrow-dropup' : 'md-arrow-dropdown'"
+              <i
+                  :style="{'color':Number(statisticsData.right.month[1].rate) >= 0 ? '#F5222D' : '#39C15B'}"
+                  :class="[Number(statisticsData.right.month[1].rate) >= 0 ? 'el-icon-caret-top' : 'el-icon-caret-bottom']"
               />
             </span>
           </div>

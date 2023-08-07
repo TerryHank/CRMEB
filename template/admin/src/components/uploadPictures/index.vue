@@ -187,7 +187,8 @@
           <pagination
             v-if="total"
             :total="total"
-            :pageCount="6"
+            :pageCount="9"
+            layout="total, prev, pager, next, jumper"
             :page.sync="fileData.page"
             @pagination="pageChange"
             :limit.sync="fileData.limit"
@@ -939,7 +940,7 @@ export default {
   // width: 100%;
   overflow-x: hidden;
   overflow-y: auto;
-  // height: 300px;
+   min-height: 463px;
 }
 .right-col {
   // flex: 1;

@@ -131,7 +131,7 @@
 
         <el-dialog
           :visible.sync="modalPic"
-          width="1050px"
+          width="1024px"
           :title="modalTitle"
           :close-on-click-modal="false"
           :z-index="888"

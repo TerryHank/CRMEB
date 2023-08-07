@@ -46,7 +46,7 @@
       </draggable>
       <div>
         <el-dialog :visible.sync="modalPic"
-          width="950px"
+          width="1024px"
           title="上传图片"
           :close-on-click-modal="false"
           :z-index="1"

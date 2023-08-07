@@ -171,7 +171,7 @@
         </el-table-column>
       </el-table>
     </el-dialog>
-    <el-dialog :visible.sync="pictureModal" width="960px" title="上传商品图" :close-on-click-modal="false">
+    <el-dialog :visible.sync="pictureModal" width="1024px" title="上传商品图" :close-on-click-modal="false">
       <uploadPictures
         :isChoice="isChoice"
         @getPic="getPic"

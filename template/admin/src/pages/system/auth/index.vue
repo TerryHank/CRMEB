@@ -62,7 +62,7 @@
     <el-dialog :visible.sync="isTemplate" title="商业授权" width="447px" @closed="cancel">
       <iframe width="100%" height="580" :src="iframeUrl" frameborder="0"></iframe>
     </el-dialog>
-    <el-dialog :visible.sync="modalPic" width="960px" title="上传授权图片" :close-on-click-modal="false">
+    <el-dialog :visible.sync="modalPic" width="1024px" title="上传授权图片" :close-on-click-modal="false">
       <uploadPictures
         :isChoice="isChoice"
         @getPic="getPic"

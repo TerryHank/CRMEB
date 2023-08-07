@@ -108,7 +108,7 @@
       </el-form-item>
     </el-form>
     <!-- 上传图片-->
-    <el-dialog :visible.sync="modalPic" :modal="false" width="950px" title="上传图片" :close-on-click-modal="false">
+    <el-dialog :visible.sync="modalPic" :modal="false" width="1024px" title="上传图片" :close-on-click-modal="false">
       <uploadPictures :isChoice="isChoice" @getPic="getPic" v-if="modalPic"></uploadPictures>
     </el-dialog>
     <el-dialog :visible.sync="modals" :modal="false" title="商品列表" class="paymentFooter" width="900px">

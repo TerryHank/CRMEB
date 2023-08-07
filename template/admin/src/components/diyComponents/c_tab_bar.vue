@@ -47,7 +47,7 @@
     <div>
       <el-dialog
         v-model="modalPic"
-        width="950px"
+        width="1024px"
         scrollable
         footer-hide
         :show-close="false"

@@ -1091,7 +1091,6 @@
           <el-col :span="24" v-if="formValidate.is_limit">
             <el-form-item label="限购数量：" prop="limit_num">
               <div class="acea-row row-middle">
-                <span class="mr10"></span>
                 <el-input-number
                     :controls="false"
                   placeholder="请输入限购数量"

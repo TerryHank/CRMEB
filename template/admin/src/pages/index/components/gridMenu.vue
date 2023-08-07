@@ -27,7 +27,7 @@
     <el-col v-bind="grid" class="ivu-mb" v-auth="['admin-order-storeOrder-index']">
       <el-card shadow="never">
         <router-link :to="{ path: $routeProStr + '/order/list' }">
-          <i class="iconfont iconfenpeidingdanjine" style="color:#b37feb;"></i>
+          <i class="iconfont iconxiadanjianshu" style="color:#b37feb;"></i>
           <p>订单管理</p>
         </router-link>
       </el-card>

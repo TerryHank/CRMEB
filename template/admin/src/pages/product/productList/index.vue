@@ -439,7 +439,6 @@ export default {
           this.getDataList();
           this.clearBatchData(false);
           this.ids = [];
-          this.clearAll(false);
         })
         .catch((err) => {
           this.$message.error(err.msg);

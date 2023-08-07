@@ -557,9 +557,6 @@ export default {
         });
       });
     },
-    changeTemplate(e) {
-      // this.template = e;
-    },
     freight() {
       this.$refs.template.isTemplate = true;
     },

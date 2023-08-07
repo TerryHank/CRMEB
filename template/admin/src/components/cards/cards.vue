@@ -34,7 +34,7 @@
                   five1: index % 5 == 4,
                 }"
               >
-                <i :class="'el-icon-' + item.className"></i>
+                <span class="iconfont" :class="item.className"></span>
               </div>
             </div>
             <div class="card_box_txt">
@@ -66,7 +66,7 @@ export default {
 /*.card_cent >>> .ivu-card-body*/
 /*    width 100%*/
 /*    height 100%*/
-.card_box_cir1 >>> .ivu-icon
+.card_box_cir1 >>> .iconfont
    font-size: 26px
    color: #fff
  .one

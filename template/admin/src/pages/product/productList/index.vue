@@ -314,7 +314,7 @@
       </span>
     </el-dialog>
     <!-- 用户标签 -->
-    <el-dialog v-model="labelShow" title="请选择用户标签" width="500px" :show-close="false" :close-on-click-modal="false">
+    <el-dialog :visible.sync="labelShow" title="请选择用户标签" width="500px" :show-close="false" :close-on-click-modal="false">
       <userLabel ref="userLabel" @activeData="activeData" @close="labelClose"></userLabel>
     </el-dialog>
     <!-- 商品弹窗 -->
@@ -394,7 +394,6 @@ export default {
       list: [],
       tableList: [],
       headeNum: [],
-      treeSelect: [],
       loading: false,
       data: [],
       total: 0,
@@ -508,9 +507,9 @@ export default {
       this.batchFormData.logistics = e;
     },
     // 关联用户标签
-    openLabel(row) {
+    openLabel() {
       this.labelShow = true;
-      this.$refs.userLabel.userLabel(JSON.parse(JSON.stringify(this.dataLabel)));
+      // this.$refs.userLabel.setLabel(JSON.parse(JSON.stringify(this.dataLabel)));
     },
     closeLabel(label) {
       let index = this.dataLabel.indexOf(this.dataLabel.filter((d) => d.id == label.id)[0]);

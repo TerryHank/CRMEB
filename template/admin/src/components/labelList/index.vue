@@ -41,7 +41,9 @@ export default {
       isUser: false,
     };
   },
-  mounted() {},
+  mounted() {
+    this.setLabel();
+  },
   methods: {
     inArray: function (search, array) {
       for (let i in array) {
@@ -52,8 +54,8 @@ export default {
       return false;
     },
     // 用户标签
-    userLabel(data) {
-      this.dataLabel = data;
+    setLabel() {
+      // this.dataLabel = data;
       productUserLabel()
         .then((res) => {
           res.data.map((el) => {

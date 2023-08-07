@@ -84,7 +84,7 @@ class SystemCrud extends AuthController
 
         $dictionaryids = array_column($data['tableField'], 'dictionary_id');
         if ($dictionaryids) {
-            $dictionaryList = $service->getColumn([['ids', 'in', $dictionaryids]], 'value', 'id');
+            $dictionaryList = $service->getColumn([['id', 'in', $dictionaryids]], 'value', 'id');
         } else {
             $dictionaryList = [];
         }

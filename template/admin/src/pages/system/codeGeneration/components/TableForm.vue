@@ -32,6 +32,13 @@
         max-height="600"
         size="small"
       >
+        <el-table-column label="" min-width="40">
+          <template slot-scope="scope">
+            <div class="drag" v-if="!disabledInput(scope.$index)">
+              <img class="handle" src="@/assets/images/drag-icon.png" alt="" />
+            </div>
+          </template>
+        </el-table-column>
         <el-table-column label="字段名称" min-width="100">
           <template slot-scope="scope">
             <el-input
@@ -57,9 +64,35 @@
             <el-input v-model="scope.row.limit" :disabled="disabledInput(scope.$index)"></el-input>
           </template>
         </el-table-column>
-        <el-table-column label="默认值" min-width="130">
+        <el-table-column label="默认值" min-width="180">
           <template slot-scope="scope">
-            <el-input v-model="scope.row.default" :disabled="disabledInput(scope.$index)"></el-input>
+            {{ scope.row.default }}
+            <el-input
+              v-if="scope.row.field_type !== 'enum'"
+              class="input-with-select"
+              v-model="scope.row.default"
+              :disabled="disabledInput(scope.$index) || scope.row.default_type != 1"
+            >
+              <el-select v-model="scope.row.default_type" slot="prepend" placeholder="请选择">
+                <el-option
+                  :label="item.label"
+                  :value="item.value"
+                  v-for="item in defaultType"
+                  :key="item.value"
+                ></el-option>
+              </el-select>
+            </el-input>
+            <el-select
+              v-else
+              v-model="scope.row.default"
+              multiple
+              filterable
+              allow-create
+              default-first-option
+              placeholder="请添加"
+            >
+              <!-- <el-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value"> </el-option> -->
+            </el-select>
           </template>
         </el-table-column>
         <el-table-column label="字段描述" min-width="130">
@@ -71,9 +104,26 @@
             ></el-input>
           </template>
         </el-table-column>
-        <el-table-column label="列表" min-width="130">
+        <el-table-column label="查询方式" min-width="130">
+          <template slot-scope="scope">
+            <el-select v-model="scope.row.search" slot="prepend" placeholder="请选择">
+              <el-option
+                :label="item.label"
+                :value="item.value"
+                v-for="item in searchType"
+                :key="item.value"
+              ></el-option>
+            </el-select>
+          </template>
+        </el-table-column>
+        <el-table-column label="列表" width="60">
           <template slot-scope="scope">
             <el-checkbox v-model="scope.row.is_table" :disabled="disabledInput(scope.$index)"></el-checkbox>
+          </template>
+        </el-table-column>
+        <el-table-column label="必填" width="60">
+          <template slot-scope="scope">
+            <el-checkbox v-model="scope.row.required" :disabled="disabledInput(scope.$index)"></el-checkbox>
           </template>
         </el-table-column>
         <el-table-column label="列表名" min-width="130">
@@ -93,15 +143,15 @@
             </el-select>
           </template>
         </el-table-column>
-        <el-table-column label="字典配置" min-width="130">
+        <el-table-column label="数据字典" min-width="130">
           <template slot-scope="scope">
             <div class="table-options" v-if="['select', 'radio', 'checkbox'].includes(scope.row.from_type)">
-              <el-select>
+              <el-select v-model="scope.row.dictionary_id">
                 <el-option
-                  v-for="item in scope.row.options"
-                  :value="item.value"
-                  :key="item.value"
-                  :label="item.label"
+                  v-for="item in dictionaryList"
+                  :value="item.id"
+                  :key="item.id"
+                  :label="item.name"
                 ></el-option>
               </el-select>
               <i class="el-icon-edit create" @click="eidtOptions(scope.$index)" />
@@ -109,9 +159,9 @@
             <div v-else>--</div>
           </template>
         </el-table-column>
-        <el-table-column label="必填" min-width="130">
+        <el-table-column label="关联表" min-width="130">
           <template slot-scope="scope">
-            <el-checkbox v-model="scope.row.required" :disabled="disabledInput(scope.$index)"></el-checkbox>
+            <el-cascader v-model="scope.row.hasOne" :options="associationTable" :props="props"></el-cascader>
           </template>
         </el-table-column>
         <el-table-column label="操作" fixed="right" width="100">
@@ -124,6 +174,9 @@
     </div>
     <el-dialog :visible.sync="optionsModal" title="字典配置" :close-on-click-modal="false" width="400px">
       <div class="options-list">
+        <div class="mb10">
+          <el-input class="mr10" v-model="dictionaryName" placeholder="字典名称" style="width: 310px" />
+        </div>
         <div class="item" v-for="(item, index) in optionsList" :key="index">
           <el-input class="mr10" v-model="item.label" placeholder="label" style="width: 150px" />
           <el-input class="mr10" v-model="item.value" placeholder="value" style="width: 150px" />
@@ -140,8 +193,17 @@
 </template>
 
 <script>
-import { crudMenus, crudColumnType, crudFilePath } from '@/api/systemCodeGeneration';
-
+import {
+  crudMenus,
+  crudColumnType,
+  crudDataDictionary,
+  crudFilePath,
+  crudAssociationTable,
+  crudAssociationTableName,
+  crudDataDictionaryList,
+  saveCrudDataDictionaryList,
+} from '@/api/systemCodeGeneration';
+import Sortable from 'sortablejs';
 export default {
   name: '',
   props: {
@@ -169,13 +231,56 @@ export default {
       optionsList: [],
       index: 0,
       deleteField: [],
+      dictionaryName: '', // 字典名称
+      defaultType: [], // 默认类型
+      associationTable: [], // 关联表
+      props: {
+        lazy: true,
+        options: this.associationTable,
+        checkStrictly: true,
+        lazyLoad(node, resolve) {
+          const { value } = node;
+          console.log(value);
+          crudAssociationTableName(value).then((res) => {
+            console.log(res);
+            resolve(res.data);
+          });
+          // 通过调用resolve将子节点数据返回，通知组件数据加载完成
+        },
+      },
     };
   },
   created() {
     this.getCrudMenus();
   },
-  mounted() {},
+  mounted() {
+    this.$nextTick((e) => {
+      this.setSort();
+    });
+  },
   methods: {
+    setSort() {
+      // ref一定跟table上面的ref一致
+      const el = this.$refs.selection.$el.querySelectorAll('.el-table__body-wrapper > table > tbody')[0];
+      this.sortable = Sortable.create(el, {
+        ghostClass: 'sortable-ghost',
+        handle: '.handle',
+        setData: function (dataTransfer) {
+          dataTransfer.setData('Text', '');
+        },
+        // 监听拖拽事件结束时触发
+        onEnd: (evt) => {
+          console.log(evt.oldIndex, evt.newIndex);
+          this.elChangeExForArray(evt.oldIndex, evt.newIndex, this.tableField);
+        },
+      });
+    },
+    elChangeExForArray(index1, index2, array) {
+      const temp = array[index1];
+      array[index1] = array[index2];
+      array[index2] = temp;
+      return array;
+    },
     disabledInput(index) {
       let fieldInfo = this.tableField[index];
       let res = ['addTimestamps', 'addSoftDelete'].includes(this.tableField[index].field_type);
@@ -204,11 +309,27 @@ export default {
     },
     eidtOptions(i) {
       this.index = i;
-      this.optionsList = this.tableField[i].options || [{ label: '', value: '' }];
+      this.dictionaryId = this.tableField[i].dictionary_id || 0;
       this.optionsModal = true;
+      if (this.dictionaryId) {
+        crudDataDictionaryList(this.dictionaryId).then((res) => {
+          this.dictionaryName = res.data.name;
+          this.optionsList = res.data.value || [{ label: '', value: '' }];
+        });
+      } else {
+        this.optionsList = [{ label: '', value: '' }];
+      }
     },
     addOptions() {
-      this.$set(this.tableField[this.index], 'options', this.optionsList);
+      // this.$set(this.tableField[this.index], 'options', this.optionsList);
+      let d = {
+        name: this.dictionaryName,
+        value: this.optionsList,
+      };
+      saveCrudDataDictionaryList(this.dictionaryId, d).then((res) => {
+        this.optionsModal = false;
+        this.getCrudDataDictionary();
+      });
     },
     changeRadio(status) {
       this.tableField = [];
@@ -255,7 +376,10 @@ export default {
         table_name: '',
         limit: '',
         primaryKey: 0,
-        from_type: '0',
+        from_type: '',
+        search: '',
+        dictionary_id: 0,
+        hasOne: [],
       });
       // this.tableField.push();
     },
@@ -280,7 +404,10 @@ export default {
             table_name: '添加时间',
             limit: '',
             primaryKey: 0,
-            from_type: '0',
+            from_type: '',
+            search: '',
+            dictionary_id: 0,
+            hasOne: [],
           },
           {
             field: 'update_time',
@@ -292,7 +419,10 @@ export default {
             table_name: '修改时间',
             limit: '',
             primaryKey: 0,
-            from_type: '0',
+            from_type: '',
+            search: '',
+            dictionary_id: 0,
+            hasOne: [],
           },
         ];
         this.tableField = [...this.tableField, ...data];
@@ -319,7 +449,10 @@ export default {
             table_name: '伪删除',
             limit: '',
             primaryKey: 0,
-            from_type: '0',
+            from_type: '',
+            search: '',
+            dictionary_id: 0,
+            hasOne: [],
           },
         ];
         this.tableField = [...this.tableField, ...data];
@@ -352,6 +485,24 @@ export default {
       crudColumnType().then((res) => {
         this.columnTypeList = res.data.types;
         this.fromTypeList = res.data.form;
+        this.defaultType = res.data.default_type;
+        this.searchType = res.data.search_type;
+      });
+      this.getCrudDataDictionary();
+      crudAssociationTable().then((res) => {
+        this.associationTable = res.data;
+        console.log(res, '222');
+      });
+    },
+    getCrudDataDictionary() {
+      crudDataDictionary().then((res) => {
+        this.dictionaryList = res.data;
+      });
+    },
+
+    getCrudAssociationTableName(name) {
+      crudAssociationTableName(name).then((res) => {
+        console.log(res);
       });
     },
     del(row, index) {
@@ -372,35 +523,47 @@ export default {
   },
 };
 </script>
-<style lang="stylus" scoped>
+<style lang="scss" scoped>
 .form-width {
   width: 500px;
 }
-.item{
-  display flex
-  margin-bottom 10px
-  .row{
-    width 140px
-    margin-right 10px
+.item {
+  display: flex;
+  margin-bottom: 10px;
+  .row {
+    width: 140px;
+    margin-right: 10px;
   }
 }
-.table-options{
-  display flex
-  align-items center
-  .create{
+.table-options {
+  display: flex;
+  align-items: center;
+  .create {
     font-size: 16px;
-    margin-left 10px
-    cursor pointer
+    margin-left: 10px;
+    cursor: pointer;
   }
 }
-.options-list{
-  .item{
-    display flex
-    align-items center
-    .add{
-      font-size: 24px
-      color #2d8cf0
+.options-list {
+  .item {
+    display: flex;
+    align-items: center;
+    .add {
+      font-size: 24px;
+      color: #2d8cf0;
     }
+  }
+}
+/deep/ .el-input-group__prepend .el-select {
+  width: 85px;
+}
+.drag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  .handle {
+    width: 9px;
+    height: 15px;
   }
 }
 </style>

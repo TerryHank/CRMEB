@@ -12,7 +12,7 @@
           <el-form-item label="创建时间：">
             <el-date-picker
                 :editable="false"
-                :clearable="false"
+                clearable
                 @change="onchangeTime"
                 v-model="timeVal"
                 value-format="yyyy/MM/dd"

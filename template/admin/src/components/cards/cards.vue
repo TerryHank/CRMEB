@@ -34,7 +34,7 @@
                   five1: index % 5 == 4,
                 }"
               >
-                <Icon :type="item.className" />
+                <i :class="'el-icon-' + item.className"></i>
               </div>
             </div>
             <div class="card_box_txt">

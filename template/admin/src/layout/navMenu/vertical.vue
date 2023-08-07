@@ -16,24 +16,20 @@
           :key="val.path"
         >
           <template slot="title">
-            <Icon
-              :class="
-                ['defaults', 'classic'].includes(getThemeConfig.layout) && getThemeConfig.isCollapse ? 'center' : 'mr10'
-              "
-              :type="val.icon ? val.icon : ''"
-            />
+<!--            <i :class="['el-icon-' + val.icon, ['defaults', 'classic'].includes(getThemeConfig.layout) && getThemeConfig.isCollapse ? 'center' : 'mr10']"></i>-->
             <span>{{ $t(val.title) }} </span>
           </template>
           <SubItem :chil="val.children" />
         </el-submenu>
         <template v-else-if="val.is_show">
           <el-menu-item :index="val.path" :key="val.path">
-            <Icon
-              :class="
-                ['defaults', 'classic'].includes(getThemeConfig.layout) && getThemeConfig.isCollapse ? 'center' : 'mr10'
-              "
-              :type="val.icon ? val.icon : ''"
-            />
+<!--            <i :class="['el-icon-' + val.icon, ['defaults', 'classic'].includes(getThemeConfig.layout) && getThemeConfig.isCollapse ? 'center' : 'mr10']"></i>-->
+<!--            <Icon-->
+<!--              :class="-->
+<!--                ['defaults', 'classic'].includes(getThemeConfig.layout) && getThemeConfig.isCollapse ? 'center' : 'mr10'-->
+<!--              "-->
+<!--              :type="val.icon ? val.icon : ''"-->
+<!--            />-->
             <template slot="title" v-if="!val.isLink || (val.isLink && val.isIframe)">
               <span>{{ $t(val.title) }}</span>
             </template>

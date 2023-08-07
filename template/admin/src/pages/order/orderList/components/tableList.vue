@@ -835,14 +835,14 @@ export default {
     getToken() {
       this.header['Authori-zation'] = 'Bearer ' + getCookies('token');
     },
-    upExpress(res) {
-      importExpress({ file: res.data.src })
+    upExpress(data) {
+      importExpress({ file: data.data.src })
         .then((res) => {
-          this.$Message.success(res.msg);
+          this.$message.success(res.msg);
           this.getList();
         })
         .catch((res) => {
-          this.$Message.error(res.msg);
+          this.$message.error(res.msg);
         });
     },
     // 导出
@@ -915,6 +915,9 @@ export default {
 </script>
 
 <style scoped lang="stylus">
+/deep/ .el-upload-list{
+  display: none;
+}
 /deep/ .el-tabs__item {
   height: 54px !important;
   line-height: 54px !important;

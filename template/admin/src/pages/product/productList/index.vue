@@ -147,7 +147,9 @@
         <el-table-column label="操作" fixed="right" minWidth="150">
           <template slot-scope="scope">
             <a @click="look(scope.row)">查看</a>
-            <a @click="edit(scope.row)" class="ml10">编辑</a>
+            <el-divider direction="vertical"></el-divider>
+            <a @click="edit(scope.row)">编辑</a>
+            <el-divider direction="vertical"></el-divider>
             <el-dropdown size="small">
               <span class="el-dropdown-link">更多<i class="el-icon-arrow-down el-icon--right"></i> </span>
               <el-dropdown-menu slot="dropdown">
@@ -886,7 +888,6 @@ export default {
   cursor: pointer;
   color: #409eff;
   font-size: 12px;
-  margin-left: 10px;
 
 }
 .el-icon-arrow-down {

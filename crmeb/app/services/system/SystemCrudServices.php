@@ -201,6 +201,10 @@ class SystemCrudServices extends BaseServices
             ],
             'search_type' => [
                 [
+                    'value' => '',
+                    'label' => '请选择',
+                ],
+                [
                     'value' => Service::SEARCH_TYPE_EQ,
                     'label' => '等于搜索',
                 ],
@@ -223,6 +227,28 @@ class SystemCrudServices extends BaseServices
                 [
                     'value' => Service::SEARCH_TYPE_BETWEEN,
                     'label' => '用来时间区间搜索',
+                ],
+            ],
+            'default_type' => [
+                [
+                    'value' => '-1',
+                    'label' => '无',
+                    'disabled' => false,
+                ],
+                [
+                    'value' => '1',
+                    'label' => '自定义',
+                    'disabled' => true,
+                ],
+                [
+                    'value' => '2',
+                    'label' => 'NULL',
+                    'disabled' => false,
+                ],
+                [
+                    'value' => '3',
+                    'label' => 'CURRENT_TIMESTAMP',
+                    'disabled' => false,
                 ],
             ],
             'rule' => $rule
@@ -533,7 +559,7 @@ class SystemCrudServices extends BaseServices
                         'type' => $item['field_type'],
                         'comment' => $item['comment'],
                         'default' => $item['default'],
-                        'values' => $item['field_type'] == 'enum' ? $item['values'] : [],
+                        'values' => $item['field_type'] == 'enum' ? $item['default'] : [],
                     ];
                     continue;
                 }
@@ -556,7 +582,7 @@ class SystemCrudServices extends BaseServices
                     'type' => $item['field_type'],
                     'comment' => $item['comment'],
                     'default' => $item['default'],
-                    'values' => $item['field_type'] == 'enum' ? $item['values'] : [],
+                    'values' => $item['field_type'] == 'enum' ? $item['default'] : [],
                 ];
             }
         }
@@ -909,7 +935,7 @@ class SystemCrudServices extends BaseServices
                 //兼容枚举字段
                 if ($fieldType == 'enum') {
                     unset($option['default']);
-                    $option['values'] = $item['values'];
+                    $option['values'] = $item['default'];
                 }
                 $table->addColumn($item['field'], $this->changeTabelRule($item['field_type']), $option);
             }
@@ -997,6 +1023,8 @@ class SystemCrudServices extends BaseServices
         $viewRouter->setFilePathName($filePath['router'] ?? '')->setbasePath($basePath)->handle($tableName, [
             'route' => $routeName,
             'menuName' => $options['menuName'],
+            'modelName' => $options['modelName'] ?? $options['menuName'],
+            'tableFields' => $this->getTableInfo($tableName)
         ]);
         //生成前台接口
         $viewApi = app()->make(ViewApi::class);

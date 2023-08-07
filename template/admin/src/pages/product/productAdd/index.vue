@@ -1091,7 +1091,6 @@
           <el-col :span="24" v-if="formValidate.is_limit">
             <el-form-item label="限购数量：" prop="limit_num">
               <div class="acea-row row-middle">
-                <span class="mr10"></span>
                 <el-input-number
                     :controls="false"
                   placeholder="请输入限购数量"
@@ -1116,6 +1115,7 @@
             <el-form-item label="预售活动时间：" prop="presale_time">
               <div class="acea-row row-middle">
                 <el-date-picker
+                    clearable
                   :editable="false"
                   type="datetimerange"
                   format="yyyy-MM-dd HH:mm"

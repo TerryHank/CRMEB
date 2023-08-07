@@ -12,7 +12,7 @@
           :title="$t(v.title)"
         >
           <div :class="setColumnsAsidelayout" v-if="!v.isLink || (v.isLink && v.isIframe)">
-            <Icon :type="v.icon" />
+            <i :class="'el-icon-' + v.icon"></i>
             <div class="font12">
               {{
                 $t(v.title) && $t(v.title).length >= 4
@@ -23,7 +23,7 @@
           </div>
           <div :class="setColumnsAsidelayout" v-else>
             <a :href="v.isLink" target="_blank">
-              <Icon :type="v.icon" />
+              <i :class="'el-icon-' + v.icon"></i>
               <div class="font12">
                 {{
                   $t(v.title) && $t(v.title).length >= 4

@@ -12,10 +12,9 @@
             <span>昨日 {{ item.yesterday }}</span>
             <span class="ivu-mr">
               日环比 {{ Number(item.today_ratio) }}%
-              <Icon
-                :type="Number(item.today_ratio) >= 0 ? 'md-arrow-dropup' : 'md-arrow-dropdown'"
+              <i
                 class="iconColor"
-                :class="Number(item.today_ratio) >= 0 ? ' ' : 'on'"
+                :class="[Number(item.today_ratio) >= 0 ? ' ' : 'on',Number(item.today_ratio) >= 0 ? 'el-icon-caret-top' : 'el-icon-caret-bottom\n']"
               />
             </span>
           </div>

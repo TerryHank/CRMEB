@@ -20,8 +20,8 @@
           <el-col :xl="6" :lg="12" :md="13" :sm="12" :xs="24">
             <el-form-item label="时间范围：" class="tab_data">
               <el-date-picker
+                  clearable
                 :editable="false"
-                style="width: 80%"
                 @change="onchangeTime"
                 format="yyyy/MM/dd"
                 value-format="yyyy/MM/dd"
@@ -29,6 +29,7 @@
                 range-separator="至"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
+                  style="width: 80%"
               ></el-date-picker>
             </el-form-item>
           </el-col>

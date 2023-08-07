@@ -743,7 +743,7 @@
 					data = {
 						member_card_code: '',
 						member_card_pwd: '',
-						from: 'H5 '
+						from: 'H5'
 					};
 				if (!formData.account) {
 					return uni.showToast({

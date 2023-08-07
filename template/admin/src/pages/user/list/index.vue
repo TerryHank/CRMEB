@@ -101,6 +101,7 @@
             </el-form-item>
             <el-form-item label="访问时间：" label-for="user_time" v-if="user_time_type">
               <el-date-picker
+                  clearable
                   :editable="false"
                   @change="onchangeTime"
                   v-modal="timeVal"

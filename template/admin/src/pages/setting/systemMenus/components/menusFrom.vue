@@ -69,8 +69,8 @@
         <div class="scollhide">
           <div class="iconlist">
             <ul class="list-inline">
-              <li class="icons-item" v-for="(item, i) in list" :key="i" :title="item.type">
-                <Icon :type="item.type" @click="iconChange(item.type)" class="ivu-icon" />
+              <li class="icons-item" v-for="(item, i) in iconVal ? searchData :list" :key="i" :title="item">
+                <i :class="'el-icon-' + item" class="f-s-24" @click="iconChange(item)"></i>
               </li>
             </ul>
           </div>
@@ -146,6 +146,7 @@ export default {
       search: icon,
       ruleModal: false,
       ruleList: [],
+      searchData: []
     };
   },
   watch: {
@@ -267,13 +268,7 @@ export default {
     },
     // 搜索
     upIcon(n) {
-      let arrs = [];
-      for (var i = 0; i < this.search.length; i++) {
-        if (this.search[i].type.indexOf(n) !== -1) {
-          arrs.push(this.search[i]);
-          this.list = arrs;
-        }
-      }
+      this.searchData = this.list.filter(item=> item.indexOf(this.iconVal) > -1);
     },
     // 搜索规则
     searchRules() {
@@ -413,8 +408,8 @@ export default {
   padding-top: 10px;
 }
 
-.icons-item .ivu-icon {
-  font-size: 16px;
+.icons-item .f-s-24 {
+  font-size: 24px;
 }
 
 .search-rule {

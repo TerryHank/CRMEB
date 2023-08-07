@@ -70,6 +70,8 @@ class ViewPages extends Make
     {
         $field = $options['field'] ?? [];
         $route = $options['route'] ?? '';
+        $modelName = $options['modelName'] ?? $name;
+        $tableFields = $options['tableFields'] ?? [];
 
         $contentVue = [];
         $contentSearchVue = [];
@@ -144,6 +146,16 @@ CONTENT;
         $this->value['nameStudly'] = Str::studly($name);
         $this->value['nameCamel'] = Str::camel($name);
         $this->value['content-table-vue'] = $contentVue ? implode("\n", $contentVue) : '';
+
+        $descriptionContent = '';
+        foreach ($tableFields as $field) {
+            $tab = $this->tab(2);
+            $descriptionContent .= <<<CONTENT
+$tab<el-descriptions-item label="$field[common]">{{info.$field[field]}}</el-descriptions-item>
+CONTENT;
+        }
+        $this->value['content-descriptions-vue'] = $descriptionContent;
+        $this->value['modelName'] = $modelName;
 
         if ($contentSearchVue) {
             $templateContent = file_get_contents($this->getStub('form'));

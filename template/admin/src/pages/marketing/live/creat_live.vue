@@ -96,6 +96,7 @@
           <el-col :span="24">
             <el-form-item label="直播时间：" prop="name">
               <el-date-picker
+                  clearable
                 type="datetimerange"
                 format="yyyy-MM-dd HH:mm"
                 placeholder="请选择直播时间"

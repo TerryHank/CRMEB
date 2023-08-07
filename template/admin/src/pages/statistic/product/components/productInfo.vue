@@ -64,10 +64,12 @@
             <span class="content-time spBlock"
               >环比增长：<i class="content-is" :class="Number(item.list.percent) >= 0 ? 'up' : 'down'"
                 >{{ item.list.percent }}%</i
-              ><Icon
-                :color="Number(item.list.percent) >= 0 ? '#F5222D' : '#39C15B'"
-                :type="Number(item.list.percent) >= 0 ? 'md-arrow-dropup' : 'md-arrow-dropdown'"
-            /></span>
+              >
+              <i
+                  :style="{'color':Number(item.list.percent) >= 0 ? '#F5222D' : '#39C15B'}"
+                  :class="[Number(item.list.percent) >= 0 ? 'el-icon-caret-top' : 'el-icon-caret-bottom']"
+              />
+            </span>
           </div>
         </el-col>
       </el-row>

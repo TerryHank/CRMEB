@@ -146,7 +146,7 @@ CONTENT;
 
         $content = '';
         foreach ($fields as $item) {
-            if (isset($item['hasOne'])) {
+            if (isset($item['hasOne']) && $item['hasOne']) {
                 [$modelName, $foreignKey] = is_array($item['hasOne']) ? $item['hasOne'] : [$item['hasOne'], 'id'];
                 $content .= "\n" . str_replace(
                         ['{%name%}', '{%date%}', '{%field%}', '{%class%}', '{%foreignKey%}', '{%localKey%}'],

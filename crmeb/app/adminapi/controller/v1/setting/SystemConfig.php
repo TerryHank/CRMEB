@@ -342,6 +342,9 @@ class SystemConfig extends AuthController
         if (isset($post['sign_give_exp'])) {
             if(!is_int($post['sign_give_exp']) || $post['sign_give_exp'] < 0) return app('json')->fail('签到赠送经验请填写大于等于0的整数');
         }
+        if (isset($post['integral_frozen'])) {
+            if(!is_int($post['integral_frozen']) || $post['integral_frozen'] < 0) return app('json')->fail('积分冻结天数请填写大于等于0的整数');
+        }
 
         foreach ($post as $k => $v) {
             $config_one = $this->services->getOne(['menu_name' => $k]);

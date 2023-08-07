@@ -32,15 +32,15 @@
           <el-col :span="12">
             <el-form-item label="时间范围：" class="tab_data">
               <el-date-picker
+                  clearable
                 :editable="false"
-                style="width: 100%"
                 @change="onchangeTime"
                 format="yyyy-MM-dd"
                 value-format="yyyy-MM-dd"
                 type="daterange"
-                range-separator="至"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
+                  style="width: 100%"
               ></el-date-picker>
             </el-form-item>
           </el-col>

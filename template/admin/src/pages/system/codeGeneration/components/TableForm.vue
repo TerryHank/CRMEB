@@ -1,8 +1,8 @@
 <template>
   <div class="main">
-    <el-alert closable>
-      crud生成说明
-      <template #title>
+    <el-alert closable class="mb20">
+      <template v-slot:title>crud生成说明</template>
+      <template>
         <p>
           1、字段配置中表存在生成的字段为表内列的信息,并且主键、伪删除字段不允许设置为列，主键默认展示在列表中，伪删除字段不允许展示
         </p>

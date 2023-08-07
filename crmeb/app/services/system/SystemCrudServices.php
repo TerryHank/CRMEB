@@ -201,6 +201,10 @@ class SystemCrudServices extends BaseServices
             ],
             'search_type' => [
                 [
+                    'value' => '',
+                    'label' => '请选择',
+                ],
+                [
                     'value' => Service::SEARCH_TYPE_EQ,
                     'label' => '等于搜索',
                 ],

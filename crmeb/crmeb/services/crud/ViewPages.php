@@ -151,7 +151,7 @@ CONTENT;
         foreach ($tableFields as $field) {
             $tab = $this->tab(2);
             $descriptionContent .= <<<CONTENT
-$tab<el-descriptions-item label="$field[commit]">{{info.$field[field]}}</el-descriptions-item>
+$tab<el-descriptions-item label="$field[common]">{{info.$field[field]}}</el-descriptions-item>
 CONTENT;
         }
         $this->value['content-descriptions-vue'] = $descriptionContent;

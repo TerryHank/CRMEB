@@ -997,6 +997,8 @@ class SystemCrudServices extends BaseServices
         $viewRouter->setFilePathName($filePath['router'] ?? '')->setbasePath($basePath)->handle($tableName, [
             'route' => $routeName,
             'menuName' => $options['menuName'],
+            'modelName' => $options['modelName'] ?? $options['menuName'],
+            'tableFields' => $this->getTableInfo($tableName)
         ]);
         //生成前台接口
         $viewApi = app()->make(ViewApi::class);

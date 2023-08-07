@@ -122,6 +122,7 @@ class SystemCrud extends AuthController
                     'type' => $item['from_type'],
                     'name' => $name,
                     'required' => $item['required'],
+                    'hasOne' => $item['hasOne'] ?? '',
                     'option' => $option,
                 ];
             }

@@ -533,7 +533,7 @@ class SystemCrudServices extends BaseServices
                         'type' => $item['field_type'],
                         'comment' => $item['comment'],
                         'default' => $item['default'],
-                        'values' => $item['field_type'] == 'enum' ? $item['values'] : [],
+                        'values' => $item['field_type'] == 'enum' ? $item['default'] : [],
                     ];
                     continue;
                 }
@@ -556,7 +556,7 @@ class SystemCrudServices extends BaseServices
                     'type' => $item['field_type'],
                     'comment' => $item['comment'],
                     'default' => $item['default'],
-                    'values' => $item['field_type'] == 'enum' ? $item['values'] : [],
+                    'values' => $item['field_type'] == 'enum' ? $item['default'] : [],
                 ];
             }
         }
@@ -909,7 +909,7 @@ class SystemCrudServices extends BaseServices
                 //兼容枚举字段
                 if ($fieldType == 'enum') {
                     unset($option['default']);
-                    $option['values'] = $item['values'];
+                    $option['values'] = $item['default'];
                 }
                 $table->addColumn($item['field'], $this->changeTabelRule($item['field_type']), $option);
             }

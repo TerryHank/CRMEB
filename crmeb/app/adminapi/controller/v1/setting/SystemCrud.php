@@ -87,7 +87,7 @@ class SystemCrud extends AuthController
             if (in_array($item['field_type'], ['datetime', 'timestamp', 'time', 'date', 'year']) && $item['limit'] > 6) {
                 return app('json')->fail('字段' . $item['field'] . '长度不能大于6');
             }
-            if ($item['field_type'] == 'enum' && !is_array($item['values'])) {
+            if ($item['field_type'] == 'enum' && !is_array($item['default'])) {
                 return app('json')->fail('数据类型为枚举时,默认值为数组类型');
             }
             //收集列表展示数据

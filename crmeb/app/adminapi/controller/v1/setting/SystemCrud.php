@@ -725,6 +725,27 @@ class SystemCrud extends AuthController
     }
 
     /**
+     * 查看数据字典
+     * @param SystemCrudDataService $service
+     * @param $id
+     * @return Response
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/7
+     */
+    public function getDataDictionaryOne(SystemCrudDataService $service, $id)
+    {
+        if (!$id) {
+            return app('json')->fail('缺少参数');
+        }
+        $info = $service->get($id);
+        if (!$info) {
+            return app('json')->fail('没有查询到数据');
+        }
+        return app('json')->success($info->toArray());
+    }
+
+    /**
      * 获取数据字典列表
      * @param SystemCrudDataService $service
      * @return Response

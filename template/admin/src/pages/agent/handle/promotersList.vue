@@ -33,6 +33,7 @@
             <el-select v-model="formValidate.type" clearable class="form_content_width">
               <el-option
                   v-for="(item, i) in listTitle === 'man' ? fromList.fromTxt2 : fromList.fromTxt3"
+                  :key="i"
                   :value="item.val"
                   :label="item.text"
               ></el-option>

@@ -176,10 +176,13 @@ class SpreadsheetExcelService
 
     /**
      * 设置第二行标题内容
-     * @param $info  array (['name'=>'','site'=>'','phone'=>123] || ['我是表名','我是地址','我是手机号码'] ) || string 自定义
-     * @return string
+     * @param $info
+     * @return string|void
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/7
      */
-    private static function setCellInfo(array $info)
+    private static function setCellInfo($info)
     {
         $content = ['操作者：', '导出日期：' . date('Y-m-d', time()), '地址：', '电话：'];
         if (is_array($info) && !empty($info)) {

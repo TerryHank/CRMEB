@@ -225,6 +225,28 @@ class SystemCrudServices extends BaseServices
                     'label' => '用来时间区间搜索',
                 ],
             ],
+            'default_type' => [
+                [
+                    'value' => '-1',
+                    'label' => '无',
+                    'disabled' => false,
+                ],
+                [
+                    'value' => '1',
+                    'label' => '自定义',
+                    'disabled' => true,
+                ],
+                [
+                    'value' => '2',
+                    'label' => 'NULL',
+                    'disabled' => false,
+                ],
+                [
+                    'value' => '3',
+                    'label' => 'CURRENT_TIMESTAMP',
+                    'disabled' => false,
+                ],
+            ],
             'rule' => $rule
         ];
     }

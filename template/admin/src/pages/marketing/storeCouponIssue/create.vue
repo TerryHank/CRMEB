@@ -99,6 +99,7 @@
         <el-form-item v-show="!isCouponTime" label="">
           <el-date-picker
             v-model="datetime1"
+            clearable
             :editable="false"
             type="datetimerange"
             value-format="yyyy/MM/dd HH:mm:ss"
@@ -117,6 +118,7 @@
         </el-form-item>
         <el-form-item v-show="isReceiveTime" label="">
           <el-date-picker
+              clearable
             v-model="datetime2"
             type="datetimerange"
             value-format="yyyy/MM/dd HH:mm:ss"

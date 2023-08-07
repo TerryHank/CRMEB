@@ -147,7 +147,9 @@
         <el-table-column label="操作" fixed="right" minWidth="150">
           <template slot-scope="scope">
             <a @click="look(scope.row)">查看</a>
-            <a @click="edit(scope.row)" class="ml10">编辑</a>
+            <el-divider direction="vertical"></el-divider>
+            <a @click="edit(scope.row)">编辑</a>
+            <el-divider direction="vertical"></el-divider>
             <el-dropdown size="small">
               <span class="el-dropdown-link">更多<i class="el-icon-arrow-down el-icon--right"></i> </span>
               <el-dropdown-menu slot="dropdown">
@@ -314,7 +316,7 @@
       </span>
     </el-dialog>
     <!-- 用户标签 -->
-    <el-dialog v-model="labelShow" title="请选择用户标签" width="500px" :show-close="false" :close-on-click-modal="false">
+    <el-dialog :visible.sync="labelShow" title="请选择用户标签" width="500px" :show-close="false" :close-on-click-modal="false">
       <userLabel ref="userLabel" @activeData="activeData" @close="labelClose"></userLabel>
     </el-dialog>
     <!-- 商品弹窗 -->
@@ -394,7 +396,6 @@ export default {
       list: [],
       tableList: [],
       headeNum: [],
-      treeSelect: [],
       loading: false,
       data: [],
       total: 0,
@@ -508,9 +509,9 @@ export default {
       this.batchFormData.logistics = e;
     },
     // 关联用户标签
-    openLabel(row) {
+    openLabel() {
       this.labelShow = true;
-      this.$refs.userLabel.userLabel(JSON.parse(JSON.stringify(this.dataLabel)));
+      // this.$refs.userLabel.setLabel(JSON.parse(JSON.stringify(this.dataLabel)));
     },
     closeLabel(label) {
       let index = this.dataLabel.indexOf(this.dataLabel.filter((d) => d.id == label.id)[0]);
@@ -887,7 +888,6 @@ export default {
   cursor: pointer;
   color: #409eff;
   font-size: 12px;
-  margin-left: 6px;
 
 }
 .el-icon-arrow-down {

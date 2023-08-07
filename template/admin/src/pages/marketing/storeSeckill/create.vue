@@ -97,6 +97,7 @@
                 <el-form-item label="活动时间：" prop="section_time">
                   <div>
                     <el-date-picker
+                        clearable
                       :editable="false"
                       type="daterange"
                       format="yyyy-MM-dd"

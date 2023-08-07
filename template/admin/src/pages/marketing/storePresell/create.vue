@@ -109,6 +109,7 @@
                 <el-form-item label="预售活动时间：" prop="section_time">
                   <div class="acea-row row-middle">
                     <el-date-picker
+                        clearable
                       :editable="false"
                       type="datetimerange"
                       format="yyyy-MM-dd HH:mm"

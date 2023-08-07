@@ -20,6 +20,7 @@
                 <el-radio :label="item.val" v-for="(item, i) in fromList.fromTxt" :key="i">{{ item.text }}</el-radio>
               </el-radio-group>
               <el-date-picker
+                  clearable
                 :editable="false"
                 @change="onchangeTime"
                 v-model="timeVal"

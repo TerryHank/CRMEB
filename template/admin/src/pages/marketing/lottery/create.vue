@@ -28,6 +28,7 @@
                 <el-form-item label="活动时间：">
                   <div class="acea-row row-middle">
                     <el-date-picker
+                        clearable
                       :editable="false"
                       type="datetimerange"
                       format="yyyy-MM-dd HH:mm"

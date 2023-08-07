@@ -13,6 +13,7 @@
           <el-col span="10">
             <el-form-item label="操作时间：">
               <el-date-picker
+                  clearable
                 :editable="false"
                 @change="onchangeTime"
                 v-model="timeVal"

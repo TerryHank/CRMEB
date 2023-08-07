@@ -22,6 +22,7 @@
 <!--                }}</el-radio-button>-->
 <!--            </el-radio-group>-->
             <el-date-picker
+                clearable
                 :editable="false"
                 @change="onchangeTime"
                 v-model="timeVal"

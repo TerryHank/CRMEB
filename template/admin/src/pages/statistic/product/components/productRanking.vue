@@ -8,7 +8,7 @@
         </el-select>
         <el-date-picker
           :editable="false"
-          :clearable="false"
+          clearable
           @change="onchangeTime"
           v-model="timeVal"
           format="yyyy/MM/dd"
@@ -17,7 +17,7 @@
           range-separator="至"
           start-placeholder="开始日期"
           end-placeholder="结束日期"
-          
+
           class="mr20"
         ></el-date-picker>
         <el-button type="primary" class="mr20" @click="getList">查询</el-button>

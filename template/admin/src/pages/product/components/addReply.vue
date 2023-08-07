@@ -50,6 +50,7 @@
       </el-form-item>
       <el-form-item label="评价时间">
         <el-date-picker
+            clearable
           v-model="add_time"
           type="datetime"
           value-format="yyyy/MM/dd"

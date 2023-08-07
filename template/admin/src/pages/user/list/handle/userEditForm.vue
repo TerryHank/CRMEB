@@ -22,6 +22,7 @@
           <div class="item">
             <el-form-item label="生日：">
               <el-date-picker
+                  clearable
                 class="form-sty"
                 type="date"
                 v-model="formItem.birthday"

@@ -5,6 +5,7 @@
         <el-form ref="formValidate" :model="formValidate" inline label-width="80px" label-position="left" @submit.native.prevent>
           <el-form-item label="评论时间：">
             <el-date-picker
+                clearable
                 :editable="false"
                 @change="onchangeTime"
                 v-model="timeVal"

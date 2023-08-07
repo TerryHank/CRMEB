@@ -15,7 +15,7 @@
         <h3>关注趋势</h3>
         <el-date-picker
           :editable="false"
-          :clearable="false"
+          clearable
           @change="onchangeTime"
           v-model="timeVal"
           format="yyyy/MM/dd"

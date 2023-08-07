@@ -54,6 +54,7 @@
             <el-col v-bind="grid">
               <el-form-item label="核销时效：" label-for="valid_time">
                 <el-date-picker
+                    clearable
                   :editable="false"
                   @change="onchangeDate"
                   v-model="formItem.valid_time"

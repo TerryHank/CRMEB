@@ -5,7 +5,7 @@
       <dateRadio @selectDate="onSelectDate"></dateRadio>
       <el-date-picker
         :editable="false"
-        :clearable="false"
+        clearable
         @change="onchangeTime"
         v-model="timeVal"
         format="yyyy/MM/dd"

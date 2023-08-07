@@ -17,6 +17,7 @@
               </el-radio-group>
               <el-date-picker
                 :editable="false"
+                clearable
                 @change="onchangeTime"
                 v-model="timeVal"
                 format="yyyy/MM/dd"

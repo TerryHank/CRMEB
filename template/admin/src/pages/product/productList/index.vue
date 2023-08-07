@@ -886,7 +886,7 @@ export default {
   cursor: pointer;
   color: #409eff;
   font-size: 12px;
-  margin-left: 6px;
+  margin-left: 10px;
 
 }
 .el-icon-arrow-down {

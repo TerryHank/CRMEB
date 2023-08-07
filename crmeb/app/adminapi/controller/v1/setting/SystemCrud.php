@@ -23,7 +23,6 @@ use app\services\system\SystemMenusServices;
 use crmeb\services\CacheService;
 use crmeb\services\crud\Make;
 use crmeb\services\FileService;
-use crmeb\utils\Terminal;
 use think\facade\App;
 use think\helper\Str;
 use think\Response;
@@ -50,7 +49,7 @@ class SystemCrud extends AuthController
     }
 
     /**
-     * @return \think\Response
+     * @return Response
      * @author 等风来
      * @email 136327134@qq.com
      * @date 2023/4/11
@@ -61,12 +60,12 @@ class SystemCrud extends AuthController
     }
 
     /**
-     * @return \think\Response
+     * @return Response
      * @author 等风来
      * @email 136327134@qq.com
      * @date 2023/4/11
      */
-    public function save($id = 0)
+    public function save(SystemCrudDataService $service, $id = 0)
     {
         $data = $this->request->postMore([
             ['pid', 0],//上级菜单id
@@ -82,6 +81,14 @@ class SystemCrud extends AuthController
         ]);
 
         $fromField = $columnField = [];
+
+        $dictionaryids = array_column($data['tableField'], 'dictionary_id');
+        if ($dictionaryids) {
+            $dictionaryList = $service->getColumn([['ids', 'in', $dictionaryids]], 'value', 'id');
+        } else {
+            $dictionaryList = [];
+        }
+
         foreach ($data['tableField'] as $item) {
             //判断字段长度
             if (in_array($item['field_type'], ['datetime', 'timestamp', 'time', 'date', 'year']) && $item['limit'] > 6) {
@@ -103,7 +110,7 @@ class SystemCrud extends AuthController
             //收集表单展示数据
             if ($item['from_type']) {
                 $name = $item['table_name'] ?: $item['comment'];
-                $option = $item['options'] ?? [];
+                $option = $item['options'] ?? $dictionaryList[$item['dictionary_id']] ?? [];
                 if (!$name) {
                     return app('json')->fail(500048, [], ['field' => $item['field']]);
                 }
@@ -138,7 +145,7 @@ class SystemCrud extends AuthController
 
     /**
      * 获取创建文件的目录存放位置
-     * @return \think\Response
+     * @return Response
      * @author 等风来
      * @email 136327134@qq.com
      * @date 2023/4/11
@@ -198,7 +205,7 @@ class SystemCrud extends AuthController
 
     /**
      * @param $id
-     * @return \think\Response
+     * @return Response
      * @author 等风来
      * @email 136327134@qq.com
      * @date 2023/4/12
@@ -416,7 +423,7 @@ class SystemCrud extends AuthController
 
     /**
      * 获取tree菜单
-     * @return \think\Response
+     * @return Response
      * @author 等风来
      * @email 136327134@qq.com
      * @date 2023/4/11
@@ -469,7 +476,7 @@ class SystemCrud extends AuthController
 
     /**
      * 获取创建表数据类型
-     * @return \think\Response
+     * @return Response
      * @author 等风来
      * @email 136327134@qq.com
      * @date 2023/4/11
@@ -482,7 +489,7 @@ class SystemCrud extends AuthController
     /**
      * @param SystemMenusServices $services
      * @param $id
-     * @return \think\Response
+     * @return Response
      * @author 等风来
      * @email 136327134@qq.com
      * @date 2023/4/11
@@ -734,12 +741,12 @@ class SystemCrud extends AuthController
 
     /**
      * 删除数据字典
-     * @author 等风来
-     * @email 136327134@qq.com
-     * @date 2023/8/4
      * @param SystemCrudDataService $service
      * @param $id
      * @return Response
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/4
      */
     public function deleteDataDictionary(SystemCrudDataService $service, $id)
     {

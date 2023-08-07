@@ -16,14 +16,14 @@
           :key="val.path"
         >
           <template slot="title">
-            <i :class="['el-icon-' + val.icon, ['defaults', 'classic'].includes(getThemeConfig.layout) && getThemeConfig.isCollapse ? 'center' : 'mr10']"></i>
+<!--            <i :class="['el-icon-' + val.icon, ['defaults', 'classic'].includes(getThemeConfig.layout) && getThemeConfig.isCollapse ? 'center' : 'mr10']"></i>-->
             <span>{{ $t(val.title) }} </span>
           </template>
           <SubItem :chil="val.children" />
         </el-submenu>
         <template v-else-if="val.is_show">
           <el-menu-item :index="val.path" :key="val.path">
-            <i :class="['el-icon-' + val.icon, ['defaults', 'classic'].includes(getThemeConfig.layout) && getThemeConfig.isCollapse ? 'center' : 'mr10']"></i>
+<!--            <i :class="['el-icon-' + val.icon, ['defaults', 'classic'].includes(getThemeConfig.layout) && getThemeConfig.isCollapse ? 'center' : 'mr10']"></i>-->
 <!--            <Icon-->
 <!--              :class="-->
 <!--                ['defaults', 'classic'].includes(getThemeConfig.layout) && getThemeConfig.isCollapse ? 'center' : 'mr10'-->

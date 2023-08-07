@@ -86,9 +86,9 @@
 			if (this.isLogin) {
 				this.getPayType();
 			}
-			//#ifdef H5
+			// #ifdef H5
 			this.isWeixin = this.$wechat.isWeixin();
-			//#endif
+			// #endif
 		},
 		methods: {
 			inputChange(e){

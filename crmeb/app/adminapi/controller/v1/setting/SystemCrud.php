@@ -469,7 +469,8 @@ class SystemCrud extends AuthController
         foreach ($tableInfo as $key => $item) {
             $data[] = [
                 'label' => $item['comment'] ?: $key,
-                'value' => $key
+                'value' => $key,
+                'leaf' => true
             ];
         }
         return app('json')->success($data);

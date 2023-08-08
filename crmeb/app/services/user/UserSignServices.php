@@ -143,14 +143,9 @@ class UserSignServices extends BaseServices
         if ($this->getIsSign($uid, 'today')) {
             throw new ApiException(410293);
         }
-
+        $title = '签到奖励';
         //检测昨天是否签到，如果没有签到，连续签到清0
-        if (!$this->getIsSign($uid, 'yesterday')) {
-            $title = '签到奖励';
-            $user->sign_num = 0;
-        } else {
-            $title = '连续签到奖励';
-        }
+        if (!$this->getIsSign($uid, 'yesterday')) $user->sign_num = 0;
 
         //获取签到周期配置，如果周签到，每周一清空连续签到记录，如果月签到，每月一日清空连续签到记录
         $sign_mode = sys_config('sign_mode', 1);
@@ -166,13 +161,23 @@ class UserSignServices extends BaseServices
 
         //连续签到和累积签到奖励
         $signRewardsServices = app()->make(SystemSignRewardServices::class);
-        [$continuousRewardPoint, $continuousRewardExp] = $signRewardsServices->getSignRewards(0, $continuousDays);
-        [$cumulativeRewardPoint, $cumulativeRewardExp] = $signRewardsServices->getSignRewards(1, $cumulativeDays);
-
-
-        $sign_point = sys_config('sign_give_point', 0) + $continuousRewardPoint + $cumulativeRewardPoint;
-        $sign_exp = sys_config('member_func_status', 1) ? sys_config('sign_give_exp', 0) + $continuousRewardExp + $cumulativeRewardExp : 0;
-
+        [$continuousStatus, $continuousRewardPoint, $continuousRewardExp] = $signRewardsServices->getSignRewards(0, $continuousDays);
+        [$cumulativeStatus, $cumulativeRewardPoint, $cumulativeRewardExp] = $signRewardsServices->getSignRewards(1, $cumulativeDays);
+        if (!$continuousStatus && !$cumulativeStatus) {
+            $sign_point = sys_config('sign_give_point', 0);
+            $sign_exp = sys_config('member_func_status', 1) ? sys_config('sign_give_exp', 0) : 0;
+        } else {
+            if ($continuousStatus && $cumulativeStatus) {
+                $sign_point = $continuousRewardPoint + $cumulativeRewardPoint;
+                $sign_exp = $continuousRewardExp + $cumulativeRewardExp;
+            } elseif ($continuousStatus) {
+                $sign_point = $continuousRewardPoint;
+                $sign_exp = $continuousRewardExp;
+            } elseif ($cumulativeStatus) {
+                $sign_point = $cumulativeRewardPoint;
+                $sign_exp = $cumulativeRewardExp;
+            }
+        }
 
         //会员签到积分会员奖励
         if ($user->is_money_level > 0) {
@@ -182,11 +187,7 @@ class UserSignServices extends BaseServices
             $sign_rule_number = $memberCardService->isOpenMemberCard('sign');
             if ($sign_rule_number) {
                 $up_num = (int)$sign_rule_number * $sign_point - $sign_point;
-                if (!$this->getIsSign($uid, 'yesterday')) {
-                    $title = '签到奖励(SVIP+' . $up_num . ')';
-                } else {
-                    $title = '连续签到奖励(SVIP+' . $up_num . ')';
-                }
+                if (!$this->getIsSign($uid, 'yesterday')) $title = '签到奖励(SVIP+' . $up_num . ')';
             }
         }
 
@@ -349,7 +350,7 @@ class UserSignServices extends BaseServices
 
         //格式化签到数据
         $signList = array_chunk($signList, 7);
-        
-        return compact('signList', 'continuousSignDays', 'nextContinuousDays');
+
+        return compact('signList', 'continuousSignDays', 'nextContinuousDays', 'signMode');
     }
 }

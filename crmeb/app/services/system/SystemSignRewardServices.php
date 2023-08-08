@@ -101,7 +101,7 @@ class SystemSignRewardServices extends BaseServices
     public function getSignRewards($type, $days)
     {
         $info = $this->dao->get(['type' => $type, 'days' => $days]);
-        if ($info) return [$info['point'], $info['exp']];
-        return [0, 0];
+        if ($info) return [true, $info['point'], $info['exp']];
+        return [false, 0, 0];
     }
 }

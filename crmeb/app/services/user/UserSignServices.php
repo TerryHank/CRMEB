@@ -38,8 +38,13 @@ class UserSignServices extends BaseServices
 
     /**
      * 获取用户是否签到
-     * @param $uid
+     * @param int $uid
+     * @param string $type
      * @return bool
+     * @throws \ReflectionException
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/8
      */
     public function getIsSign(int $uid, string $type = 'today')
     {
@@ -48,9 +53,13 @@ class UserSignServices extends BaseServices
 
     /**
      * 获取用户累计签到次数
-     * @Parma int $uid 用户id
+     * @param int $uid
      * @return int
-     * */
+     * @throws \ReflectionException
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/8
+     */
     public function getSignSumDay(int $uid)
     {
         return $this->dao->count(['uid' => $uid]);
@@ -58,12 +67,18 @@ class UserSignServices extends BaseServices
 
     /**
      * 设置签到数据
-     * @param int $uid 用户uid
-     * @param string $title 签到说明
-     * @param int $number 签到获得积分
-     * @param int $balance 签到前剩余积分
-     * @return object
-     * */
+     * @param $uid
+     * @param string $title
+     * @param int $number
+     * @param int $integral_balance
+     * @param int $exp_banlance
+     * @param int $exp_num
+     * @return bool
+     * @throws \think\Exception
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/8
+     */
     public function setSignData($uid, $title = '', $number = 0, $integral_balance = 0, $exp_banlance = 0, $exp_num = 0)
     {
         $data = [];
@@ -106,9 +121,13 @@ class UserSignServices extends BaseServices
      * 获取用户签到列表
      * @param int $uid
      * @param string $field
+     * @return array
      * @throws \think\db\exception\DataNotFoundException
      * @throws \think\db\exception\DbException
      * @throws \think\db\exception\ModelNotFoundException
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/8
      */
     public function getUserSignList(int $uid, string $field = '*')
     {
@@ -209,7 +228,13 @@ class UserSignServices extends BaseServices
      * @param $sign
      * @param $integral
      * @param $all
-     * @return mixed
+     * @return array
+     * @throws \think\db\exception\DataNotFoundException
+     * @throws \think\db\exception\DbException
+     * @throws \think\db\exception\ModelNotFoundException
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/8
      */
     public function signUser(int $uid, $sign, $integral, $all)
     {
@@ -246,11 +271,16 @@ class UserSignServices extends BaseServices
         return $user->hidden(['account', 'real_name', 'birthday', 'card_id', 'mark', 'partner_id', 'group_id', 'add_time', 'add_ip', 'phone', 'last_time', 'last_ip', 'spread_uid', 'spread_time', 'user_type', 'status', 'level', 'clean_time', 'addres'])->toArray();
     }
 
-
     /**
      * 获取签到
      * @param $uid
      * @return array
+     * @throws \think\db\exception\DataNotFoundException
+     * @throws \think\db\exception\DbException
+     * @throws \think\db\exception\ModelNotFoundException
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/8
      */
     public function getSignMonthList($uid)
     {
@@ -307,9 +337,16 @@ class UserSignServices extends BaseServices
 
         //下一次连续签到奖励还需签到几天
         $nextContinuousDays = 0;
-        foreach ($nextContinuousSignRewardList as $next) {
-            if ($continuousSignDays < $next['days']) {
-                $nextContinuousDays = $next['days'] - $continuousSignDays;
+        foreach ($nextContinuousSignRewardList as $continuousNext) {
+            if ($continuousSignDays < $continuousNext['days']) {
+                $nextContinuousDays = $continuousNext['days'] - $continuousSignDays;
+                break;
+            }
+        }
+        $nextCumulativeDays = 0;
+        foreach ($nextCumulativeSignRewardList as $cumulativeNext) {
+            if ($cumulativeSignDays < $cumulativeNext['days']) {
+                $nextCumulativeDays = $cumulativeNext['days'] - $cumulativeSignDays;
                 break;
             }
         }
@@ -351,6 +388,6 @@ class UserSignServices extends BaseServices
         //格式化签到数据
         $signList = array_chunk($signList, 7);
 
-        return compact('signList', 'continuousSignDays', 'nextContinuousDays', 'signMode');
+        return compact('signList', 'continuousSignDays', 'nextContinuousDays', 'nextCumulativeDays', 'signMode');
     }
 }

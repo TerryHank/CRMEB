@@ -373,8 +373,8 @@ class UserSignServices extends BaseServices
             }
 
             //处理处理签到类型展示，type 0已签到，1积分，2经验，3连续，4累积
+            $signList[$key]['type'] = sys_config('sign_give_point', 0) == 0 && sys_config('member_func_status', 1) == 1 && sys_config('sign_give_exp', 0) > 0 ? 2 : 1;
             if (date('Y-m-d', $time) >= date('Y-m-d', time())) {
-                $signList[$key]['type'] = sys_config('sign_give_point', 0) == 0 && sys_config('member_func_status', 1) == 1 && sys_config('sign_give_exp', 0) > 0 ? 2 : 1;
                 foreach ($nextContinuousSignRewardList as $continuous) {
                     $signList[$key]['type'] = ($continuous['days'] - $continuousSignDays) == $i ? 3 : $signList[$key]['type'];
                 }

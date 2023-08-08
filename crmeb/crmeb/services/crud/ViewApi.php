@@ -69,10 +69,8 @@ class ViewApi extends Make
     public function handle(string $name, array $options = [])
     {
         $path = $options['path'] ?? '';
-        $action = $options['action'] ?? [];
-        if (!$action) {
-            $action = ['index', 'create', 'save', 'edit', 'update', 'delete'];
-        }
+
+        $action = ['index', 'create', 'save', 'edit', 'update', 'delete', 'read'];
         $route = $options['route'] ?? '';
         if (!$route) {
             throw new CrudException(500045);
@@ -134,6 +132,7 @@ class ViewApi extends Make
             'create' => $servicePath . 'getCrudCreateApi.stub',
             'save' => $servicePath . 'crudSaveApi.stub',
             'edit' => $servicePath . 'getCrudEditApi.stub',
+            'read' => $servicePath . 'getCrudReadApi.stub',
             'delete' => $servicePath . 'crudDeleteApi.stub',
             'update' => $servicePath . 'crudUpdateApi.stub',
             'api' => $servicePath . 'crud.stub',

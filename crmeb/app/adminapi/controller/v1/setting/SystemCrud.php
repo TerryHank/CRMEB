@@ -80,11 +80,14 @@ class SystemCrud extends AuthController
             ['deleteField', []],//删除的表字段
         ]);
 
-        $fromField = $columnField = [];
+        $fromField = $searchField = $hasOneField = $columnField = [];
 
         $dictionaryids = array_column($data['tableField'], 'dictionary_id');
         if ($dictionaryids) {
             $dictionaryList = $service->getColumn([['id', 'in', $dictionaryids]], 'value', 'id');
+            foreach ($dictionaryList as &$value) {
+                $value = is_string($value) ? json_decode($value, true) : $value;
+            }
         } else {
             $dictionaryList = [];
         }
@@ -94,8 +97,8 @@ class SystemCrud extends AuthController
             if (in_array($item['field_type'], ['datetime', 'timestamp', 'time', 'date', 'year']) && $item['limit'] > 6) {
                 return app('json')->fail('字段' . $item['field'] . '长度不能大于6');
             }
-            if ($item['field_type'] == 'enum' && !is_array($item['default'])) {
-                return app('json')->fail('数据类型为枚举时,默认值为数组类型');
+            if ($item['field_type'] == 'enum' && !is_array($item['limit'])) {
+                return app('json')->fail('数据类型为枚举时,长度为数组类型');
             }
             //收集列表展示数据
             if ($item['is_table'] && !in_array($item['field_type'], ['primaryKey', 'addSoftDelete', 'addSoftDelete'])) {
@@ -107,10 +110,10 @@ class SystemCrud extends AuthController
                     ];
                 }
             }
+            $name = $item['table_name'] ?: $item['comment'];
+            $option = $item['options'] ?? $dictionaryList[$item['dictionary_id']] ?? [];
             //收集表单展示数据
             if ($item['from_type']) {
-                $name = $item['table_name'] ?: $item['comment'];
-                $option = $item['options'] ?? $dictionaryList[$item['dictionary_id']] ?? [];
                 if (!$name) {
                     return app('json')->fail(500048, [], ['field' => $item['field']]);
                 }
@@ -122,8 +125,25 @@ class SystemCrud extends AuthController
                     'type' => $item['from_type'],
                     'name' => $name,
                     'required' => $item['required'],
+                    'option' => $option
+                ];
+            }
+
+            if (!empty($item['search'])) {
+                $searchField[] = [
+                    'field' => $item['field'],
+                    'type' => $item['from_type'],
+                    'name' => $name,
+                    'search' => $item['search'],
+                    'options' => $option
+                ];
+            }
+
+            if (!empty($item['hasOne'])) {
+                $hasOneField[] = [
+                    'field' => $item['field'],
                     'hasOne' => $item['hasOne'] ?? '',
-                    'option' => $option,
+                    'name' => $name,
                 ];
             }
         }
@@ -135,6 +155,8 @@ class SystemCrud extends AuthController
         }
         $data['fromField'] = $fromField;
         $data['columnField'] = $columnField;
+        $data['searchField'] = $searchField;
+        $data['hasOneField'] = $hasOneField;
         if (!$data['tableName']) {
             return app('json')->fail(500042);
         }
@@ -245,10 +267,13 @@ class SystemCrud extends AuthController
         $make = $this->services->makeFile($info->table_name, $routeName, false, [
             'menuName' => $info->name,
             'modelName' => $info->model_name,
+            'tableField' => $info->field['tableField'] ?? [],
             'key' => $key,
             'softDelete' => $softDelete,
             'fromField' => $info->field['fromField'] ?? [],
             'columnField' => $info->field['columnField'] ?? [],
+            'searchField' => $info->field['searchField'] ?? [],
+            'hasOneField' => $info->field['hasOneField'] ?? [],
         ]);
 
         $data = [];
@@ -260,7 +285,7 @@ class SystemCrud extends AuthController
             }
             $item['name'] = $item['path'];
             try {
-                $item['content'] = file_get_contents($path, LOCK_EX);
+//                $item['content'] = file_get_contents($path, LOCK_EX);
                 $data[$key] = $item;
             } catch (\Throwable $e) {
 
@@ -296,9 +321,13 @@ class SystemCrud extends AuthController
             $item['default_field_type'] = $item['field_type'];
             $item['default_comment'] = $item['comment'];
             $item['default_default'] = $item['default'];
+            $item['default_default_type'] = $item['default_type'];
             $item['is_table'] = !!$item['is_table'];
             $item['required'] = !!$item['required'];
             $item['primaryKey'] = isset($item['primaryKey']) ? (int)$item['primaryKey'] : 0;
+            if (!isset($item['dictionary_id'])) {
+                $item['dictionary_id'] = 0;
+            }
             $info['field']['tableField'][$key] = $item;
         }
         //对比数据库,是否有新增字段
@@ -595,10 +624,13 @@ class SystemCrud extends AuthController
 
         $this->services->makeFile($info->table_name, $routeName, true, [
             'menuName' => $info->name,
+            'tableFields' => $info->field['tableField'] ?? [],
             'key' => $key,
             'softDelete' => $softDelete,
             'fromField' => $info->field['fromField'] ?? [],
             'columnField' => $info->field['columnField'] ?? [],
+            'searchField' => $info->field['searchField'] ?? [],
+            'hasOneField' => $info->field['hasOneField'] ?? [],
         ], $makePath, $zipPath);
 
         if (!extension_loaded('zip')) {
@@ -759,7 +791,9 @@ class SystemCrud extends AuthController
      */
     public function getDataDictionary(SystemCrudDataService $service)
     {
-        return app('json')->success($service->getlistAll());
+        $data = $service->getlistAll();
+        array_unshift($data, ['id' => '', 'name' => '请选择']);
+        return app('json')->success($data);
     }
 
     /**

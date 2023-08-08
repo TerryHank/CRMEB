@@ -72,6 +72,7 @@ class ViewPages extends Make
         $route = $options['route'] ?? '';
         $modelName = $options['modelName'] ?? $name;
         $tableFields = $options['tableFields'] ?? [];
+        $searchFields = $options['searchField'] ?? [];
 
         $contentVue = [];
         $contentSearchVue = [];
@@ -101,8 +102,23 @@ CONTENT;
                 }
             }
 
-            //页面顶部搜索
+        }
+        unset($fieldValue, $item);
+
+        //页面顶部搜索
+        foreach ($searchFields as $item) {
+            $fieldValue = $item['field'];
+            if (in_array($item['type'], ['radio', 'select', 'checkbox', 'frameImages'])) {
+                $fieldValue = $fieldValue . $this->attrPrefix;
+            }
             if (isset($item['search']) && $item['search']) {
+                if (!$item['type']) {
+                    switch ($item['search']) {
+                        case Service::SEARCH_TYPE_BETWEEN:
+                            $item['type'] = 'dateTime';
+                            break;
+                    }
+                }
                 switch ($item['type']) {
                     case 'dateTime':
                     case 'dateTimeRange':
@@ -132,11 +148,25 @@ CONTENT;
                         break;
                     default:
                         $templateContent = file_get_contents($this->getStub('input'));
-                        $contentSearchVue[] = $this->tab(2) . str_replace(['{%field%}', '{%name%}'], [$fieldValue, $item['name']], $templateContent);
+                        $contentSearchVue[] = str_replace(['{%field%}', '{%name%}'], [$fieldValue, $item['name']], $templateContent);
                         break;
                 }
             }
         }
+        unset($item, $fieldValue);
+
+        $descriptionContent = '';
+        foreach ($tableFields as $item) {
+            $tab = $this->tab(3);
+            $fieldValue = $item['field'];
+            if (in_array($item['field_type'], ['radio', 'select', 'checkbox', 'frameImages'])) {
+                $fieldValue = $fieldValue . $this->attrPrefix;
+            }
+            $descriptionContent .= <<<CONTENT
+$tab<el-descriptions-item label="$item[comment]">{{info.$fieldValue}}</el-descriptions-item>\n
+CONTENT;
+        }
+        unset($item, $field, $fieldValue);
 
         $this->value['auth'] = Str::snake($name);
         $this->value['componentName'] = $this->value['auth'];
@@ -146,14 +176,6 @@ CONTENT;
         $this->value['nameStudly'] = Str::studly($name);
         $this->value['nameCamel'] = Str::camel($name);
         $this->value['content-table-vue'] = $contentVue ? implode("\n", $contentVue) : '';
-
-        $descriptionContent = '';
-        foreach ($tableFields as $field) {
-            $tab = $this->tab(2);
-            $descriptionContent .= <<<CONTENT
-$tab<el-descriptions-item label="$field[common]">{{info.$field[field]}}</el-descriptions-item>
-CONTENT;
-        }
         $this->value['content-descriptions-vue'] = $descriptionContent;
         $this->value['modelName'] = $modelName;
 
@@ -163,6 +185,7 @@ CONTENT;
                 ['{%content-form-vue%}'],
                 [implode("\n", $contentSearchVue)],
                 $templateContent);
+            $this->value['className'] = 'mt16';
         }
 
         return parent::handle($name, $options);
@@ -201,7 +224,7 @@ CONTENT;
             'input' => $pagesPath . 'input.stub',
             'form' => $pagesPath . 'form.stub',
             'select' => $pagesPath . 'select.stub',
-            'dataPicker' => $pagesPath . 'data-picker.stub',
+            'dataPicker' => $pagesPath . 'date-picker.stub',
         ];
 
         return $type ? $stubs[$type] : $stubs['index'];

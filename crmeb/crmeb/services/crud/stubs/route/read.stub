@@ -1,0 +1,1 @@
+Route::get('{%route%}/:id', 'crud.{%routePath%}{%controller%}/read')->option(['real_name' => '{%menus%}查看接口']);

@@ -46,7 +46,7 @@ class Dao extends Make
     public function handle(string $name, array $options = [])
     {
         $fields = $options['field'] ?? [];
-        $this->value['content-php'] = $this->getSearchDaoPhpContent($fields);
+        $this->value['content-php'] = $this->getSearchDaoPhpContent($options['searchField'] ?? []);
         return parent::handle($name, $options);
     }
 
@@ -62,13 +62,14 @@ class Dao extends Make
     {
         $templateContent = file_get_contents($this->getStub('search'));
         $contentSearchPhp = '';
-        foreach ($fields as $item) {
+        foreach ($fields as $i => $item) {
             $contentStr = <<<CONTENT
 ->when(!empty(\$where['$item[field]']), function(\$query) use (\$where) {
     \$query->{%where%}('$item[field]', '{%search%}', \$where['$item[field]']);
 })
 CONTENT;
             if (isset($item['search']) && $item['search']) {
+                $tab2 = $this->tab(2);
                 switch ($item['search']) {
                     case Service::SEARCH_TYPE_EQ:
                     case Service::SEARCH_TYPE_GTEQ:
@@ -79,15 +80,15 @@ CONTENT;
                     case Service::SEARCH_TYPE_LIKE:
                         $contentSearchPhp .= <<<CONTENT
 ->when(!empty(\$where['$item[field]']), function(\$query) use (\$where) {
-    \$query->whereLike('$item[field]', '%'.\$where['$item[field]'].'%');
-})
+$tab2    \$query->whereLike('$item[field]', '%'.\$where['$item[field]'].'%');
+$tab2})
 CONTENT;
                         break;
                     case Service::SEARCH_TYPE_BETWEEN:
                         $contentSearchPhp .= <<<CONTENT
 ->when(!empty(\$where['$item[field]']), function(\$query) use (\$where) {
-    \$query->whereBetween('$item[field]', \$where['$item[field]']);
-})
+$tab2    \$query->whereBetween('$item[field]', \$where['$item[field]']);
+$tab2})
 CONTENT;
                         break;
                 }

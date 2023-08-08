@@ -40,10 +40,10 @@ class UserSignController
      * @throws \think\db\exception\DbException
      * @throws \think\db\exception\ModelNotFoundException
      */
-    public function sign_config()
+    public function sign_config(Request $request)
     {
-        $signConfig = sys_data('sign_day_num') ?? [];
-        return app('json')->success($signConfig);
+        $uid = (int)$request->uid();
+        return app('json')->success($this->services->signConfig($uid));
     }
 
     /**

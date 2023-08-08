@@ -287,7 +287,7 @@ class UserSignServices extends BaseServices
     public function signConfig($uid)
     {
         //获取周签到还是月签到
-        $signMode = sys_config('sign_mode', 1);
+        $signMode = (int)sys_config('sign_mode', 1);
 
         //获取签到列表
         $startDate = $signMode == 1 ? strtotime('this week Monday') : strtotime('first day of this month midnight');

@@ -271,4 +271,85 @@ class UserSignServices extends BaseServices
         }
         return $list;
     }
+
+    /**
+     * 返回签到列表数据
+     * @param $uid
+     * @return array
+     * @throws \think\db\exception\DataNotFoundException
+     * @throws \think\db\exception\DbException
+     * @throws \think\db\exception\ModelNotFoundException
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/8
+     */
+    public function signConfig($uid)
+    {
+        //获取周签到还是月签到
+        $signMode = sys_config('sign_mode', 1);
+
+        //获取签到列表
+        $startDate = $signMode == 1 ? strtotime('this week Monday') : strtotime('first day of this month midnight');
+        $endDate = $signMode == 1 ? strtotime('this week Sunday') : strtotime('last day of this month midnight');
+        $dateList = range($startDate, $endDate, 86400);
+
+        //获取已经签到的列表
+        $list = $this->dao->getUserSignList($signMode, $uid);
+
+        //获取累积签到和连续签到
+        $cumulativeSignDays = $this->dao->getCumulativeDays($signMode, $uid);
+        $continuousSignDays = app()->make(UserServices::class)->value($uid, 'sign_num');
+
+        //获取累积签到和连续签到奖励
+        $nextCumulativeSignRewardList = app()->make(SystemSignRewardServices::class)->selectList(['type' => 1], '*', 1, 200, 'days asc')->toArray();
+        $nextContinuousSignRewardList = app()->make(SystemSignRewardServices::class)->selectList(['type' => 0], '*', 1, 200, 'days asc')->toArray();
+
+        //下一次连续签到奖励还需签到几天
+        $nextContinuousDays = 0;
+        foreach ($nextContinuousSignRewardList as $next) {
+            if ($continuousSignDays < $next['days']) {
+                $nextContinuousDays = $next['days'] - $continuousSignDays;
+                break;
+            }
+        }
+
+        //整理签到列表数据
+        $signList = [];
+        $i = 0;
+        foreach ($dateList as $key => $time) {
+            $day = date('m.d', $time);
+            if ($day[0] == '0') $day = substr($day, 1);
+            $signList[$key]['day'] = $day;
+            $signList[$key]['is_sign'] = false;
+            $signList[$key]['type'] = 0;
+
+            //判断当前签到日期
+            $signList[$key]['sign_day'] = date('Y-m-d', $time) == date('Y-m-d', time());
+
+            //判断今日是否签到
+            foreach ($list as $value) {
+                if (date('Y-m-d', $time) == date('Y-m-d', $value['add_time'])) {
+                    $signList[$key]['is_sign'] = true;
+                    break;
+                }
+            }
+
+            //处理处理签到类型展示，type 0已签到，1积分，2经验，3连续，4累积
+            if (date('Y-m-d', $time) >= date('Y-m-d', time())) {
+                $signList[$key]['type'] = sys_config('sign_give_point', 0) == 0 && sys_config('member_func_status', 1) == 1 && sys_config('sign_give_exp', 0) > 0 ? 2 : 1;
+                foreach ($nextContinuousSignRewardList as $continuous) {
+                    $signList[$key]['type'] = ($continuous['days'] - $continuousSignDays) == $i ? 3 : $signList[$key]['type'];
+                }
+                foreach ($nextCumulativeSignRewardList as $cumulative) {
+                    $signList[$key]['type'] = ($cumulative['days'] - $cumulativeSignDays) == $i ? 4 : $signList[$key]['type'];
+                }
+                $i++;
+            }
+        }
+
+        //格式化签到数据
+        $signList = array_chunk($signList, 7);
+        
+        return compact('signList', 'continuousSignDays', 'nextContinuousDays');
+    }
 }

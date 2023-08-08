@@ -176,7 +176,7 @@ class UserSignServices extends BaseServices
         $continuousDays = $user->sign_num;
         //累积签到天数
         $cumulativeDays = $this->dao->getCumulativeDays($sign_mode, $uid);
-        
+
         //基础签到奖励
         $sign_point = sys_config('sign_give_point', 0);
         $sign_exp = sys_config('member_func_status', 1) ? sys_config('sign_give_exp', 0) : 0;
@@ -353,6 +353,7 @@ class UserSignServices extends BaseServices
         //整理签到列表数据
         $signList = [];
         $i = 0;
+        $checkSign = $this->getIsSign($uid, 'today');
         foreach ($dateList as $key => $time) {
             $day = date('m.d', $time);
             if ($day[0] == '0') $day = substr($day, 1);
@@ -387,6 +388,6 @@ class UserSignServices extends BaseServices
         //格式化签到数据
         $signList = array_chunk($signList, 7);
 
-        return compact('signList', 'continuousSignDays', 'cumulativeSignDays', 'nextContinuousDays', 'nextCumulativeDays', 'signMode');
+        return compact('signList', 'continuousSignDays', 'cumulativeSignDays', 'nextContinuousDays', 'nextCumulativeDays', 'signMode', 'checkSign');
     }
 }

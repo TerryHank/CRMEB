@@ -388,6 +388,6 @@ class UserSignServices extends BaseServices
         //格式化签到数据
         $signList = array_chunk($signList, 7);
 
-        return compact('signList', 'continuousSignDays', 'nextContinuousDays', 'nextCumulativeDays', 'signMode');
+        return compact('signList', 'continuousSignDays', 'cumulativeSignDays', 'nextContinuousDays', 'nextCumulativeDays', 'signMode');
     }
 }

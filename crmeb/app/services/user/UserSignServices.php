@@ -176,26 +176,24 @@ class UserSignServices extends BaseServices
         $continuousDays = $user->sign_num;
         //累积签到天数
         $cumulativeDays = $this->dao->getCumulativeDays($sign_mode, $uid);
-
+        
+        //基础签到奖励
+        $sign_point = sys_config('sign_give_point', 0);
+        $sign_exp = sys_config('member_func_status', 1) ? sys_config('sign_give_exp', 0) : 0;
 
         //连续签到和累积签到奖励
         $signRewardsServices = app()->make(SystemSignRewardServices::class);
         [$continuousStatus, $continuousRewardPoint, $continuousRewardExp] = $signRewardsServices->getSignRewards(0, $continuousDays);
         [$cumulativeStatus, $cumulativeRewardPoint, $cumulativeRewardExp] = $signRewardsServices->getSignRewards(1, $cumulativeDays);
-        if (!$continuousStatus && !$cumulativeStatus) {
-            $sign_point = sys_config('sign_give_point', 0);
-            $sign_exp = sys_config('member_func_status', 1) ? sys_config('sign_give_exp', 0) : 0;
-        } else {
-            if ($continuousStatus && $cumulativeStatus) {
-                $sign_point = $continuousRewardPoint + $cumulativeRewardPoint;
-                $sign_exp = $continuousRewardExp + $cumulativeRewardExp;
-            } elseif ($continuousStatus) {
-                $sign_point = $continuousRewardPoint;
-                $sign_exp = $continuousRewardExp;
-            } elseif ($cumulativeStatus) {
-                $sign_point = $cumulativeRewardPoint;
-                $sign_exp = $cumulativeRewardExp;
-            }
+        if ($continuousStatus && $cumulativeStatus) {
+            $sign_point = $continuousRewardPoint + $cumulativeRewardPoint;
+            $sign_exp = $continuousRewardExp + $cumulativeRewardExp;
+        } elseif ($continuousStatus) {
+            $sign_point = $continuousRewardPoint;
+            $sign_exp = $continuousRewardExp;
+        } elseif ($cumulativeStatus) {
+            $sign_point = $cumulativeRewardPoint;
+            $sign_exp = $cumulativeRewardExp;
         }
 
         //会员签到积分会员奖励
@@ -206,6 +204,7 @@ class UserSignServices extends BaseServices
             $sign_rule_number = $memberCardService->isOpenMemberCard('sign');
             if ($sign_rule_number) {
                 $up_num = (int)$sign_rule_number * $sign_point - $sign_point;
+                $sign_point = (int)$sign_rule_number * $sign_point;
                 if (!$this->getIsSign($uid, 'yesterday')) $title = '签到奖励(SVIP+' . $up_num . ')';
             }
         }
@@ -247,7 +246,7 @@ class UserSignServices extends BaseServices
         //是否统计签到
         if ($sign || $all) {
             $user['sum_sgin_day'] = $this->getSignSumDay($user['uid']);
-            $user['is_day_sgin'] = $this->getIsSign($user['uid']);
+            $user['is_day_sgin'] = false;
             $user['is_YesterDay_sgin'] = $this->getIsSign($user['uid'], 'yesterday');
             if (!$user['is_day_sgin'] && !$user['is_YesterDay_sgin']) {
                 $user['sign_num'] = 0;

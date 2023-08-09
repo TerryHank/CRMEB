@@ -1,7 +1,7 @@
 <template>
   <div>
     <el-row class="ivu-mt box-wrapper" ref="warpper">
-      <el-col :span="3" class="left-wrapper">
+      <el-col :span="4" class="left-wrapper">
         <div class="tree">
           <el-tree
             :data="labelSort"
@@ -32,7 +32,7 @@
           </el-tree>
         </div>
       </el-col>
-      <el-col :span="21" ref="rightBox">
+      <el-col :span="20" ref="rightBox">
         <el-card :bordered="false" shadow="never">
           <el-row class="mb20">
             <el-col :span="20">
@@ -232,7 +232,6 @@ export default {
       loading3: false,
       modals3: false,
       tabList: [],
-
       formValidate5: {
         page: 1,
         limit: 15,
@@ -240,8 +239,6 @@ export default {
         to_uid: 0,
         id: 0,
       },
-      total2: 0,
-      loading2: false,
       tableList5: [],
       FromData: null,
       formValidate: {

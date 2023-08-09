@@ -1,30 +1,22 @@
 <template>
   <div>
-    <div class="i-layout-page-header header-title">
-      <span class="ivu-page-header-title mr20">{{ $route.meta.title }}</span>
-      <div>
-        <div style="float: right" v-if="cardShow == 1 || cardShow == 2">
-          <el-button class="bnt" type="primary" @click="submit" :loading="loadingExist">保存</el-button>
-          <el-button class="bnt ml20" @click="reast">重置</el-button>
-        </div>
-      </div>
-    </div>
-
     <el-row class="ivu-mt" type="flex">
-      <el-col :span="3" class="left-wrapper">
-        <div class="tree-vis">
-          <div
-            class="tab-item"
-            :class="{ active: item.id == cardShow + 1 }"
-            v-for="(item, index) in menuList"
-            :key="index"
-            @click="bindMenuItem(index)"
-          >
-            {{ item.name }}
+      <el-col :span="4">
+        <div class="left-wrapper">
+          <div class="tree-vis">
+            <div
+                class="tab-item"
+                :class="{ active: item.id == cardShow + 1 }"
+                v-for="(item, index) in menuList"
+                :key="index"
+                @click="bindMenuItem(index)"
+            >
+              {{ item.name }}
+            </div>
           </div>
         </div>
       </el-col>
-      <el-col :span="21">
+      <el-col :span="20">
         <el-card :bordered="false" shadow="never" v-if="cardShow == 0">
           <el-row v-if="cardShow == 0" type="flex">
             <el-col style="width: 310px; height: 550px; margin-right: 30px" v-if="isDiy">
@@ -521,24 +513,24 @@ export default {
 @media (max-width: 2175px) {
   .table {
     display: block;
-    flex: 0 0 76%;
-    max-width: 76%;
+    flex: 0 0 65%;
+    max-width: 65%;
   }
 }
 
 @media (max-width: 2010px) {
   .table {
     display: block;
-    flex: 0 0 75%;
-    max-width: 75%;
+    flex: 0 0 65%;
+    max-width: 65%;
   }
 }
 
 @media (max-width: 1860px) {
   .table {
     display: block;
-    flex: 0 0 70%;
-    max-width: 70%;
+    flex: 0 0 65%;
+    max-width: 65%;
   }
 }
 
@@ -589,10 +581,20 @@ export default {
 }
 
 .left-wrapper {
+  height: 960px;
   background: #fff;
   border-right: 1px solid #f2f2f2;
+  padding-top: 20px;
 }
-
+.tree_tit {
+  height: 50px;
+  line-height: 50px;
+  font-size: 15px;
+  color: #333;
+  font-weight: 500;
+  text-align: center;
+  border-bottom: 1px solid #ebeef5;
+}
 .picCon {
   width: 280px;
   height: 510px;
@@ -628,11 +630,16 @@ export default {
   display flex
   flex-direction: column;
   .tab-item{
-    padding 15px 20px
-    cursor pointer
+    font-size: 13px;
+    color: rgba(0,0,0,0.6);
+    height: 40px;
+    line-height: 40px;
+    padding-left: 24px;
+    cursor: pointer;
   }
   .active{
     background-color: var(--prev-bg-menu-hover-ba-color);
+    color: var(--prev-color-primary);
     border-right: 2px solid var(--prev-color-primary);
   }
 }

@@ -1,14 +1,6 @@
 <template>
   <div>
-    <div class="i-layout-page-header header-title">
-      <span class="ivu-page-header-title mr20">{{ $route.meta.title }}</span>
-      <div>
-        <div style="float: right">
-          <el-button class="bnt" type="primary" @click="save">保存</el-button>
-        </div>
-      </div>
-    </div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
+    <el-card :bordered="false" shadow="never" :body-style="{ padding: '20px 0 20px' }">
       <el-row class="box-wrapper">
         <el-col :xs="24" :sm="24" :md="6" :lg="3">
           <div class="left_box">
@@ -609,16 +601,19 @@ export default {
 
 .left_box {
   .left_cont {
-    margin-bottom: 12px;
+    font-size: 13px;
+    color: rgba(0,0,0,0.6);
+    height: 40px;
+    line-height: 40px;
+    padding-left: 24px;
     cursor: pointer;
-    padding: 14px 24px;
   }
 }
 
 .on {
-  color: #1890ff;
-  background-color: #f0faff;
-  border-right: 2px solid #1890ff;
+  background-color: var(--prev-bg-menu-hover-ba-color);
+  color: var(--prev-color-primary) !important;
+  border-right: 2px solid var(--prev-color-primary);
 }
 
 .pciframe {

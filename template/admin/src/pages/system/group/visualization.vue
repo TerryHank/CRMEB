@@ -1,13 +1,5 @@
 <template>
   <div :style="bgcolors">
-    <div class="i-layout-page-header header-title">
-      <span class="ivu-page-header-title mr20">{{ $route.meta.title }}</span>
-      <div>
-        <div style="float: right">
-          <el-button class="bnt" type="primary" @click="save">保存</el-button>
-        </div>
-      </div>
-    </div>
     <div class="box-wrapper">
       <div class="left-wrapper" v-if="!$route.params.id && groupAll.length">
         <div class="tree-vis">
@@ -1505,7 +1497,8 @@ export default {
 }
 
 .left-wrapper {
-  min-width: 213px;
+  //min-width: 213px;
+  width: 271px;
   background: #fff;
   border-right: 1px solid #f2f2f2;
 }
@@ -1805,7 +1798,7 @@ export default {
 .box-wrapper {
   display: flex;
   flex-wrap: nowrap;
-  padding: 20px;
+  padding: 20px 0;
   background-color: #fff;
   border-radius: 5px;
   min-height: 600px;
@@ -1846,11 +1839,16 @@ export default {
   display flex
   flex-direction: column;
   .tab-item{
-    padding 15px 20px
-    cursor pointer
+    font-size: 13px;
+    color: rgba(0,0,0,0.6);
+    height: 40px;
+    line-height: 40px;
+    padding-left: 24px;
+    cursor: pointer;
   }
   .active{
     background-color: var(--prev-bg-menu-hover-ba-color);
+    color: var(--prev-color-primary);
     border-right: 2px solid var(--prev-color-primary);
   }
 }

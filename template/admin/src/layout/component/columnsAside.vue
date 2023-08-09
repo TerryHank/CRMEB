@@ -185,9 +185,11 @@ export default {
     // 监听路由的变化
     $route: {
       handler(to) {
+        console.log(to, 'tototototo');
         this.setColumnsMenuHighlight(to.path);
         // this.setColumnsAsideMove();
         let HeadName = getHeaderName(to, this.columnsAsideList);
+        console.log(HeadName,'HeadName');
         let asideList = getMenuSider(this.columnsAsideList, HeadName)[0]?.children;
         const resData = this.setSendChildren(HeadName);
         if (resData.length <= 0) return false;

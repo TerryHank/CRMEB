@@ -10,7 +10,7 @@
         ]);
 
         validate({%validateName%})->check($data);
-
+{%other-php%}
         $this->service->crudSave($data);
 
         return app('json')->success(100021);

@@ -66,6 +66,8 @@ class Model extends Make
         foreach ($field as $item) {
             if (in_array($item['type'], ['radio', 'select']) && !empty($item['option'])) {
                 $attrFnContent[] = $this->getAttrFnContent($item['field'], $item['name'], $item['option']);
+            } else if ('checkbox' == $item['type']) {
+                $attrFnContent[] = $this->getAttrFnCheckboxContent($item['field'], $item['name'], $item['option']);
             }
         }
         if ($attrFnContent) {
@@ -78,6 +80,64 @@ class Model extends Make
         }
 
         return parent::handle($name, $options);
+    }
+
+    /**
+     * Checkbox代码获取
+     * @param string $key
+     * @param string $comment
+     * @param array $options
+     * @return array|false|string|string[]
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/9
+     */
+    protected function getAttrFnCheckboxContent(string $key, string $comment, array $options)
+    {
+        $attrFnStub = file_get_contents($this->getStub('attr'));
+        $var = ['{%field%}', '{%date%}', '{%name%}', '{%content-php%}'];
+
+        $optionsStr = '';
+        $tab2 = $this->tab(2);
+        $tab3 = $this->tab(3);
+        $tab4 = $this->tab(4);
+        foreach ($options as $i => $option) {
+            if (0 == $i) {
+                $n = '';
+            } else {
+                $n = "\n";
+            }
+            $optionsStr .= <<<CONTENT
+{$n}{$tab3}[
+$tab4'value' => '$option[value]',
+$tab4'label' => '$option[label]',
+{$tab3}],
+CONTENT;
+        }
+        $content = <<<CONTENT
+{$tab2}\$options = [
+$optionsStr
+{$tab2}];
+
+{$tab2}\$var = [];
+{$tab2}\$value = \$value ? json_decode(\$value, true) : [];
+{$tab2}foreach(\$options as \$item) {
+{$tab2}   if (in_array(\$item['value'], \$value)) {
+{$tab2}     \$var[] = \$item['label'];
+{$tab2}   }   
+{$tab2}}
+
+{$tab2}return implode(',', \$var);
+CONTENT;
+
+        $value = [
+            Str::studly($key . $this->attrPrefix),
+            date('Y-m-d'),
+            $comment,
+            $content
+        ];
+
+        return str_replace($var, $value, $attrFnStub);
     }
 
     /**

@@ -790,6 +790,15 @@ class SystemCrudServices extends BaseServices
                 ],
                 [
                     'path' => $routeName . '/<id>',
+                    'method' => 'GET',
+                    'name' => $modelName . '查看数据接口',
+                    'app_name' => 'adminapi',
+                    'cate_id' => $cateId,
+                    'unique_auth' => '',
+                    'add_time' => date('Y-m-d H:i:s')
+                ],
+                [
+                    'path' => $routeName . '/<id>',
                     'method' => 'PUT',
                     'name' => $modelName . '修改接口',
                     'app_name' => 'adminapi',

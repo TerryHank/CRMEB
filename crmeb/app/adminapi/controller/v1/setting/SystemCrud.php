@@ -80,7 +80,7 @@ class SystemCrud extends AuthController
             ['deleteField', []],//删除的表字段
         ]);
 
-        $fromField = $searchField = $hasOneField = $columnField = [];
+        $fromField = $searchField = $hasOneField = $columnField = $tableIndex = [];
 
         $dictionaryids = array_column($data['tableField'], 'dictionary_id');
         if ($dictionaryids) {
@@ -129,6 +129,7 @@ class SystemCrud extends AuthController
                 ];
             }
 
+            //搜索
             if (!empty($item['search'])) {
                 $searchField[] = [
                     'field' => $item['field'],
@@ -139,12 +140,18 @@ class SystemCrud extends AuthController
                 ];
             }
 
+            //关联
             if (!empty($item['hasOne'])) {
                 $hasOneField[] = [
                     'field' => $item['field'],
                     'hasOne' => $item['hasOne'] ?? '',
                     'name' => $name,
                 ];
+            }
+
+            //索引
+            if (!empty($item['index'])) {
+                $tableIndex[] = $item['field'];
             }
         }
         if (!$fromField) {
@@ -154,6 +161,7 @@ class SystemCrud extends AuthController
             return app('json')->fail(500047);
         }
         $data['fromField'] = $fromField;
+        $data['tableIndex'] = $tableIndex;
         $data['columnField'] = $columnField;
         $data['searchField'] = $searchField;
         $data['hasOneField'] = $hasOneField;
@@ -324,6 +332,7 @@ class SystemCrud extends AuthController
             $item['default_default_type'] = $item['default_type'] ?? '1';
             $item['is_table'] = !!$item['is_table'];
             $item['required'] = !!$item['required'];
+            $item['index'] = isset($item['index']) && !!$item['index'];
             $item['primaryKey'] = isset($item['primaryKey']) ? (int)$item['primaryKey'] : 0;
             if (!isset($item['dictionary_id'])) {
                 $item['dictionary_id'] = 0;
@@ -675,6 +684,8 @@ class SystemCrud extends AuthController
                     $newRoute['create'] = $item['api_url'];
                 } else if (strstr($item['api_url'], 'edit')) {
                     $newRoute['edit'] = $item['api_url'];
+                } else if (strstr($item['api_url'], 'read')) {
+                    $newRoute['read'] = $item['api_url'];
                 } else {
                     $newRoute['index'] = $item['api_url'];
                 }
@@ -699,16 +710,28 @@ class SystemCrud extends AuthController
                 'from_type' => '',
             ]
         ];
+
+        $readFields = [
+            'name' => $info->field['modelName'] ?: $info->field['menuName'],
+            'all' => [],
+        ];
         foreach ((array)$info->field['tableField'] as $item) {
             if (isset($item['primaryKey']) && $item['primaryKey']) {
                 continue;
             }
+
+            $prefix = app()->make(Make::class)->getAttrPrefix();
+            $readFields['all'][] = [
+                'field' => in_array($item['from_type'], ['radio', 'select', 'checkbox']) ? $item['field'] . $prefix : $item['field'],
+                'comment' => $item['comment']
+            ];
+
             if (isset($item['is_table']) && $item['is_table']) {
                 $label = '';
                 if (in_array($item['from_type'], ['frameImageOne', 'frameImages'])) {
                     $keyName = 'slot';
                 } elseif (in_array($item['from_type'], ['radio', 'select', 'checkbox'])) {
-                    $label = app()->make(Make::class)->getAttrPrefix();
+                    $label = $prefix;
                 } else {
                     $keyName = 'key';
                 }
@@ -720,8 +743,27 @@ class SystemCrud extends AuthController
                 ];
             }
         }
+
+        $searchField = $info->field['searchField'] ?? [];
+
+        $search = [];
+        foreach ((array)$searchField as $item) {
+            if (!$item['type']) {
+                $item['type'] = 'input';
+            }
+            if ($item['search'] == 'BETWEEN') {
+                $item['type'] = 'date-picker';
+            }
+            $search[] = [
+                'field' => $item['field'],
+                'type' => $item['type'],
+                'name' => $item['name'],
+                'option' => $item['options'] ?? [],
+            ];
+        }
+
         $route = $newRoute;
-        return app('json')->success(compact('key', 'route', 'columns'));
+        return app('json')->success(compact('key', 'route', 'columns', 'readFields', 'search'));
     }
 
     /**

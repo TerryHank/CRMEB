@@ -15,7 +15,7 @@
         ]);
 
         validate({%validateName%})->check($data);
-
+{%other-php%}
         $this->service->crudUpdate((int)$id, $data);
 
         return app('json')->success(100001);

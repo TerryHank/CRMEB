@@ -114,8 +114,7 @@ class Service extends Make
                         $valueContent = "''";
                         $input = '$info["' . $item['field'] . '"] ?? ';
                         if (in_array($item['type'], ['checkbox'])) {
-                            $valueContent = '[]';
-                            $input = '(array)(' . $input . $valueContent . ')';
+                            $input = "is_string($input '[]') ? array_map('intval',(array)json_decode($input '', true)) : $input []";
                         } else if ($item['type'] == 'radio') {
                             $valueContent = '-1';
                             $input = '(int)(' . $input . $valueContent . ')';
@@ -194,12 +193,7 @@ class Service extends Make
         if (!$isOption) {
             return '';
         }
-        if (!$option) {
-            $option = [
-                ['value' => 1, 'label' => '开启'],
-                ['value' => 0, 'label' => '关闭']
-            ];
-        }
+
         $php = '';
         if ($option) {
             $attOption = [];

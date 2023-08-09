@@ -1047,7 +1047,7 @@ class SystemCrudServices extends BaseServices
         $dao->setFilePathName($filePath['dao'] ?? '')->setbasePath($basePath)->handle($tableName, [
             'usePath' => $model->getUsePath(),
             'modelName' => $options['modelName'] ?? '',
-            'searchField' => $options['searchField'] ?? '',
+            'searchField' => $options['searchField'] ?? [],
         ]);
         //生成service
         $service = app()->make(Service::class);

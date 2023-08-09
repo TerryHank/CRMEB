@@ -489,8 +489,8 @@
 		}
 
 		/deep/uni-switch .uni-switch-input:before {
-			height: 40rpx;
 			width: 72rpx;
+			height: 40rpx;
 			background-color: #EEEEEE;
 		}
 
@@ -505,6 +505,31 @@
 		}
 
 		/deep/ .uni-switch-input-checked {
+			background-color: var(--view-theme) !important;
+			border-color: var(--view-theme) !important;
+		}
+
+		/deep/ .wx-switch-input {
+			width: 80rpx !important;
+			height: 44rpx !important;
+			background-color: #EEEEEE;
+		}
+
+		/*白色样式（false的样式）*/
+		/deep/ .wx-switch-input::before {
+			width: 76rpx !important;
+			height: 40rpx !important;
+			background-color: #EEEEEE;
+		}
+
+		/*绿色样式（true的样式）*/
+		/deep/ .wx-switch-input::after {
+			width: 32rpx !important;
+			height: 32rpx !important;
+			margin: 4rpx 4rpx 4rpx 4rpx;
+		}
+
+		/deep/ .wx-switch-input-checked {
 			background-color: var(--view-theme) !important;
 			border-color: var(--view-theme) !important;
 		}
@@ -536,6 +561,9 @@
 				background: var(--view-minorColorT);
 			}
 
+			.mot-item-box.last-day .num {
+				color: var(--view-theme);
+			}
 
 			.row:last-child {
 				margin-right: 0;

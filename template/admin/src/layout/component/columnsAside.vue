@@ -188,10 +188,8 @@ export default {
         this.setColumnsMenuHighlight(to.path);
         // this.setColumnsAsideMove();
         let HeadName = getHeaderName(to, this.columnsAsideList);
-        console.log(HeadName, 'HeadName');
         let asideList = getMenuSider(this.columnsAsideList, HeadName)[0]?.children;
         const resData = this.setSendChildren(HeadName);
-        console.log(resData, to, 'resDataresData');
         if (resData.item) {
           this.onColumnsAsideDown(resData.item[0].k);
         } else {

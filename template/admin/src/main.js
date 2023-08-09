@@ -66,12 +66,13 @@ import timeOptions from '@/libs/timeOptions';
 import scroll from '@/libs/loading';
 import * as tools from '@/libs/tools';
 import VueTreeList from 'vue-tree-list';
-import Pagination from "@/components/Pagination";
+import Pagination from '@/components/Pagination';
 import pagesHeader from '@/components/pagesHeader';
 import upgrade from '@/components/upGrade/index.vue';
+
 // 全局组件挂载
-Vue.component('Pagination', Pagination)
-Vue.component('pagesHeader', pagesHeader)
+Vue.component('Pagination', Pagination);
+Vue.component('pagesHeader', pagesHeader);
 Vue.component('upgrade', upgrade);
 // 复制到粘贴板插件
 import VueClipboard from 'vue-clipboard2';
@@ -111,6 +112,23 @@ Vue.prototype.$validator = function (rule) {
 };
 Vue.prototype.$tools = tools;
 
+const messages = ['success', 'warning', 'info', 'error'];
+
+messages.forEach((type) => {
+  Element.Message[type] = (options) => {
+    console.log(options, 'optionss');
+    if (typeof options === 'string') {
+      options = {
+        message: options,
+      };
+      // 默认配置
+      options.duration = 2000;
+      options.showClose = false;
+    }
+    options.type = type;
+    return Element.Message(options);
+  };
+});
 Vue.use(Element, { i18n: (key, value) => i18n.t(key, value), size: 'small' });
 Vue.use(formCreate);
 Vue.use(VueCodeMirror);

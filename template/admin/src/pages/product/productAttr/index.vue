@@ -192,7 +192,6 @@ export default {
     setChecked() {
       //将new Set()转化为数组
       this.ids = [...this.selectedIds].join(',');
-      console.log(this.ids);
     },
     // 删除
     del(row, tit) {

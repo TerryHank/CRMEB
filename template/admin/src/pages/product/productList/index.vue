@@ -695,7 +695,6 @@ export default {
             //确保dom加载完毕
             // this.setChecked();
             this.showSelectData();
-            console.log(this.ids);
           });
           this.loading = false;
         })
@@ -705,7 +704,6 @@ export default {
         });
     },
     showSelectData() {
-      console.log(this.multipleSelection);
       if (this.multipleSelection.length > 0) {
         // 判断是否存在勾选过的数据
         this.tableList.forEach((row) => {

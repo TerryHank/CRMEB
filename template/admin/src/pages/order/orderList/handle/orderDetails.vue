@@ -258,7 +258,6 @@ export default {
     };
   },
   props: {
-    //orderDatalist
     orderDatalist: {
       type: Object,
       default:()=>{
@@ -267,6 +266,13 @@ export default {
     },
     orderId: Number,
     is_refund: Number,
+  },
+  watch:{
+    modals(val){
+      if(val){
+        this.activeName = 'detail';
+      }
+    }
   },
   filters:{
     payType(val){

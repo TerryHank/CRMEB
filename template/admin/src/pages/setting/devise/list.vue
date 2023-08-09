@@ -1,7 +1,7 @@
 <template>
   <div>
     <el-row class="ivu-mt" type="flex">
-      <el-col :span="4">
+      <el-col :span="3">
         <div class="left-wrapper">
           <div class="tree-vis">
             <div
@@ -16,7 +16,7 @@
           </div>
         </div>
       </el-col>
-      <el-col :span="20">
+      <el-col :span="21">
         <el-card :bordered="false" shadow="never" v-if="cardShow == 0">
           <el-row v-if="cardShow == 0" type="flex">
             <el-col style="width: 310px; height: 550px; margin-right: 30px" v-if="isDiy">
@@ -513,24 +513,24 @@ export default {
 @media (max-width: 2175px) {
   .table {
     display: block;
-    flex: 0 0 65%;
-    max-width: 65%;
+    flex: 0 0 76%;
+    max-width: 76%;
   }
 }
 
 @media (max-width: 2010px) {
   .table {
     display: block;
-    flex: 0 0 65%;
-    max-width: 65%;
+    flex: 0 0 75%;
+    max-width: 75%;
   }
 }
 
 @media (max-width: 1860px) {
   .table {
     display: block;
-    flex: 0 0 65%;
-    max-width: 65%;
+    flex: 0 0 70%;
+    max-width: 70%;
   }
 }
 
@@ -566,6 +566,7 @@ export default {
   }
 }
 
+
 .code {
   position: relative;
 }
@@ -581,10 +582,9 @@ export default {
 }
 
 .left-wrapper {
-  height: 960px;
+  padding: 20px 0 0 20px;
   background: #fff;
-  border-right: 1px solid #f2f2f2;
-  padding-top: 20px;
+  border-right: unset;
 }
 .tree_tit {
   height: 50px;
@@ -630,12 +630,8 @@ export default {
   display flex
   flex-direction: column;
   .tab-item{
-    font-size: 13px;
-    color: rgba(0,0,0,0.6);
-    height: 40px;
-    line-height: 40px;
-    padding-left: 24px;
-    cursor: pointer;
+    padding 15px 20px
+    cursor pointer
   }
   .active{
     background-color: var(--prev-bg-menu-hover-ba-color);

@@ -226,7 +226,6 @@ export default {
       this.tableList();
     },
     showSelectData() {
-      console.log(this.multipleSelection);
       if (this.multipleSelection.length > 0) {
         // 判断是否存在勾选过的数据
         this.couponList.forEach((row) => {

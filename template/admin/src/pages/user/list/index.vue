@@ -13,7 +13,7 @@
           <div class="acea-row row-between-wrapper" v-if="!collapse">
             <el-form-item label="用户搜索：" label-for="nickname">
               <el-input v-model="userFrom.nickname" placeholder="请输入用户" clearable class="form_content_width">
-                <el-select v-model="field_key" slot="prepend" style="width: 80px">
+                <el-select v-model="field_key" slot="prepend" style="width: 100px">
                   <el-option value="all" label="全部"></el-option>
                   <el-option value="uid" label="UID"></el-option>
                   <el-option value="phone" label="手机号"></el-option>

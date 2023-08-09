@@ -2,6 +2,7 @@
   <div>
     <el-row class="ivu-mt box-wrapper">
       <el-col v-bind="grid1" class="left-wrapper">
+        <div class="tree_tit">标签分类</div>
         <div class="tree">
           <el-tree
             :data="labelSort"
@@ -120,7 +121,7 @@ export default {
       loading: false,
       labelFrom: {
         page: 1,
-        limit: 15,
+        limit: 20,
         label_cate: '',
       },
       labelLists: [],
@@ -315,6 +316,15 @@ export default {
     min-width: 121px;
   }
 }
+.tree_tit {
+  height: 50px;
+  line-height: 50px;
+  font-size: 15px;
+  color: #333;
+  font-weight: 500;
+  text-align: center;
+  border-bottom: 1px solid #ebeef5;
+}
 .tree {
       min-height: 374px;
       /deep/ .file-name {
@@ -334,7 +344,7 @@ export default {
       }
       /deep/ .el-tree-node__content {
         width: 100%;
-        height: 36px;
+        height: 40px;
       }
       /deep/ .custom-tree-node {
         flex: 1;

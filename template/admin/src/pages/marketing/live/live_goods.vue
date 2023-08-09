@@ -247,7 +247,7 @@ export default {
           this.getList();
         })
         .catch((error) => {
-          this.$message.error(res.msg);
+          this.$message.error(error.msg);
         });
     },
     edit(row) {

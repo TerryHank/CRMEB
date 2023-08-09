@@ -206,7 +206,7 @@ export default {
           that.total = res.data.count;
         })
         .catch((res) => {
-          that.$Message.error(res.msg);
+          that.$message.error(res.msg);
         });
     },
     userSearchs() {
@@ -233,7 +233,7 @@ export default {
           that.storeSelectList = res.data;
         })
         .catch((res) => {
-          that.$Message.error(res.msg);
+          that.$message.error(res.msg);
         });
     },
     referenceInfo(uid) {

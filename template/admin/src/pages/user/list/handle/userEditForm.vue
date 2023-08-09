@@ -22,7 +22,7 @@
           <div class="item">
             <el-form-item label="生日：">
               <el-date-picker
-                  clearable
+                clearable
                 class="form-sty"
                 type="date"
                 v-model="formItem.birthday"
@@ -269,7 +269,7 @@ export default {
             this.$emit('success');
           })
           .catch((err) => {
-            this.$message.error(err.msg);
+            this.$message.error('err.msg');
           });
       } else {
         setUser(data)
@@ -278,7 +278,7 @@ export default {
             this.$message.success(res.msg);
           })
           .catch((err) => {
-            this.$message.error(err.msg);
+            this.$message.error('err.msg');
           });
       }
     },
@@ -314,7 +314,7 @@ export default {
           }
         })
         .catch((res) => {
-          this.$message.error(res.msg);
+          this.$message.error('res.msg');
         });
     },
     // 标签弹窗关闭

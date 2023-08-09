@@ -433,7 +433,7 @@ export default {
           .catch((error) => {
             this.classTitle = '';
             this.classSort = '';
-            this.$message.error(res.msg);
+            this.$message.error(error.msg);
           });
       } else {
         addServiceCate({
@@ -453,7 +453,7 @@ export default {
           .catch((error) => {
             this.classTitle = '';
             this.classSort = '';
-            this.$message.error(res.msg);
+            this.$message.error(error.msg);
           });
       }
     },

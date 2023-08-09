@@ -133,7 +133,7 @@ export default {
         })
         .catch((res) => {
           that.loading = false;
-          that.$Message.error(res.msg);
+          that.$message.error(res.msg);
         });
     },
     // 返回

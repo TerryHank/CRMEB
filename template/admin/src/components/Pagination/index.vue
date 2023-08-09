@@ -63,7 +63,6 @@ export default {
   computed: {
     currentPage: {
       get() {
-        console.log(this.page);
         return this.page;
       },
       set(val) {

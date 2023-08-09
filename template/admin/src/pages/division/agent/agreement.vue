@@ -55,7 +55,7 @@ export default {
           this.agreement.id = id || 0;
         })
         .catch((err) => {
-          this.$message.error(err);
+          this.$message.error(err.msg);
           this.spinShow = false;
         });
     },
@@ -67,7 +67,7 @@ export default {
           this.memberAgreement();
         })
         .catch((err) => {
-          this.$message.error(err);
+          this.$message.error(err.msg);
         });
     },
   },

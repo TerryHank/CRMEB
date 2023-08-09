@@ -400,7 +400,7 @@ export default {
             that.editorIndex[index].icon = '';
             that.editorList[index].isSave = true;
           }
-          that.$Message.success(res.msg);
+          that.$message.success(res.msg);
           that.$Modal.remove();
         })
         .catch((res) => {
@@ -562,14 +562,14 @@ export default {
             .then(async (res) => {
               that.loopDel(that.navList, that.contextData.nodeKey);
               that.$Modal.remove();
-              that.$Message.success('删除成功');
+              that.$message.success('删除成功');
             })
             .catch((res) => {
               that.catchFun(res);
             });
         },
         onCancel: () => {
-          that.$Message.info('取消删除');
+          that.$message.info('取消删除');
         },
       });
     },
@@ -695,7 +695,7 @@ export default {
                   };
                   that.getListItem(dataItem);
                   if (that.formShow) that.formShow = false;
-                  that.$Message.success('创建成功');
+                  that.$message.success('创建成功');
                 })
                 .catch((res) => {
                   that.catchFun(res);
@@ -717,7 +717,7 @@ export default {
                   };
                   that.getListItem(dataItem);
                   if (that.formShow) that.formShow = false;
-                  that.$Message.success('创建成功');
+                  that.$message.success('创建成功');
                 })
                 .catch((res) => {
                   that.catchFun(res);
@@ -732,7 +732,7 @@ export default {
               rename(data)
                 .then(async (res) => {
                   that.$set(that.contextData, 'title', that.formFile.filename);
-                  that.$Message.success('修改成功');
+                  that.$message.success('修改成功');
                   if (that.formShow) that.formShow = false;
                 })
                 .catch((res) => {
@@ -842,7 +842,7 @@ export default {
             that.savefile(index);
           },
           onCancel: () => {
-            that.$Message.info('取消保存');
+            that.$message.info('取消保存');
           },
         });
       }
@@ -856,7 +856,7 @@ export default {
             // 保存当前文件
             that.savefile(index, true);
           } else {
-            that.$Message.info(`已取消${that.editorIndex[index].title}文件保存`);
+            that.$message.info(`已取消${that.editorIndex[index].title}文件保存`);
           }
         }
         // 销毁当前编辑器

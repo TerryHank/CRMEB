@@ -353,7 +353,7 @@ export default {
         })
         .catch(function (res) {
           that.spinShow = false;
-          that.$Message.error(res.msg);
+          that.$message.error(res.msg);
         });
     },
     // 选择图片

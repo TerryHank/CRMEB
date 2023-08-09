@@ -227,7 +227,7 @@ export default {
         }
       });
       if (selectList.length === 0) {
-        return that.$Message.error('至少选择一个省份或者城市');
+        return that.$message.error('至少选择一个省份或者城市');
       } else {
         this.$emit('selectCity', selectList, this.type);
         that.addressModal = false;

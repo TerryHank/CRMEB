@@ -200,7 +200,7 @@ export default {
     onchangeIsShow(id, is_show) {
       let that = this;
       storeStaffSetShowApi(id, is_show).then((res) => {
-        that.$Message.success(res.msg);
+        that.$message.success(res.msg);
         that.getList();
       });
     },

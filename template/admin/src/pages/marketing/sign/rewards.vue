@@ -95,7 +95,7 @@ export default {
           this.loading = false;
         })
         .catch((err) => {
-          this.$message.error(err);
+          this.$message.error(err.msg);
           this.loading = false;
         });
     },

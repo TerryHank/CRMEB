@@ -49,20 +49,7 @@
 
 /* Dialog 对话框
 ------------------------------- */
-.el-overlay,
-.el-dialog__wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  .el-dialog {
-    margin: 0 auto !important;
-    .el-dialog__body {
-      padding: 20px !important;
-    }
-  }
-}
 .el-dialog__body {
-  // max-height: calc(90vh - 111px) !important;
   overflow-y: auto;
   overflow-x: hidden;
 }

@@ -1497,8 +1497,7 @@ export default {
 }
 
 .left-wrapper {
-  //min-width: 213px;
-  width: 271px;
+  min-width: 213px;
   background: #fff;
   border-right: 1px solid #f2f2f2;
 }
@@ -1839,12 +1838,8 @@ export default {
   display flex
   flex-direction: column;
   .tab-item{
-    font-size: 13px;
-    color: rgba(0,0,0,0.6);
-    height: 40px;
-    line-height: 40px;
-    padding-left: 24px;
-    cursor: pointer;
+    padding 15px 20px
+    cursor pointer
   }
   .active{
     background-color: var(--prev-bg-menu-hover-ba-color);

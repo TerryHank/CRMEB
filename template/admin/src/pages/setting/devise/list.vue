@@ -62,9 +62,9 @@
                 </el-table-column>
                 <el-table-column label="模板类型" min-width="130">
                   <template slot-scope="scope">
-                    <el-tag color="primary" v-if="scope.row.is_diy">{{ scope.row.type_name }}{{ scope.row.id }}</el-tag>
-                    <el-tag color="warning" v-else>{{ scope.row.type_name }}</el-tag>
-                    <el-tag color="success" v-if="scope.row.status == 1">首页</el-tag>
+                    <el-tag color="primary" size="medium" v-if="scope.row.is_diy" class="mr10">{{ scope.row.type_name }}{{ scope.row.id }}</el-tag>
+                    <el-tag color="warning" size="medium" v-else>{{ scope.row.type_name }}</el-tag>
+                    <el-tag color="success" size="medium" v-if="scope.row.status == 1">首页</el-tag>
                   </template>
                 </el-table-column>
                 <el-table-column label="添加时间" min-width="130">

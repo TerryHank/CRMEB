@@ -778,11 +778,6 @@ export default {
           this.$message.error(res.msg);
         });
     },
-    // 删除成功
-    // submitModel () {
-    //     this.tableList.splice(this.delfromData.num, 1);
-    //     this.goodHeade();
-    // }
   },
 };
 </script>

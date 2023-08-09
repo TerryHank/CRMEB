@@ -716,3 +716,13 @@ export function getLangVersion() {
 export function mpBindingPhone(data) {
 	return request.post('v2/routine/binding_phone', data);
 }
+
+/**
+ *  签到提醒切换
+ */
+
+export function changeRemindStatus(status) {
+	return request.get(`sign/remind/${status}`, {}, {
+		noAuth: true
+	})
+}

@@ -66,7 +66,7 @@
           <template v-slot="{ row, index }">
             <a @click="edit(row)">编辑</a>
             <el-divider direction="vertical"></el-divider>
-            <a @click="del(row, '删除商品分类', scope.$index)">删除</a>
+            <a @click="del(row, '删除商品分类', index)">删除</a>
           </template>
         </vxe-table-column>
       </vxe-table>

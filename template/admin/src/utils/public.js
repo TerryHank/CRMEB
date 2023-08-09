@@ -24,7 +24,7 @@ export function modalSure(delfromData) {
       ]),
       showCancelButton: true,
       cancelButtonText: '取消',
-      confirmButtonText: '删除',
+      confirmButtonText: '确定',
       iconClass: 'el-icon-warning',
       confirmButtonClass: 'btn-custom-cancel'
     }).then(() => {

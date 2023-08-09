@@ -2,7 +2,7 @@
   <div>
     <el-card :bordered="false" shadow="never" :body-style="{ padding: '20px 0 20px' }">
       <el-row class="box-wrapper">
-        <el-col :xs="24" :sm="24" :md="6" :lg="3">
+        <el-col :span="4">
           <div class="left_box">
             <div class="left_cont" :class="pageId == 1 ? 'on' : ''" @click="menu(1)">网站LOGO</div>
             <div class="left_cont" :class="pageId == 'pc_home_banner' ? 'on' : ''" @click="menu('pc_home_banner')">
@@ -11,7 +11,7 @@
             <div class="left_cont" :class="pageId == 3 ? 'on' : ''" @click="menu(3)">客服页面广告</div>
           </div>
         </el-col>
-        <div style="display: flex; width: 83%">
+        <div style="display: flex; width: 80%">
           <el-col v-if="pageId == 1 || pageId == 'pc_home_banner'" class="pciframe" :bordered="false" shadow="never">
             <img src="../../../assets/images/pcbanner.png" class="pciframe-box" />
             <div v-if="pageId == 1" class="logoimg">
@@ -600,6 +600,7 @@ export default {
 }
 
 .left_box {
+  width:271px;
   .left_cont {
     font-size: 13px;
     color: rgba(0,0,0,0.6);

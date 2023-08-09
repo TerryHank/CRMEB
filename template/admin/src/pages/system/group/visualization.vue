@@ -1797,7 +1797,7 @@ export default {
 .box-wrapper {
   display: flex;
   flex-wrap: nowrap;
-  padding: 20px 0;
+  padding: 20px;
   background-color: #fff;
   border-radius: 5px;
   min-height: 600px;

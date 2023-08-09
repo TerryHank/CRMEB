@@ -119,6 +119,11 @@
             <el-checkbox v-model="scope.row.required" :disabled="disabledInput(scope.$index)"></el-checkbox>
           </template>
         </el-table-column>
+        <el-table-column label="索引" width="60">
+          <template slot-scope="scope">
+            <el-checkbox v-model="scope.row.index" :disabled="disabledInput(scope.$index)"></el-checkbox>
+          </template>
+        </el-table-column>
         <el-table-column label="列表名" min-width="130">
           <template slot-scope="scope">
             <el-input v-model="scope.row.table_name" :disabled="disabledInput(scope.$index)"></el-input>
@@ -377,6 +382,7 @@ export default {
         search: '',
         dictionary_id: 0,
         hasOne: [],
+        index: false,
       });
       // this.tableField.push();
     },
@@ -406,6 +412,7 @@ export default {
             search: '',
             dictionary_id: 0,
             hasOne: [],
+            index: false,
           },
           {
             field: 'update_time',
@@ -422,6 +429,7 @@ export default {
             search: '',
             dictionary_id: 0,
             hasOne: [],
+            index: false,
           },
         ];
         this.tableField = [...this.tableField, ...data];
@@ -453,6 +461,7 @@ export default {
             search: '',
             dictionary_id: 0,
             hasOne: [],
+            index: false,
           },
         ];
         this.tableField = [...this.tableField, ...data];

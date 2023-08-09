@@ -55,7 +55,7 @@ class Controller extends Make
         $hasOneFields = $options['hasOneField'] ?? [];
 
         $contentPhp = '';
-        $var = ["{%date%}", '{%validateName%}', '{%field-php%}', '{%field%}', '{%with%}'];
+        $var = ["{%date%}", '{%validateName%}', '{%field-php%}', '{%field%}', '{%with%}', '{%other-php%}'];
         $fieldPhp = [$this->value['date'], $options['validateName'] ?? ''];
         $action = ['index', 'create', 'save', 'edit', 'update', 'delete', 'read'];
 
@@ -82,11 +82,17 @@ class Controller extends Make
         }
         unset($item);
 
-
+        $otherContent = '';
         $select = [];
         foreach ($options['columnField'] ?? [] as $item) {
             //处理查询字段
             if (in_array($item['type'], ['radio', 'select', 'checkbox'])) {
+                if ('checkbox' == $item['type']) {
+                    if (!$otherContent) {
+                        $otherContent .= "\n";
+                    }
+                    $otherContent .= $this->tab(2) . '$data[\'' . $item['field'] . '\'] = json_encode($data[\'' . $item['field'] . "']);\n";
+                }
                 $select[] = $item['field'] . ' as ' . $item['field'] . $this->attrPrefix;
             }
         }
@@ -108,6 +114,8 @@ class Controller extends Make
         unset($item);
 
         $fieldPhp[] = $with ? implode(',', $with) : '[]';
+
+        $fieldPhp[] = $otherContent;
 
         if ($var && $fieldPhp) {
             $contentPhp = str_replace($var, $fieldPhp, $contentPhp);

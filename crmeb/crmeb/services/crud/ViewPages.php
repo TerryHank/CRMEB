@@ -106,11 +106,12 @@ CONTENT;
         unset($fieldValue, $item);
 
         //页面顶部搜索
+        $fieldDatas = [];
         foreach ($searchFields as $item) {
             $fieldValue = $item['field'];
-            if (in_array($item['type'], ['radio', 'select', 'checkbox', 'frameImages'])) {
-                $fieldValue = $fieldValue . $this->attrPrefix;
-            }
+            $tab = $this->tab(2);
+            $fieldDatas[] = $tab . $fieldValue . ":''";
+
             if (isset($item['search']) && $item['search']) {
                 if (!$item['type']) {
                     switch ($item['search']) {
@@ -159,9 +160,10 @@ CONTENT;
         foreach ($tableFields as $item) {
             $tab = $this->tab(3);
             $fieldValue = $item['field'];
-            if (in_array($item['field_type'], ['radio', 'select', 'checkbox', 'frameImages'])) {
+            if (in_array($item['from_type'], ['radio', 'select', 'checkbox', 'frameImages'])) {
                 $fieldValue = $fieldValue . $this->attrPrefix;
             }
+
             $descriptionContent .= <<<CONTENT
 $tab<el-descriptions-item label="$item[comment]">{{info.$fieldValue}}</el-descriptions-item>\n
 CONTENT;
@@ -178,6 +180,7 @@ CONTENT;
         $this->value['content-table-vue'] = $contentVue ? implode("\n", $contentVue) : '';
         $this->value['content-descriptions-vue'] = $descriptionContent;
         $this->value['modelName'] = $modelName;
+        $this->value['from-data-content-vue'] = $fieldDatas ? "\n" . implode(",\n", $fieldDatas) . ',' : '';
 
         if ($contentSearchVue) {
             $templateContent = file_get_contents($this->getStub('form'));

@@ -54,7 +54,7 @@ export default {
         xs: 24,
       },
       loading: false,
-      from: {
+      from: {{%from-data-content-vue%}
         page: 1,
         limit: 15,
       },

@@ -188,10 +188,17 @@ export default {
         this.setColumnsMenuHighlight(to.path);
         // this.setColumnsAsideMove();
         let HeadName = getHeaderName(to, this.columnsAsideList);
+        console.log(HeadName, 'HeadName');
         let asideList = getMenuSider(this.columnsAsideList, HeadName)[0]?.children;
         const resData = this.setSendChildren(HeadName);
-        if (resData.length <= 0) return false;
-        if (resData.item) this.onColumnsAsideDown(resData.item[0].k);
+        console.log(resData, to, 'resDataresData');
+        if (resData.item) {
+          this.onColumnsAsideDown(resData.item[0].k);
+        } else {
+          this.onColumnsAsideDown(0);
+          return false;
+        }
+        this.onColumnsAsideDown(resData.item[0].k);
         this.bus.$emit('oneCatName', resData.item[0].title);
         this.bus.$emit('setSendColumnsChildren', asideList || []);
         this.$store.commit('menus/childMenuList', asideList || []);

@@ -634,7 +634,7 @@ export default {
           that.$set(that.formValidate,'attrs',[that.specsData[0]]);
         })
         .catch((res) => {
-          that.$Message.error(res.msg);
+          that.$message.error(res.msg);
         });
     },
     getTemplateRow(index) {

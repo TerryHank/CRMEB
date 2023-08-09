@@ -321,29 +321,29 @@ export default {
     handleSubmit: function () {
       let that = this;
       if (!that.formData.name.trim().length) {
-        return that.$Message.error('请填写模板名称');
+        return that.$message.error('请填写模板名称');
       }
       for (let i = 0; i < that.templateList.length; i++) {
         if (that.templateList[i].first <= 0) {
-          return that.$Message.error('首件/重量/体积应大于0');
+          return that.$message.error('首件/重量/体积应大于0');
         }
         if (that.templateList[i].price < 0) {
-          return that.$Message.error('运费应大于等于0');
+          return that.$message.error('运费应大于等于0');
         }
         if (that.templateList[i].continue <= 0) {
-          return that.$Message.error('续件/重量/体积应大于0');
+          return that.$message.error('续件/重量/体积应大于0');
         }
         if (that.templateList[i].continue_price < 0) {
-          return that.$Message.error('续费应大于等于0');
+          return that.$message.error('续费应大于等于0');
         }
       }
       if (that.formData.appoint_check === 1) {
         for (let i = 0; i < that.appointList.length; i++) {
           if (that.appointList[i].a_num <= 0) {
-            return that.$Message.error('包邮件数应大于0');
+            return that.$message.error('包邮件数应大于0');
           }
           if (that.appointList[i].a_price < 0) {
-            return that.$Message.error('包邮金额应大于等于0');
+            return that.$message.error('包邮金额应大于等于0');
           }
         }
       }

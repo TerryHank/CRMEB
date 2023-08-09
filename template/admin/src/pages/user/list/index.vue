@@ -1,19 +1,19 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{ padding: 0 }">
       <div class="padding-add">
         <el-form
-            ref="userFrom"
-            :model="userFrom"
-            label-width="80px"
-            label-position="right"
-            @submit.native.prevent
-            inline
+          ref="userFrom"
+          :model="userFrom"
+          label-width="80px"
+          label-position="right"
+          @submit.native.prevent
+          inline
         >
           <div class="acea-row row-between-wrapper" v-if="!collapse">
             <el-form-item label="用户搜索：" label-for="nickname">
               <el-input v-model="userFrom.nickname" placeholder="请输入用户" clearable class="form_content_width">
-                <el-select v-model="field_key" slot="prepend" style="width: 80px">
+                <el-select v-model="field_key" slot="prepend" style="width: 100px">
                   <el-option value="all" label="全部"></el-option>
                   <el-option value="uid" label="UID"></el-option>
                   <el-option value="phone" label="手机号"></el-option>
@@ -33,11 +33,11 @@
           <div v-if="collapse">
             <el-form-item label="用户标签：" label-for="label_id">
               <div class="labelInput acea-row row-between-wrapper" @click="openSelectLabel">
-                <div style="width:222px;">
+                <div style="width: 222px">
                   <div v-if="selectDataLabel.length">
                     <el-tag :closable="false" v-for="(item, index) in selectDataLabel" :key="index">{{
-                        item.label_name
-                      }}</el-tag>
+                      item.label_name
+                    }}</el-tag>
                   </div>
                   <span class="span" v-else>选择用户关联标签</span>
                 </div>
@@ -59,10 +59,10 @@
               <el-select v-model="group_id" placeholder="请选择用户分组" clearable class="form_content_width">
                 <el-option value="all" label="全部"></el-option>
                 <el-option
-                    :value="item.id"
-                    v-for="(item, index) in groupList"
-                    :key="index"
-                    :label="item.group_name"
+                  :value="item.id"
+                  v-for="(item, index) in groupList"
+                  :key="index"
+                  :label="item.group_name"
                 ></el-option>
               </el-select>
             </el-form-item>
@@ -70,10 +70,10 @@
               <el-select v-model="level" placeholder="请选择用户等级" clearable class="form_content_width">
                 <el-option value="all" label="全部">全部</el-option>
                 <el-option
-                    :value="item.id"
-                    v-for="(item, index) in levelList"
-                    :key="index"
-                    :label="item.name"
+                  :value="item.id"
+                  v-for="(item, index) in levelList"
+                  :key="index"
+                  :label="item.name"
                 ></el-option>
               </el-select>
             </el-form-item>
@@ -101,25 +101,25 @@
             </el-form-item>
             <el-form-item label="访问时间：" label-for="user_time" v-if="user_time_type">
               <el-date-picker
-                  clearable
-                  :editable="false"
-                  @change="onchangeTime"
-                  v-modal="timeVal"
-                  format="yyyy/MM/dd"
-                  type="datetimerange"
-                  value-format="yyyy/MM/dd"
-                  start-placeholder="开始日期"
-                  end-placeholder="结束日期"
-                  style="width:250px;"
+                clearable
+                :editable="false"
+                @change="onchangeTime"
+                v-modal="timeVal"
+                format="yyyy/MM/dd"
+                type="datetimerange"
+                value-format="yyyy/MM/dd"
+                start-placeholder="开始日期"
+                end-placeholder="结束日期"
+                style="width: 250px"
               ></el-date-picker>
             </el-form-item>
             <el-form-item label="地区：" label-for="country">
               <el-select
-                  v-model="userFrom.country"
-                  placeholder="请选择国家"
-                  clearable
-                  @change="changeCountry"
-                  class="form_content_width"
+                v-model="userFrom.country"
+                placeholder="请选择国家"
+                clearable
+                @change="changeCountry"
+                class="form_content_width"
               >
                 <el-option value="domestic" label="中国"></el-option>
                 <el-option value="abroad" label="外国"></el-option>
@@ -127,16 +127,15 @@
             </el-form-item>
             <el-form-item label="省份：" v-if="userFrom.country === 'domestic'">
               <el-cascader
-                  :options="addresData"
-                  :value="address"
-                  v-model="address"
-                  @change="handleChange"
-                  clearable
+                :options="addresData"
+                :value="address"
+                v-model="address"
+                @change="handleChange"
+                clearable
               ></el-cascader>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" label="default" @click="userSearchs"
-              >搜索</el-button>
+              <el-button type="primary" label="default" @click="userSearchs">搜索</el-button>
               <el-button class="ResetSearch" @click="reset('userFrom')">重置</el-button>
               <a class="ivu-ml-8 font14 ml10" @click="collapse = !collapse">
                 <template v-if="!collapse"> 展开 <i class="el-icon-arrow-down" /> </template>
@@ -144,7 +143,6 @@
               </a>
             </el-form-item>
           </div>
-
         </el-form>
       </div>
     </el-card>
@@ -154,9 +152,7 @@
       </el-tabs>
       <el-row :gutter="24" justify="space-between">
         <el-col :span="24">
-          <el-button v-auth="['admin-user-save']" type="primary" @click="edit({ uid: 0 })"
-            >添加用户</el-button
-          >
+          <el-button v-auth="['admin-user-save']" type="primary" @click="edit({ uid: 0 })">添加用户</el-button>
           <el-button v-auth="['admin-user-coupon']" @click="onSend">发送优惠券</el-button>
           <el-button
             v-auth="['admin-wechat-news']"
@@ -213,8 +209,8 @@
         <el-table-column label="姓名" min-width="150">
           <template slot-scope="scope">
             <div class="acea-row">
-              <i class="el-icon-male" v-show="scope.row.sex === '男'" style="color:#2db7f5;font-size: 15px;"></i>
-              <i class="el-icon-female" v-show="scope.row.sex === '女'" style="color:#ed4014;font-size: 15px;"></i>
+              <i class="el-icon-male" v-show="scope.row.sex === '男'" style="color: #2db7f5; font-size: 15px"></i>
+              <i class="el-icon-female" v-show="scope.row.sex === '女'" style="color: #ed4014; font-size: 15px"></i>
               <div v-text="scope.row.nickname" class="ml10"></div>
             </div>
             <div v-if="scope.row.is_del == 1" style="color: red">用户已注销</div>

@@ -75,7 +75,7 @@ export default {
           that.spread = res.data.spread;
         })
         .catch((res) => {
-          that.$Message.error(res.msg);
+          that.$message.error(res.msg);
         });
     },
     cancel() {},

@@ -50277,6 +50277,7 @@ CREATE TABLE IF NOT EXISTS `eb_user` (
   `integral` int(10) UNSIGNED NOT NULL DEFAULT '0' COMMENT '用户剩余积分',
   `exp` decimal(12,2) NOT NULL DEFAULT '0.00' COMMENT '会员经验',
   `sign_num` int(11) NOT NULL DEFAULT '0' COMMENT '连续签到天数',
+  `sign_remind` tinyint(1) NOT NULL DEFAULT '0' COMMENT '签到提醒状态',
   `status` tinyint(1) NOT NULL DEFAULT '1' COMMENT '1为正常，0为禁止',
   `level` tinyint(2) UNSIGNED NOT NULL DEFAULT '0' COMMENT '等级',
   `agent_level` int(10) NOT NULL DEFAULT '0' COMMENT '分销等级',

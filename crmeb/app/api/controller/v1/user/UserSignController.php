@@ -109,4 +109,20 @@ class UserSignController
         return app('json')->success($this->services->getSignMonthList($uid));
     }
 
+    /**
+     * 用户设置签到提醒
+     * @param Request $request
+     * @param $status
+     * @return \think\Response
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/9
+     */
+    public function sign_remind(Request $request, $status)
+    {
+        $uid = (int)$request->uid();
+        $this->services->setSignRemind($uid, $status);
+        return app('json')->success(100014);
+    }
+
 }

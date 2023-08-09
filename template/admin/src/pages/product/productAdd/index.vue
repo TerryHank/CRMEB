@@ -2449,7 +2449,7 @@ export default {
       let that = this;
       let suffix = evfile.target.files[0].name.substr(evfile.target.files[0].name.indexOf('.'));
       if (suffix.indexOf('.mp4') === -1) {
-        return that.$Message.error('只能上传MP4文件');
+        return that.$message.error('只能上传MP4文件');
       }
       console.log(evfile.target.files[0]);
       let types = {
@@ -2472,15 +2472,15 @@ export default {
             })
             .then((res) => {
               that.formValidate.video_link = res.url;
-              that.$Message.success('视频上传成功');
+              that.$message.success('视频上传成功');
               that.upload.videoIng = false;
             })
             .catch((res) => {
-              that.$Message.error(res);
+              that.$message.error(res);
             });
         })
         .catch((res) => {
-          that.$Message.error(res.msg);
+          that.$message.error(res.msg);
         });
     },
     // 上一页；
@@ -2504,16 +2504,16 @@ export default {
       let that = this;
       if (that.formValidate.is_sub.indexOf(1) > -1) {
         if (that.manyBrokerage <= 0 || that.manyBrokerageTwo <= 0) {
-          return that.$Message.error('请填写返佣金额后进行批量添加');
+          return that.$message.error('请填写返佣金额后进行批量添加');
         }
       } else if (that.formValidate.is_sub.indexOf(0) > -1) {
         if (that.manyVipPrice <= 0) {
-          return that.$Message.error('请填写会员价后进行批量添加');
+          return that.$message.error('请填写会员价后进行批量添加');
         }
       }
       if (this.formValidate.is_sub.length === 2) {
         if (that.manyBrokerage <= 0 || that.manyBrokerageTwo <= 0 || that.manyVipPrice <= 0) {
-          return that.$Message.error('请填写完金额后进行批量添加');
+          return that.$message.error('请填写完金额后进行批量添加');
         }
       }
       for (let val of that.manyFormValidate) {
@@ -2526,7 +2526,7 @@ export default {
     vipPriceSetUp() {
       let that = this;
       if (that.manyVipPrice <= 0) {
-        return that.$Message.error('请填写会员价在进行批量添加');
+        return that.$message.error('请填写会员价在进行批量添加');
       } else {
         for (let val of that.manyFormValidate) {
           this.$set(val, 'vip_price', that.manyVipPrice);
@@ -2571,7 +2571,7 @@ export default {
       let that = this;
       that.createBnt = true;
       if (that.formValidate.selectRule.trim().length <= 0) {
-        return that.$Message.error('请选择属性');
+        return that.$message.error('请选择属性');
       }
       that.ruleList.forEach(function (item, index) {
         if (item.rule_name === that.formValidate.selectRule) {

@@ -458,7 +458,7 @@ export default {
           that.columns = data.header;
         })
         .catch((res) => {
-          that.$Message.error(res.msg);
+          that.$message.error(res.msg);
         });
     },
     // 多选
@@ -574,11 +574,11 @@ export default {
         this.$refs[name].validate((valid) => {
           if (valid) {
             if (!that.formValidate.attrs) {
-              return that.$Message.error('请选择属性规格');
+              return that.$message.error('请选择属性规格');
             } else {
               for (let index in that.formValidate.attrs) {
                 if (that.formValidate.attrs[index].quota <= 0) {
-                  return that.$Message.error('兑换次数必须大于0');
+                  return that.$message.error('兑换次数必须大于0');
                 }
               }
             }

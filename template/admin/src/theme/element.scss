@@ -312,3 +312,10 @@
 .el-icon-arrow-down {
   font-size: 12px;
 }
+.el-message-box{
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  -webkit-transform: translate(-50%);
+  transform: translate(-50%);
+}

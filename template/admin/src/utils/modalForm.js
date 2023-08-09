@@ -94,7 +94,7 @@ export default function modalForm(formRequestPromise, config = {}) {
                 });
             })
             .catch((e) => {
-                this.$message.error(e.message);
+                this.$message.error(e.message || '--');
             });
     });
 }

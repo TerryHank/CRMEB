@@ -1,16 +1,8 @@
 <template>
   <div>
-    <div class="i-layout-page-header header-title">
-      <span class="ivu-page-header-title mr20">{{ $route.meta.title }}</span>
-      <div>
-        <div style="float: right">
-          <el-button class="bnt" type="primary" @click="save">保存</el-button>
-        </div>
-      </div>
-    </div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
+    <el-card :bordered="false" shadow="never" :body-style="{ padding: '20px 0 20px' }">
       <el-row class="box-wrapper">
-        <el-col :xs="24" :sm="24" :md="6" :lg="3">
+        <el-col :span="4">
           <div class="left_box">
             <div class="left_cont" :class="pageId == 1 ? 'on' : ''" @click="menu(1)">网站LOGO</div>
             <div class="left_cont" :class="pageId == 'pc_home_banner' ? 'on' : ''" @click="menu('pc_home_banner')">
@@ -19,7 +11,7 @@
             <div class="left_cont" :class="pageId == 3 ? 'on' : ''" @click="menu(3)">客服页面广告</div>
           </div>
         </el-col>
-        <div style="display: flex; width: 83%">
+        <div style="display: flex; width: 80%">
           <el-col v-if="pageId == 1 || pageId == 'pc_home_banner'" class="pciframe" :bordered="false" shadow="never">
             <img src="../../../assets/images/pcbanner.png" class="pciframe-box" />
             <div v-if="pageId == 1" class="logoimg">
@@ -608,17 +600,21 @@ export default {
 }
 
 .left_box {
+  width:271px;
   .left_cont {
-    margin-bottom: 12px;
+    font-size: 13px;
+    color: rgba(0,0,0,0.6);
+    height: 40px;
+    line-height: 40px;
+    padding-left: 24px;
     cursor: pointer;
-    padding: 14px 24px;
   }
 }
 
 .on {
-  color: #1890ff;
-  background-color: #f0faff;
-  border-right: 2px solid #1890ff;
+  background-color: var(--prev-bg-menu-hover-ba-color);
+  color: var(--prev-color-primary) !important;
+  border-right: 2px solid var(--prev-color-primary);
 }
 
 .pciframe {

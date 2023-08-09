@@ -63,7 +63,7 @@ export default {
                 if (res.status === 200) {
                   file.url = res.data.src;
                 } else {
-                  this.Message.error(res.msg);
+                  this.$message.error(res.msg);
                 }
               },
             },

@@ -66,13 +66,13 @@
               placeholder="请输入"
               class="form_content_width"
           >
-            <el-select v-model="orderData.field_key" slot="prepend" style="width: 80px">
+            <el-select v-model="orderData.field_key" slot="prepend" style="width: 100px">
               <el-option value="all" label="全部"></el-option>
               <el-option value="order_id" label="订单号"></el-option>
               <el-option value="uid" label="UID"></el-option>
               <el-option value="real_name" label="用户姓名"></el-option>
               <el-option value="user_phone" label="用户电话"></el-option>
-              <el-option value="title" label="商品名称(模糊)"></el-option>
+              <el-option value="title" label="商品名称"></el-option>
             </el-select>
           </el-input>
         </el-form-item>

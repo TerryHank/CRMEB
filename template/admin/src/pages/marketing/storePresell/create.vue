@@ -542,7 +542,7 @@ export default {
           that.columns = data.header;
         })
         .catch((res) => {
-          that.$Message.error(res.msg);
+          that.$message.error(res.msg);
         });
     },
 
@@ -674,17 +674,17 @@ export default {
         this.$refs[name].validate((valid) => {
           if (valid) {
             if (that.formValidate.people < 2) {
-              return that.$Message.error('预售人数必须大于2');
+              return that.$message.error('预售人数必须大于2');
             }
             if (that.formValidate.num < 0) {
-              return that.$Message.error('购买数量限制必须大于0');
+              return that.$message.error('购买数量限制必须大于0');
             }
             if (!that.formValidate.attrs) {
-              return that.$Message.error('请选择属性规格');
+              return that.$message.error('请选择属性规格');
             } else {
               for (let index in that.formValidate.attrs) {
                 if (that.formValidate.attrs[index].quota <= 0) {
-                  return that.$Message.error('预售限量必须大于0');
+                  return that.$message.error('预售限量必须大于0');
                 }
                 if (this.formValidate.attrs[index].quota > this.formValidate.attrs[index]['stock']) {
                   return this.$message.error('预售限量不能超过规格库存');

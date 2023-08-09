@@ -294,7 +294,7 @@ export default {
       let that = this;
       let suffix = evfile.target.files[0].name.substr(evfile.target.files[0].name.indexOf('.'));
       if (suffix.indexOf('.mp4') === -1) {
-        return that.$Message.error('只能上传MP4文件');
+        return that.$message.error('只能上传MP4文件');
       }
       let types = {
         key: evfile.target.files[0].name,
@@ -313,14 +313,14 @@ export default {
             })
             .then((res) => {
               that.formValidate.video_link = res.url;
-              that.$Message.success('视频上传成功');
+              that.$message.success('视频上传成功');
             })
             .catch((res) => {
-              that.$Message.error(res);
+              that.$message.error(res.msg);
             });
         })
         .catch((res) => {
-          that.$Message.error(res.msg);
+          that.$message.error(res.msg);
         });
     },
     // 上传头部token

@@ -395,6 +395,24 @@ class UserSignServices extends BaseServices
         //格式化签到数据
         $signList = array_chunk($signList, 7);
 
-        return compact('signList', 'continuousSignDays', 'cumulativeSignDays', 'nextContinuousDays', 'nextCumulativeDays', 'signMode', 'checkSign');
+        //获取用户签到提醒状态
+        $signRemindStatus = app()->make(UserServices::class)->value($uid, 'sign_remind');
+
+        return compact('signList', 'continuousSignDays', 'cumulativeSignDays', 'nextContinuousDays', 'nextCumulativeDays', 'signMode', 'checkSign', 'signRemindStatus');
+    }
+
+    /**
+     * 签到提醒设置
+     * @param $uid
+     * @param $status
+     * @return bool
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/9
+     */
+    public function setSignRemind($uid, $status)
+    {
+        app()->make(UserServices::class)->update($uid, ['sign_remind' => $status]);
+        return true;
     }
 }

@@ -134,7 +134,7 @@ export default {
     zh_uploadFile_change(evfile) {
       let that = this;
       if (evfile.target.files[0].type !== 'video/mp4') {
-        return that.$Message.error('只能上传mp4文件');
+        return that.$message.error('只能上传mp4文件');
       }
       let types = {
         key: evfile.target.files[0].name,
@@ -152,10 +152,10 @@ export default {
           })
           .then((res) => {
             that.formValidate.video_link = res.url;
-            that.$Message.success('视频上传成功');
+            that.$message.success('视频上传成功');
           })
           .catch((res) => {
-            that.$Message.error(res);
+            that.$message.error(res);
           });
       });
     },

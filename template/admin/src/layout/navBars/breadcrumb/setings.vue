@@ -201,7 +201,7 @@
         <!-- <div class="layout-breadcrumb-seting-bar-flex mt15">
           <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('message.layout.fourIsTagsviewIcon') }}</div>
           <div class="layout-breadcrumb-seting-bar-flex-value">
-            <el-switch 
+            <el-switch
               v-model="getThemeConfig.isTagsviewIcon"
               :disabled="!getThemeConfig.isTagsview"
               :width="35"
@@ -619,9 +619,9 @@ body .v-modal {
 }
 .layout-breadcrumb-seting-bar {
   height: calc(100vh - 50px);
-  padding: 0 15px;
+  //padding: 0 15px;
   ::v-deep .el-scrollbar__view {
-    overflow-x: hidden !important;
+    overflow-x: auto !important;
   }
   .layout-breadcrumb-seting-bar-flex {
     display: flex;

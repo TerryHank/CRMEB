@@ -111,7 +111,7 @@ class SystemCrud extends AuthController
                 }
             }
             $name = $item['table_name'] ?: $item['comment'];
-            $option = $item['options'] ?? $dictionaryList[$item['dictionary_id']] ?? [];
+            $option = $item['options'] ?? (isset($item['dictionary_id']) ? $dictionaryList[$item['dictionary_id']] : []);
             //收集表单展示数据
             if ($item['from_type']) {
                 if (!$name) {

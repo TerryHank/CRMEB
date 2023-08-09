@@ -42,18 +42,18 @@
         </el-form-item>
         <el-form-item v-show="formData.type === 2">
           <template>
-            <div class="upload-list" v-for="item in productList" :key="item.product_id">
-              <img :src="item.image" />
-              <i class="el-icon-close" @click="remove(item.product_id)" style="font-size: 16px;"></i>
+            <div class="acea-row">
+              <div v-for="(item, index) in productList" :key="index"  class="pictrue">
+                <img v-lazy="item.image" />
+                <i class="el-icon-error btndel" @click="remove(item.product_id)"></i>
+              </div>
+              <div class="upLoad acea-row row-center-wrapper" @click="modals = true">
+                <i class="el-icon-camera" style="font-size: 24px;"></i>
+              </div>
             </div>
           </template>
-          <i class="el-icon-camera" @click="modals = true" style="font-size: 24px"></i>
-          <div class="info">选择商品</div>
         </el-form-item>
         <el-form-item v-show="formData.type === 1">
-          <!-- <el-select v-model="formData.category_id" style="width: 320px" multiple>
-            <el-option v-for="item in categoryList" :value="item.id" :key="item.id">{{ item.cate_name }}</el-option>
-          </el-select> -->
           <el-cascader
             v-model="formData.category_id"
             size="small"
@@ -391,14 +391,24 @@ export default {
     },
     // 选择的商品
     getProductId(productList) {
-      this.modals = false;
-      this.productList = this.unique(this.productList.concat(productList));
+      let arr = [];
+      this.productList.forEach(item=>{
+        arr.push(item.id)
+      })
+      if(!arr.includes(productList[0].id)){
+        this.productList.push(productList[0]);
+      }
+      this.$nextTick((res) => {
+        setTimeout(() => {
+          this.modals = false;
+        }, 300);
+      });
       this.formData.product_id = '';
       this.productList.forEach((value) => {
         if (this.formData.product_id) {
-          this.formData.product_id += `,${value.product_id}`;
+          this.formData.product_id += `,${value.id}`;
         } else {
-          this.formData.product_id += `${value.product_id}`;
+          this.formData.product_id += `${value.id}`;
         }
       });
     },
@@ -425,7 +435,7 @@ export default {
 };
 </script>
 
-<style scoped>
+<style scoped lang="less">
 .content_width{
   width: 414px;
 }
@@ -433,59 +443,39 @@ export default {
   color: #888;
   font-size: 12px;
 }
-.ivu-form >>> .ivu-form-item-label {
-  font-weight: 700;
-  font-size: 14px !important;
-}
 
-.ivu-input-wrapper {
-  width: 320px;
-}
-
-.ivu-radio-wrapper {
-  margin-right: 30px;
-  font-size: 14px !important;
-}
-
-.ivu-radio-wrapper >>> .ivu-radio {
-  margin-right: 10px;
-}
-
-.ivu-input-number {
-  width: 160px;
-}
-
-.ivu-date-picker {
-  width: 320px;
-}
-
-.ivu-icon-ios-camera-outline {
-  width: 58px;
-  height: 58px;
+.pictrue {
+  width: 60px;
+  height: 60px;
   border: 1px dotted rgba(0, 0, 0, 0.1);
-  border-radius: 4px;
-  background-color: rgba(0, 0, 0, 0.02);
-  line-height: 58px;
-  cursor: pointer;
-  vertical-align: middle;
-}
-
-.upload-list {
-  width: 58px;
-  height: 58px;
-  border: 1px dotted rgba(0, 0, 0, 0.1);
-  border-radius: 4px;
   margin-right: 15px;
   display: inline-block;
   position: relative;
   cursor: pointer;
-  vertical-align: middle;
-}
 
-.upload-list img {
-  display: block;
+img {
   width: 100%;
   height: 100%;
+}
+
+.btndel {
+  position: absolute;
+  z-index: 1;
+  width: 20px !important;
+  height: 20px !important;
+  left: 46px;
+  top: -4px;
+}
+}
+
+.upLoad {
+  width: 58px;
+  height: 58px;
+  line-height: 58px;
+  border: 1px dotted rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.02);
+  cursor: pointer;
 }
 
 .ivu-icon-ios-close-circle {

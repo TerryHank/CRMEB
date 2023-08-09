@@ -1249,7 +1249,7 @@ export default {
 
   .moneyBox {
     background-color: var(--color-theme);
-    height: 414px;
+    //height: 414px;
     border-radius: 10px;
 
     .box1 {

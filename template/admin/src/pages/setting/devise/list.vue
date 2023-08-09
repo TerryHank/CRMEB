@@ -1,5 +1,14 @@
 <template>
   <div>
+    <div class="i-layout-page-header header-title">
+      <span class="ivu-page-header-title mr20">{{ $route.meta.title }}</span>
+      <div>
+        <div style="float: right" v-if="cardShow == 1 || cardShow == 2">
+          <el-button class="bnt" type="primary" @click="submit" :loading="loadingExist">保存</el-button>
+          <el-button class="bnt ml20" @click="reast">重置</el-button>
+        </div>
+      </div>
+    </div>
     <el-row class="ivu-mt" type="flex">
       <el-col :span="3">
         <div class="left-wrapper">

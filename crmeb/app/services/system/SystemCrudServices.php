@@ -380,14 +380,20 @@ class SystemCrudServices extends BaseServices
      * @email 136327134@qq.com
      * @date 2023/4/24
      */
-    protected function updateAlter(string $tableName, string $field, string $changeFiled, string $type, $limit = '', string $default = '', string $comment = '', array $options = [])
+    protected function updateAlter(string $tableName, string $field, string $changeFiled, string $prevFiled, string $type, $limit = '', string $default = '', string $comment = '', array $options = [])
     {
         $tableName = $this->getTableName($tableName);
         $comment = addslashes($comment);
         $field = addslashes($field);
         $changeFiled = addslashes($changeFiled);
+        $prevFiled = addslashes($prevFiled);
         $type = addslashes($type);
         $default = addslashes($default);
+        if ($prevFiled) {
+            $after = "AFTER `$prevFiled`";
+        } else {
+            $after = "";
+        }
         if (isset($options['default_type'])) {
             switch ($options['default_type']) {
                 case '-1':
@@ -405,16 +411,16 @@ class SystemCrudServices extends BaseServices
             }
         }
         if (in_array(strtolower($type), ['text', 'longtext', 'tinytext'])) {
-            $sql = "ALTER TABLE `$tableName` CHANGE `$field` `$changeFiled` $type CHARACTER SET utf8mb4 COLLATE " . self::TABLR_COLLATION . " NULL COMMENT '$comment';";
+            $sql = "ALTER TABLE `$tableName` CHANGE `$field` `$changeFiled` $type CHARACTER SET utf8mb4 COLLATE " . self::TABLR_COLLATION . " NULL COMMENT '$comment' $after;";
         } else if (strtolower($type) == 'enum') {
             $enum = [];
             foreach ($options['options'] as $option) {
                 $enum[] = "'$option'";
             }
             $enumStr = implode(',', $enum);
-            $sql = "ALTER TABLE `$tableName` CHANGE `$field` `$changeFiled` $type($enumStr) $default COMMENT '$comment';";
+            $sql = "ALTER TABLE `$tableName` CHANGE `$field` `$changeFiled` $type($enumStr) $default COMMENT '$comment' $after;";
         } else {
-            $sql = "ALTER TABLE `$tableName` CHANGE `$field` `$changeFiled` $type($limit) $default COMMENT '$comment';";
+            $sql = "ALTER TABLE `$tableName` CHANGE `$field` `$changeFiled` $type($limit) $default COMMENT '$comment' $after;";
         }
         return Db::execute($sql);
     }
@@ -555,7 +561,7 @@ class SystemCrudServices extends BaseServices
                 continue;
             }
 
-            $prevFiled = $i ? ($columns[$i - 1]['name'] ?? '') : '';
+            $prevFiled = $i ? ($tableField[$i - 1]['field'] ?? 'id') : 'id';
             //前台新增的字段进行添加
             if (!(isset($item['default_field']) &&
                 isset($item['default_field_type']) &&
@@ -600,14 +606,10 @@ class SystemCrudServices extends BaseServices
             }
 
             //数据库表存在的,字段,并且被修改
-            if ($item['default_field'] != $item['field'] ||
-                $item['default_field_type'] != $item['field_type'] ||
-                $item['default_limit'] != $item['limit'] ||
-                $item['default_comment'] != $item['comment'] ||
-                $item['default_default'] != $item['default'] ||
-                $item['default_default_type'] != $item['default_type']) {
+            if (!in_array($item['field'], ['id', 'create_time', 'update_time'])) {
                 $updateAlter[] = [
                     'default_field' => $item['default_field'],
+                    'prev_filed' => $prevFiled,
                     'field' => $item['field'],
                     'limit' => $item['limit'],
                     'type' => $item['field_type'],
@@ -631,7 +633,7 @@ class SystemCrudServices extends BaseServices
         }
         //更新数据库字段
         foreach ($updateAlter as $item) {
-            $this->updateAlter($tableName, $item['default_field'], $item['field'], $item['type'], $item['limit'], $item['default'], $item['comment'], [
+            $this->updateAlter($tableName, $item['default_field'], $item['field'], $item['prev_filed'], $item['type'], $item['limit'], $item['default'], $item['comment'], [
                 'options' => $item['values'],
                 'default_type' => $item['default_type'],
             ]);

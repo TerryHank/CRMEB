@@ -68,6 +68,7 @@ class Service extends Make
     public function handle(string $name, array $options = [])
     {
         $path = $options['path'] ?? '';
+        $hasOneFields = $options['hasOneField'] ?? [];
 
         $this->value['use-php'] = $this->getDaoClassName($name, $path);
         $this->value['modelName'] = $options['modelName'] ?? $name;
@@ -82,20 +83,25 @@ class Service extends Make
             $contentAction .= $stub . "\n";
         }
 
+        $select = [];
+        foreach ($options['columnField'] ?? [] as $item) {
+            //处理查询字段
+            if (in_array($item['type'], ['radio', 'select', 'checkbox'])) {
+                $select[] = $item['field'] . ' as ' . $item['field'] . $this->attrPrefix;
+            } else {
+                $select[] = $item['field'];
+            }
+        }
+        unset($item);
+
+
         if ($field) {
             //生成form表单
             $var = ['{%key%}', '{%date%}', '{%route%}', '{%form-php%}', '{%modelName%}', '{%field%}', '{%with%}'];
             $value = [$options['key'] ?? 'id', $this->value['date'], Str::snake($options['route'] ?? $name)];
-            $from = [];
-            $select = [];
-            $with = [];
+            $from = $with = [];
+
             foreach ($field as $item) {
-                //处理查询字段
-                if (in_array($item['type'], ['radio', 'select', 'checkbox'])) {
-                    $select[] = $item['field'] . ' as ' . $item['field'] . $this->attrPrefix;
-                } else {
-                    $select[] = $item['field'];
-                }
                 //处理表单信息
                 switch ($item['type']) {
                     case 'frameImageOne':
@@ -120,11 +126,20 @@ class Service extends Make
                         break;
                 }
 
+            }
+            unset($item);
+
+            foreach ($hasOneFields as $item) {
                 if (isset($item['hasOne'])) {
-                    $with[] = "'" . $item['field'] . 'hasOne' . "'";
+                    [$modelName, $foreignKey] = is_array($item['hasOne']) ? $item['hasOne'] : [$item['hasOne'], 'id'];
+                    $modelName = Model::getHasOneNamePases($modelName);
+                    if (!$modelName) {
+                        continue;
+                    }
+                    $with[] = "'" . Str::camel($item['field']) . 'HasOne' . "'";
                 }
             }
-
+            unset($item);
 
             if ($from) {
                 $this->value['use-php'] .= "\n" . 'use crmeb\services\FormBuilder;';

@@ -1,0 +1,11 @@
+/**
+ * 获取数据
+ * @param id
+ * @return {*}
+ */
+export function get{%nameStudly%}ReadApi(id) {
+    return request({
+        url: `{%route%}/${id}`,
+        method: 'get'
+    });
+}

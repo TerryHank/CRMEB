@@ -52,7 +52,7 @@ class Route extends Make
             throw new CrudException(500045);
         }
         if (!$action) {
-            $action = ['index', 'create', 'save', 'edit', 'update', 'delete'];
+            $action = ['index', 'create', 'save', 'edit', 'update', 'delete', 'read'];
         }
 
         $var = [
@@ -127,6 +127,7 @@ class Route extends Make
             'update' => $routePath . 'update.stub',
             'delete' => $routePath . 'delete.stub',
             'route' => $routePath . 'route.stub',
+            'read' => $routePath . 'read.stub',
         ];
 
         return $type ? $stubs[$type] : $stubs;

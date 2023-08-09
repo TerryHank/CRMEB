@@ -51,18 +51,13 @@ class Controller extends Make
     public function handle(string $name, array $options = [])
     {
         $path = $options['path'] ?? '';
-        $fields = $options['field'] ?? [];
+        $field = $options['field'] ?? [];
+        $hasOneFields = $options['hasOneField'] ?? [];
 
         $contentPhp = '';
-        $var = ["{%date%}", '{%validateName%}'];
+        $var = ["{%date%}", '{%validateName%}', '{%field-php%}', '{%field%}', '{%with%}'];
         $fieldPhp = [$this->value['date'], $options['validateName'] ?? ''];
-
-        $action = $options['action'] ?? [];
-        $field = $options['field'] ?? [];
-
-        if (!$action) {
-            $action = ['index', 'create', 'save', 'edit', 'update', 'delete'];
-        }
+        $action = ['index', 'create', 'save', 'edit', 'update', 'delete', 'read'];
 
         if ($field) {
             $fieldStr = '';
@@ -70,27 +65,49 @@ class Controller extends Make
                 $fieldStr .= $this->tab(3) . "['$k', ''],\n";
             }
             $fieldPhp[] = $fieldStr;
+        } else {
+            $fieldPhp[] = '';
         }
 
-        $res = false;
         foreach ($action as $item) {
-            if (in_array($item, ['save', 'update'])) {
-                $res = true;
-            }
             [$class, $stub] = $this->getStubContent($name, $item);
             //搜索替换控制器中代码
             if ($item === 'index') {
-                $str = $this->getSearchPhpContent($fields);
-                $stub = $str ? str_replace(['{%content-controller-php%}'], [$str], $stub) : '';
+                $str = $this->getSearchPhpContent($options['searchField'] ?? []);
+                $stub = $str ? str_replace(['{%field-php%}'], [$str], $stub) : '';
                 $contentPhp .= $stub . "\r\n";
             } else {
                 $contentPhp .= $stub . "\r\n";
             }
         }
+        unset($item);
 
-        if ($res) {
-            $var[] = '{%field-php%}';
+
+        $select = [];
+        foreach ($options['columnField'] ?? [] as $item) {
+            //处理查询字段
+            if (in_array($item['type'], ['radio', 'select', 'checkbox'])) {
+                $select[] = $item['field'] . ' as ' . $item['field'] . $this->attrPrefix;
+            }
         }
+        unset($item);
+
+        $fieldPhp[] = $select ? '\'*\',\'' . implode('\',\'', $select) . '\'' : '*';
+
+        $with = [];
+        foreach ($hasOneFields as $item) {
+            if (isset($item['hasOne'])) {
+                [$modelName, $foreignKey] = is_array($item['hasOne']) ? $item['hasOne'] : [$item['hasOne'], 'id'];
+                $modelName = Model::getHasOneNamePases($modelName);
+                if (!$modelName) {
+                    continue;
+                }
+                $with[] = "'" . Str::camel($item['field']) . 'HasOne' . "'";
+            }
+        }
+        unset($item);
+
+        $fieldPhp[] = $with ? implode(',', $with) : '[]';
 
         if ($var && $fieldPhp) {
             $contentPhp = str_replace($var, $fieldPhp, $contentPhp);
@@ -124,19 +141,19 @@ class Controller extends Make
      */
     protected function getSearchPhpContent(array $fields)
     {
-        $whereContent = <<<CONTENT
-        \$where = \$this->request->postMore([
-{%field-php%}
-        ]);
-CONTENT;
         $fieldStr = '';
-        foreach ($fields as $item) {
+        foreach ($fields as $i => $item) {
             if (!empty($item['search'])) {
-                $fieldStr .= $this->tab(2) . "['$item[field]', ''],\n";
+                if (in_array($item['search'], [Service::SEARCH_TYPE_BETWEEN])) {
+                    $default = '[]';
+                } else {
+                    $default = "''";
+                }
+                $fieldStr .= $this->tab(3) . "['$item[field]', $default]," . ((count($fields) - 1) == $i ? "" : "\n");
             }
         }
 
-        return $fields ? str_replace(['{%field-php%}'], [$fieldStr], $whereContent) : '';
+        return $fieldStr;
     }
 
     /**
@@ -158,6 +175,7 @@ CONTENT;
             'edit' => $controllerPath . 'edit.stub',
             'update' => $controllerPath . 'update.stub',
             'delete' => $controllerPath . 'delete.stub',
+            'read' => $controllerPath . 'read.stub',
             'controller' => $controllerPath . 'crudController.stub',
         ];
 

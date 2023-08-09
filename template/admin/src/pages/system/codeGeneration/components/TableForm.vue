@@ -7,14 +7,8 @@
           1、字段配置中表存在生成的字段为表内列的信息,并且主键、伪删除字段不允许设置为列，主键默认展示在列表中，伪删除字段不允许展示
         </p>
         <p>2、在字段配置中新建表时，主键不需要增加列，会自动增加一行主键id</p>
-        <p>
-          3、在字段配置中新建表时，字段类型为addTimestamps会自动创建create_time、update_time字段，字段类型为：timestamp
-        </p>
-        <p>
-          4、在字段配置中新建表时，字段类型为addSoftDelete会字段创建delete_time字段，字段类型为：timestamp，作用是伪删除
-        </p>
-        <p>5、在字段配置中，表单类型为不生成时创建后不会生成对应的表单项</p>
-        <p>6、添加字段id、create_time、update_time、delete_time为不可用字段</p>
+        <p>3、在字段配置中，表单类型为不生成时创建后不会生成对应的表单项</p>
+        <p>4、添加字段id、create_time、update_time、delete_time为不可用字段</p>
       </template>
     </el-alert>
     <div class="df">
@@ -53,6 +47,7 @@
             <el-select
               v-model="scope.row.field_type"
               :disabled="disabledInput(scope.$index)"
+              clearable
               @change="changeItemField($event, scope.$index)"
             >
               <el-option v-for="item in columnTypeList" :value="item" :key="item" :label="item"></el-option>
@@ -61,19 +56,27 @@
         </el-table-column>
         <el-table-column label="长度" min-width="130">
           <template slot-scope="scope">
-            <el-input v-model="scope.row.limit" :disabled="disabledInput(scope.$index)"></el-input>
+            <el-input  v-if="scope.row.field_type !== 'enum'" v-model="scope.row.limit" :disabled="disabledInput(scope.$index)"></el-input>
+            <el-select
+                v-else
+                v-model="scope.row.limit"
+                multiple
+                filterable
+                allow-create
+                clearable
+                default-first-option
+                placeholder="请添加"
+            />
           </template>
         </el-table-column>
         <el-table-column label="默认值" min-width="180">
           <template slot-scope="scope">
-            {{ scope.row.default }}
             <el-input
-              v-if="scope.row.field_type !== 'enum'"
               class="input-with-select"
               v-model="scope.row.default"
-              :disabled="disabledInput(scope.$index) || scope.row.default_type != 1"
+              :disabled="disabledInput(scope.$index) || scope.row.default_type !== '1'"
             >
-              <el-select v-model="scope.row.default_type" slot="prepend" placeholder="请选择">
+              <el-select clearable v-model="scope.row.default_type" slot="prepend" placeholder="请选择">
                 <el-option
                   :label="item.label"
                   :value="item.value"
@@ -82,17 +85,7 @@
                 ></el-option>
               </el-select>
             </el-input>
-            <el-select
-              v-else
-              v-model="scope.row.default"
-              multiple
-              filterable
-              allow-create
-              default-first-option
-              placeholder="请添加"
-            >
               <!-- <el-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value"> </el-option> -->
-            </el-select>
           </template>
         </el-table-column>
         <el-table-column label="字段描述" min-width="130">
@@ -106,7 +99,7 @@
         </el-table-column>
         <el-table-column label="查询方式" min-width="130">
           <template slot-scope="scope">
-            <el-select v-model="scope.row.search" slot="prepend" placeholder="请选择">
+            <el-select clearable v-model="scope.row.search" slot="prepend" placeholder="请选择">
               <el-option
                 :label="item.label"
                 :value="item.value"
@@ -133,7 +126,7 @@
         </el-table-column>
         <el-table-column label="表单类型" min-width="130">
           <template slot-scope="scope">
-            <el-select v-model="scope.row.from_type" :disabled="disabledInput(scope.$index)">
+            <el-select clearable  v-model="scope.row.from_type" :disabled="disabledInput(scope.$index)">
               <el-option
                 v-for="item in fromTypeList"
                 :value="item.value"
@@ -146,7 +139,7 @@
         <el-table-column label="数据字典" min-width="130">
           <template slot-scope="scope">
             <div class="table-options" v-if="['select', 'radio', 'checkbox'].includes(scope.row.from_type)">
-              <el-select v-model="scope.row.dictionary_id">
+              <el-select clearable  v-model="scope.row.dictionary_id">
                 <el-option
                   v-for="item in dictionaryList"
                   :value="item.id"
@@ -161,7 +154,7 @@
         </el-table-column>
         <el-table-column label="关联表" min-width="130">
           <template slot-scope="scope">
-            <el-cascader v-model="scope.row.hasOne" :options="associationTable" :props="props"></el-cascader>
+            <el-cascader clearable v-model="scope.row.hasOne" :options="associationTable" :props="props"></el-cascader>
           </template>
         </el-table-column>
         <el-table-column label="操作" fixed="right" width="100">
@@ -172,7 +165,7 @@
         </el-table-column>
       </el-table>
     </div>
-    <el-dialog :visible.sync="optionsModal" title="字典配置" :close-on-click-modal="false" width="400px">
+    <el-dialog :visible.sync="optionsModal" title="字典配置" @close="beforeChange" :close-on-click-modal="false" width="400px">
       <div class="options-list">
         <div class="mb10">
           <el-input class="mr10" v-model="dictionaryName" placeholder="字典名称" style="width: 310px" />
@@ -240,11 +233,11 @@ export default {
         checkStrictly: true,
         lazyLoad(node, resolve) {
           const { value } = node;
-          console.log(value);
-          crudAssociationTableName(value).then((res) => {
-            console.log(res);
-            resolve(res.data);
-          });
+          if(value){
+            crudAssociationTableName(value).then((res) => {
+              resolve(res.data);
+            });
+          }
           // 通过调用resolve将子节点数据返回，通知组件数据加载完成
         },
       },
@@ -259,6 +252,9 @@ export default {
     });
   },
   methods: {
+    beforeChange(){
+      this.getCrudDataDictionary();
+    },
     setSort() {
       // ref一定跟table上面的ref一致
       const el = this.$refs.selection.$el.querySelectorAll('.el-table__body-wrapper > table > tbody')[0];
@@ -370,6 +366,7 @@ export default {
         field: '',
         field_type: '',
         default: '',
+        default_type: '-1',
         comment: '',
         required: false,
         is_table: true,
@@ -398,6 +395,7 @@ export default {
             field: 'create_time',
             field_type: 'timestamp',
             default: '',
+            default_type: '-1',
             comment: '添加时间',
             required: false,
             is_table: true,
@@ -412,6 +410,7 @@ export default {
           {
             field: 'update_time',
             field_type: 'timestamp',
+            default_type: '-1',
             default: '',
             comment: '修改时间',
             required: false,
@@ -443,6 +442,7 @@ export default {
             field: 'delete_time',
             field_type: 'timestamp',
             default: '',
+            default_type: '-1',
             comment: '伪删除',
             required: false,
             is_table: false,
@@ -491,7 +491,6 @@ export default {
       this.getCrudDataDictionary();
       crudAssociationTable().then((res) => {
         this.associationTable = res.data;
-        console.log(res, '222');
       });
     },
     getCrudDataDictionary() {
@@ -499,7 +498,6 @@ export default {
         this.dictionaryList = res.data;
       });
     },
-
     getCrudAssociationTableName(name) {
       crudAssociationTableName(name).then((res) => {
         console.log(res);

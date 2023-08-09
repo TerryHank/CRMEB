@@ -83,4 +83,27 @@ class UserSignDao extends BaseDao
             }
         })->count();
     }
+
+    /**
+     * 获取本周或者本月的签到列表
+     * @param $type
+     * @param $uid
+     * @return array
+     * @throws \think\db\exception\DataNotFoundException
+     * @throws \think\db\exception\DbException
+     * @throws \think\db\exception\ModelNotFoundException
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/8
+     */
+    public function getUserSignList($type, $uid): array
+    {
+        return $this->getModel()->where('uid', $uid)->where(function ($query) use ($type) {
+            if ($type == 1) {
+                $query->whereWeek('add_time');
+            } else {
+                $query->whereMonth('add_time');
+            }
+        })->order('id asc')->select()->toArray();
+    }
 }

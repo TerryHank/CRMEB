@@ -31,6 +31,7 @@ use crmeb\services\FileService;
 use Phinx\Db\Adapter\AdapterFactory;
 use think\facade\Db;
 use think\helper\Str;
+use think\migration\db\Column;
 use think\migration\db\Table;
 
 /**
@@ -155,10 +156,6 @@ class SystemCrudServices extends BaseServices
             ],
             'form' => [
                 [
-                    'value' => '',
-                    'label' => '请选择',
-                ],
-                [
                     'value' => 'input',
                     'label' => '输入框',
                 ],
@@ -200,10 +197,6 @@ class SystemCrudServices extends BaseServices
                 ],
             ],
             'search_type' => [
-                [
-                    'value' => '',
-                    'label' => '请选择',
-                ],
                 [
                     'value' => Service::SEARCH_TYPE_EQ,
                     'label' => '等于搜索',
@@ -395,17 +388,33 @@ class SystemCrudServices extends BaseServices
         $changeFiled = addslashes($changeFiled);
         $type = addslashes($type);
         $default = addslashes($default);
+        if (isset($options['default_type'])) {
+            switch ($options['default_type']) {
+                case '-1':
+                    $default = 'NULL';
+                    break;
+                case '1'://自定义
+                    $default = "NOT NULL DEFAULT '$default'";
+                    break;
+                case '2'://为null
+                    $default = 'NULL DEFAULT NULL';
+                    break;
+                case '3'://时间
+                    $default = 'NULL DEFAULT CURRENT_TIMESTAMP';
+                    break;
+            }
+        }
         if (in_array(strtolower($type), ['text', 'longtext', 'tinytext'])) {
             $sql = "ALTER TABLE `$tableName` CHANGE `$field` `$changeFiled` $type CHARACTER SET utf8mb4 COLLATE " . self::TABLR_COLLATION . " NULL COMMENT '$comment';";
         } else if (strtolower($type) == 'enum') {
             $enum = [];
-            foreach ($options as $option) {
+            foreach ($options['options'] as $option) {
                 $enum[] = "'$option'";
             }
             $enumStr = implode(',', $enum);
-            $sql = "ALTER TABLE `$tableName` CHANGE `$field` `$changeFiled` $type($enumStr) NOT NULL DEFAULT '$default' COMMENT '$comment';";
+            $sql = "ALTER TABLE `$tableName` CHANGE `$field` `$changeFiled` $type($enumStr) $default COMMENT '$comment';";
         } else {
-            $sql = "ALTER TABLE `$tableName` CHANGE `$field` `$changeFiled` $type($limit) NOT NULL DEFAULT '$default' COMMENT '$comment';";
+            $sql = "ALTER TABLE `$tableName` CHANGE `$field` `$changeFiled` $type($limit) $default COMMENT '$comment';";
         }
         return Db::execute($sql);
     }
@@ -438,10 +447,26 @@ class SystemCrudServices extends BaseServices
         } else {
             $after = "";
         }
+        if (isset($options['default_type'])) {
+            switch ($options['default_type']) {
+                case '-1':
+                    $default = 'NULL';
+                    break;
+                case '1'://自定义
+                    $default = "NOT NULL DEFAULT '$default'";
+                    break;
+                case '2'://为null
+                    $default = 'NULL DEFAULT NULL';
+                    break;
+                case '3'://时间
+                    $default = 'NULL DEFAULT CURRENT_TIMESTAMP';
+                    break;
+            }
+        }
         if (in_array(strtolower($type), ['text', 'longtext', 'tinytext'])) {
             $sql = "ALTER TABLE `$tableName` ADD `$field` $type NULL COMMENT '$comment' $after;";
         } else {
-            $defaultSql = "NOT NULL DEFAULT '$default'";
+            $defaultSql = $default;
             //处理时间字段默认值
             if (in_array(strtolower($type), ['datetime', 'timestamp', 'time', 'date', 'year'])) {
                 switch ($field) {
@@ -458,7 +483,7 @@ class SystemCrudServices extends BaseServices
             //兼容枚举字段
             if (strtolower($type) == 'enum') {
                 $enum = [];
-                foreach ($options as $option) {
+                foreach ($options['options'] as $option) {
                     $enum[] = "'$option'";
                 }
                 $enumStr = implode(',', $enum);
@@ -523,19 +548,21 @@ class SystemCrudServices extends BaseServices
 
         $columns = $this->getColumnNamesList($tableName);
         $fieldAll = array_column($columns, 'name');
-        $prevFiled = $columns[count($columns) - 1]['name'] ?? '';
+
         //对比数据库字段
-        foreach ($tableField as $item) {
+        foreach ($tableField as $i => $item) {
             if ($item['primaryKey']) {
                 continue;
             }
 
+            $prevFiled = $i ? ($columns[$i - 1]['name'] ?? '') : '';
             //前台新增的字段进行添加
             if (!(isset($item['default_field']) &&
                 isset($item['default_field_type']) &&
                 isset($item['default_limit']) &&
                 isset($item['default_comment']) &&
-                isset($item['default_default']))
+                isset($item['default_default']) &&
+                isset($item['default_default_type']))
             ) {
                 if (!in_array($item['field'], $fieldAll)) {
                     $addAlter[] = [
@@ -545,6 +572,8 @@ class SystemCrudServices extends BaseServices
                         'type' => $item['field_type'],
                         'comment' => $item['comment'],
                         'default' => $item['default'],
+                        'default_type' => $item['default_type'],
+                        'values' => $item['field_type'] == 'enum' ? $item['limit'] : [],
                     ];
                 }
                 continue;
@@ -559,7 +588,8 @@ class SystemCrudServices extends BaseServices
                         'type' => $item['field_type'],
                         'comment' => $item['comment'],
                         'default' => $item['default'],
-                        'values' => $item['field_type'] == 'enum' ? $item['default'] : [],
+                        'default_type' => $item['default_type'],
+                        'values' => $item['field_type'] == 'enum' ? $item['limit'] : [],
                     ];
                     continue;
                 }
@@ -574,7 +604,8 @@ class SystemCrudServices extends BaseServices
                 $item['default_field_type'] != $item['field_type'] ||
                 $item['default_limit'] != $item['limit'] ||
                 $item['default_comment'] != $item['comment'] ||
-                $item['default_default'] != $item['default']) {
+                $item['default_default'] != $item['default'] ||
+                $item['default_default_type'] != $item['default_type']) {
                 $updateAlter[] = [
                     'default_field' => $item['default_field'],
                     'field' => $item['field'],
@@ -582,23 +613,29 @@ class SystemCrudServices extends BaseServices
                     'type' => $item['field_type'],
                     'comment' => $item['comment'],
                     'default' => $item['default'],
-                    'values' => $item['field_type'] == 'enum' ? $item['default'] : [],
+                    'default_type' => $item['default_type'],
+                    'values' => $item['field_type'] == 'enum' ? $item['limit'] : [],
                 ];
             }
         }
-        //更新数据库字段
-        foreach ($updateAlter as $item) {
-            $this->updateAlter($tableName, $item['default_field'], $item['field'], $item['type'], $item['limit'], $item['default'], $item['comment'], $item['values']);
-        }
         //添加字段
         foreach ($addAlter as $item) {
-            $this->addAlter($tableName, $item['field'], $item['prev_filed'], $item['type'], $item['limit'], $item['default'], $item['comment'], $item['values']);
+            $this->addAlter($tableName, $item['field'], $item['prev_filed'], $item['type'], $item['limit'], $item['default'], $item['comment'], [
+                'options' => $item['values'],
+                'default_type' => $item['default_type'],
+            ]);
         }
         //删除多余字段
         foreach ($deleteField as $item) {
             $this->deleteAlter($tableName, $item);
         }
-
+        //更新数据库字段
+        foreach ($updateAlter as $item) {
+            $this->updateAlter($tableName, $item['default_field'], $item['field'], $item['type'], $item['limit'], $item['default'], $item['comment'], [
+                'options' => $item['values'],
+                'default_type' => $item['default_type'],
+            ]);
+        }
     }
 
     /**
@@ -912,8 +949,18 @@ class SystemCrudServices extends BaseServices
             if (isset($item['limit'])) {
                 $option['limit'] = (int)$item['limit'];
             }
-            if (isset($item['default'])) {
-                $option['default'] = $item['default'];
+            if (isset($item['default']) && isset($item['default_type'])) {
+                switch ($item['default_type']) {
+                    case '1'://自定义
+                        $option['default'] = $item['default'];
+                        break;
+                    case '2'://为null
+                        $option['null'] = true;
+                        break;
+                    case '3'://时间
+                        $option['default'] = Db::raw('CURRENT_TIMESTAMP');
+                        break;
+                }
             }
             //创建伪删除
             if ($item['field_type'] === 'addSoftDelete') {
@@ -934,8 +981,8 @@ class SystemCrudServices extends BaseServices
                 }
                 //兼容枚举字段
                 if ($fieldType == 'enum') {
-                    unset($option['default']);
-                    $option['values'] = $item['default'];
+                    unset($option['limit']);
+                    $option['values'] = $item['limit'];
                 }
                 $table->addColumn($item['field'], $this->changeTabelRule($item['field_type']), $option);
             }
@@ -989,14 +1036,17 @@ class SystemCrudServices extends BaseServices
         $dao->setFilePathName($filePath['dao'] ?? '')->setbasePath($basePath)->handle($tableName, [
             'usePath' => $model->getUsePath(),
             'modelName' => $options['modelName'] ?? '',
+            'searchField' => $options['searchField'] ?? '',
         ]);
         //生成service
         $service = app()->make(Service::class);
         $service->setFilePathName($filePath['service'] ?? '')->setbasePath($basePath)->handle($tableName, [
             'field' => $options['fromField'],
+            'columnField' => $options['columnField'],
             'key' => $options['key'],
             'usePath' => $dao->getUsePath(),
             'modelName' => $options['modelName'] ?? '',
+            'hasOneField' => $options['hasOneField'] ?? [],
         ]);
         //生成验证器
         $validate = app()->make(Validate::class);
@@ -1009,6 +1059,8 @@ class SystemCrudServices extends BaseServices
         $controller->setFilePathName($filePath['controller'] ?? '')->setbasePath($basePath)->handle($tableName, [
             'usePath' => $service->getUsePath(),
             'modelName' => $options['modelName'] ?? '',
+            'searchField' => $options['searchField'] ?? [],
+            'columnField' => $options['columnField'] ?? [],
             'validateName' => '\\' . str_replace('/', '\\', $validate->getUsePath()) . 'Validate::class',
             'field' => array_column($options['fromField'], 'field'),
         ]);
@@ -1024,17 +1076,19 @@ class SystemCrudServices extends BaseServices
             'route' => $routeName,
             'menuName' => $options['menuName'],
             'modelName' => $options['modelName'] ?? $options['menuName'],
-            'tableFields' => $this->getTableInfo($tableName)
         ]);
         //生成前台接口
         $viewApi = app()->make(ViewApi::class);
         $viewApi->setFilePathName($filePath['api'] ?? '')->setbasePath($basePath)->handle($tableName, [
             'route' => $routeName,
         ]);
+
         //生成前台页面
         $viewPages = app()->make(ViewPages::class);
         $viewPages->setFilePathName($filePath['pages'] ?? '')->setbasePath($basePath)->handle($tableName, [
             'field' => $options['columnField'],
+            'tableFields' => $options['tableField'] ?? [],
+            'searchField' => $options['searchField'] ?? [],
             'route' => $routeName,
             'key' => $options['key'],
             'pathApiJs' => '@/' . str_replace('\\', '/', str_replace([Make::adminTemplatePath(), '.js'], '', $viewApi->getPath())),

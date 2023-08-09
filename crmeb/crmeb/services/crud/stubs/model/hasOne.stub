@@ -3,7 +3,7 @@
      * @date {%date%}
      * @return \think\model\relation\HasOne
      */
-    public function {%field%}hasOne()
+    public function {%field%}HasOne()
     {
-        return $this->hasOne({%class%},{%foreignKey%},{%localKey%});
+        return $this->hasOne({%class%}, '{%foreignKey%}', '{%localKey%}');
     }

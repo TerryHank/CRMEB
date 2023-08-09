@@ -60,6 +60,7 @@ class Model extends Make
         }
         $this->value['modelName'] = $options['modelName'] ?? $name;
         $field = $options['fromField'] ?? [];
+        $hasOneFields = $options['hasOneField'] ?? [];
 
         $attrFnContent = [];
         foreach ($field as $item) {
@@ -71,7 +72,7 @@ class Model extends Make
             $this->value['attr-php'] = "\n" . implode("\n", $attrFnContent);
         }
 
-        $hasOneContent = $this->getHasPhpContent($field);
+        $hasOneContent = $this->getHasPhpContent($hasOneFields);
         if ($hasOneContent) {
             $this->value['attr-php'] .= "\n" . $hasOneContent;
         }
@@ -148,9 +149,13 @@ CONTENT;
         foreach ($fields as $item) {
             if (isset($item['hasOne']) && $item['hasOne']) {
                 [$modelName, $foreignKey] = is_array($item['hasOne']) ? $item['hasOne'] : [$item['hasOne'], 'id'];
+                $modelName = self::getHasOneNamePases($modelName);
+                if (!$modelName) {
+                    continue;
+                }
                 $content .= "\n" . str_replace(
                         ['{%name%}', '{%date%}', '{%field%}', '{%class%}', '{%foreignKey%}', '{%localKey%}'],
-                        [$item['name'], $date, $item['field'], $modelName, $foreignKey, $item['field']],
+                        [$item['name'], $date, Str::camel($item['field']), $modelName, $foreignKey, $item['field']],
                         $hasOneStub
                     );
             }
@@ -194,5 +199,87 @@ CONTENT;
         ];
 
         return $type ? $stubs[$type] : $stubs['model'];
+    }
+
+    /**
+     * 获取模型命令空间
+     * @param string $modelName
+     * @return string
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/8
+     */
+    public static function getHasOneNamePases(string $modelName)
+    {
+        $dir = root_path('app' . DS . 'model');
+        $res = self::searchFiles($dir, '$name = \'' . $modelName . '\'');
+        $namepases = '';
+        foreach ($res as $item) {
+            $namepases = self::getFileNamespace($item);
+        }
+
+        return $namepases ? "\\" . $namepases . '\\' . Str::studly($modelName) . "::class" : '';
+    }
+
+    /**
+     * 搜索文件内容包含某个字符串，返回包含的文件路径
+     * @param string $dir
+     * @param string $searchString
+     * @return array
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/8
+     */
+    public static function searchFiles(string $dir, string $searchString)
+    {
+        $foundFiles = [];
+
+        $files = scandir($dir);
+
+        foreach ($files as $file) {
+            if ($file === '.' || $file === '..') {
+                continue;
+            }
+
+            $path = $dir . '/' . $file;
+
+            if (is_dir($path)) {
+                $foundFiles = array_merge($foundFiles, self::searchFiles($path, $searchString));
+            } else {
+                $content = file_get_contents($path);
+                if (strpos($content, $searchString) !== false) {
+                    $foundFiles[] = $path;
+                }
+            }
+        }
+
+        return $foundFiles;
+    }
+
+    /**
+     * 获取文件的命名空间
+     * @param string $filePath
+     * @return string
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/8
+     */
+    public static function getFileNamespace(string $filePath)
+    {
+        $content = file_get_contents($filePath);
+        $tokens = token_get_all($content);
+        $namespace = '';
+
+        foreach ($tokens as $token) {
+            if ($token[0] === T_NAMESPACE) {
+                $namespace = '';
+            } elseif ($namespace !== null && in_array($token[0], [T_STRING, T_NS_SEPARATOR])) {
+                $namespace .= $token[1];
+            } elseif ($token === ';') {
+                break;
+            }
+        }
+
+        return $namespace;
     }
 }

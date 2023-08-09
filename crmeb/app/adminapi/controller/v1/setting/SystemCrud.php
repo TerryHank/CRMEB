@@ -602,11 +602,12 @@ class SystemCrud extends AuthController
             unlink($zipName);
         }
         $makePath = $info->make_path ?? [];
+
         foreach ($makePath as $key => $item) {
             if (in_array($key, ['pages', 'router', 'api'])) {
                 $item = $zipPath . str_replace(dirname(app()->getRootPath()), '', Make::adminTemplatePath()) . $item;
             } else {
-                $item = $zipPath . DS . $item;
+                $item = $zipPath . DS . 'crmeb' . DS . $item;
             }
             $makePath[$key] = $item;
         }

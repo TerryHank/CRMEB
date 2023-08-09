@@ -22,6 +22,7 @@ use app\services\system\SystemCrudServices;
 use app\services\system\SystemMenusServices;
 use crmeb\services\CacheService;
 use crmeb\services\crud\Make;
+use crmeb\services\crud\Service;
 use crmeb\services\FileService;
 use think\facade\App;
 use think\helper\Str;
@@ -721,7 +722,7 @@ class SystemCrud extends AuthController
                 continue;
             }
 
-            $prefix = app()->make(Make::class)->getAttrPrefix();
+            $prefix = app()->make(Service::class)->getAttrPrefix();
             $readFields['all'][] = [
                 'field' => in_array($item['from_type'], ['radio', 'select', 'checkbox']) ? $item['field'] . $prefix : $item['field'],
                 'comment' => $item['comment']

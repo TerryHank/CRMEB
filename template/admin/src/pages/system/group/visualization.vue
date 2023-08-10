@@ -1,5 +1,13 @@
 <template>
   <div :style="bgcolors">
+    <div class="i-layout-page-header header-title">
+      <span class="ivu-page-header-title mr20">{{ $route.meta.title }}</span>
+      <div>
+        <div style="float: right">
+          <el-button class="bnt" type="primary" @click="save">保存</el-button>
+        </div>
+      </div>
+    </div>
     <div class="box-wrapper">
       <div class="left-wrapper" v-if="!$route.params.id && groupAll.length">
         <div class="tree-vis">

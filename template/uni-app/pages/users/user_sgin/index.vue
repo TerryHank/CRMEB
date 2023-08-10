@@ -701,10 +701,10 @@
 	}
 
 	.sign .wrapper .but {
-		width: 400rpx;
-		height: 76rpx;
+		width: 564rpx;
+		height: 88rpx;
 		font-size: 30rpx;
-		line-height: 76rpx;
+		line-height: 88rpx;
 		color: #fff;
 		border-radius: 50rpx;
 		text-align: center;
@@ -717,6 +717,7 @@
 	}
 
 	.sign .wrapper .but.on {
+		
 		background-color: var(--view-minorColor) !important;
 	}
 

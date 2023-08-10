@@ -734,6 +734,7 @@ class SystemCrud extends AuthController
                     $keyName = 'slot';
                 } elseif (in_array($item['from_type'], ['radio', 'select', 'checkbox'])) {
                     $label = $prefix;
+                    $keyName = 'key';
                 } else {
                     $keyName = 'key';
                 }

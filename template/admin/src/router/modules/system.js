@@ -37,6 +37,16 @@ export default {
       component: () => import('@/pages/system/codeGeneration/index'),
     },
     {
+      path: 'code_data_dictionary',
+      name: `${pre}code_data_dictionary`,
+      meta: {
+        auth: ['system-code-data_dictionary'],
+        title: '数据字典',
+        activeMenu: routePre + '/system/code_data_dictionary',
+      },
+      component: () => import('@/pages/system/codeDataDictionary/index'),
+    },
+    {
       path: 'code_generation_list',
       name: `${pre}code_generation_list`,
       meta: {

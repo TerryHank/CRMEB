@@ -39,4 +39,18 @@ class SystemCrudData extends BaseModel
     {
         return json_decode($value, true);
     }
+
+    /**
+     * @param $query
+     * @param $value
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/10
+     */
+    public function searchNameAttr($query, $value)
+    {
+        if ($value != '') {
+            $query->where('name', 'like', '%' . $value . '%');
+        }
+    }
 }

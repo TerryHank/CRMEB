@@ -845,8 +845,8 @@ class SystemCrud extends AuthController
      */
     public function getDataDictionary(SystemCrudDataService $service)
     {
-        $data = $service->getlistAll();
-        array_unshift($data, ['id' => '', 'name' => '请选择']);
+        $name = $this->request->get('name', '');
+        $data = $service->getlistAll($name);
         return app('json')->success($data);
     }
 

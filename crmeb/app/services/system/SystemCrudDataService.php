@@ -47,9 +47,15 @@ class SystemCrudDataService extends BaseServices
      * @email 136327134@qq.com
      * @date 2023/8/1
      */
-    public function getlistAll()
+    public function getlistAll(string $name = '')
     {
         [$page, $limit] = $this->getPageValue();
-        return $this->dao->selectList([], '*', $page, $limit)->toArray();
+        $list = $this->dao->selectList(['name' => $name], '*', $page, $limit)->toArray();
+        $count = $this->dao->count(['name' => $name]);
+        if ($page && $limit) {
+            return compact('list', 'count');
+        } else {
+            return $list;
+        }
     }
 }

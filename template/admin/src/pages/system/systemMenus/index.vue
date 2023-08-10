@@ -240,6 +240,7 @@ export default {
       menusBatch(data)
         .then((res) => {
           this.getData();
+          this.ruleModal = false;
         })
         .catch((res) => {
           this.$message.error(res.msg);

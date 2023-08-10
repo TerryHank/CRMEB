@@ -32,17 +32,18 @@
       </div>
       <div class="acea-row">
         <el-date-picker
-          :editable="false"
-          clearable
-          @change="onchangeTime"
-          v-model="timeVal"
-          format="yyyy/MM/dd"
-          type="daterange"
-          value-format="yyyy/MM/dd"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-          style="width: 250px"
-          class="mr10"
+            clearable
+            v-model="timeVal"
+            type="daterange"
+            :editable="false"
+            @change="onchangeTime"
+            format="yyyy/MM/dd"
+            value-format="yyyy/MM/dd"
+            start-placeholder="开始日期"
+            end-placeholder="结束日期"
+            :picker-options="pickerOptions"
+            style="width: 250px"
+            class="mr20"
         ></el-date-picker>
         <el-button type="primary" @click="onSeach">查询</el-button>
         <el-button type="primary" @click="excel">导出</el-button>
@@ -97,7 +98,7 @@ export default {
         sm: 24,
         xs: 24,
       },
-      options: this.$timeOptions,
+      pickerOptions: this.$timeOptions,
       name: '近30天',
       timeVal: [],
       dataTime: '',

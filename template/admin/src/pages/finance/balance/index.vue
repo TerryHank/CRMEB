@@ -11,18 +11,19 @@
             @submit.native.prevent
         >
           <el-form-item label="订单时间：">
-            <!--  <dateRadio @selectDate="onSelectDate"></dateRadio>-->
             <el-date-picker
-                :editable="false"
                 clearable
-                @change="onchangeTime"
                 v-model="timeVal"
-                value-format="yyyy/MM/dd"
                 type="daterange"
-                placement="bottom-start"
+                :editable="false"
+                @change="onchangeTime"
+                format="yyyy/MM/dd"
+                value-format="yyyy/MM/dd"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
+                :picker-options="pickerOptions"
                 style="width: 250px"
+                class="mr20"
             ></el-date-picker>
           </el-form-item>
           <el-form-item label="交易类型：">
@@ -126,8 +127,7 @@ export default {
     return {
       images: ['1.jpg', '2.jpg'],
       modal_loading: false,
-      options: this.$timeOptions,
-
+      pickerOptions: this.$timeOptions,
       mark_msg: {
         mark: '',
       },

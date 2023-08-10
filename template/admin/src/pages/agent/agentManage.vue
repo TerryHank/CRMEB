@@ -14,14 +14,16 @@
             <el-date-picker
                 clearable
                 v-model="timeVal"
+                type="daterange"
                 :editable="false"
                 @change="onchangeTime"
+                format="yyyy/MM/dd"
                 value-format="yyyy/MM/dd"
-                type="daterange"
-                placement="bottom-end"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
-                style="width:250px;"
+                :picker-options="pickerOptions"
+                style="width: 250px"
+                class="mr20"
             ></el-date-picker>
           </el-form-item>
           <el-form-item label="搜索：" label-for="status">
@@ -215,26 +217,7 @@ export default {
       promoterShow: false,
       modals: false,
       spinShow: false,
-      grid: {
-        xl: 7,
-        lg: 10,
-        md: 12,
-        sm: 24,
-        xs: 24,
-      },
-      fromList: {
-        title: '选择时间',
-        custom: true,
-        fromTxt: [
-          { text: '全部', val: '' },
-          { text: '今天', val: 'today' },
-          { text: '昨天', val: 'yesterday' },
-          { text: '最近7天', val: 'lately7' },
-          { text: '最近30天', val: 'lately30' },
-          { text: '本月', val: 'month' },
-          { text: '本年', val: 'year' },
-        ],
-      },
+      pickerOptions: this.$timeOptions,
       rows: {},
       formValidate: {
         nickname: '',

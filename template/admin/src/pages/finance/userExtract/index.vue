@@ -13,15 +13,17 @@
           <el-form-item label="时间选择：">
             <el-date-picker
                 clearable
+                v-model="timeVal"
+                type="daterange"
                 :editable="false"
                 @change="onchangeTime"
-                v-model="timeVal"
                 format="yyyy/MM/dd"
-                type="daterange"
                 value-format="yyyy/MM/dd"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
+                :picker-options="pickerOptions"
                 style="width: 250px"
+                class="mr20"
             ></el-date-picker>
           </el-form-item>
           <el-form-item label="提现状态：">
@@ -222,19 +224,7 @@ export default {
       cardLists: [],
       loading: false,
       tabList: [],
-      fromList: {
-        title: '选择时间',
-        custom: true,
-        fromTxt: [
-          { text: '全部', val: '' },
-          { text: '今天', val: 'today' },
-          { text: '昨天', val: 'yesterday' },
-          { text: '本周', val: 'week' },
-          { text: '本月', val: 'month' },
-          { text: '本季度', val: 'quarter' },
-          { text: '本年', val: 'year' },
-        ],
-      },
+      pickerOptions: this.$timeOptions,
       treeData: {
         withdrawal: [
           {
@@ -382,10 +372,10 @@ export default {
           this.total = data.list.count;
           this.extractStatistics = data.extract_statistics;
           this.cardLists = [
-            { col: 6, count: this.extractStatistics.brokerage_count, name: '佣金总金额', className: 'md-pricetags' },
-            { col: 6, count: this.extractStatistics.price, name: '待提现金额', className: 'md-basket' },
-            { col: 6, count: this.extractStatistics.priced, name: '已提现金额', className: 'md-cash' },
-            { col: 6, count: this.extractStatistics.brokerage_not, name: '未提现金额', className: 'ios-cash' },
+            { col: 6, count: this.extractStatistics.brokerage_count, name: '佣金总金额', className: 'iconyuezhifujine' },
+            { col: 6, count: this.extractStatistics.price, name: '待提现金额', className: 'iconfufeihuiyuanjine' },
+            { col: 6, count: this.extractStatistics.priced, name: '已提现金额', className: 'iconzhifuyongjinjine' },
+            { col: 6, count: this.extractStatistics.brokerage_not, name: '未提现金额', className: 'iconshangpintuikuanjine' },
           ];
           this.loading = false;
         })

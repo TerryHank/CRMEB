@@ -57,15 +57,15 @@
                 :rules="{ required: true, message: '请选择字段类型', trigger: 'change' }"
                 label-width="0"
               >
-                <i-select placeholder="字段类型" v-model="item.type.value">
-                  <i-option value="input">文本框</i-option>
-                  <i-option value="textarea">多行文本框</i-option>
-                  <i-option value="radio">单选框</i-option>
-                  <i-option value="checkbox">多选框</i-option>
-                  <i-option value="select">下拉选择</i-option>
-                  <i-option value="upload">单图</i-option>
-                  <i-option value="uploads">多图</i-option>
-                </i-select>
+                <el-select placeholder="字段类型" v-model="item.type.value">
+                  <el-option value="input">文本框</el-option>
+                  <el-option value="textarea">多行文本框</el-option>
+                  <el-option value="radio">单选框</el-option>
+                  <el-option value="checkbox">多选框</el-option>
+                  <el-option value="select">下拉选择</el-option>
+                  <el-option value="upload">单图</el-option>
+                  <el-option value="uploads">多图</el-option>
+                </el-select>
               </el-form-item>
             </el-col>
             <el-col span="1">

@@ -24,15 +24,17 @@
           <el-form-item label="购买时间：">
             <el-date-picker
                 clearable
+                v-model="timeVal"
+                type="daterange"
                 :editable="false"
                 @change="onchangeTime"
-                v-model="timeVal"
                 format="yyyy/MM/dd"
-                type="datetimerange"
                 value-format="yyyy/MM/dd"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
-                style="width:250px;"
+                :picker-options="pickerOptions"
+                style="width: 250px"
+                class="mr20"
             ></el-date-picker>
           </el-form-item>
           <el-form-item label="搜索：">
@@ -160,55 +162,6 @@ export default {
           label: '支付宝',
         },
       ],
-      thead: [
-        {
-          title: '订单号',
-          key: 'order_id',
-          minWidth: 100,
-        },
-        {
-          title: '用户名',
-          minWidth: 50,
-          ellipsis: true,
-          render: (h, params) => {
-            return h('span', params.row.user.nickname);
-          },
-        },
-        {
-          title: '手机号码',
-          minWidth: 80,
-          render: (h, params) => {
-            return h('span', params.row.user.phone || '--');
-          },
-        },
-        {
-          title: '会员类型',
-          key: 'member_type',
-          minWidth: 40,
-        },
-        {
-          title: '有效期限（天）',
-          minWidth: 50,
-          render: (h, params) => {
-            return h('span', params.row.vip_day === -1 ? '永久' : params.row.vip_day);
-          },
-        },
-        {
-          title: '支付金额（元）',
-          key: 'pay_price',
-          minWidth: 50,
-        },
-        {
-          title: '支付方式',
-          key: 'pay_type',
-          minWidth: 30,
-        },
-        {
-          title: '购买时间',
-          key: 'pay_time',
-          minWidth: 90,
-        },
-      ],
       tbody: [],
       loading: false,
       total: 0,
@@ -218,73 +171,7 @@ export default {
         pay_type: '',
         add_time: '',
       },
-      options: {
-        shortcuts: [
-          {
-            text: '今天',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()));
-              return [start, end];
-            },
-          },
-          {
-            text: '昨天',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(
-                start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 1)),
-              );
-              end.setTime(
-                end.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 1)),
-              );
-              return [start, end];
-            },
-          },
-          {
-            text: '最近7天',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(
-                start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 6)),
-              );
-              return [start, end];
-            },
-          },
-          {
-            text: '最近30天',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(
-                start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 29)),
-              );
-              return [start, end];
-            },
-          },
-          {
-            text: '本月',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), 1)));
-              return [start, end];
-            },
-          },
-          {
-            text: '本年',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(start.setTime(new Date(new Date().getFullYear(), 0, 1)));
-              return [start, end];
-            },
-          },
-        ],
-      },
+      pickerOptions: this.$timeOptions,
       timeVal: [],
       tablePage: {
         page: 1,

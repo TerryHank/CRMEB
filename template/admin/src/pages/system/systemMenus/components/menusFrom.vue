@@ -81,7 +81,7 @@
           </el-col>
           <el-col v-bind="grid">
             <el-form-item label="状态：">
-              <el-radio-group v-model="formValidate.is_show">
+              <el-radio-group v-model="formValidate.is_show" @input="changeShow">
                 <el-radio :label="item.value" v-for="(item, i) in isShowRadio" :key="i">
                   <span>{{ item.label }}</span>
                 </el-radio>
@@ -299,6 +299,9 @@ export default {
     },
     changeAuthType(val) {
       this.authType = val;
+    },
+    changeShow(val){
+      this.formValidate.is_show = val;
     },
     selectRule(data) {
       this.$emit('selectRule', data);

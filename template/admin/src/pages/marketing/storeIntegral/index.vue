@@ -13,15 +13,17 @@
           <el-form-item label="创建时间：">
             <el-date-picker
                 clearable
+                v-model="timeVal"
+                type="daterange"
                 :editable="false"
                 @change="onchangeTime"
-                v-model="timeVal"
                 format="yyyy/MM/dd"
-                type="daterange"
                 value-format="yyyy/MM/dd"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
+                :picker-options="pickerOptions"
                 style="width: 250px"
+                class="mr20"
             ></el-date-picker>
           </el-form-item>
           <el-form-item label="上架状态：">
@@ -167,7 +169,7 @@ export default {
   data() {
     return {
       loading: false,
-
+      pickerOptions: this.$timeOptions,
       tableList: [],
       timeVal: [],
       grid: {
@@ -284,6 +286,7 @@ export default {
     onchangeTime(e) {
       this.timeVal = e;
       this.tableFrom.integral_time = this.timeVal ? this.timeVal.join('-') : '';
+      this.getList();
     },
     // 修改是否显示
     onchangeIsShow(row) {

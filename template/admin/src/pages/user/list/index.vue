@@ -310,7 +310,7 @@
               <img v-lazy="formInline.image" />
             </div>
             <div class="upLoad acea-row row-center-wrapper" v-else>
-              <i class="el-icon-user-solid" style="font-size: 24px"></i>
+              <i class="el-icon-camera" style="font-size: 24px"></i>
             </div>
           </div>
         </el-form-item>

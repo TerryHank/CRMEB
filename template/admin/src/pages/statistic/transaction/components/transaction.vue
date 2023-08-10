@@ -39,17 +39,18 @@
       </div>
       <div class="acea-row">
         <el-date-picker
-          :editable="false"
-          clearable
-          @change="onchangeTime"
-          v-model="timeVal"
-          format="yyyy/MM/dd"
-          type="daterange"
-          value-format="yyyy/MM/dd"
-          start-placeholder="开始日期"
-          end-placeholder="结束日期"
-          style="width:250px;"
-          class="mr10"
+            clearable
+            v-model="timeVal"
+            type="daterange"
+            :editable="false"
+            @change="onchangeTime"
+            format="yyyy/MM/dd"
+            value-format="yyyy/MM/dd"
+            start-placeholder="开始日期"
+            end-placeholder="结束日期"
+            :picker-options="pickerOptions"
+            style="width: 250px"
+            class="mr20"
         ></el-date-picker>
         <el-button type="primary"  @click="onSeach">查询</el-button>
         <el-button type="primary" @click="excel">导出</el-button>
@@ -78,9 +79,9 @@
           <span class="sp2" v-else v-text="item.money ? item.money : '0.00'"></span>
           <span class="content-time spBlock"
             >环比增长：<i class="content-is" :class="Number(item.rate) >= 0 ? 'up' : 'down'">{{ item.rate }}%</i
-            ><Icon
-              :color="Number(item.rate) >= 0 ? '#F5222D' : '#39C15B'"
-              :type="Number(item.rate) >= 0 ? 'md-arrow-dropup' : 'md-arrow-dropdown'"
+            ><i
+              :style="{'color':Number(item.rate) >= 0 ? '#F5222D' : '#39C15B'}"
+              :class="[Number(item.rate) >= 0 ? 'el-icon-caret-top' : 'el-icon-caret-bottom']"
           /></span>
         </div>
       </div>
@@ -107,7 +108,7 @@ export default {
         sm: 24,
         xs: 24,
       },
-      options: this.$timeOptions,
+      pickerOptions: this.$timeOptions,
       name: '近30天',
       timeVal: [],
       dataTime: '',

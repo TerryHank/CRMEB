@@ -11,24 +11,19 @@
             inline
         >
           <el-form-item label="时间选择：">
-<!--            <el-radio-group-->
-<!--                v-model="formValidate.data"-->
-<!--                @input="selectChange(formValidate.data)"-->
-<!--                class="mr"-->
-<!--            >-->
-<!--              <el-radio-button :label="item.val" v-for="(item, i) in fromList.fromTxt" :key="i">{{ item.text }}</el-radio-button>-->
-<!--            </el-radio-group>-->
             <el-date-picker
                 clearable
+                v-model="timeVal"
+                type="daterange"
                 :editable="false"
                 @change="onchangeTime"
-                v-model="timeVal"
                 format="yyyy/MM/dd"
-                type="daterange"
                 value-format="yyyy/MM/dd"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
-                style="width:250px;"
+                :picker-options="pickerOptions"
+                style="width: 250px"
+                class="mr20"
             ></el-date-picker>
           </el-form-item>
           <el-form-item label="砍价状态：">
@@ -43,7 +38,6 @@
     </el-card>
     <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
       <el-table
-        :columns="columns1"
         :data="tableList"
         :loading="loading"
         highlight-current-row
@@ -183,26 +177,7 @@ export default {
     return {
       cardLists: [],
       modals: false,
-      fromList: {
-        title: '选择时间',
-        custom: true,
-        fromTxt: [
-          { text: '全部', val: '' },
-          { text: '今天', val: 'today' },
-          { text: '昨天', val: 'yesterday' },
-          { text: '最近7天', val: 'lately7' },
-          { text: '最近30天', val: 'lately30' },
-          { text: '本月', val: 'month' },
-          { text: '本年', val: 'year' },
-        ],
-      },
-      grid: {
-        xl: 7,
-        lg: 10,
-        md: 12,
-        sm: 12,
-        xs: 24,
-      },
+      pickerOptions: this.$timeOptions,
       loading: false,
       formValidate: {
         status: '',
@@ -210,94 +185,11 @@ export default {
         page: 1,
         limit: 15,
       },
-      columns1: [
-        {
-          title: '头像',
-          slot: 'avatar',
-          minWidth: 100,
-        },
-        {
-          title: '发起用户',
-          slot: 'nickname',
-          minWidth: 150,
-        },
-        {
-          title: '开启时间',
-          key: 'add_time',
-          minWidth: 150,
-        },
-        {
-          title: '砍价商品',
-          key: 'title',
-          minWidth: 300,
-        },
-        {
-          title: '最低价',
-          key: 'bargain_price_min',
-          minWidth: 120,
-        },
-        {
-          title: '当前价',
-          key: 'now_price',
-          minWidth: 100,
-        },
-        {
-          title: '总砍价次数',
-          key: 'people_num',
-          minWidth: 100,
-        },
-        {
-          title: '剩余砍价次数',
-          key: 'num',
-          minWidth: 100,
-        },
-        {
-          title: '结束时间',
-          key: 'datatime',
-          minWidth: 150,
-        },
-        {
-          title: '状态',
-          slot: 'status',
-          minWidth: 100,
-        },
-        {
-          title: '操作',
-          slot: 'action',
-          fixed: 'right',
-          minWidth: 170,
-        },
-      ],
       tableList: [],
       total: 0,
       timeVal: [],
       loading2: false,
       tabList3: [],
-      columns2: [
-        {
-          title: '用户ID',
-          key: 'uid',
-          width: 80,
-        },
-        {
-          title: '用户头像',
-          slot: 'avatar',
-        },
-        {
-          title: '用户名称',
-          slot: 'nickname',
-          minWidth: 100,
-        },
-        {
-          title: '砍价金额',
-          key: 'price',
-        },
-        {
-          title: '砍价时间',
-          key: 'add_time',
-          minWidth: 100,
-        },
-      ],
       rows: {},
     };
   },

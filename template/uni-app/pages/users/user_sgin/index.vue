@@ -78,7 +78,7 @@
 					<img :src="`${imgHost}/statics/images/sgin_icon_4.png`" alt="">
 					{{$t(`再累计签到`)}}{{nextCumulativeDays}}{{$t(`天，可额外获得惊喜礼包`)}}
 				</view>
-				<view class='list3'>
+				<view class='list3' v-if="signList.length">
 					<view class='item acea-row' v-for="(item,index) in signList" :key="index">
 						<view>
 							<view class='name line1'>{{$t(item.title)}}</view>

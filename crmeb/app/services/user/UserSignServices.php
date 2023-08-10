@@ -398,10 +398,13 @@ class UserSignServices extends BaseServices
         //获取用户签到提醒状态
         $signRemindStatus = app()->make(UserServices::class)->value($uid, 'sign_remind');
 
-        //是否显示
-        $signRemindSwitch = sys_config('sign_remind', 0);
+        //是否显示签到提醒开关
+        $signRemindSwitch = (int)sys_config('sign_remind', 0);
 
-        return compact('signList', 'continuousSignDays', 'cumulativeSignDays', 'nextContinuousDays', 'nextCumulativeDays', 'signMode', 'checkSign', 'signRemindStatus', 'signRemindSwitch');
+        //签到功能是否关闭
+        $signStatus = (int)sys_config('sign_status', 0);
+
+        return compact('signList', 'continuousSignDays', 'cumulativeSignDays', 'nextContinuousDays', 'nextCumulativeDays', 'signMode', 'checkSign', 'signRemindStatus', 'signRemindSwitch', 'signStatus');
     }
 
     /**

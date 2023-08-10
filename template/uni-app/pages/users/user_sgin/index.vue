@@ -6,8 +6,7 @@
 					<view class='left acea-row row-between-wrapper'>
 						<img :src="sginTip" alt="" srcset="">
 					</view>
-					<navigator class='right acea-row row-middle' hover-class='none'
-						url='/pages/users/user_sgin_list/index'>
+					<navigator class='right acea-row row-middle' hover-class='none' url='/pages/users/user_sgin_list/index'>
 						<view>{{$t(`明细`)}}</view>
 					</navigator>
 				</view>
@@ -19,7 +18,7 @@
 						<text class="num">{{continuousSignDays}}</text>
 						<text>天</text>
 					</view>
-					<view class="tip">
+					<view class="tip" v-if="signRemindSwitch == 1">
 						<text class="mr16">签到提醒</text>
 						<switch :checked="remindStatus" color="#FFCC33" @change="changeRemind" />
 					</view>
@@ -27,8 +26,7 @@
 				<view class='list acea-row row-between-wrapper'>
 					<template v-if="signMode == 0">
 						<view class='mot-item' v-for="(item,index) in signSystemList" :key="index">
-							<view class="row" :class="{'sgin-day':e.sign_day,'last-day':e.is_sign}"
-								v-for="(e,i) in item" :key="i">
+							<view class="row" :class="{'sgin-day':e.sign_day,'last-day':e.is_sign}" v-for="(e,i) in item" :key="i">
 								<view class="type-img">
 									<img v-if="!e.is_sign" :src="getTypeImg(e.type,e.is_sign)" alt="" srcset="">
 									<text v-else class="iconfont icon-xuanzhong1"></text>
@@ -39,8 +37,8 @@
 					</template>
 					<template v-else>
 						<view class='mot-item' v-for="(item,index) in signSystemList" :key="index">
-							<view class="mot-item-box" :class="{'sgin-day':e.sign_day,'last-day':e.is_sign}"
-								v-for="(e,i) in item" :key="i">
+							<view class="mot-item-box" :class="{'sgin-day':e.sign_day,'last-day':e.is_sign}" v-for="(e,i) in item"
+								:key="i">
 								<view class="row">
 									<view class='num'>+{{e.point}}</view>
 									<view class="type-img">
@@ -160,6 +158,7 @@
 				nextContinuousDays: 0,
 				nextCumulativeDays: 0,
 				continuousSignDays: 0,
+				signRemindSwitch: 0,
 				checkSign: 0,
 				remindStatus: false,
 			};
@@ -222,9 +221,19 @@
 					that.nextContinuousDays = res.data.nextContinuousDays;
 					that.nextCumulativeDays = res.data.nextCumulativeDays;
 					that.continuousSignDays = res.data.continuousSignDays;
+					that.signRemindSwitch = res.data.signRemindSwitch;
 					that.checkSign = res.data.checkSign;
 					that.remindStatus = !!res.data.signRemindStatus;
 					that.signCount = that.PrefixInteger(res.data.cumulativeSignDays, 4);
+					if (!res.data.signStatus) {
+						that.$util.Tips({
+							title: that.$t(`签到功能已关闭`)
+						})
+						setTimeout(function() {
+							uni.navigateBack();
+						}, 2000)
+						
+					}
 				})
 			},
 			changeRemind(e) {

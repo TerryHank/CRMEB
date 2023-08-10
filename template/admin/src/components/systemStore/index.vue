@@ -69,7 +69,7 @@
                       v-model="formItem.day_time"
                       format="HH:mm:ss"
                       value-format="HH:mm:ss"
-                      range-separator="至"
+                      range-separator="-"
                       start-placeholder="开始时间"
                       end-placeholder="结束时间"
                       placeholder="选择时间范围"

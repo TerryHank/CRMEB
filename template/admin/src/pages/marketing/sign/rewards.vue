@@ -11,7 +11,7 @@
         :data="tableData"
         ref="table"
         class="mt16"
-        :loading="loading"
+        v-loading="loading"
         highlight-current-row
         no-userFrom-text="暂无数据"
         no-filtered-userFrom-text="暂无筛选结果"
@@ -88,6 +88,7 @@ export default {
       this.getList();
     },
     getList() {
+      this.loading = true;
       signRewards(this.signFrom)
         .then((res) => {
           this.tableData = res.data.list;
@@ -100,7 +101,7 @@ export default {
         });
     },
     pageChange(val) {
-      this.signFrom.page = 1;
+      this.signFrom.page = val;
       this.getList();
     },
     add() {

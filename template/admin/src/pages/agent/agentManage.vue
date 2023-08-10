@@ -186,7 +186,7 @@
         <el-button type="primary" @click="putSend('formInline')">提交</el-button>
       </span>
     </el-dialog>
-    <el-dialog :visible.sync="customerShow" title="请选择商城用户" :show-close="false" width="900px">
+    <el-dialog :visible.sync="customerShow" title="请选择商城用户" :show-close="false" width="980px">
       <customerInfo v-if="customerShow" @imageObject="imageObject"></customerInfo>
     </el-dialog>
   </div>

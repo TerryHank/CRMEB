@@ -882,7 +882,7 @@ class UserServices extends BaseServices
                 }
                 return $menus;
             };
-            $field[] = Form::select('group_id', '用户分组', $user->getData('group_id'))->setOptions(FormBuilder::setOptions($setOptionUserGroup))->filterable(true);
+            $field[] = Form::select('group_id', '用户分组', $user->getData('group_id') != 0 ? $user->getData('group_id') : '')->setOptions(FormBuilder::setOptions($setOptionUserGroup))->filterable(true);
         } else {
             $setOptionUserGroup = function () use ($userGroup) {
                 $menus = [];

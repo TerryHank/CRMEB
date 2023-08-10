@@ -335,7 +335,7 @@ class AgentLevelServices extends BaseServices
         };
         $field[] = Form::hidden('uid', $uid);
         $field[] = Form::select('id', '分销等级', $userInfo['agent_level'] ?? 0)->setOptions(Form::setOptions($setOptionLabel))->filterable(true);
-        return create_form('赠送分销等级', $field, Url::buildUrl('/agent/give_level'), 'post');
+        return create_form('修改分销等级', $field, Url::buildUrl('/agent/give_level'), 'post');
     }
 
     /**

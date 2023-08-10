@@ -357,6 +357,7 @@ export default {
             this.formValidate.auth_type = 1;
             this.formValidate.is_show = 0;
             this.formValidate.is_show_path = 0;
+            this.$refs.menusFrom.getAddFrom();
           })
           .catch((res) => {
             this.$message.error(res.msg);

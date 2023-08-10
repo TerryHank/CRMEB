@@ -2,16 +2,8 @@
   <div class="diy-page">
     <div class="i-layout-page-header header-title">
       <div class="fl_header">
-        <!-- <router-link :to="{ path: $routeProStr + '/setting/pages/devise' }"
-          ><el-button size="small" type="text">返回</el-button></router-link
-        > -->
-        <!-- <el-divider direction="vertical"></el-divider> -->
         <span class="ivu-page-header-title mr20" style="padding: 0" v-text="$route.meta.title"></span>
         <div class="rbtn">
-          <!-- <el-button v-if="pageId !== 0" class="bnt" @click="setmoren" :loading="loading">保存默认</el-button>
-          <el-button v-if="pageId !== 0" class="bnt ml20" @click="getmoren" :loading="loading">恢复默认</el-button> -->
-          <!-- <div class="data" @click="setmoren">设置默认</div>
-            <div class="data" @click="getmoren">恢复默认</div> -->
           <el-button class="bnt ml20" type="info" @click="preview" :loading="loading">预览</el-button>
           <el-button class="bnt ml20" type="primary" @click="saveConfig(0)" :loading="loading">保存</el-button>
           <el-button class="ml20" type="error" @click="closeWindow" :loading="loading">关闭</el-button>
@@ -211,14 +203,7 @@
         </div>
       </div>
     </el-card>
-    <!--<div class="foot-box">-->
-    <!--<el-button @click="reast">重置</el-button>-->
-    <!--<el-button type="primary" @click="saveConfig" :loading="loading"-->
-    <!--&gt;保存-->
-    <!--</el-button-->
-    <!--&gt;-->
-    <!--</div>-->
-    <el-dialog :visible.sync="modal" title="预览">
+    <el-dialog :visible.sync="modal" width="540px" title="预览">
       <div>
         <div v-viewer class="acea-row row-around code">
           <div class="acea-row row-column-around row-between-wrapper">

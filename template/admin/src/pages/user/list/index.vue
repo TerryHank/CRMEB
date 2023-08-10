@@ -100,18 +100,32 @@
               </el-select>
             </el-form-item>
             <el-form-item label="访问时间：" label-for="user_time" v-if="user_time_type">
+<!--              <el-date-picker-->
+<!--                clearable-->
+<!--                :editable="false"-->
+<!--                @change="onchangeTime"-->
+<!--                v-model="timeVal"-->
+<!--                value-format="yyyy/MM/dd"-->
+<!--                type="daterange"-->
+<!--                placement="bottom-end"-->
+<!--                range-separator="-"-->
+<!--                start-placeholder="开始日期"-->
+<!--                end-placeholder="结束日期"-->
+<!--                style="width: 250px"-->
+<!--              ></el-date-picker>-->
               <el-date-picker
-                clearable
-                :editable="false"
-                @change="onchangeTime"
-                v-model="timeVal"
-                value-format="yyyy/MM/dd"
-                type="daterange"
-                placement="bottom-end"
-                range-separator="-"
-                start-placeholder="开始日期"
-                end-placeholder="结束日期"
-                style="width: 250px"
+                  clearable
+                  v-model="timeVal"
+                  type="daterange"
+                  :editable="false"
+                  @change="onchangeTime"
+                  format="yyyy/MM/dd"
+                  value-format="yyyy/MM/dd"
+                  start-placeholder="开始日期"
+                  end-placeholder="结束日期"
+                  :picker-options="pickerOptions"
+                  style="width: 250px"
+                  class="mr20"
               ></el-date-picker>
             </el-form-item>
             <el-form-item label="地区：" label-for="country">
@@ -303,7 +317,7 @@
       ></news-category>
     </el-dialog>
     <!--修改推广人-->
-    <el-dialog :visible.sync="promoterShow" title="修改推广人" class="order_box" :show-close="false">
+    <el-dialog :visible.sync="promoterShow" title="修改推广人" width="540px" :show-close="false">
       <el-form ref="formInline" :model="formInline" label-width="100px" @submit.native.prevent>
         <el-form-item v-if="formInline" label="选择推广人：" prop="image">
           <div class="picBox" @click="customer">
@@ -424,73 +438,7 @@ export default {
         spread_uid: 0,
         image: '',
       },
-      options: {
-        shortcuts: [
-          {
-            text: '今天',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()));
-              return [start, end];
-            },
-          },
-          {
-            text: '昨天',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(
-                start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 1)),
-              );
-              end.setTime(
-                end.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 1)),
-              );
-              return [start, end];
-            },
-          },
-          {
-            text: '最近7天',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(
-                start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 6)),
-              );
-              return [start, end];
-            },
-          },
-          {
-            text: '最近30天',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(
-                start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 29)),
-              );
-              return [start, end];
-            },
-          },
-          {
-            text: '本月',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), 1)));
-              return [start, end];
-            },
-          },
-          {
-            text: '本年',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(start.setTime(new Date(new Date().getFullYear(), 0, 1)));
-              return [start, end];
-            },
-          },
-        ],
-      },
+      pickerOptions: this.$timeOptions,
       collapse: false,
       headeNum: [
         { type: '', name: '全部' },

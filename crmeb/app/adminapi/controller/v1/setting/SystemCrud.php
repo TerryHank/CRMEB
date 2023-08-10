@@ -22,6 +22,7 @@ use app\services\system\SystemCrudServices;
 use app\services\system\SystemMenusServices;
 use crmeb\services\CacheService;
 use crmeb\services\crud\Make;
+use crmeb\services\crud\Service;
 use crmeb\services\FileService;
 use think\facade\App;
 use think\helper\Str;
@@ -111,7 +112,7 @@ class SystemCrud extends AuthController
                 }
             }
             $name = $item['table_name'] ?: $item['comment'];
-            $option = $item['options'] ?? $dictionaryList[$item['dictionary_id']] ?? [];
+            $option = $item['options'] ?? (isset($item['dictionary_id']) ? ($dictionaryList[$item['dictionary_id']] ?? []) : []);
             //收集表单展示数据
             if ($item['from_type']) {
                 if (!$name) {
@@ -602,11 +603,12 @@ class SystemCrud extends AuthController
             unlink($zipName);
         }
         $makePath = $info->make_path ?? [];
+
         foreach ($makePath as $key => $item) {
             if (in_array($key, ['pages', 'router', 'api'])) {
                 $item = $zipPath . str_replace(dirname(app()->getRootPath()), '', Make::adminTemplatePath()) . $item;
             } else {
-                $item = $zipPath . DS . $item;
+                $item = $zipPath . DS . 'crmeb' . DS . $item;
             }
             $makePath[$key] = $item;
         }
@@ -684,10 +686,12 @@ class SystemCrud extends AuthController
                     $newRoute['create'] = $item['api_url'];
                 } else if (strstr($item['api_url'], 'edit')) {
                     $newRoute['edit'] = $item['api_url'];
-                } else if (strstr($item['api_url'], 'read')) {
-                    $newRoute['read'] = $item['api_url'];
                 } else {
-                    $newRoute['index'] = $item['api_url'];
+                    if (strstr($item['api_url'], '<id>')) {
+                        $newRoute['read'] = $item['api_url'];
+                    } else {
+                        $newRoute['index'] = $item['api_url'];
+                    }
                 }
             } else if ($item['methods'] == 'DELETE') {
                 $newRoute['delete'] = $item['api_url'];
@@ -720,7 +724,7 @@ class SystemCrud extends AuthController
                 continue;
             }
 
-            $prefix = app()->make(Make::class)->getAttrPrefix();
+            $prefix = app()->make(Service::class)->getAttrPrefix();
             $readFields['all'][] = [
                 'field' => in_array($item['from_type'], ['radio', 'select', 'checkbox']) ? $item['field'] . $prefix : $item['field'],
                 'comment' => $item['comment']
@@ -732,6 +736,7 @@ class SystemCrud extends AuthController
                     $keyName = 'slot';
                 } elseif (in_array($item['from_type'], ['radio', 'select', 'checkbox'])) {
                     $label = $prefix;
+                    $keyName = 'key';
                 } else {
                     $keyName = 'key';
                 }
@@ -753,7 +758,14 @@ class SystemCrud extends AuthController
             }
             if ($item['search'] == 'BETWEEN') {
                 $item['type'] = 'date-picker';
+            } else {
+                if (in_array($item['type'], ['checkbox', 'radio', 'select'])) {
+                    $item['type'] = 'select';
+                } else {
+                    $item['type'] = 'input';
+                }
             }
+
             $search[] = [
                 'field' => $item['field'],
                 'type' => $item['type'],

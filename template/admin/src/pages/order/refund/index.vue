@@ -27,17 +27,31 @@
             </el-select>
           </el-form-item>
           <el-form-item label="退款时间：">
+<!--            <el-date-picker-->
+<!--                clearable-->
+<!--                :editable="false"-->
+<!--                @change="onchangeTime"-->
+<!--                v-model="timeVal"-->
+<!--                format="yyyy/MM/dd"-->
+<!--                type="daterange"-->
+<!--                value-format="yyyy/MM/dd"-->
+<!--                start-placeholder="开始日期"-->
+<!--                end-placeholder="结束日期"-->
+<!--                style="width:250px;"-->
+<!--            ></el-date-picker>-->
             <el-date-picker
                 clearable
+                v-model="timeVal"
+                type="daterange"
                 :editable="false"
                 @change="onchangeTime"
-                v-model="timeVal"
                 format="yyyy/MM/dd"
-                type="daterange"
                 value-format="yyyy/MM/dd"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
-                style="width:250px;"
+                :picker-options="pickerOptions"
+                style="width: 250px"
+                class="mr20"
             ></el-date-picker>
           </el-form-item>
           <el-form-item label="订单号：" label-for="title">
@@ -138,11 +152,6 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column label="发起退款时间" min-width="100">
-          <template slot-scope="scope">
-            <span>{{ scope.row.remark }}</span>
-          </template>
-        </el-table-column>
         <el-table-column fixed="right" label="操作" width="150">
           <template slot-scope="scope">
             <el-dropdown size="small" @command="changeMenu(scope.row, $event)">
@@ -221,6 +230,7 @@ import {
 import editFrom from '@/components/from/from';
 import detailsFrom from '../orderList/handle/orderDetails';
 import orderRemark from '../orderList/handle/orderRemark';
+import timeOptions from "@/libs/timeOptions";
 export default {
   components: { editFrom, detailsFrom, orderRemark },
   data() {
@@ -247,78 +257,12 @@ export default {
         time: '',
         refund_type: 0,
       },
-      options: {
-        shortcuts: [
-          {
-            text: '今天',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()));
-              return [start, end];
-            },
-          },
-          {
-            text: '昨天',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(
-                start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 1)),
-              );
-              end.setTime(
-                end.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 1)),
-              );
-              return [start, end];
-            },
-          },
-          {
-            text: '最近7天',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(
-                start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 6)),
-              );
-              return [start, end];
-            },
-          },
-          {
-            text: '最近30天',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(
-                start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 29)),
-              );
-              return [start, end];
-            },
-          },
-          {
-            text: '本月',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), 1)));
-              return [start, end];
-            },
-          },
-          {
-            text: '本年',
-            value() {
-              const end = new Date();
-              const start = new Date();
-              start.setTime(start.setTime(new Date(new Date().getFullYear(), 0, 1)));
-              return [start, end];
-            },
-          },
-        ],
-      },
       timeVal: [],
       modal: false,
       qrcode: null,
       name: '',
       spin: false,
+      pickerOptions: timeOptions,
     };
   },
   computed: {

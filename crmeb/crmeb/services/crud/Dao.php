@@ -45,7 +45,6 @@ class Dao extends Make
      */
     public function handle(string $name, array $options = [])
     {
-        $fields = $options['field'] ?? [];
         $this->value['content-php'] = $this->getSearchDaoPhpContent($options['searchField'] ?? []);
         return parent::handle($name, $options);
     }

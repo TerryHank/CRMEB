@@ -608,9 +608,9 @@ export default {
 }
 
 .on {
-  background-color: var(--prev-bg-menu-hover-ba-color);
-  color: var(--prev-color-primary) !important;
-  border-right: 2px solid var(--prev-color-primary);
+  background-color: #e8f4ff;
+  color: #1890ff;
+  border-right: 2px solid #1890ff;
 }
 
 .pciframe {

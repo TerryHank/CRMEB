@@ -310,7 +310,7 @@
               <img v-lazy="formInline.image" />
             </div>
             <div class="upLoad acea-row row-center-wrapper" v-else>
-              <i class="el-icon-user-solid" style="font-size: 24px"></i>
+              <i class="el-icon-camera" style="font-size: 24px"></i>
             </div>
           </div>
         </el-form-item>
@@ -323,7 +323,7 @@
     <el-dialog :visible.sync="customerShow" title="请选择商城用户" :show-close="false" width="900px">
       <customerInfo v-if="customerShow" @imageObject="imageObject"></customerInfo>
     </el-dialog>
-    <el-dialog :visible.sync="labelShow" title="请选择用户标签" width="500px" :show-close="false">
+    <el-dialog :visible.sync="labelShow" title="请选择用户标签" width="540px" :show-close="false">
       <userLabel
         v-if="labelShow"
         :uid="labelActive.uid"

@@ -1,20 +1,23 @@
 <template>
   <div v-loading="spinShow">
     <el-card :bordered="false" shadow="never" class="ivu-mb-16">
-      <dateRadio @selectDate="onSelectDate"></dateRadio>
-      <el-date-picker
-        :editable="false"
-        clearable
-        @change="onchangeTime"
-        v-model="timeVal"
-        format="yyyy/MM/dd"
-        type="daterange"
-        value-format="yyyy/MM/dd"
-        start-placeholder="开始日期"
-        end-placeholder="结束日期"
-        style="width:250px;"
-        class="ml15"
-      ></el-date-picker>
+      <div class="acea-row row-middle">
+        <span class="label_text">时间选择：</span>
+        <el-date-picker
+            clearable
+            v-model="timeVal"
+            type="daterange"
+            :editable="false"
+            @change="onchangeTime"
+            format="yyyy/MM/dd"
+            value-format="yyyy/MM/dd"
+            start-placeholder="开始日期"
+            end-placeholder="结束日期"
+            :picker-options="pickerOptions"
+            style="width: 250px"
+            class="mr20"
+        ></el-date-picker>
+      </div>
     </el-card>
     <cards-data :cardLists="cardLists" v-if="cardLists.length >= 0"></cards-data>
     <el-card class="ivu-mb-16" :bordered="false" shadow="never">
@@ -112,11 +115,11 @@ import echartsNew from '@/components/echartsNew/index';
 import { getBasic, getTrend, getChannel, getType } from '@/api/statistic';
 import { formatDate } from '@/utils/validate';
 import echartsFrom from '@/components/echarts/index';
-import dateRadio from '@/components/dateRadio';
+import timeOptions from "@/libs/timeOptions";
 
 export default {
   name: 'index',
-  components: { cardsData, echartsNew, echartsFrom, dateRadio },
+  components: { cardsData, echartsNew, echartsFrom },
   data() {
     return {
       timeVal: [],
@@ -127,18 +130,6 @@ export default {
       echartRight: false,
       loading: false,
       loading2: false,
-      fromList: {
-        title: '选择时间',
-        custom: true,
-        fromTxt: [
-          { text: '全部', val: '' },
-          { text: '今天', val: 'today' },
-          { text: '本周', val: 'week' },
-          { text: '本月', val: 'month' },
-          { text: '本季度', val: 'quarter' },
-          { text: '本年', val: 'year' },
-        ],
-      },
       formValidate: {
         time: '',
       },
@@ -170,13 +161,13 @@ export default {
       ],
       optionData: {},
       spinShow: false,
-      options: this.$timeOptions,
-
       tabList: [],
       tabList2: [],
+      pickerOptions: timeOptions,
     };
   },
   created() {
+    console.log(this.$timeOptions)
     // this.getTrend();
     const end = new Date();
     const start = new Date();

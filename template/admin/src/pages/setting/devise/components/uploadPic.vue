@@ -32,7 +32,7 @@
         </div>
       </draggable>
       <div>
-        <el-dialog v-model="modalPic" width="1024px" title="上传商品图" :close-on-click-modal="false">
+        <el-dialog :visible.sync="modalPic" width="1024px" title="上传商品图" :close-on-click-modal="false">
           <uploadPictures
             :isChoice="isChoice"
             @getPic="getPic"
@@ -217,6 +217,7 @@ export default {
         position: relative;
         width: 70px;
         height: 70px;
+        cursor: pointer;
 
         img {
           width: 100%;

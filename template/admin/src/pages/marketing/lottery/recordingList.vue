@@ -24,30 +24,22 @@
             </el-select>
           </el-form-item>
           <el-form-item label="时间选择：">
-            <!--                <el-radio-group v-model="tableFrom.data" type="button" @input="selectChange(tableFrom.data)" class="mr">-->
-            <!--                  <el-radio-button :label="item.val" v-for="(item, i) in fromList.fromTxt" :key="i">{{-->
-            <!--                      item.text-->
-            <!--                    }}</el-radio-button>-->
-            <!--                </el-radio-group>-->
             <el-date-picker
                 clearable
+                v-model="timeVal"
+                type="daterange"
                 :editable="false"
                 @change="onchangeTime"
-                v-model="timeVal"
                 format="yyyy/MM/dd"
-                type="daterange"
                 value-format="yyyy/MM/dd"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
-                style="width:250px;"
+                :picker-options="pickerOptions"
+                style="width: 250px"
+                class="mr20"
             ></el-date-picker>
           </el-form-item>
           <el-form-item label="奖品类型：">
-            <!--                <el-radio-group v-model="tableFrom.type" type="button" @input="selectType()" class="mr">-->
-            <!--                  <el-radio-button :label="item.val" v-for="(item, i) in typeList" :key="i">{{-->
-            <!--                      item.text-->
-            <!--                    }}</el-radio-button>-->
-            <!--                </el-radio-group>-->
             <el-select
                 type="button"
                 v-model="tableFrom.type"
@@ -209,18 +201,7 @@ export default {
       },
       ruleShip: ruleShip,
       ruleMark: ruleMark,
-      fromList: {
-        title: '选择时间',
-        fromTxt: [
-          { text: '全部', val: '' },
-          { text: '今天', val: 'today' },
-          { text: '昨天', val: 'yesterday' },
-          { text: '最近7天', val: 'lately7' },
-          { text: '最近30天', val: 'lately30' },
-          { text: '本月', val: 'month' },
-          { text: '本年', val: 'year' },
-        ],
-      },
+      pickerOptions: this.$timeOptions,
       typeList: [
         { text: '全部', val: '' },
         { text: '未中奖', val: '1' },

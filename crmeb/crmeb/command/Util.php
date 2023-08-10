@@ -175,10 +175,14 @@ class Util extends Command
             $response[] = [
                 'attribute' => $key,
                 'type' => $option['type'],
-                'trip' => '',
+                'trip' => $option['description'] ?? '',
                 'id' => $id,
                 'parentId' => $parentId,
             ];
+
+            if (isset($option['items']['properties'])) {
+                $option['properties'] = $option['items']['properties'];
+            }
             if (isset($option['properties'])) {
                 $response = array_merge($response, $this->getResponse($option['properties'], $id));
             }

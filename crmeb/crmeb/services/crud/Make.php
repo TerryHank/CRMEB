@@ -216,7 +216,7 @@ abstract class Make
     public function setFilePathName(string $filePathName = '')
     {
         if ($filePathName) {
-//            $this->filePathName = $filePathName;
+            $this->filePathName = $filePathName;
         }
         return $this;
     }

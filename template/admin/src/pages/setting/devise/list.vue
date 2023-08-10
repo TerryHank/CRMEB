@@ -1,5 +1,14 @@
 <template>
   <div>
+    <div class="i-layout-page-header header-title">
+      <span class="ivu-page-header-title mr20">{{ $route.meta.title }}</span>
+      <div>
+        <div style="float: right" v-if="cardShow == 1 || cardShow == 2">
+          <el-button class="bnt" type="primary" @click="submit" :loading="loadingExist">保存</el-button>
+          <el-button class="bnt ml20" @click="reast">重置</el-button>
+        </div>
+      </div>
+    </div>
     <el-row class="ivu-mt" type="flex">
       <el-col :span="3">
         <div class="left-wrapper">
@@ -62,9 +71,9 @@
                 </el-table-column>
                 <el-table-column label="模板类型" min-width="130">
                   <template slot-scope="scope">
-                    <el-tag color="primary" v-if="scope.row.is_diy">{{ scope.row.type_name }}{{ scope.row.id }}</el-tag>
-                    <el-tag color="warning" v-else>{{ scope.row.type_name }}</el-tag>
-                    <el-tag color="success" v-if="scope.row.status == 1">首页</el-tag>
+                    <el-tag color="primary" size="medium" v-if="scope.row.is_diy" class="mr10">{{ scope.row.type_name }}{{ scope.row.id }}</el-tag>
+                    <el-tag color="warning" size="medium" v-else>{{ scope.row.type_name }}</el-tag>
+                    <el-tag color="success" size="medium" v-if="scope.row.status == 1">首页</el-tag>
                   </template>
                 </el-table-column>
                 <el-table-column label="添加时间" min-width="130">
@@ -634,9 +643,9 @@ export default {
     cursor pointer
   }
   .active{
-    background-color: var(--prev-bg-menu-hover-ba-color);
-    color: var(--prev-color-primary);
-    border-right: 2px solid var(--prev-color-primary);
+    background-color: #e8f4ff;
+    color: #1890ff;
+    border-right: 2px solid #1890ff;
   }
 }
 </style>

@@ -50,7 +50,7 @@
         </el-form>
       </div>
     </el-card>
-    <el-card shadow="never" class="ivu-mt">
+    <el-card shadow="never" class="ivu-mt" :class="search.length ? 'mt16':''">
       <el-row>
         <el-col v-bind="grid">
           <el-button type="primary" @click="add">添加</el-button>
@@ -151,7 +151,8 @@ export default {
   },
   methods: {
     show(row) {
-      let url = this.methodApi.read + '/' + row.id;
+
+      let url = this.methodApi.read.replace('<id>',row.id);
       getCreateApi(url).then(res => {
         this.dialogTableVisible = true;
         this.info = res.data;

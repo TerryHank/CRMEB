@@ -152,12 +152,7 @@ class Controller extends Make
         $fieldStr = '';
         foreach ($fields as $i => $item) {
             if (!empty($item['search'])) {
-                if (in_array($item['search'], [Service::SEARCH_TYPE_BETWEEN])) {
-                    $default = '[]';
-                } else {
-                    $default = "''";
-                }
-                $fieldStr .= $this->tab(3) . "['$item[field]', $default]," . ((count($fields) - 1) == $i ? "" : "\n");
+                $fieldStr .= $this->tab(3) . "['$item[field]', '']," . ((count($fields) - 1) == $i ? "" : "\n");
             }
         }
 

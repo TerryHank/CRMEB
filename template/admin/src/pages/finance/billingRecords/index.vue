@@ -11,17 +11,18 @@
         >
           <el-form-item label="创建时间：">
             <el-date-picker
-                :editable="false"
                 clearable
-                @change="onchangeTime"
                 v-model="timeVal"
-                value-format="yyyy/MM/dd"
                 type="daterange"
-                placement="bottom-start"
+                :editable="false"
+                @change="onchangeTime"
+                format="yyyy/MM/dd"
+                value-format="yyyy/MM/dd"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
-                style="width: 200px"
-                :options="options"
+                :picker-options="pickerOptions"
+                style="width: 250px"
+                class="mr20"
             ></el-date-picker>
           </el-form-item>
         </el-form>
@@ -113,15 +114,8 @@ export default {
   data() {
     return {
       modals: false,
-      options: this.$timeOptions,
+      pickerOptions: this.$timeOptions,
       ids: '',
-      grid: {
-        xl: 7,
-        lg: 7,
-        md: 12,
-        sm: 24,
-        xs: 24,
-      },
       total: 0,
       loading: false,
       tab: 'day',
@@ -142,19 +136,6 @@ export default {
         limit: 15,
       },
       timeVal: [],
-      fromList: {
-        title: '选择时间',
-        custom: true,
-        fromTxt: [
-          { text: '全部', val: '' },
-          { text: '昨天', val: 'yesterday' },
-          { text: '今天', val: 'today' },
-          { text: '本周', val: 'week' },
-          { text: '本月', val: 'month' },
-          { text: '本季度', val: 'quarter' },
-          { text: '本年', val: 'year' },
-        ],
-      },
     };
   },
   computed: {

@@ -258,7 +258,6 @@ export default {
     };
   },
   props: {
-    //orderDatalist
     orderDatalist: {
       type: Object,
       default:()=>{
@@ -266,7 +265,17 @@ export default {
       }
     },
     orderId: Number,
-    is_refund: Number,
+    is_refund: {
+      type: Number,
+      default: 0
+    },
+  },
+  watch:{
+    modals(val){
+      if(val){
+        this.activeName = 'detail';
+      }
+    }
   },
   filters:{
     payType(val){
@@ -304,7 +313,7 @@ export default {
     },
     getRecordList() {
       let data = {
-        id: this.orderDatalist.orderInfo.id,
+        id: this.is_refund ? this.orderDatalist.orderInfo.store_order_id : this.orderDatalist.orderInfo.id,
         datas: this.page,
       };
       this.loading = true;
@@ -319,7 +328,6 @@ export default {
           });
     },
   },
-  computed: {},
 };
 </script>
 <style lang="less" scoped>

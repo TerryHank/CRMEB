@@ -25,7 +25,7 @@
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
-      <el-button type="primary" @click="add">添加数据字典</el-button>
+      <el-button v-auth="['system-crud-data_dictionary']" type="primary" @click="add">添加数据字典</el-button>
       <el-table
           :data="dictionaryList"
           ref="table"
@@ -44,7 +44,7 @@
         </el-table-column>
         <el-table-column label="字典数据" min-width="120">
           <template slot-scope="scope">
-            <span>{{ scope.row.name }}</span>
+            <el-tag v-for="item in scope.row.value">{{item.label+' => '+item.value}}</el-tag>
           </template>
         </el-table-column>
         <el-table-column fixed="right" label="操作" width="100">

@@ -55,10 +55,10 @@
                         <div class="img-box imgBoxs" @click="modalPicTap('单选', index)">
                           <img :src="item.image" alt="" v-if="item.image" />
                           <div class="upload-box" v-else>
-                            <i class="el-icon-camera" style="font-size: 24px;"></i>
+                            <i class="el-icon-camera" style="font-size: 24px"></i>
                           </div>
                           <div class="delect-btn" style="line-height: 0px" @click.stop="bindDelete(item, index)">
-                            <i class="el-icon-circle-close" style="font-size: 24px;" />
+                            <i class="el-icon-circle-close" style="font-size: 24px" />
                           </div>
                         </div>
                         <div class="info">
@@ -148,7 +148,7 @@
             <div class="table_box">
               <el-row>
                 <el-col v-bind="grid">
-                  <div class="title">隐私权限页面展示：</div>
+                  <div class="title">客服广告内容：</div>
                 </el-col>
               </el-row>
               <div>
@@ -157,13 +157,12 @@
                   ref="formValidate"
                   :model="formValidate"
                   :rules="ruleValidate"
-                  :label-width="labelWidth"
+                  :label-width="0"
                   :label-position="labelPosition"
                   @submit.native.prevent
                 >
-                  <div class="goodsTitle acea-row"></div>
                   <el-form-item label="" prop="content" style="margin: 0px">
-                    <WangEditor :content="content" @editorContent="getEditorContent"></WangEditor>
+                    <WangEditor class="mt10" :content="content" @editorContent="getEditorContent"></WangEditor>
                   </el-form-item>
                 </el-form>
               </div>

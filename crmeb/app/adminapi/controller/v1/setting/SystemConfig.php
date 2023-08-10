@@ -346,6 +346,12 @@ class SystemConfig extends AuthController
         if (isset($post['integral_frozen'])) {
             if (!is_int($post['integral_frozen']) || $post['integral_frozen'] < 0) return app('json')->fail('积分冻结天数请填写大于等于0的整数');
         }
+        if (isset($post['store_free_postage'])) {
+            if (!is_int($post['store_free_postage']) || $post['store_free_postage'] < 0) return app('json')->fail('满额包邮请填写大于等于0的整数');
+        }
+        if (isset($post['withdrawal_fee'])) {
+            if ($post['withdrawal_fee'] < 0 || $post['withdrawal_fee'] > 100) return app('json')->fail('提现手续费范围在0-100之间');
+        }
 
         foreach ($post as $k => $v) {
             $config_one = $this->services->getOne(['menu_name' => $k]);

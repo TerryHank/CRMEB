@@ -71,10 +71,11 @@ export function crudDownload(id) {
 /**
  * @description 数据字典列表
  */
-export function crudDataDictionary(id) {
+export function crudDataDictionary(where) {
   return request({
     url: `/system/crud/data_dictionary`,
     method: 'get',
+    params: where,
   });
 }
 /**

@@ -10,16 +10,16 @@
             inline
             @submit.native.prevent
         >
-          <el-form-item label="字典名称：" label-for="title">
+          <el-form-item label="字典名称：" label-for="name">
             <el-input
                 clearable
-                v-model="from.title"
+                v-model="from.name"
                 placeholder="请输入字典名称"
                 class="form_content_width"
             />
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" @click="userSearchs">查询</el-button>
+            <el-button type="primary" @click="searchs">查询</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -49,7 +49,7 @@
         </el-table-column>
         <el-table-column fixed="right" label="操作" width="100">
           <template slot-scope="scope">
-            <a @click="edit(scope.row.id)">修改</a>
+            <a @click="eidtOptions(scope.row.id)">修改</a>
             <el-divider direction="vertical"></el-divider>
             <a @click="del(scope.row, '删除', scope.$index)">删除</a>
           </template>
@@ -61,21 +61,31 @@
             :total="total"
             :page.sync="from.page"
             :limit.sync="from.limit"
-            @pagination="getList"
+            @pagination="getCrudDataDictionary"
         />
       </div>
     </el-card>
-    <el-dialog :visible.sync="optionsModal" title="字典配置" @close="beforeChange" :close-on-click-modal="false" width="400px">
+    <el-dialog :visible.sync="optionsModal" title="字典配置" @close="beforeChange" :close-on-click-modal="false" width="600px">
       <div class="options-list">
+        <el-form ref="form" :inline="true" label-width="80px">
         <div class="mb10">
-          <el-input class="mr10" v-model="dictionaryName" placeholder="字典名称" style="width: 310px" />
+          <el-form-item label="字典名称">
+            <el-input class="mr10" v-model="dictionaryName" placeholder="字典名称" style="width: 310px" />
+          </el-form-item>
         </div>
         <div class="item" v-for="(item, index) in optionsList" :key="index">
-          <el-input class="mr10" v-model="item.label" placeholder="label" style="width: 150px" />
-          <el-input class="mr10" v-model="item.value" placeholder="value" style="width: 150px" />
-          <i v-if="index == optionsList.length - 1" class="el-icon-edit-outline add" @click="addOneOptions" />
-          <i v-if="index > 0" class="el-icon-remove-outline add" @click="delOneOptions(index)" />
+          <el-form-item label="数据名称">
+            <el-input class="mr10" v-model="item.label" placeholder="label" style="width: 150px;" />
+          </el-form-item>
+          <el-form-item label="数据值">
+            <el-input class="mr10" v-model="item.value" placeholder="value" style="width: 150px" />
+          </el-form-item>
+          <div style="display: inline-block;margin-top: 10px">
+            <i v-if="index == optionsList.length - 1" style="font-size: 16px;cursor: pointer" class="el-icon-circle-plus-outline add" @click="addOneOptions" />
+            <i v-if="index > 0" style="font-size: 16px;margin-left: 5px;cursor: pointer" class="el-icon-remove-outline add" @click="delOneOptions(index)" />
+          </div>
         </div>
+        </el-form>
       </div>
       <span slot="footer" class="dialog-footer">
         <el-button @click="optionsModal = false">取 消</el-button>
@@ -106,8 +116,7 @@ export default {
       },
       loading: false,
       from: {
-        is_show: '',
-        title: '',
+        name: '',
         page: 1,
         limit: 15,
       },
@@ -137,6 +146,9 @@ export default {
     },
   },
   methods: {
+    beforeChange(){
+      this.getCrudDataDictionary();
+    },
     addOneOptions() {
       this.optionsList.push({
         label: '',
@@ -146,31 +158,33 @@ export default {
     delOneOptions(i) {
       this.optionsList.splice(i, 1);
     },
-    eidtOptions(row) {
-      this.dictionaryId = row.id;
+    eidtOptions(id) {
+      this.dictionaryId = id;
       this.optionsModal = true;
-      if (this.dictionaryId) {
-        crudDataDictionaryList(this.dictionaryId).then((res) => {
-          this.dictionaryName = res.data.name;
-          this.optionsList = res.data.value || [{ label: '', value: '' }];
-        });
-      } else {
-        this.optionsList = [{ label: '', value: '' }];
-      }
+      crudDataDictionaryList(this.dictionaryId).then((res) => {
+        this.dictionaryName = res.data.name;
+        this.optionsList = res.data.value || [{ label: '', value: '' }];
+      });
     },
     addOptions() {
       let d = {
         name: this.dictionaryName,
         value: this.optionsList,
       };
-      saveCrudDataDictionaryList(0, d).then((res) => {
+      saveCrudDataDictionaryList(this.dictionaryId, d).then((res) => {
         this.optionsModal = false;
+        this.dictionaryId = 0;
+        this.dictionaryName = '';
         this.getCrudDataDictionary();
+        this.$message.success(res.msg);
+      }).catch(res => {
+        this.$message.error(res.msg);
       });
     },
     getCrudDataDictionary() {
-      crudDataDictionary().then((res) => {
-        this.dictionaryList = res.data;
+      crudDataDictionary(this.from).then((res) => {
+        this.dictionaryList = res.data.list;
+        this.total = res.data.count;
       });
     },
     // 删除
@@ -178,15 +192,14 @@ export default {
       let delfromData = {
         title: tit,
         num: num,
-        url: `user/user_level/delete/${row.id}`,
-        method: 'put',
+        url: `system/crud/data_dictionary/${row.id}`,
+        method: 'delete',
         ids: '',
       };
       this.$modalSure(delfromData)
           .then((res) => {
             this.$message.success(res.msg);
-            this.levelLists.splice(num, 1);
-            this.total--;
+            this.getCrudDataDictionary();
           })
           .catch((res) => {
             this.$message.error(res.msg);
@@ -195,17 +208,14 @@ export default {
     // 添加
     add() {
       this.optionsModal = true;
+      this.dictionaryId = 0;
+      this.dictionaryName = '';
       this.optionsList =[{ label: '', value: '' }];
     },
-    // 编辑
-    edit(row) {
-      this.levelId = row.id;
-
-    },
     // 表格搜索
-    userSearchs() {
-      this.levelFrom.page = 1;
-      this.getList();
+    searchs() {
+      this.from.page = 1;
+      this.getCrudDataDictionary();
     },
     // 修改成功
     submitFail() {

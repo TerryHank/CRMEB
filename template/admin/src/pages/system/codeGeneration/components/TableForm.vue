@@ -170,17 +170,25 @@
         </el-table-column>
       </el-table>
     </div>
-    <el-dialog :visible.sync="optionsModal" title="字典配置" @close="beforeChange" :close-on-click-modal="false" width="400px">
+    <el-dialog :visible.sync="optionsModal" title="字典配置" @close="beforeChange" :close-on-click-modal="false" width="600px">
       <div class="options-list">
+        <el-form ref="form" :inline="true" label-width="80px">
         <div class="mb10">
-          <el-input class="mr10" v-model="dictionaryName" placeholder="字典名称" style="width: 310px" />
+          <el-form-item label="字典名称">
+            <el-input class="mr10" v-model="dictionaryName" placeholder="字典名称" style="width: 310px" />
+          </el-form-item>
         </div>
         <div class="item" v-for="(item, index) in optionsList" :key="index">
-          <el-input class="mr10" v-model="item.label" placeholder="label" style="width: 150px" />
-          <el-input class="mr10" v-model="item.value" placeholder="value" style="width: 150px" />
+          <el-form-item label="数据名称">
+            <el-input class="mr10" v-model="item.label" placeholder="label" style="width: 150px" />
+          </el-form-item>
+          <el-form-item label="数据值">
+            <el-input class="mr10" v-model="item.value" placeholder="value" style="width: 150px" />
+          </el-form-item>
           <i v-if="index == optionsList.length - 1" class="el-icon-edit-outline add" @click="addOneOptions" />
           <i v-if="index > 0" class="el-icon-remove-outline add" @click="delOneOptions(index)" />
         </div>
+        </el-form>
       </div>
       <span slot="footer" class="dialog-footer">
         <el-button @click="optionsModal = false">取 消</el-button>

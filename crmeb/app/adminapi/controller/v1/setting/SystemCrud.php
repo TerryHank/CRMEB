@@ -756,7 +756,14 @@ class SystemCrud extends AuthController
             }
             if ($item['search'] == 'BETWEEN') {
                 $item['type'] = 'date-picker';
+            } else {
+                if (in_array($item['type'], ['checkbox', 'radio', 'select'])) {
+                    $item['type'] = 'select';
+                } else {
+                    $item['type'] = 'input';
+                }
             }
+
             $search[] = [
                 'field' => $item['field'],
                 'type' => $item['type'],

@@ -24,16 +24,18 @@
           </el-form-item>
           <el-form-item label="选择时间:">
             <el-date-picker
-                :editable="false"
-                clearabl
-                @change="onchangeTime"
+                clearable
                 v-model="timeVal"
-                format="yyyy/MM/dd"
                 type="daterange"
+                :editable="false"
+                @change="onchangeTime"
+                format="yyyy/MM/dd"
                 value-format="yyyy/MM/dd"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
-                style="width:250px;"
+                :picker-options="pickerOptions"
+                style="width: 250px"
+                class="mr20"
             ></el-date-picker>
           </el-form-item>
           <el-form-item>
@@ -66,7 +68,6 @@ export default {
   },
   data() {
     return {
-      options: this.$timeOptions,
       formInline: {
         channel_type: '',
         data: '',
@@ -74,6 +75,7 @@ export default {
       channel_type: 'all',
       timeVal: [],
       isShow: false,
+      pickerOptions: this.$timeOptions
     };
   },
   created() {

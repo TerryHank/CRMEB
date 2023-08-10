@@ -11,27 +11,19 @@
             inline
         >
           <el-form-item label="时间选择：">
-<!--            <el-radio-group-->
-<!--                v-model="formValidate.data"-->
-<!--                type="button"-->
-<!--                @change="selectChange(formValidate.data)"-->
-<!--                class="mr"-->
-<!--            >-->
-<!--              <el-radio-button :label="item.val" v-for="(item, i) in fromList.fromTxt" :key="i">{{-->
-<!--                  item.text-->
-<!--                }}</el-radio-button>-->
-<!--            </el-radio-group>-->
             <el-date-picker
                 clearable
+                v-model="timeVal"
+                type="daterange"
                 :editable="false"
                 @change="onchangeTime"
-                v-model="timeVal"
                 format="yyyy/MM/dd"
-                type="daterange"
                 value-format="yyyy/MM/dd"
                 start-placeholder="开始日期"
                 end-placeholder="结束日期"
-                style="width:250px;"
+                :picker-options="pickerOptions"
+                style="width: 250px"
+                class="mr20"
             ></el-date-picker>
           </el-form-item>
           <el-form-item label="拼团状态：">
@@ -118,7 +110,6 @@
     <el-dialog :visible.sync="modals" class="tableBox" title="查看详情" :close-on-click-modal="false" width="700px">
       <el-table
         ref="selection"
-        :columns="columns2"
         :data="tabList3"
         :loading="loading2"
         empty-text="暂无数据"
@@ -184,26 +175,7 @@ export default {
     return {
       cardLists: [],
       modals: false,
-      fromList: {
-        title: '选择时间',
-        custom: true,
-        fromTxt: [
-          { text: '全部', val: '' },
-          { text: '今天', val: 'today' },
-          { text: '昨天', val: 'yesterday' },
-          { text: '最近7天', val: 'lately7' },
-          { text: '最近30天', val: 'lately30' },
-          { text: '本月', val: 'month' },
-          { text: '本年', val: 'year' },
-        ],
-      },
-      grid: {
-        xl: 7,
-        lg: 10,
-        md: 12,
-        sm: 12,
-        xs: 24,
-      },
+      pickerOptions: this.$timeOptions,
       loading: false,
       formValidate: {
         status: '',
@@ -217,34 +189,6 @@ export default {
       timeVal: [],
       loading2: false,
       tabList3: [],
-      columns2: [
-        {
-          title: 'ID',
-          key: 'id',
-          width: 80,
-        },
-        {
-          title: '用户名称',
-          slot: 'nickname',
-          minWidth: 100,
-        },
-        {
-          title: '用户头像',
-          slot: 'avatar',
-        },
-        {
-          title: '订单编号',
-          key: 'order_id',
-        },
-        {
-          title: '金额',
-          key: 'total_price',
-        },
-        {
-          title: '订单状态',
-          slot: 'action',
-        },
-      ],
       rows: {},
     };
   },

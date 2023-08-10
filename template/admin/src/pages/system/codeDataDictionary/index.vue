@@ -25,7 +25,7 @@
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
-      <el-button type="primary" @click="add">添加数据字典</el-button>
+      <el-button v-auth="['system-crud-data_dictionary']" type="primary" @click="add">添加数据字典</el-button>
       <el-table
           :data="dictionaryList"
           ref="table"

@@ -1,28 +1,29 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{padding:0}">
+    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{ padding: 0 }">
       <div class="padding-add">
         <el-form
-            ref="roleData"
-            :model="roleData"
-            :label-width="labelWidth"
-            :label-position="labelPosition"
-            @submit.native.prevent
-            inline
+          ref="roleData"
+          :model="roleData"
+          :label-width="labelWidth"
+          :label-position="labelPosition"
+          @submit.native.prevent
+          inline
         >
           <el-form-item label="规则状态：">
-            <el-select v-model="roleData.is_show" placeholder="请选择" clearable @change="getData" class="form_content_width">
+            <el-select
+              v-model="roleData.is_show"
+              placeholder="请选择"
+              clearable
+              @change="getData"
+              class="form_content_width"
+            >
               <el-option value="1" label="显示"></el-option>
               <el-option value="0" label="不显示"></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="按钮名称：" prop="status2" label-for="status2">
-            <el-input
-                clearable
-                v-model="roleData.keyword"
-                placeholder="请输入按钮名称"
-                class="form_content_width"
-            />
+            <el-input clearable v-model="roleData.keyword" placeholder="请输入按钮名称" class="form_content_width" />
           </el-form-item>
           <el-form-item>
             <el-button type="primary" @click="getData">查询</el-button>
@@ -191,16 +192,16 @@ export default {
       FromData: null,
       icons: '',
       formValidate: {
-        auth_type:'',
-        menu_name:'',
-        path:'',
-        api_url:'',
-        menu_path:'',
-        methods:'',
-        unique_auth:'',
-        mark:'',
-        sort:'',
-        is_show:0
+        auth_type: '',
+        menu_name: '',
+        path: '',
+        api_url: '',
+        menu_path: '',
+        methods: '',
+        unique_auth: '',
+        mark: '',
+        sort: '',
+        is_show: 0,
       },
       titleFrom: '',
       modalTitleSs: '',
@@ -343,21 +344,23 @@ export default {
     },
     // 添加子菜单
     addE(row, title) {
-      this.formValidate = {};
+      this.formValidate = {
+        is_show: 0,
+      };
       let pid = row.id.toString();
+      console.log(pid);
       if (pid) {
         menusDetailsApi(row.id)
           .then(async (res) => {
             this.formValidate.path = res.data.path;
             this.formValidate.path.push(row.id);
             this.formValidate.pid = pid;
-            this.$refs.menusFrom.modals = true;
             this.$refs.menusFrom.valids = false;
             this.titleFrom = title;
             this.formValidate.auth_type = 1;
-            this.formValidate.is_show = 0;
             this.formValidate.is_show_path = 0;
             this.$refs.menusFrom.getAddFrom();
+            this.$refs.menusFrom.modals = true;
           })
           .catch((res) => {
             this.$message.error(res.msg);
@@ -368,15 +371,8 @@ export default {
         this.$refs.menusFrom.valids = false;
         this.titleFrom = title;
         this.formValidate.auth_type = 1;
-        this.formValidate.is_show = 0;
         this.formValidate.is_show_path = 0;
       }
-      // this.formValidate.pid = row.id.toString();
-      // this.$refs.menusFrom.modals = true;
-      // this.$refs.menusFrom.valids = false;
-      // this.titleFrom = title;
-      // this.formValidate.auth_type = 1;
-      // this.formValidate.is_show = '0';
     },
     // 删除
     del(row, tit) {

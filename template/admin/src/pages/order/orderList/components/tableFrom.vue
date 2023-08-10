@@ -49,14 +49,16 @@
           <el-date-picker
               clearable
               v-model="timeVal"
-              type="datetimerange"
+              type="daterange"
               :editable="false"
               @change="onchangeTime"
-              value-format="yyyy/MM/dd HH:mm:ss"
-              style="width: 250px"
-              class="mr20"
+              format="yyyy/MM/dd"
+              value-format="yyyy/MM/dd"
               start-placeholder="开始日期"
               end-placeholder="结束日期"
+              :picker-options="pickerOptions"
+              style="width: 250px"
+              class="mr20"
           ></el-date-picker>
         </el-form-item>
         <el-form-item label="搜索：" prop="real_name" label-for="real_name">
@@ -88,6 +90,7 @@
 import { mapState, mapMutations } from 'vuex';
 import { putWrite } from '@/api/order';
 import { exportOrderList } from '@/api/export';
+import timeOptions from '@/libs/timeOptions';
 export default {
   name: 'table_from',
   data() {
@@ -135,6 +138,7 @@ export default {
         { label: '余额支付', val: '2' },
         { label: '线下支付', val: '3' },
       ],
+      pickerOptions: timeOptions,
     };
   },
   computed: {

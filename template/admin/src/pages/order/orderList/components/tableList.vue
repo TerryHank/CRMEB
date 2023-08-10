@@ -395,7 +395,6 @@ export default {
     ...mapMutations('order', ['onChangeTabs', 'getIsDel', 'getisDelIdListl']),
     // 操作
     changeMenu(row, name) {
-      console.log(row, name);
       this.orderId = row.id;
       switch (name) {
         case '1':
@@ -499,7 +498,6 @@ export default {
       }
     },
     shipmentClear(row) {
-      console.log(this.$refs.shipment);
       this.orderId = row.id;
       this.$refs.shipment.modals = true;
     },
@@ -520,7 +518,6 @@ export default {
     },
     // 订单列表
     getList(res) {
-      console.log(this.page, 'resresres');
       this.page.page = res === 1 ? 1 : this.page.page;
       this.loading = true;
       orderList({
@@ -572,7 +569,6 @@ export default {
     },
     //  选中某一行
     handleSelectRow(selection, row) {
-      console.log(selection);
       let ids = [];
       selection.map((e) => {
         ids.push(e.uid);

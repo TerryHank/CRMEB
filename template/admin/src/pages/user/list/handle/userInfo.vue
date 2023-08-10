@@ -4,7 +4,7 @@
       <div class="section-hd">基本信息</div>
       <div class="section-bd">
         <div class="item">
-          <div>用户编号：</div>
+          <div>用户ID：</div>
           <div class="value">{{ psInfo.uid }}</div>
         </div>
         <div class="item">

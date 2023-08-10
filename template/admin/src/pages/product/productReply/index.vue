@@ -1,37 +1,56 @@
 <template>
   <div class="article-manager">
-    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{ padding: 0 }">
       <div class="padding-add">
-        <el-form ref="formValidate" :model="formValidate" inline label-width="80px" label-position="left" @submit.native.prevent>
+        <el-form
+          ref="formValidate"
+          :model="formValidate"
+          inline
+          label-width="80px"
+          label-position="left"
+          @submit.native.prevent
+        >
           <el-form-item label="评论时间：">
             <el-date-picker
-                clearable
-                :editable="false"
-                @change="onchangeTime"
-                v-model="timeVal"
-                type="daterange"
-                value-format="yyyy/MM/dd"
-                start-placeholder="开始日期"
-                end-placeholder="结束日期"
-                style="width: 250px"
+              clearable
+              :editable="false"
+              @change="onchangeTime"
+              v-model="timeVal"
+              type="daterange"
+              value-format="yyyy/MM/dd"
+              start-placeholder="开始日期"
+              end-placeholder="结束日期"
+              style="width: 250px"
             ></el-date-picker>
           </el-form-item>
           <el-form-item label="评价状态：">
-            <el-select v-model="formValidate.is_reply" placeholder="请选择" clearable @change="userSearchs" class="form_content_width">
+            <el-select
+              v-model="formValidate.is_reply"
+              placeholder="请选择"
+              clearable
+              @change="userSearchs"
+              class="form_content_width"
+            >
               <el-option value="1" label="已回复"></el-option>
               <el-option value="0" label="未回复"></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="商品信息：" label-for="store_name">
             <el-input
-                placeholder="请输入商品ID或者商品信息"
-                clearable
-                v-model="formValidate.store_name"
-                class="form_content_width"
+              placeholder="请输入商品ID或者商品信息"
+              clearable
+              v-model="formValidate.store_name"
+              class="form_content_width"
             />
           </el-form-item>
           <el-form-item label="用户名称：" label-for="account">
-            <el-input size="default" enter-button placeholder="请输入" clearable v-model="formValidate.account" class="form_content_width" />
+            <el-input
+              enter-button
+              placeholder="请输入"
+              clearable
+              v-model="formValidate.account"
+              class="form_content_width"
+            />
           </el-form-item>
           <el-form-item>
             <el-button type="primary" @click="userSearchs">搜索</el-button>
@@ -42,9 +61,7 @@
     <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
       <el-row>
         <el-col v-bind="grid">
-          <el-button v-auth="['product-reply-save_fictitious_reply']" type="primary" @click="add"
-            >添加自评</el-button
-          >
+          <el-button v-auth="['product-reply-save_fictitious_reply']" type="primary" @click="add">添加自评</el-button>
         </el-col>
       </el-row>
       <el-table
@@ -358,7 +375,7 @@ export default {
     // 具体日期
     onchangeTime(e) {
       this.timeVal = e || [];
-      this.formValidate.data = this.timeVal[0] ? this.timeVal ? this.timeVal.join('-') : '' : '';
+      this.formValidate.data = this.timeVal[0] ? (this.timeVal ? this.timeVal.join('-') : '') : '';
       this.formValidate.page = 1;
       this.getList();
     },

@@ -4,7 +4,7 @@
       <el-form-item label="商品">
         <div class="upload-box" @click="callGoods">
           <img v-if="goods.id" :src="goods.image" class="image" />
-          <i class="el-icon-camera" style="font-size: 24px;"></i>
+          <i class="el-icon-camera" style="font-size: 24px"></i>
         </div>
       </el-form-item>
       <el-form-item v-if="goods.id" label="商品规格">
@@ -17,14 +17,15 @@
       <el-form-item label="用户头像">
         <div class="upload-box" @click="callPicture('单选')">
           <img v-if="avatar.att_dir" :src="avatar.att_dir" class="image" />
-          <el-button
+          <i v-if="avatar.att_dir" class="el-icon-error btn" @click.stop="removeUser"></i>
+          <!-- <el-button
             v-if="avatar.att_dir"
             shape="circle"
             icon="md-close"
             class="btn"
             @click.stop="removeUser"
-          ></el-button>
-          <i v-else class="el-icon-camera" style="font-size: 24px;" />
+          ></el-button> -->
+          <i v-else class="el-icon-camera" style="font-size: 24px" />
         </div>
       </el-form-item>
       <el-form-item label="用户名称">
@@ -34,23 +35,25 @@
         <el-input v-model="formData.comment" type="textarea" placeholder="请输入评价文字" class="w414"></el-input>
       </el-form-item>
       <el-form-item label="商品分数">
-        <Rate v-model="product_score" />
+        <el-rate v-model="product_score" />
       </el-form-item>
       <el-form-item label="服务分数">
-        <Rate v-model="service_score" />
+        <el-rate v-model="service_score" />
       </el-form-item>
       <el-form-item label="评价图片">
-        <div v-for="item in picture" :key="item.att_id" class="upload-box">
-          <img :src="item.att_dir" class="image" />
-          <el-button shape="circle" icon="md-close" class="btn" @click="removePicture(item.att_id)"></el-button>
-        </div>
-        <div v-if="picture.length < 8" class="upload-box" @click="callPicture('多选')">
-          <i class="el-icon-camera" style="font-size: 24px;"></i>
+        <div class="df-aic">
+          <div v-for="item in picture" :key="item.att_id" class="upload-box">
+            <img :src="item.att_dir" class="image" />
+            <i class="el-icon-error btn" @click.stop="removePicture(item.att_id)"></i>
+          </div>
+          <div v-if="picture.length < 8" class="upload-box" @click="callPicture('多选')">
+            <i class="el-icon-camera" style="font-size: 24px"></i>
+          </div>
         </div>
       </el-form-item>
       <el-form-item label="评价时间">
         <el-date-picker
-            clearable
+          clearable
           v-model="add_time"
           type="datetime"
           value-format="yyyy/MM/dd"
@@ -58,7 +61,7 @@
           start-placeholder="开始日期"
           end-placeholder="结束日期"
           @change="onChange"
-          style="width:414px;"
+          style="width: 414px"
         />
       </el-form-item>
     </el-form>
@@ -205,10 +208,12 @@ export default {
 <style lang="stylus" scoped>
 .upload-box {
   position: relative;
-  display: inline-block;
+  display: flex;
+  align-items center
+  justify-content center
   width: 58px;
   height: 58px;
-  border: 1px solid #c0ccda;
+  border: 1px dashed #c0ccda;
   border-radius: 4px;
   //box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
   vertical-align: middle;
@@ -228,16 +233,19 @@ export default {
   .image {
     width: 100%;
     height: 100%;
+    border-radius: 3px;
   }
 
   .btn {
     position: absolute;
     top: 0;
     right: 0;
-    width: 20px;
-    height: 20px;
+    font-size: 14px
     transform: translate(50%, -50%);
   }
+} .df-aic{
+  display flex
+  flex-wrap: wrap
 }
   .w414{
     width:414px;

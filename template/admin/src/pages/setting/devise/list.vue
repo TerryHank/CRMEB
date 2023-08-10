@@ -171,7 +171,7 @@
         <el-button type="primary" @click="handleSubmit('formItem')">提交</el-button>
       </span>
     </el-dialog>
-    <el-dialog :visible.sync="modal" title="预览">
+    <el-dialog :visible.sync="modal" width="540px" title="预览">
       <div>
         <div v-viewer class="acea-row row-around code">
           <div class="acea-row row-column-around row-between-wrapper">

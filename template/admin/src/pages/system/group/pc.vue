@@ -1,5 +1,13 @@
 <template>
   <div>
+    <div class="i-layout-page-header header-title">
+      <span class="ivu-page-header-title mr20">{{ $route.meta.title }}</span>
+      <div>
+        <div style="float: right">
+          <el-button class="bnt" type="primary" @click="save">保存</el-button>
+        </div>
+      </div>
+    </div>
     <el-card :bordered="false" shadow="never">
       <el-row class="box-wrapper">
         <el-col :xs="24" :sm="24" :md="6" :lg="3">

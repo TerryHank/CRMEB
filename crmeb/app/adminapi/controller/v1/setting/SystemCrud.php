@@ -686,10 +686,12 @@ class SystemCrud extends AuthController
                     $newRoute['create'] = $item['api_url'];
                 } else if (strstr($item['api_url'], 'edit')) {
                     $newRoute['edit'] = $item['api_url'];
-                } else if (strstr($item['api_url'], 'read')) {
-                    $newRoute['read'] = $item['api_url'];
                 } else {
-                    $newRoute['index'] = $item['api_url'];
+                    if (strstr($item['api_url'], '<id>')) {
+                        $newRoute['read'] = $item['api_url'];
+                    } else {
+                        $newRoute['index'] = $item['api_url'];
+                    }
                 }
             } else if ($item['methods'] == 'DELETE') {
                 $newRoute['delete'] = $item['api_url'];

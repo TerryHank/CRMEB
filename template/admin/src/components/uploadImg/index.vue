@@ -125,7 +125,7 @@
 
       <span slot="footer" class="dialog-footer">
         <el-button @click="clear">取 消</el-button>
-        <el-button type="primary" @click="submitUpload">确 定</el-button>
+        <el-button type="primary" :disabled="!ruleForm.imgList.length" @click="submitUpload">确 定</el-button>
       </span>
     </el-dialog>
   </div>
@@ -232,7 +232,7 @@ export default {
       });
     },
     async submitUpload() {
-      if(!this.ruleForm.imgList.length) return this.$message.warning('请先选择图片');
+      if (!this.ruleForm.imgList.length) return this.$message.warning('请先选择图片');
       if (this.ruleForm.type == 0) {
         this.uploadData = {
           pid: this.ruleForm.region,

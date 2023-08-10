@@ -330,20 +330,21 @@ class SystemConfig extends AuthController
             @copy($from, $toPublic);
         }
         if (isset($post['reward_integral']) || isset($post['reward_money'])) {
-            if ($post['reward_integral'] < 0 || $post['reward_money'] < 0) return app('json')->fail(400558);
+            if ($post['reward_money'] < 0) return app('json')->fail('赠送余额不能小于0元');
+            if ($post['reward_integral'] < 0) return app('json')->fail('赠送积分不能小于0');
         }
 
         if (isset($post['sign_remind_time'])) {
-            if(!is_int($post['sign_remind_time']) || $post['sign_remind_time'] > 23 || $post['sign_remind_time'] < 0) return app('json')->fail('请填写0-23的整数');
+            if (!is_int($post['sign_remind_time']) || $post['sign_remind_time'] > 23 || $post['sign_remind_time'] < 0) return app('json')->fail('请填写0-23的整数');
         }
         if (isset($post['sign_give_point'])) {
-            if(!is_int($post['sign_give_point']) || $post['sign_give_point'] < 0) return app('json')->fail('签到赠送积分请填写大于等于0的整数');
+            if (!is_int($post['sign_give_point']) || $post['sign_give_point'] < 0) return app('json')->fail('签到赠送积分请填写大于等于0的整数');
         }
         if (isset($post['sign_give_exp'])) {
-            if(!is_int($post['sign_give_exp']) || $post['sign_give_exp'] < 0) return app('json')->fail('签到赠送经验请填写大于等于0的整数');
+            if (!is_int($post['sign_give_exp']) || $post['sign_give_exp'] < 0) return app('json')->fail('签到赠送经验请填写大于等于0的整数');
         }
         if (isset($post['integral_frozen'])) {
-            if(!is_int($post['integral_frozen']) || $post['integral_frozen'] < 0) return app('json')->fail('积分冻结天数请填写大于等于0的整数');
+            if (!is_int($post['integral_frozen']) || $post['integral_frozen'] < 0) return app('json')->fail('积分冻结天数请填写大于等于0的整数');
         }
 
         foreach ($post as $k => $v) {

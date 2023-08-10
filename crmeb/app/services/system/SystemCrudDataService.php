@@ -50,7 +50,7 @@ class SystemCrudDataService extends BaseServices
     public function getlistAll(string $name = '')
     {
         [$page, $limit] = $this->getPageValue();
-        $list = $this->dao->selectList(['name' => $name], '*', $page, $limit)->toArray();
+        $list = $this->dao->selectList(['name' => $name], '*', $page, $limit, '', [], true)->toArray();
         $count = $this->dao->count(['name' => $name]);
         if ($page && $limit) {
             return compact('list', 'count');

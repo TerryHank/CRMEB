@@ -1,13 +1,19 @@
 <template>
   <div>
     <pages-header
-        ref="pageHeader"
-        :title="$route.params.id ? '编辑优惠券' : '添加优惠券'"
-        :backUrl="$routeProStr + '/marketing/store_coupon_issue/index'"></pages-header>
+      ref="pageHeader"
+      :title="$route.params.id ? '编辑优惠券' : '添加优惠券'"
+      :backUrl="$routeProStr + '/marketing/store_coupon_issue/index'"
+    ></pages-header>
     <el-card :bordered="false" shadow="never" class="mt16">
       <el-form :model="formData" label-width="150px">
         <el-form-item label="优惠券名称">
-          <el-input v-model="formData.coupon_title" :maxlength="18" placeholder="请输入优惠券名称" class="content_width"></el-input>
+          <el-input
+            v-model="formData.coupon_title"
+            :maxlength="18"
+            placeholder="请输入优惠券名称"
+            class="content_width"
+          ></el-input>
         </el-form-item>
         <el-form-item label="优惠券面值">
           <el-input-number
@@ -26,9 +32,9 @@
             <el-radio :label="4">付费会员专享</el-radio>
           </el-radio-group>
           <div class="tip">
-            用户领取：用户需要手动领取优惠券；<br/>
-            新用户自动发放：新注册的用户自动发放；<br/>
-            系统赠送：后台发放指定用户或者添加到商品里面用户购买该商品获得；<br/>
+            用户领取：用户需要手动领取优惠券；<br />
+            新用户自动发放：新注册的用户自动发放；<br />
+            系统赠送：后台发放指定用户或者添加到商品里面用户购买该商品获得；<br />
             付费会员专享：仅付费会员可以领取和使用
           </div>
         </el-form-item>
@@ -43,12 +49,12 @@
         <el-form-item v-show="formData.type === 2">
           <template>
             <div class="acea-row">
-              <div v-for="(item, index) in productList" :key="index"  class="pictrue">
+              <div v-for="(item, index) in productList" :key="index" class="pictrue">
                 <img v-lazy="item.image" />
                 <i class="el-icon-error btndel" @click="remove(item.product_id)"></i>
               </div>
               <div class="upLoad acea-row row-center-wrapper" @click="modals = true">
-                <i class="el-icon-camera" style="font-size: 24px;"></i>
+                <i class="el-icon-camera" style="font-size: 24px"></i>
               </div>
             </div>
           </template>
@@ -58,7 +64,7 @@
             v-model="formData.category_id"
             size="small"
             :options="categoryList"
-            :props="{ multiple: true, emitPath: false }"
+            :props="{ multiple: true, emitPath: false, checkStrictly: true }"
             clearable
             style="width: 320px"
           ></el-cascader>
@@ -88,11 +94,11 @@
         </el-form-item>
         <el-form-item v-show="isCouponTime" label="">
           <el-input-number
-              :controls="false"
+            :controls="false"
             :min="1"
             v-model="formData.coupon_time"
             :precision="0"
-              class="content_width"
+            class="content_width"
           ></el-input-number>
           <div class="info">领取后多少天内有效</div>
         </el-form-item>
@@ -118,7 +124,7 @@
         </el-form-item>
         <el-form-item v-show="isReceiveTime" label="">
           <el-date-picker
-              clearable
+            clearable
             v-model="datetime2"
             type="datetimerange"
             value-format="yyyy/MM/dd HH:mm:ss"
@@ -141,23 +147,23 @@
           v-if="formData.receive_type != 2 && formData.receive_type != 3"
         >
           <el-input-number
-              :controls="false"
+            :controls="false"
             :min="1"
             :max="9999999999"
             v-model="formData.total_count"
             :precision="0"
-              class="content_width"
+            class="content_width"
           ></el-input-number>
           <div class="info">填写优惠券的发布数量</div>
         </el-form-item>
         <el-form-item label="用户领取数量" v-if="formData.receive_type != 2 && formData.receive_type != 3">
           <el-input-number
-              :controls="false"
+            :controls="false"
             :min="1"
             :max="9999999999"
             v-model="formData.receive_limit"
             :precision="0"
-              class="content_width"
+            class="content_width"
           ></el-input-number>
           <div class="info">填写每个用户可以领取多少张</div>
         </el-form-item>
@@ -392,10 +398,10 @@ export default {
     // 选择的商品
     getProductId(productList) {
       let arr = [];
-      this.productList.forEach(item=>{
-        arr.push(item.id)
-      })
-      if(!arr.includes(productList[0].id)){
+      this.productList.forEach((item) => {
+        arr.push(item.id);
+      });
+      if (!arr.includes(productList[0].id)) {
         this.productList.push(productList[0]);
       }
       this.$nextTick((res) => {
@@ -436,7 +442,7 @@ export default {
 </script>
 
 <style scoped lang="less">
-.content_width{
+.content_width {
   width: 414px;
 }
 .info {
@@ -453,19 +459,19 @@ export default {
   position: relative;
   cursor: pointer;
 
-img {
-  width: 100%;
-  height: 100%;
-}
+  img {
+    width: 100%;
+    height: 100%;
+  }
 
-.btndel {
-  position: absolute;
-  z-index: 1;
-  width: 20px !important;
-  height: 20px !important;
-  left: 46px;
-  top: -4px;
-}
+  .btndel {
+    position: absolute;
+    z-index: 1;
+    width: 20px !important;
+    height: 20px !important;
+    left: 46px;
+    top: -4px;
+  }
 }
 
 .upLoad {

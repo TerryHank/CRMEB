@@ -16,7 +16,7 @@
               <el-option value="0" label="未开启"></el-option>
             </el-select>
           </el-form-item>
-          <el-form-item label="类型：" label-for="status">
+          <el-form-item label="发放方式：" label-for="status">
             <el-select v-model="receive_type" placeholder="请选择" clearable @change="userSearchs" class="form_content_width">
               <el-option value="all" label="全部"></el-option>
               <el-option value="1" label="手动领取"></el-option>

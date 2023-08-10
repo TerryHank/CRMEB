@@ -6,7 +6,7 @@
           <el-col v-bind="grid">
             <el-form-item label="类型：">
               <el-radio-group v-model="formValidate.auth_type" @input="changeAuthType">
-                <el-radio :label="item.value" v-for="(item, i) in optionsRadio" :key="i" >
+                <el-radio :label="item.value" v-for="(item, i) in optionsRadio" :key="i">
                   <span>{{ item.label }}</span>
                 </el-radio>
               </el-radio-group>
@@ -26,7 +26,13 @@
           </el-col>
           <el-col v-bind="grid">
             <el-form-item label="父级分类：">
-              <el-cascader :options="menuList" change-on-select v-model="formValidate.path" filterable style="width: 100%;"></el-cascader>
+              <el-cascader
+                :options="menuList"
+                change-on-select
+                v-model="formValidate.path"
+                filterable
+                style="width: 100%"
+              ></el-cascader>
             </el-form-item>
           </el-col>
           <el-col v-bind="grid" v-if="authType != 2">
@@ -50,8 +56,7 @@
           </el-col>
           <el-col v-bind="grid" v-if="authType == 2">
             <el-form-item label="接口地址：" prop="api_url">
-              <el-input v-model="formValidate.api_url" placeholder="请输入接口地址" @change="changeUnique">
-              </el-input>
+              <el-input v-model="formValidate.api_url" placeholder="请输入接口地址" @change="changeUnique"> </el-input>
             </el-form-item>
           </el-col>
           <el-col v-bind="grid">
@@ -61,10 +66,7 @@
           </el-col>
           <el-col v-bind="grid" v-if="authType != 2">
             <el-form-item label="图标：">
-              <el-input
-                v-model="formValidate.icon"
-                placeholder="请选择图标，点击右面图标"
-              >
+              <el-input v-model="formValidate.icon" placeholder="请选择图标，点击右面图标">
                 <el-button slot="append" icon="el-icon-upload2" @click="iconClick"></el-button>
               </el-input>
             </el-form-item>
@@ -108,7 +110,7 @@
         <div class="scollhide">
           <div class="iconlist">
             <ul class="list-inline">
-              <li class="icons-item" v-for="(item, i) in iconVal ? searchData :list" :key="i" :title="item">
+              <li class="icons-item" v-for="(item, i) in iconVal ? searchData : list" :key="i" :title="item">
                 <i :class="'el-icon-' + item" class="f-s-24" @click="iconChange(item)"></i>
               </li>
             </ul>
@@ -185,12 +187,16 @@ export default {
       ruleModal: false,
       ruleList: [],
       authType: 1,
-      formValidate:{},
-      searchData: []
+      formValidate: {},
+      searchData: [],
+      isShowRadio: [
+        { value: 1, label: '开启' },
+        { value: 0, label: '关闭' },
+      ],
     };
   },
   watch: {
-    formVal(val){
+    formVal(val) {
       this.formValidate = val;
     },
     'formValidate.header': function (n) {
@@ -251,15 +257,15 @@ export default {
       });
       return a;
     },
-    isShowRadio() {
-      let a = [];
-      this.FromData.map((item) => {
-        if ('is_show' === item.field) {
-          a = item.options;
-        }
-      });
-      return a;
-    },
+    // isShowRadio() {
+    //   let a = [];
+    //   this.FromData.map((item) => {
+    //     if ('is_show' === item.field) {
+    //       a = item.options;
+    //     }
+    //   });
+    //   return a;
+    // },
     isShowPathRadio() {
       let a = [];
       this.FromData.map((item) => {
@@ -300,7 +306,7 @@ export default {
     changeAuthType(val) {
       this.authType = val;
     },
-    changeShow(val){
+    changeShow(val) {
       this.formValidate.is_show = val;
     },
     selectRule(data) {
@@ -311,8 +317,8 @@ export default {
     },
     // 搜索
     upIcon(n) {
-      this.searchData = this.list.filter(item=> item.indexOf(this.iconVal) > -1);
-      console.log(this.searchData)
+      this.searchData = this.list.filter((item) => item.indexOf(this.iconVal) > -1);
+      console.log(this.searchData);
     },
     // 搜索规则
     searchRules() {

@@ -246,6 +246,7 @@ class UserServices extends BaseServices
         $where['spread_open'] = 1;
         if (isset($where['nickname']) && $where['nickname'] !== '') {
             $where['like'] = $where['nickname'];
+            unset($where['nickname']);
         }
         if (isset($where['data']) && $where['data']) {
             $where['time'] = $where['data'];

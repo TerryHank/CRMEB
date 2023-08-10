@@ -36,6 +36,7 @@
             <el-col v-bind="grid">
               <el-form-item
                 :label="'字段' + (index + 1) + '：'"
+                label-width="90px"
                 :prop="'typelist.' + index + '.name.value'"
                 :rules="{ required: true, message: '请输入字段名称：姓名', trigger: 'blur' }"
               >

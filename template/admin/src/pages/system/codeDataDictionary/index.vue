@@ -44,7 +44,7 @@
         </el-table-column>
         <el-table-column label="字典数据" min-width="120">
           <template slot-scope="scope">
-            <span>{{ scope.row.name }}</span>
+            <el-tag v-for="item in scope.row.value">{{item.label+' => '+item.value}}</el-tag>
           </template>
         </el-table-column>
         <el-table-column fixed="right" label="操作" width="100">

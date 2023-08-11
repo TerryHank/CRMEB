@@ -397,7 +397,6 @@ export default {
     },
     // 选择的商品
     getProductId(productList) {
-      console.log(productList)
       this.modals = false;
       this.productList = this.unique(this.productList.concat(productList));
       this.formData.product_id = '';

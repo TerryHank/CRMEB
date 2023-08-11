@@ -254,7 +254,8 @@ export default {
       this.$modalSure(delfromData)
         .then((res) => {
           this.$message.success(res.msg);
-          this.tableList.splice(num, 1);
+          this.tableFrom.page = 1;
+          this.getList();
         })
         .catch((res) => {
           this.$message.error(res.msg);

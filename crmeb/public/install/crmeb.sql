@@ -48648,6 +48648,8 @@ CREATE TABLE IF NOT EXISTS `eb_system_route` (
   `method` enum('POST','GET','DELETE','PUT','*') NOT NULL DEFAULT 'GET' COMMENT '路由请求方式',
   `file_path` varchar(255) NOT NULL DEFAULT '' COMMENT '文件路径',
   `action` varchar(255) NOT NULL DEFAULT '' COMMENT '方法名称',
+  `query` longtext NOT NULL COMMENT 'get请求参数',
+  `header` longtext NOT NULL COMMENT 'header',
   `request` longtext NOT NULL COMMENT '请求数据',
   `request_type` varchar(100) NOT NULL DEFAULT '' COMMENT '请求类型',
   `response` longtext NOT NULL COMMENT '返回数据',

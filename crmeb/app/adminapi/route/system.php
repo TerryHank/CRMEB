@@ -147,8 +147,6 @@ Route::group('system', function () {
         Route::get('route/:id', 'v1.setting.SystemRoute/read')->option(['real_name' => '查看路由权限']);
         //保存路由权限
         Route::post('route/:id', 'v1.setting.SystemRoute/save')->option(['real_name' => '保存路由权限']);
-        //路由导入
-        Route::put('route/import', 'v1.setting.SystemRoute/import')->option(['real_name' => '路由导入']);
         //路由分类
         Route::resource('route_cate', 'v1.setting.SystemRouteCate')->except(['read'])->option([
             'real_name' => [

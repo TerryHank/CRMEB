@@ -78,9 +78,14 @@
             <div>{{ scope.row.type_name }}</div>
           </template>
         </el-table-column>
+        <el-table-column label="备注" min-width="100">
+          <template slot-scope="scope">
+            <div>{{ scope.row.mark }}</div>
+          </template>
+        </el-table-column>
         <el-table-column label="备注" width="100">
           <template slot-scope="scope">
-            <a class="item" @click="setMark(scope.row)">备注</a>
+            <a class="item" @click="setMark(scope.row)">修改备注</a>
           </template>
         </el-table-column>
       </el-table>

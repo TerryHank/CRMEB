@@ -167,5 +167,15 @@ class SystemRoute extends AuthController
         return app('json')->success(100002);
     }
 
+    public function import()
+    {
+        $filePath = $this->request->param('file_path', '');
+        if (empty($filePath)) {
+            return app('json')->fail(12894);
+        }
+        $this->services->import($filePath);
+        return app('json')->success(13006);
+    }
+
 
 }

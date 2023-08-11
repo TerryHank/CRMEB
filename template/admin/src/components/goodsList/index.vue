@@ -7,11 +7,6 @@
              inline
              class="tabform">
       <el-form-item label="商品分类：" v-if="!liveStatus">
-        <!-- <el-select v-model="formValidate.cate_id" style="width: 200px" clearable @change="userSearchs">
-          <el-option v-for="item in treeSelect" :value="item.id" :key="item.id"
-            >{{ item.html + item.cate_name }}
-          </el-option>
-        </el-select> -->
         <el-cascader
             v-model="formValidate.cate_id"
             size="small"
@@ -36,17 +31,6 @@
         />
         <el-button type="primary" @click="userSearchs" class="ml15">查询</el-button>
       </el-form-item>
-      <el-row :gutter="24">
-        <el-col v-bind="grid" >
-
-        </el-col>
-        <el-col v-bind="grid" >
-
-        </el-col>
-        <el-col v-bind="grid">
-
-        </el-col>
-      </el-row>
     </el-form>
     <el-table
       ref="table"
@@ -205,6 +189,16 @@ export default {
     };
   },
   computed: {},
+  watch:{
+    ischeckbox:{
+      handler(newVal,oldVal) {
+        if(newVal){
+          this.many = 'many';
+        }
+      },
+      immediate: true
+    }
+  },
   created() {
     let many = '';
     if (this.ischeckbox) {
@@ -257,7 +251,6 @@ export default {
       this.diyVal = row;
       this.$emit('getProductId', row);
     },
-    changeRadio(row) {},
     changeCheckbox(selection) {
       let images = [];
       selection.forEach(function (item) {
@@ -271,7 +264,7 @@ export default {
       });
       this.images = images;
       this.diyVal = selection;
-      this.$emit('getProductId', selection);
+      // this.$emit('getProductId', selection);
     },
     // 商品分类；
     goodsCategory() {

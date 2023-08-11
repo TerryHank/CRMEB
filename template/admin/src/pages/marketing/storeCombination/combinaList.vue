@@ -84,9 +84,9 @@
         </el-table-column>
         <el-table-column label="状态" min-width="120">
           <template slot-scope="scope">
-            <el-tag color="blue" v-show="scope.row.status === 1">进行中</el-tag>
-            <el-tag color="cyan" v-show="scope.row.status === 2">已完成</el-tag>
-            <el-tag color="volcano" v-show="scope.row.status === 3">未完成</el-tag>
+            <el-tag type="info" v-show="scope.row.status === 1">进行中</el-tag>
+            <el-tag v-show="scope.row.status === 2">已完成</el-tag>
+            <el-tag type="warning" v-show="scope.row.status === 3">未完成</el-tag>
           </template>
         </el-table-column>
         <el-table-column label="操作" fixed="right" width="100">
@@ -146,8 +146,8 @@
         </el-table-column>
         <el-table-column label="订单状态" min-width="100">
           <template slot-scope="scope">
-            <el-tag color="volcano" v-show="scope.row.is_refund != 0">已退款</el-tag>
-            <el-tag color="cyan" v-show="scope.row.is_refund === 0">未退款</el-tag>
+            <el-tag v-show="scope.row.is_refund != 0">已退款</el-tag>
+            <el-tag type="danger" v-show="scope.row.is_refund === 0">未退款</el-tag>
           </template>
         </el-table-column>
       </el-table>

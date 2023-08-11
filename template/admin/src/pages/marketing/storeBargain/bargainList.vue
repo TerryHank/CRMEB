@@ -93,9 +93,9 @@
         </el-table-column>
         <el-table-column label="状态" min-width="100">
           <template slot-scope="scope">
-            <el-tag color="blue" v-show="scope.row.status === 1">进行中</el-tag>
-            <el-tag color="volcano" v-show="scope.row.status === 2">已失败</el-tag>
-            <el-tag color="cyan" v-show="scope.row.status === 3">已成功</el-tag>
+            <el-tag size="medium" type="info" v-show="scope.row.status === 1">进行中</el-tag>
+            <el-tag size="medium" type="danger" v-show="scope.row.status === 2">已失败</el-tag>
+            <el-tag size="medium" v-show="scope.row.status === 3">已成功</el-tag>
           </template>
         </el-table-column>
         <el-table-column label="操作" fixed="right" width="100">

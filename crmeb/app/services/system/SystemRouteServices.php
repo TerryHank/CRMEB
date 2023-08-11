@@ -127,9 +127,12 @@ class SystemRouteServices extends BaseServices
             $id = $this->dao->value(['method' => $item['method'], 'path' => $item['path']], 'id');
             if ($id) {
                 $this->dao->update($id, [
+                    'query' => $item['query'],
+                    'header' => $item['header'],
                     'request' => $item['request'],
                     'response' => $item['response'],
                     'request_type' => $item['request_type'],
+                    'response_example' => $item['response_example'],
                 ]);
             }
         }

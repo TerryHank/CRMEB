@@ -105,6 +105,8 @@ class SystemRoute extends AuthController
             ['method', ''],
             ['type', 0],
             ['app_name', ''],
+            ['query', []],
+            ['header', []],
             ['request', []],
             ['response', []],
             ['request_example', []],

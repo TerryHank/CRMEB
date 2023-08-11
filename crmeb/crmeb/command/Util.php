@@ -119,7 +119,8 @@ class Util extends Command
 
         $res = file_get_contents(app()->getRootPath() . $filePath);
 
-        $data = json_decode($res, true)['apiCollection'][0]['items'];
+        $res = json_decode($res, true);
+        $data = $res['apiCollection'][0]['items'];
 
         $route = [];
         foreach ($data as $item) {
@@ -148,14 +149,58 @@ class Util extends Command
                         'method' => strtoupper($value['api']['method']),
                         'path' => $path . $paramePath,
                         'request_type' => $value['api']['requestBody']['type'],
+                        'query' => $this->getParameters($value['api'], $res['commonParameters']),
+                        'header' => $this->getParameters($value['api'], $res['commonParameters'], 'header'),
                         'request' => $this->getRequest($value['api']['requestBody']['parameters'] ?? []),
                         'response' => $this->getResponse($value['api']['responses'][0]['jsonSchema']['properties'] ?? []),
+                        'response_example' => $this->getResponseExample($value['api']['responseExamples'] ?? []),
                     ];
                 }
             }
         }
 
         return app()->make(SystemRouteServices::class)->importData($route);
+    }
+
+    protected function getParameters(array $api, array $commonParameters, string $type = 'query', $parentId = '')
+    {
+        $parameters = [];
+        // 获取参数
+        if (!empty($api['parameters'][$type])) {
+            foreach ($api['parameters'][$type] as $key => $option) {
+                $id = uniqid();
+                $parameters[] = [
+                    'attribute' => $option['name'],
+                    'type' => $option['type'],
+                    'trip' => $option['description'] ?? '',
+                    'value' => $option['example'],
+                    'must' => empty($option['enable']) ? "0" : "1",
+                    'id' => $id,
+                    'parentId' => $parentId,
+                ];
+            }
+        }
+        // 获取公共参数
+        if (!empty($api['commonParameters'][$type]) && !empty($commonParameters['parameters'][$type])) {
+            foreach ($api['commonParameters'][$type] as $key => $option) {
+                // 获取common参数
+                foreach ($commonParameters['parameters'][$type] as $parameter) {
+                    if ($parameter['name'] == $option['name']) {
+                        $id = uniqid();
+                        $parameters[] = [
+                            'attribute' => $parameter['name'],
+                            'type' => $parameter['type'],
+                            'trip' => $parameter['description'] ?? '',
+                            'value' => $parameter['defaultValue'] ?? '',
+                            'must' => empty($parameter['enable']) ? '0' : "1",
+                            'id' => $id,
+                            'parentId' => $parentId,
+                        ];
+                    }
+                }
+            }
+        }
+        return $parameters;
     }
 
     /**
@@ -233,5 +278,20 @@ class Util extends Command
         }
 
         return implode('/', $path);
+    }
+
+    protected function getResponseExample($options)
+    {
+        $example = [];
+
+        foreach ($options as $option) {
+            if (empty($examples)) {
+                $example[] = [
+                    'name' => $option['name'],
+                    'data' => json_decode($option['data'], true),
+                ];
+            }
+        }
+        return $example;
     }
 }

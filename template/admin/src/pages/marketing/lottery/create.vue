@@ -87,19 +87,6 @@
               <el-col :span="24" v-if="formValidate.attends_user == 2">
                 <el-form-item label="" :prop="formValidate.attends_user == 2 ? 'user_label' : ''">
                   <div class="acea-row row-middle">
-                    <!-- <el-select
-                      multiple
-                      v-model="formValidate.user_label"
-                      class="perW30"
-                      placeholder="请选择用户标签"
-                    >
-                      <el-option
-                        v-for="item in userLabelList"
-                        :value="String(item.id)"
-                        :key="item.id"
-                        >{{ item.label_name }}</el-option
-                      >
-                    </el-select> -->
                     <div class="labelInput acea-row row-between-wrapper" @click="selectLabelShow = true">
                       <div class="">
                         <div v-if="selectDataLabel.length">
@@ -108,6 +95,7 @@
                             v-for="(item, index) in selectDataLabel"
                             @close="closeLabel(item)"
                             :key="index"
+                            class="mr10"
                             >{{ item.label_name }}</el-tag
                           >
                         </div>
@@ -393,7 +381,7 @@
     </el-dialog>
     <!-- 用户标签 -->
     <el-dialog
-      v-model="selectLabelShow"
+        :visible.sync="selectLabelShow"
       scrollable
       title="请选择用户标签"
       :closable="false"

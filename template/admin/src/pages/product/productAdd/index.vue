@@ -1158,46 +1158,6 @@
               </el-checkbox-group>
             </el-form-item>
           </el-col>
-          <!-- <el-col v-bind="grid">
-            <el-form-item label="热卖单品：">
-              <el-radio-group v-model="formValidate.is_hot">
-                <el-radio :label="1" class="radio">开启</el-radio>
-                <el-radio :label="0">关闭</el-radio>
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="促销单品：">
-              <el-radio-group v-model="formValidate.is_benefit">
-                <el-radio :label="1" class="radio">开启</el-radio>
-                <el-radio :label="0">关闭</el-radio>
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="精品推荐：">
-              <el-radio-group v-model="formValidate.is_best">
-                <el-radio :label="1" class="radio">开启</el-radio>
-                <el-radio :label="0">关闭</el-radio>
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="首发新品：">
-              <el-radio-group v-model="formValidate.is_new">
-                <el-radio :label="1" class="radio">开启</el-radio>
-                <el-radio :label="0">关闭</el-radio>
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-          <el-col v-bind="grid">
-            <el-form-item label="优品推荐：">
-              <el-radio-group v-model="formValidate.is_good">
-                <el-radio :label="1" class="radio">开启</el-radio>
-                <el-radio :label="0">关闭</el-radio>
-              </el-radio-group>
-            </el-form-item>
-          </el-col> -->
           <el-col v-bind="grid3">
             <el-form-item label="活动优先级：">
               <div class="color-list acea-row row-middle">

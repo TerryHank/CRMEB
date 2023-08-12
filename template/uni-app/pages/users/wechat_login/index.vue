@@ -94,7 +94,6 @@
 	import wechat from '@/libs/wechat';
 	import colors from '@/mixins/color.js';
 	import Auth from '@/libs/wechat.js';
-	import navBar from '@/components/navBar/index.vue'
 	import {
 		HTTP_REQUEST_URL
 	} from '@/config/app';
@@ -128,8 +127,7 @@
 		components: {
 			mobileLogin,
 			routinePhone,
-			editUserModal,
-			navBar
+			editUserModal
 		},
 		onLoad(options) {
 			if (uni.getUserProfile) {

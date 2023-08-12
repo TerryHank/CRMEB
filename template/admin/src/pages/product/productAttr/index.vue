@@ -103,42 +103,10 @@ export default {
         limit: 20,
         rule_name: '',
       },
-      columns4: [
-        {
-          type: 'selection',
-          width: 60,
-        },
-        {
-          title: 'ID',
-          key: 'id',
-          width: 80,
-        },
-        {
-          title: '规格名称',
-          key: 'rule_name',
-          minWidth: 150,
-        },
-        {
-          title: '商品规格',
-          key: 'attr_name',
-          minWidth: 250,
-        },
-        {
-          title: '商品属性',
-          slot: 'attr_value',
-          minWidth: 300,
-        },
-        {
-          title: '操作',
-          slot: 'action',
-          fixed: 'right',
-          minWidth: 120,
-        },
-      ],
       tableList: [],
       total: 0,
       selectedIds: [], //选中合并项的id
-      ids: '',
+      ids: [],
       multipleSelection: [],
     };
   },
@@ -199,7 +167,7 @@ export default {
       if (tit === '批量删除规格') {
         if (this.selectedIds.size === 0) return this.$message.warning('请选择要删除的规格！');
         data = {
-          ids: this.ids.join(','),
+          ids: this.ids,
         };
       } else {
         data = {

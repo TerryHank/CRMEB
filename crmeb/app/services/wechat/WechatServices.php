@@ -132,29 +132,26 @@ class WechatServices extends BaseServices
         $wechatUserServices = app()->make(WechatUserServices::class);
         $user = $wechatUserServices->getAuthUserInfo($openid, 'wechat');
         $createData = [$openid, $wechatInfo, $spread, 'wechat', 'wechat'];
-        //获取是否强制绑定手机号
         $storeUserMobile = sys_config('store_user_mobile');
-        if ($storeUserMobile && !$user) {
+        if ($storeUserMobile && (($user && $user['phone'] == '') || !$user)) {
             $userInfoKey = md5($openid . '_' . time() . '_wechat');
             CacheService::set($userInfoKey, $createData, 7200);
-            $bindPhone = false;
-            $user = app()->make(WechatUserServices::class)->getAuthUserInfo($openid, 'wechat');
-            if (sys_config('store_user_mobile') && (($user && $user['phone'] == '') || !$user)) $bindPhone = true;
-            return ['bindPhone' => $bindPhone, 'key' => $userInfoKey];
-        } else if (!$user) {
+            return ['bindPhone' => true, 'key' => $userInfoKey];
+        }
+        if (!$user) {
             $user = $wechatUserServices->wechatOauthAfter($createData);
         } else {
-            if (!$user['status']) throw new ApiException(410027);
-            //更新用户信息
             $wechatUserServices->wechatUpdata([$user['uid'], $wechatInfo]);
         }
         $token = $this->createToken((int)$user['uid'], 'api');
         if ($token) {
-            /** @var UserVisitServices $visitServices */
-            $visitServices = app()->make(UserVisitServices::class);
-            $visitServices->loginSaveVisit($user);
-            $token['userInfo'] = $user;
-            return $token;
+            app()->make(UserVisitServices::class)->loginSaveVisit($user);
+            $token['bindPhone'] = false;
+            return [
+                'token' => $token['token'],
+                'expires_time' => $token['params']['exp'],
+                'bindPhone' => false
+            ];
         } else {
             throw new ApiException(410019);
         }
@@ -185,7 +182,6 @@ class WechatServices extends BaseServices
             return [
                 'token' => $token['token'],
                 'expires_time' => $token['params']['exp'],
-                'bindName' => (int)sys_config('get_avatar') && $user['avatar'] == sys_config('h5_avatar'),
             ];
         } else {
             throw new ApiException(410019);

@@ -102,7 +102,7 @@
                 <div class="labelInput acea-row row-between-wrapper" @click="openLabel">
                   <div style="width: 90%">
                     <div v-if="dataLabel.length">
-                      <el-tag closable v-for="(item, index) in dataLabel" :key="index" @close="closeLabel(item)">{{
+                      <el-tag closable v-for="(item, index) in dataLabel" :key="index" @close="closeLabel(item)" class="mr10">{{
                         item.label_name
                       }}</el-tag>
                     </div>
@@ -159,7 +159,7 @@
         </div>
       </div>
     </el-form>
-    <el-dialog :visible.sync="labelShow" title="请选择用户标签" :show-close="false" width="500px">
+    <el-dialog :visible.sync="labelShow" title="请选择用户标签" :modal="false" :show-close="false" width="500px">
       <userLabel
         v-if="labelShow"
         :only_get="true"
@@ -269,7 +269,7 @@ export default {
             this.$emit('success');
           })
           .catch((err) => {
-            this.$message.error('err.msg');
+            this.$message.error(err.msg);
           });
       } else {
         setUser(data)

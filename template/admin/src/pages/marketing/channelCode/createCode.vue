@@ -51,7 +51,7 @@
             <el-radio :label="0">永久</el-radio>
             <el-radio :label="1">有效期</el-radio>
           </el-radio-group>
-          <span v-show="isReceiveTime">
+          <div v-show="isReceiveTime">
             <el-input-number
               :controls="false"
               :min="1"
@@ -62,7 +62,7 @@
               class="content_width"
             ></el-input-number>
             天
-          </span>
+          </div>
           <div class="trip">临时码过期后不能再扫码,永久二维码最大创建数量为10万个</div>
         </el-form-item>
         <el-form-item label="回复内容">

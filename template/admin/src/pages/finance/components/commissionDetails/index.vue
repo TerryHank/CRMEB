@@ -6,20 +6,17 @@
       :label-position="labelPosition"
       class="tabform"
       @submit.native.prevent
+      inline
     >
-      <el-row :gutter="24">
-        <el-col v-bind="grid">
-          <el-form-item label="订单搜索：" label-for="status1">
-            <el-input v-model="formValidate.keywords" placeholder="请输入交易单号/交易人" class="input"></el-input>
-          </el-form-item>
-        </el-col>
-        <el-col>
-          <div class="search" @click="searchs">搜索</div>
-        </el-col>
-        <el-col>
-          <div class="reset" @click="reset">重置</div>
-        </el-col>
-      </el-row>
+      <el-form-item label="订单搜索：" label-for="status1">
+        <el-input v-model="formValidate.keywords" placeholder="请输入交易单号/交易人" class="form_content_width"></el-input>
+      </el-form-item>
+      <el-form-item>
+        <el-button type="primary" @click="searchs">搜索</el-button>
+      </el-form-item>
+      <el-form-item>
+        <el-button @click="reset">重置</el-button>
+      </el-form-item>
     </el-form>
     <el-table
       :data="tabList"

@@ -17,7 +17,7 @@
                 <i class="icon el-icon-folder-remove"></i>
                 {{ data.name }}</span
               >
-              <span>
+              <span v-show="data.id !==''">
                 <el-dropdown @command="(command) => clickMenu(data, command)">
                   <i class="el-icon-more el-icon--right"></i>
                   <template slot="dropdown">

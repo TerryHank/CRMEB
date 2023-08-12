@@ -290,7 +290,6 @@
 		getMenuList,
 		getUserInfo,
 		setVisit,
-		updateUserInfo,
 		mpBindingPhone
 	} from '@/api/user.js';
 	import {
@@ -479,16 +478,6 @@
 				//#ifdef H5
 				Auth.isWeixin() && Auth.toAuth('snsapi_userinfo', '/pages/user/index');
 				//#endif
-			},
-			getRoutineUserInfo(e) {
-				updateUserInfo({
-					userInfo: e.detail.userInfo
-				}).then(res => {
-					this.getUserInfo();
-					return this.$util.Tips(this.$t('更新用户信息成功'));
-				}).catch(res => {
-
-				})
 			},
 			editSuccess() {
 				this.editModal = false

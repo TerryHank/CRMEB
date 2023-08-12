@@ -28,6 +28,8 @@ import {
 } from './../config/cache';
 import Routine from '@/libs/routine';
 
+const BASIC_CONFIG = uni.getStorageSync('BASIC_CONFIG')
+
 function prePage() {
 	let pages = getCurrentPages();
 	let prePage = pages[pages.length - 1];
@@ -86,9 +88,15 @@ function _toLogin(push, pathLogin) {
 	}
 	// #endif
 
-	// #ifdef MP 
+	// #ifdef MP
+	let url
+	if (!BASIC_CONFIG.wechat_auth_switch) {
+		url = '/pages/users/binding_phone/index?pageType=0'
+	} else {
+		url = '/pages/users/wechat_login/index'
+	}
 	uni.navigateTo({
-		url: '/pages/users/wechat_login/index'
+		url
 	})
 	// #endif
 

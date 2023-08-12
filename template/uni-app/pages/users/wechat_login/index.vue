@@ -28,11 +28,11 @@
 					<button hover-class="none" @click="wechatLogin" class="bg-theme btn1">{{$t(`微信登录`)}}</button>
 					<!-- #endif -->
 					<!-- #ifdef MP -->
-					<button class="bg-theme btn1" v-if="isLogin" @click="getUserInfo">
+					<button class="bg-theme btn1" v-if="bindPhone" open-type="getPhoneNumber"
+						@getphonenumber="getphonenumber">{{$t(`授权登录`)}}</button>
+					<button class="bg-theme btn1" v-else-if="!bindPhone" @click="getAuthLogin">
 						{{$t(`授权登录`)}}
 					</button>
-					<button class="bg-theme btn1" v-else-if="authKey" open-type="getPhoneNumber"
-						@getphonenumber="getphonenumber">{{$t(`授权登录`)}}</button>
 					<button hover-class="none" v-else-if="mp_is_new" @tap="userLogin"
 						class="bg-theme btn1">{{$t(`授权登录`)}}</button>
 					<button v-else-if="canUseGetUserProfile && code" hover-class="none" @tap="getUserProfile"
@@ -46,10 +46,10 @@
 			</view>
 		</view>
 		<view class="protocol">
-			<checkbox-group @change='ChangeIsDefault'>
+			<checkbox-group @click.stop='ChangeIsDefault'>
 				<checkbox :class="inAnimation?'trembling':''" @animationend='inAnimation=false'
-					:checked="protocol ? true : false" />{{$t(`已阅读并同意`)}} <text class="main-color"
-					@click="privacy(4)">{{$t(`《用户协议》`)}}</text>
+					:checked="protocol ? true : false" /> <text @click.stop='ChangeIsDefault'>{{$t(`已阅读并同意`)}}</text>
+				<text class="main-color" @click="privacy(4)">{{$t(`《用户协议》`)}}</text>
 				{{$t(`与`)}}<text class="main-color" @click="privacy(3)">{{$t(`《隐私协议》`)}}</text>
 			</checkbox-group>
 		</view>
@@ -77,9 +77,11 @@
 	import {
 		getLogo,
 		silenceAuth,
-		getUserPhone,
+		routineBindingPhone,
 		wechatAuthV2,
-		authLogin
+		authType,
+		authLogin,
+		wechatAuthLogin
 	} from '@/api/public';
 	import {
 		LOGO_URL,
@@ -121,7 +123,8 @@
 				inAnimation: false,
 				colorStatus: uni.getStorageSync('color_status'),
 				mp_is_new: this.$Cache.get('MP_VERSION_ISNEW') || false,
-				configData: uni.getStorageSync('BASIC_CONFIG')
+				configData: uni.getStorageSync('BASIC_CONFIG'),
+				bindPhone: false
 			};
 		},
 		components: {
@@ -133,9 +136,9 @@
 			if (uni.getUserProfile) {
 				this.canUseGetUserProfile = true
 			}
-			getLogo().then(res => {
-				this.logoUrl = res.data.logo_url;
-			});
+			// getLogo().then(res => {
+			// 	this.logoUrl = res.data.logo_url;
+			// });
 
 			let that = this;
 			// #ifdef MP
@@ -146,113 +149,124 @@
 				})
 			// #endif
 			// #ifdef H5
-			document.body.addEventListener('focusout', () => {
-				setTimeout(() => {
-					const scrollHeight = document.documentElement.scrollTop || document.body
-						.scrollTop ||
-						0;
-					window.scrollTo(0, Math.max(scrollHeight - 1, 0));
-				}, 100);
-			});
 			const {
 				code,
-				state,
-				scope
+				state
 			} = options;
-			this.options = options;
-			// 获取确认授权code
-			this.code = code || '';
-			if (code && this.options.scope !== 'snsapi_base') {
+			if (code) {
 				let spread = app.globalData.spid ? app.globalData.spid : '';
-				//公众号授权登录回调
-				wechat
-					.auth(code, state)
-					.then(res => {
-						if (res.key !== undefined && res.key) {
-							that.authKey = res.key;
-							that.isUp = true;
-							that.canClose = false;
-						} else {
-							let time = res.expires_time - that.$Cache.time();
-							that.$store.commit('LOGIN', {
-								token: res.token,
-								time: time
-							});
-							that.userInfo = res.userInfo;
-							that.$store.commit('SETUID', res.userInfo.uid);
-							that.$store.commit('UPDATE_USERINFO', res.userInfo);
-							that.wechatPhone();
-						}
-					})
-					.catch(err => {
-						uni.hideLoading();
-						uni.showToast({
-							title: err,
-							icon: 'none',
-							duration: 2000
-						});
-					});
-			} else if (code && this.options.scope == 'snsapi_base' && !this.$Cache.has('snsapiKey')) {
-				//公众号静默授权
-				let snsapiBase = 'snsapi_base';
-				let urlData = location.pathname + location.search;
-				// if (!that.$store.getters.isLogin && uni.getStorageSync('authIng')) {
-				// 	uni.setStorageSync('authIng', false)
-				// }
-				if (options.back_url) {
-					uni.setStorageSync('snRouter', options.back_url);
-				}
-				if (!that.$store.getters.isLogin && Auth.isWeixin()) {
-					let code
-					if (options.code instanceof Array) {
-						code = options.code[options.code.length - 1]
-					} else {
-						code = options.code
-					}
-					if (code && code != uni.getStorageSync('snsapiCode') && !this.$Cache.has('snsapiKey')) {
-						// 存储静默授权code
-						uni.setStorageSync('snsapiCode', code);
-						uni.setStorageSync('authIng', true)
-						silenceAuth({
-								code: code,
-								spread: that.$Cache.get('spread'),
-								spid: that.$Cache.get('spread')
-							})
-							.then(res => {
-								// uni.setStorageSync('authIng', false)
-								// uni.setStorageSync('snRouter', decodeURIComponent(decodeURIComponent(options.query
-								// 	.back_url)));
-								if (res.data.key !== undefined && res.data.key) {
-									this.$Cache.set('snsapiKey', res.data.key);
-									uni.navigateTo({
-										url: '/pages/users/wechat_login/index'
-									})
-								}
-							})
-							.catch(error => {
-								uni.setStorageSync('authIng', false)
-								let url = ''
-								if (options.back_url instanceof Array) {
-									url = options.back_url[options.back_url.length - 1]
-								} else {
-									url = options.back_url
-								}
-								if (!that.$Cache.has('snsapiKey')) {
-									Auth.oAuth(snsapiBase, url);
-								}
-							});
-					} else {
-						Auth.oAuth(snsapiBase, urlData)
-					}
-				} else {
-					if (options.query.back_url) {
-						location.replace(uni.getStorageSync('snRouter'));
-					}
-				}
-			} else if (!this.$Cache.has('snsapiKey')) {
-				let urlData = location.pathname + location.search;
-				Auth.oAuth('snsapi_base', urlData)
+				this.wechatAuthLogin({
+					code,
+					spread
+				}, state)
 			}
+			// document.body.addEventListener('focusout', () => {
+			// 	setTimeout(() => {
+			// 		const scrollHeight = document.documentElement.scrollTop || document.body
+			// 			.scrollTop ||
+			// 			0;
+			// 		window.scrollTo(0, Math.max(scrollHeight - 1, 0));
+			// 	}, 100);
+			// });
+			// const {
+			// 	code,
+			// 	state,
+			// 	scope
+			// } = options;
+			// this.options = options;
+			// // 获取确认授权code
+			// this.code = code || '';
+			// if (code && this.options.scope !== 'snsapi_base') {
+			// 	//公众号授权登录回调
+			// 	wechat
+			// 		.auth(code, state)
+			// 		.then(res => {
+			// 			if (res.key !== undefined && res.key) {
+			// 				that.authKey = res.key;
+			// 				that.isUp = true;
+			// 				that.canClose = false;
+			// 			} else {
+			// 				let time = res.expires_time - that.$Cache.time();
+			// 				that.$store.commit('LOGIN', {
+			// 					token: res.token,
+			// 					time: time
+			// 				});
+			// 				that.userInfo = res.userInfo;
+			// 				that.$store.commit('SETUID', res.userInfo.uid);
+			// 				that.$store.commit('UPDATE_USERINFO', res.userInfo);
+			// 				that.wechatPhone();
+			// 			}
+			// 		})
+			// 		.catch(err => {
+			// 			uni.hideLoading();
+			// 			uni.showToast({
+			// 				title: err,
+			// 				icon: 'none',
+			// 				duration: 2000
+			// 			});
+			// 		});
+			// } else if (code && this.options.scope == 'snsapi_base' && !this.$Cache.has('snsapiKey')) {
+			// 	//公众号静默授权
+			// 	let snsapiBase = 'snsapi_base';
+			// 	let urlData = location.pathname + location.search;
+			// 	// if (!that.$store.getters.isLogin && uni.getStorageSync('authIng')) {
+			// 	// 	uni.setStorageSync('authIng', false)
+			// 	// }
+			// 	if (options.back_url) {
+			// 		uni.setStorageSync('snRouter', options.back_url);
+			// 	}
+			// 	if (!that.$store.getters.isLogin && Auth.isWeixin()) {
+			// 		let code
+			// 		if (options.code instanceof Array) {
+			// 			code = options.code[options.code.length - 1]
+			// 		} else {
+			// 			code = options.code
+			// 		}
+			// 		if (code && code != uni.getStorageSync('snsapiCode') && !this.$Cache.has('snsapiKey')) {
+			// 			// 存储静默授权code
+			// 			uni.setStorageSync('snsapiCode', code);
+			// 			uni.setStorageSync('authIng', true)
+			// 			silenceAuth({
+			// 					code: code,
+			// 					spread: that.$Cache.get('spread'),
+			// 					spid: that.$Cache.get('spread')
+			// 				})
+			// 				.then(res => {
+			// 					// uni.setStorageSync('authIng', false)
+			// 					// uni.setStorageSync('snRouter', decodeURIComponent(decodeURIComponent(options.query
+			// 					// 	.back_url)));
+			// 					if (res.data.key !== undefined && res.data.key) {
+			// 						this.$Cache.set('snsapiKey', res.data.key);
+			// 						this.authKey = res.data.key
+			// 						uni.navigateTo({
+			// 							url: '/pages/users/wechat_login/index'
+			// 						})
+			// 					}
+			// 				})
+			// 				.catch(error => {
+			// 					uni.setStorageSync('authIng', false)
+			// 					let url = ''
+			// 					if (options.back_url instanceof Array) {
+			// 						url = options.back_url[options.back_url.length - 1]
+			// 					} else {
+			// 						url = options.back_url
+			// 					}
+			// 					if (!that.$Cache.has('snsapiKey')) {
+			// 						Auth.oAuth(snsapiBase, url);
+			// 					}
+			// 				});
+			// 		} else {
+			// 			Auth.oAuth(snsapiBase, urlData)
+			// 		}
+			// 	} else {
+			// 		if (options.query.back_url) {
+			// 			location.replace(uni.getStorageSync('snRouter'));
+			// 		}
+			// 	}
+			// } else if (!this.$Cache.has('snsapiKey')) {
+			// 	let urlData = location.href;
+			// 	Auth.oAuth('snsapi_base', urlData)
+			// }
 			// #endif
 			let pages = getCurrentPages();
 			let prePage = pages[pages.length - 2];
@@ -263,6 +277,33 @@
 			}
 		},
 		methods: {
+			wechatAuthLogin(d, back_url) {
+				uni.showLoading({
+					title: this.$t(`正在登录中`)
+				});
+				wechatAuthLogin(d).then(res => {
+					uni.hideLoading();
+					if (res.data.bindPhone) {
+						this.authKey = res.data.key
+						uni.navigateTo({
+							url: `/pages/users/binding_phone/index?authKey=${this.authKey}&backUrl=${back_url}`
+						})
+					} else {
+						let time = res.data.expires_time - this.$Cache.time();
+						this.$store.commit('LOGIN', {
+							token: res.data.token,
+							time: time
+						});
+						this.getUserInfo(0, back_url)
+					}
+				}).catch(err => {
+					uni.showToast({
+						title: err.msg,
+						icon: 'none',
+						duration: 2000
+					});
+				});
+			},
 			// 小程序 22.11.8日删除getUserProfile 接口获取用户昵称头像
 			userLogin() {
 				// if (!this.protocol) {
@@ -278,27 +319,17 @@
 						// uni.showLoading({
 						// 	title: this.$t(`正在登录中`)
 						// });
-						authLogin({
+						authType({
 								code,
 								spread_spid: app.globalData.spid,
 								spread_code: app.globalData.code
 							}).then(res => {
-								if (res.data.key !== undefined && res.data.key) {
-									uni.hideLoading();
-									this.authKey = res.data.key;
-									// uni.navigateTo({
-									// 	url: `/pages/users/binding_phone/index?authKey=${res.data.key}`
-									// })
-								} else {
-									uni.hideLoading();
-									let time = res.data.expires_time - this.$Cache.time();
-									this.$store.commit('LOGIN', {
-										token: res.data.token,
-										time: time
-									});
-									this.isLogin = true
-									// this.getUserInfo(res.data.new_user || 0)
-								}
+								uni.hideLoading();
+								this.authKey = res.data.key;
+								this.bindPhone = res.data.bindPhone
+								// uni.navigateTo({
+								// 	url: `/pages/users/binding_phone/index?authKey=${res.data.key}`
+								// })
 							})
 							.catch(err => {
 								uni.hideLoading();
@@ -312,6 +343,27 @@
 					.catch(err => {
 						console.log(err)
 					});
+			},
+			getAuthLogin() {
+				if (!this.protocol) {
+					uni.showToast({
+						title: this.$t('请先阅读并同意协议'),
+						icon: 'none',
+						duration: 2000
+					});
+					return
+				}
+				authLogin({
+					key: this.authKey
+				}).then(res => {
+					console.log(res)
+					let time = res.data.expires_time - this.$Cache.time();
+					this.$store.commit('LOGIN', {
+						token: res.data.token,
+						time: time
+					});
+					this.getUserInfo(res.data.bindName)
+				})
 			},
 			ChangeIsDefault(e) {
 				this.$set(this, 'protocol', !this.protocol);
@@ -331,7 +383,7 @@
 					return
 				}
 				uni.navigateTo({
-					url: '/pages/users/binding_phone/index'
+					url: `/pages/users/binding_phone/index?authKey=${this.authKey}&pageType=1`
 				})
 			},
 			closeEdit() {
@@ -343,6 +395,7 @@
 					tab: 3
 				});
 			},
+			// #ifdef MP
 			back() {
 				if (this.isLogin) {
 					this.$store.commit('LOGIN', {
@@ -352,6 +405,14 @@
 				}
 				uni.navigateBack();
 			},
+			// #endif
+			// #ifndef MP
+			back() {
+				uni.navigateBack({
+					delta: 1
+				})
+			},
+			// #endif
 			home() {
 				uni.switchTab({
 					url: '/pages/index/index'
@@ -385,6 +446,14 @@
 			// #ifdef MP
 			// 小程序获取手机号码
 			getphonenumber(e) {
+				if (!this.protocol) {
+					uni.showToast({
+						title: this.$t('请先阅读并同意协议'),
+						icon: 'none',
+						duration: 2000
+					});
+					return
+				}
 				uni.showLoading({
 					title: this.$t(`正在登录中`)
 				});
@@ -399,7 +468,7 @@
 			},
 			// 小程序获取手机号码回调
 			getUserPhoneNumber(encryptedData, iv, code) {
-				getUserPhone({
+				routineBindingPhone({
 						encryptedData: encryptedData,
 						iv: iv,
 						code: code,
@@ -412,11 +481,11 @@
 							token: res.data.token,
 							time: time
 						});
-						this.userInfo = res.data.userInfo;
-						this.$store.commit('SETUID', res.data.userInfo.uid);
-						this.$store.commit('UPDATE_USERINFO', res.data.userInfo);
+						// this.userInfo = res.data.userInfo;
+						// this.$store.commit('SETUID', res.data.userInfo.uid);
+						// this.$store.commit('UPDATE_USERINFO', res.data.userInfo);
 						this.$Cache.clear('snsapiKey');
-						this.getUserInfo(res.data.userInfo.new_user || 0)
+						this.getUserInfo(res.data.bindName)
 						// this.$util.Tips({
 						// 	title: this.$t(`登录成功`),
 						// 	icon: 'success'
@@ -428,29 +497,7 @@
 						uni.hideLoading();
 					});
 			},
-			/**
-			 * 获取个人用户信息
-			 */
-			getUserInfo: function(new_user) {
-				let that = this;
-				getUserInfo().then(res => {
-					uni.hideLoading();
-					that.userInfo = res.data;
-					that.$store.commit('SETUID', res.data.uid);
-					that.$store.commit('UPDATE_USERINFO', res.data);
-					if (new_user) {
-						this.isShow = true
-					} else {
-						that.$util.Tips({
-							title: that.$t(`登录成功`),
-							icon: 'success'
-						}, {
-							tab: 3
-						});
-					}
 
-				});
-			},
 			setUserInfo(e) {
 				uni.showLoading({
 					title: this.$t(`正在登录中`)
@@ -548,6 +595,38 @@
 			},
 
 			// #endif
+			/**
+			 * 获取个人用户信息
+			 */
+			getUserInfo(new_user, back_url) {
+				let that = this;
+				getUserInfo().then(res => {
+					uni.hideLoading();
+					that.userInfo = res.data;
+					that.$store.commit('SETUID', res.data.uid);
+					that.$store.commit('UPDATE_USERINFO', res.data);
+					if (new_user) {
+						this.isShow = true
+					} else {
+						// #ifdef MP
+						that.$util.Tips({
+							title: that.$t(`登录成功`),
+							icon: 'success'
+						}, {
+							tab: 3
+						});
+						// #endif
+						// #ifndef MP
+						that.$util.Tips({
+							title: that.$t(`登录成功`),
+							icon: 'success'
+						}, {
+							url: back_url
+						});
+						// #endif
+					}
+				});
+			},
 			// #ifdef H5
 			// 获取url后面的参数
 			getQueryString(name) {
@@ -566,18 +645,17 @@
 			// 公众号登录
 			wechatLogin() {
 				if (!this.code || this.options.scope !== 'snsapi_base') {
-					this.$wechat.oAuth('snsapi_userinfo', '/pages/users/wechat_login/index');
+					this.$wechat.oAuth('snsapi_userinfo', location.href);
 				} else {
 					if (this.authKey) {
-						this.isUp = true;
+						// this.isUp = true;
+						uni.navigateTo({
+							url: `/pages/users/binding_phone/index?authKey=${this.authKey}`
+						})
 					}
 				}
 			},
-			back() {
-				uni.navigateBack({
-					delta: 1
-				})
-			},
+
 			privacy(type) {
 				uni.navigateTo({
 					url: "/pages/users/privacy/index?type=" + type
@@ -754,6 +832,29 @@
 
 		/deep/ uni-checkbox .uni-checkbox-wrapper {
 			margin-bottom: 1px;
+		}
+
+		/*checkbox 选项框大小  */
+		/deep/ checkbox .wx-checkbox-input {
+			width: 28rpx;
+			height: 28rpx;
+		}
+
+		/*checkbox选中后样式  */
+		/deep/ checkbox .wx-checkbox-input.wx-checkbox-input-checked {
+			background: white;
+		}
+
+		/*checkbox选中后图标样式  */
+		/deep/ checkbox .wx-checkbox-input.wx-checkbox-input-checked::before {
+			width: 28rpx;
+			height: 28rpx;
+			line-height: 28rpx;
+			text-align: center;
+			font-size: 22rpx;
+			background: transparent;
+			transform: translate(-50%, -50%) scale(1);
+			-webkit-transform: translate(-50%, -50%) scale(1);
 		}
 	}
 </style>

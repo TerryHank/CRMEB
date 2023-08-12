@@ -2983,16 +2983,15 @@ export default {
       );
       return newContent;
     },
+    //对象数组去重；
+    unique(arr) {
+      const res = new Map();
+      return arr.filter((arr) => !res.has(arr.product_id) && res.set(arr.product_id, 1));
+    },
     // 商品id
     getProductId(data) {
       this.goods_modals = false;
-      let arr = [];
-      this.formValidate.recommend_list.forEach(item=>{
-        arr.push(item.id)
-      })
-      if(!arr.includes(data[0].id)){
-        this.formValidate.recommend_list.push(data[0]);
-      }
+      this.formValidate.recommend_list = this.unique(this.formValidate.recommend_list.concat(data));
     },
     // 选择推荐商品
     changeGoods() {

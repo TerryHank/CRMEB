@@ -3,7 +3,7 @@
     <el-tabs v-model="currentTab" @tab-click="onClickTab" v-if="tablists">
       <el-tab-pane :label="'全部订单（' + (tablists.all || 0) + '）'" name="" />
       <el-tab-pane :label="'普通订单（' + (tablists.general || 0) + '）'" name="1" />
-      <el-tab-pane :label="'拼图订单（' + (tablists.pink || 0) + '）'" name="2" />
+      <el-tab-pane :label="'拼团订单（' + (tablists.pink || 0) + '）'" name="2" />
       <el-tab-pane :label="'秒杀订单（' + (tablists.seckill || 0) + '）'" name="3" />
       <el-tab-pane :label="'砍价订单（' + (tablists.bargain || 0) + '）'" name="4" />
       <el-tab-pane :label="'预售订单（' + (tablists.advance || 0) + '）'" name="5" />

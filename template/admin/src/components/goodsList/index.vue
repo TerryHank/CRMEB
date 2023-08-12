@@ -355,6 +355,7 @@ export default {
           form_create_helper.set('image', imageValue.concat(this.images));
           form_create_helper.close('image');
         } else {
+          this.$refs.table.clearSelection()
           if (this.isdiy) {
             this.$emit('getProductId', this.diyVal);
           } else {

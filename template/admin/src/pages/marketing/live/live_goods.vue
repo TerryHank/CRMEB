@@ -125,7 +125,7 @@
     </el-card>
     <!--详情-->
     <el-dialog :visible.sync="modals" title="商品详情" class="paymentFooter" scrollable width="700px">
-      <goodsFrom ref="goodsDetail" />
+      <goodsFrom ref="goodsDetail" :FormData="FormData" />
     </el-dialog>
   </div>
 </template>
@@ -189,6 +189,7 @@ export default {
       loading: false,
       modals: false,
       total: 0,
+      FormData: {}
     };
   },
   computed: {
@@ -251,8 +252,14 @@ export default {
         });
     },
     edit(row) {
-      this.modals = true;
-      this.$refs.goodsDetail.getData(row.id);
+      liveGoodsDetail(row.id)
+          .then((res) => {
+            this.FormData = res.data;
+            this.modals = true;
+          })
+          .catch((error) => {
+            this.$message.error(error.msg);
+          });
     },
     // 删除
     del(row, tit, num) {

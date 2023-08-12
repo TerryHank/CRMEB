@@ -43,24 +43,21 @@
                 >
                   <el-button
                     type="success"
-                    shape="circle"
-                    icon="md-create"
+                    icon="el-icon-edit"
                     v-show="props.value.new[i].isDel && isShow"
                     @click="clkk(props.value)"
                   ></el-button>
                   <el-button
                     type="error"
-                    shape="circle"
-                    icon="md-trash"
+                    icon="el-icon-delete"
                     v-show="props.value.new[i].isDel && isShow"
                     @click="del(props.value, '删除图文', i)"
                     style="margin-top: 5px"
                   ></el-button>
                   <el-button
                     type="primary"
-                    icon="md-paper-plane"
+                    icon="el-icon-s-promotion"
                     v-show="props.value.new[i].isDel && isShowSend"
-                    shape="circle"
                     @click="send(props.value, '发送', i)"
                     >推送</el-button
                   >
@@ -97,7 +94,7 @@ export default {
     },
     contentTop: {
       type: String,
-      default: '230',
+      default: '0',
     },
     contentWidth: {
       type: String,
@@ -278,15 +275,14 @@ export default {
         });
     },
   },
-  computed: {},
 };
 </script>
 
 <style scoped lang="stylus">
 .contentBox {
-  // height: 100%;
+   height: 600px;
   width: 100%;
-  position: static;
+  position: relative;
 
   #content {
     position: absolute;

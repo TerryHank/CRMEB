@@ -184,7 +184,7 @@ export default {
       labelSelect: [],
 
       scrollerHeight: '600',
-      contentTop: '130',
+      contentTop: '10',
       contentWidth: '98%',
       formatImg: ['jpg', 'jpeg', 'png', 'bmp', 'gif'],
       formatVoice: ['mp3', 'wma', 'wav', 'amr'],

@@ -19,7 +19,7 @@
               <div class="box">
                 <div class="box-item" v-for="(item, index) in goodsList" :key="index">
                   <img :src="item.image" alt="" />
-                  <i class="el-icon-circle-close" @click="bindDelete(index, item)" style="font-size: 16px;"></i>
+                  <i class="el-icon-error" @click="bindDelete(index, item)" style="font-size: 16px;"></i>
                 </div>
                 <div class="upload-box acea-row row-center-wrapper" @click="selectGoods">
                   <i class="el-icon-camera" style="font-size: 24px"></i>
@@ -83,7 +83,6 @@
         ref="goodslist"
         :selectIds="selectIds"
         @getProductId="getProductId"
-        v-if="modals"
         :ischeckbox="true"
       ></goods-list>
     </el-dialog>
@@ -125,9 +124,6 @@ export default {
   methods: {
     selectGoods() {
       this.modals = true;
-      // this.goodsList.forEach((i) => {
-      //   this.selectIds.push(i.product_id)
-      // });
     },
     // 生成直播商品
     liveGoods() {
@@ -146,19 +142,14 @@ export default {
           this.$message.error(error.msg);
         });
     },
-    getProductId(data) {
-      let arr = [];
-      this.goodsList.forEach(item=>{
-        arr.push(item.id)
-      })
-      if(!arr.includes(data[0].id)){
-        this.goodsList.push(data[0]);
-      }
-      this.$nextTick((res) => {
-        setTimeout(() => {
-          this.modals = false;
-        }, 300);
-      });
+    //对象数组去重；
+    unique(arr) {
+      const res = new Map();
+      return arr.filter((arr) => !res.has(arr.product_id) && res.set(arr.product_id, 1));
+    },
+    getProductId(productList) {
+      this.modals = false;
+      this.goodsList = this.unique(this.goodsList.concat(productList));
     },
     bindDelete(index, item) {
       this.goodsList.splice(index, 1);
@@ -218,7 +209,7 @@ export default {
     position: relative;
     margin-right: 20px;
 
-    .el-icon-circle-close {
+    .el-icon-error {
       position: absolute;
       right: -10px;
       top: -8px;

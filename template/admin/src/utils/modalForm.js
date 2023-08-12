@@ -46,6 +46,7 @@ export default function modalForm(formRequestPromise, config = {}) {
                     showCancelButton: true,
                     customClass: config.class || 'modal-form',
                     mask: false,
+                    closeOnClickModal: false,
                     message: h('div', { class: 'common-form-create', key: uniqueId() }, [
                         h('formCreate', {
                             props: {

@@ -50,7 +50,6 @@
               clearable
               v-model="timeVal"
               type="daterange"
-              :editable="false"
               @change="onchangeTime"
               format="yyyy/MM/dd"
               value-format="yyyy/MM/dd"

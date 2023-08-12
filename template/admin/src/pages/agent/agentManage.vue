@@ -168,7 +168,7 @@
       </div>
     </el-dialog>
     <!--修改推广人-->
-    <el-dialog :visible.sync="promoterShow" title="修改推广人" class="order_box" :show-close="false">
+    <el-dialog :visible.sync="promoterShow" title="修改推广人" width="540px" :show-close="false">
       <el-form ref="formInline" :model="formInline" label-width="100px" @submit.native.prevent>
         <el-form-item label="用户头像：" prop="image">
           <div class="picBox" @click="customer">

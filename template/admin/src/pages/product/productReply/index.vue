@@ -12,15 +12,17 @@
         >
           <el-form-item label="评论时间：">
             <el-date-picker
-              clearable
-              :editable="false"
-              @change="onchangeTime"
-              v-model="timeVal"
-              type="daterange"
-              value-format="yyyy/MM/dd"
-              start-placeholder="开始日期"
-              end-placeholder="结束日期"
-              style="width: 250px"
+                clearable
+                v-model="timeVal"
+                type="daterange"
+                @change="onchangeTime"
+                format="yyyy/MM/dd"
+                value-format="yyyy/MM/dd"
+                start-placeholder="开始日期"
+                end-placeholder="结束日期"
+                :picker-options="pickerOptions"
+                style="width: 250px"
+                class="mr20"
             ></el-date-picker>
           </el-form-item>
           <el-form-item label="评价状态：">
@@ -256,19 +258,7 @@ export default {
         page: 1,
         limit: 15,
       },
-      fromList: {
-        title: '选择时间',
-        custom: true,
-        fromTxt: [
-          { text: '全部', val: '' },
-          { text: '今天', val: 'today' },
-          { text: '昨天', val: 'yesterday' },
-          { text: '最近7天', val: 'lately7' },
-          { text: '最近30天', val: 'lately30' },
-          { text: '本月', val: 'month' },
-          { text: '本年', val: 'year' },
-        ],
-      },
+      pickerOptions: this.$timeOptions,
       value: '45',
       tableList: [],
       goodsAddType: '',

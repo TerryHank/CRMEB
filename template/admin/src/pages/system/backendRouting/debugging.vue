@@ -28,7 +28,7 @@
           :print-config="{}"
           :export-config="{}"
           :tree-config="{ transform: true, rowField: 'id', parentField: 'parentId' }"
-          :data="interfaceData.request"
+          :data="interfaceData.query"
         >
           <vxe-column field="attribute" width="150" title="属性" tree-node :edit-render="{}">
             <template #default="{ row }">
@@ -305,7 +305,16 @@ export default {
         value: 'Bearer ' + getCookies('token'),
       });
       // this.insertEvent('zaTable');
-    }
+    }else{
+			if(this.interfaceData.header){
+				this.interfaceData.header.forEach((item,index)=>{
+					this.insertEvent('zTable', {
+					  attribute: item.attribute || '',
+					  value: item.value || '',
+					});
+				})
+			}
+		}
   },
   methods: {
     async handleChange(e, row, type) {

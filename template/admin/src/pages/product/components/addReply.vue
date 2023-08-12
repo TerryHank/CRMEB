@@ -4,7 +4,7 @@
       <el-form-item label="商品">
         <div class="upload-box" @click="callGoods">
           <img v-if="goods.id" :src="goods.image" class="image" />
-          <i class="el-icon-camera" style="font-size: 24px"></i>
+          <i v-else class="el-icon-camera" style="font-size: 24px"></i>
         </div>
       </el-form-item>
       <el-form-item v-if="goods.id" label="商品规格">
@@ -18,13 +18,6 @@
         <div class="upload-box" @click="callPicture('单选')">
           <img v-if="avatar.att_dir" :src="avatar.att_dir" class="image" />
           <i v-if="avatar.att_dir" class="el-icon-error btn" @click.stop="removeUser"></i>
-          <!-- <el-button
-            v-if="avatar.att_dir"
-            shape="circle"
-            icon="md-close"
-            class="btn"
-            @click.stop="removeUser"
-          ></el-button> -->
           <i v-else class="el-icon-camera" style="font-size: 24px" />
         </div>
       </el-form-item>

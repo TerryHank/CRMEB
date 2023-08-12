@@ -1,15 +1,10 @@
 <template>
   <div>
-    <div class="i-layout-page-header header-title">
-      <div class="fl_header">
-        <span>
-          <el-button icon="ios-arrow-back" size="small" type="text" @click="$router.go(-1)">返回</el-button>
-        </span>
-        <el-divider direction="vertical"></el-divider>
-        <span class="ivu-page-header-title">{{ $route.meta.title }}</span>
-      </div>
-    </div>
-    <cards-data :cardLists="cardLists" v-if="cardLists.length >= 0"></cards-data>
+    <pages-header
+        ref="pageHeader"
+        :title="$route.meta.title"
+        :backUrl="$routeProStr + '/marketing/store_bargain/index'"></pages-header>
+    <cards-data :cardLists="cardLists" v-if="cardLists.length" class="ivu-mt-16"></cards-data>
     <div>
       <el-tabs v-model="type" @tab-click="onClickTab">
         <el-tab-pane v-for="(item, index) in tabs" :label="item.label" :name="item.type" :key="index" />
@@ -22,36 +17,31 @@
         :label-width="labelWidth"
         label-position="right"
         @submit.native.prevent
+        inline
       >
-        <el-row :gutter="24">
-          <el-col :span="6" v-if="type == 1">
-            <el-form-item label="订单状态：" label-for="status">
-              <el-select v-model="pagination.status" placeholder="请选择订单状态" clearable @change="searchList">
-                <el-option value="0" label="未支付"></el-option>
-                <el-option value="1" label="待发货"></el-option>
-                <el-option value="2" label="待收货"></el-option>
-                <el-option value="3" label="待评价"></el-option>
-                <el-option value="4" label="交易完成"></el-option>
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col :span="6">
-            <el-form-item label="搜索：" label-for="title">
-              <el-input
-                search
-                enter-button
-                v-model="pagination.real_name"
-                :placeholder="type == 1 ? '请输入用户姓名|订单号|UID' : '请输入用户UID'"
-                @on-search="searchList"
-              />
-            </el-form-item>
-          </el-col>
-        </el-row>
+        <el-form-item label="订单状态：" label-for="status">
+          <el-select v-model="pagination.status" placeholder="请选择订单状态" clearable @change="searchList" class="form_content_width">
+            <el-option value="0" label="未支付"></el-option>
+            <el-option value="1" label="待发货"></el-option>
+            <el-option value="2" label="待收货"></el-option>
+            <el-option value="3" label="待评价"></el-option>
+            <el-option value="4" label="交易完成"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="搜索：" label-for="title">
+          <el-input
+              v-model="pagination.real_name"
+              :placeholder="type == 1 ? '请输入用户姓名|订单号|UID' : '请输入用户UID'"
+              class="form_content_width"
+          />
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" @click="searchList">查询</el-button>
+        </el-form-item>
       </el-form>
       <el-table
         :data="tbody"
         ref="table"
-        class="mt25"
         v-loading="loading"
         highlight-current-row
         no-userFrom-text="暂无数据"
@@ -75,9 +65,9 @@
               </div>
             </template>
             <template v-else-if="item.slot === 'status'">
-              <el-tag color="blue" v-show="scope.row.status === 1">进行中</el-tag>
-              <el-tag color="volcano" v-show="scope.row.status === 2">已失败</el-tag>
-              <el-tag color="cyan" v-show="scope.row.status === 3">已成功</el-tag>
+              <el-tag size="medium" type="info" v-show="scope.row.status === 1">进行中</el-tag>
+              <el-tag size="medium" type="danger" v-show="scope.row.status === 2">已失败</el-tag>
+              <el-tag size="medium" v-show="scope.row.status === 3">已成功</el-tag>
             </template>
             <template v-else-if="item.slot === 'action'">
               <a @click="Info(scope.row)">查看详情</a>
@@ -235,40 +225,40 @@ export default {
       ],
       cardLists: [
         {
-          col: 8,
+          col: 6,
           count: 0,
           name: '活动参与人数（人）',
-          className: 'ios-speedometer-outline',
+          className: 'iconcanyurenshu',
         },
         {
-          col: 8,
+          col: 6,
           count: 0,
           name: '砍价人数（人）',
-          className: 'ios-speedometer-outline',
+          className: 'iconxiadanrenshu',
         },
         {
-          col: 8,
+          col: 6,
           count: 0,
           name: '发起砍价数',
-          className: 'ios-speedometer-outline',
+          className: 'icontuiguangrenshu',
         },
         {
-          col: 8,
+          col: 6,
           count: 0,
           name: '砍价成功数',
           className: 'ios-speedometer-outline',
         },
         {
-          col: 8,
+          col: 6,
           count: 0,
           name: '支付订单额（元）',
-          className: 'ios-speedometer-outline',
+          className: '',
         },
         {
-          col: 8,
+          col: 6,
           count: 0,
           name: '支付人数（人）',
-          className: 'ios-speedometer-outline',
+          className: 'iconzhifurenshu',
         },
       ],
       pagination: {

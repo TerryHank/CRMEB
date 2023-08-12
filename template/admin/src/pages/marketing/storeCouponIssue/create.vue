@@ -397,24 +397,14 @@ export default {
     },
     // 选择的商品
     getProductId(productList) {
-      let arr = [];
-      this.productList.forEach((item) => {
-        arr.push(item.id);
-      });
-      if (!arr.includes(productList[0].id)) {
-        this.productList.push(productList[0]);
-      }
-      this.$nextTick((res) => {
-        setTimeout(() => {
-          this.modals = false;
-        }, 300);
-      });
+      this.modals = false;
+      this.productList = this.unique(this.productList.concat(productList));
       this.formData.product_id = '';
       this.productList.forEach((value) => {
         if (this.formData.product_id) {
-          this.formData.product_id += `,${value.id}`;
+          this.formData.product_id += `,${value.product_id}`;
         } else {
-          this.formData.product_id += `${value.id}`;
+          this.formData.product_id += `${value.product_id}`;
         }
       });
     },

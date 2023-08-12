@@ -105,6 +105,8 @@ class SystemRoute extends AuthController
             ['method', ''],
             ['type', 0],
             ['app_name', ''],
+            ['query', []],
+            ['header', []],
             ['request', []],
             ['response', []],
             ['request_example', []],
@@ -164,6 +166,4 @@ class SystemRoute extends AuthController
 
         return app('json')->success(100002);
     }
-
-
 }

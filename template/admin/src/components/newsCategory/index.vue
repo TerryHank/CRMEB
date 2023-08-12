@@ -1,7 +1,6 @@
 <template>
   <div :style="{ height: scrollerHeight + 'px' || '' }">
-    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{padding:0}">
-      <div class="padding-add">
+      <div>
         <el-form ref="formValidate" inline :model="formValidate" label-width="80px" label-position="right" class="tabform">
           <el-form-item label="图文搜索：" prop="cate_name" label-for="cate_name">
             <el-input
@@ -19,7 +18,6 @@
           </el-form-item>
         </el-form>
       </div>
-    </el-card>
     <div class="contentBox">
       <div id="content" :style="{ top: contentTop + 'px' || '', width: contentWidth }" ref="content">
         <vue-waterfall-easy
@@ -338,8 +336,7 @@ export default {
   height: 150px;
   overflow: hidden;
   position: relative;
-  background-size: 100%;
-  background-position: center center;
+  background-size: cover;
   border-radius: 5px 5px 0 0;
   padding: 10px;
   box-sizing: border-box;

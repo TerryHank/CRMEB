@@ -1,9 +1,10 @@
 <template>
   <div>
-    <div class="i-layout-page-header header-title">
-      <span class="ivu-page-header-title">{{ $route.meta.title }}</span>
-    </div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
+    <pages-header
+        ref="pageHeader"
+        :title="$route.meta.title"
+        :backUrl="$routeProStr + '/app/wechat/reply/keyword'"></pages-header>
+    <el-card :bordered="false" shadow="never" class="ivu-mt-16">
       <!-- 公众号设置 -->
       <el-row :gutter="24">
         <el-col :span="24" class="ml40">

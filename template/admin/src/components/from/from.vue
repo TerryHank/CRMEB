@@ -111,14 +111,9 @@ export default {
 </script>
 
 <style scoped lang="stylus">
-.v-transfer-dom >>> .ivu-modal-content-drag {
-  z-index: 2 !important;
-}
-
 .radio {
   margin-bottom: 14px;
 }
-
 .radio >>> .name {
   width: 125px;
   text-align: right;

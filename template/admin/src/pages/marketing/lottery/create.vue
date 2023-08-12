@@ -202,7 +202,7 @@
                           <div class="pictrue pictrueTab" v-if="scope.row.image">
                             <img v-lazy="scope.row.image" />
                           </div>
-                          <div class="upLoad pictrueTab acea-row scope.row-center-wrapper" v-else>
+                          <div class="upLoad pictrueTab acea-row row-center-wrapper" v-else>
                             <i class="el-icon-camera" style="font-size: 24px"></i>
                           </div>
                         </div>
@@ -232,11 +232,6 @@
                           :min="0"
                           :precision="0"
                           class="priceBox"
-                          @change="
-                            (data) => {
-                              changeTotal(data, index);
-                            }
-                          "
                         ></el-input-number>
                       </template>
                     </el-table-column>
@@ -249,11 +244,6 @@
                           :min="0"
                           :precision="0"
                           class="priceBox"
-                          @change="
-                            (data) => {
-                              changeChance(data, index);
-                            }
-                          "
                         ></el-input-number>
                       </template>
                     </el-table-column>

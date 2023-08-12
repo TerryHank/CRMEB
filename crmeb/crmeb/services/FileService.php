@@ -11,7 +11,6 @@
 namespace crmeb\services;
 
 use crmeb\exceptions\AdminException;
-use crmeb\exceptions\CrudException;
 use crmeb\services\crud\Make;
 
 /**
@@ -40,8 +39,8 @@ class FileService
     }
 
     /**
-     * @param $filename 写入文件名
-     * @param $writetext 保存内容
+     * @param string $filename 写入文件名
+     * @param string $writetext 保存内容
      * @param string $openmod 打开方式
      * @return bool
      */

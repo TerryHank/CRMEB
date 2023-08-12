@@ -35,7 +35,7 @@
               <div class="labelInput acea-row row-between-wrapper" @click="openSelectLabel">
                 <div style="width: 222px">
                   <div v-if="selectDataLabel.length">
-                    <el-tag :closable="false" v-for="(item, index) in selectDataLabel" :key="index">{{
+                    <el-tag :closable="false" v-for="(item, index) in selectDataLabel" :key="index" class="mr10">{{
                       item.label_name
                     }}</el-tag>
                   </div>
@@ -100,19 +100,6 @@
               </el-select>
             </el-form-item>
             <el-form-item label="访问时间：" label-for="user_time" v-if="user_time_type">
-<!--              <el-date-picker-->
-<!--                clearable-->
-<!--                :editable="false"-->
-<!--                @change="onchangeTime"-->
-<!--                v-model="timeVal"-->
-<!--                value-format="yyyy/MM/dd"-->
-<!--                type="daterange"-->
-<!--                placement="bottom-end"-->
-<!--                range-separator="-"-->
-<!--                start-placeholder="开始日期"-->
-<!--                end-placeholder="结束日期"-->
-<!--                style="width: 250px"-->
-<!--              ></el-date-picker>-->
               <el-date-picker
                   clearable
                   v-model="timeVal"
@@ -552,7 +539,7 @@ export default {
             this.getList();
           })
           .catch((err) => {
-            this.$message.error(err.msg);
+            this.$message.error(err);
           });
       } else {
         setUser(data)

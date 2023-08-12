@@ -29,6 +29,12 @@
 import { liveGoodsDetail } from '@/api/live';
 export default {
   name: 'live_detail',
+  props:{
+    FormData:{
+      type: Object,
+      default: ()=> {}
+    }
+  },
   data() {
     return {
       option: {
@@ -36,7 +42,7 @@ export default {
           labelWidth: '150px',
         },
       },
-      FormData: {},
+      // FormData: {},
       loading: false,
     };
   },

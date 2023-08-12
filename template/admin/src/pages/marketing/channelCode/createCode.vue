@@ -5,11 +5,11 @@
         :title="$route.meta.title"
         :backUrl="$routeProStr + '/marketing/channel_code/channelCodeIndex'"></pages-header>
     <el-card :bordered="false" shadow="never" class="mt16">
-      <el-form :model="formData" label-width="150px" :rules="ruleValidate">
+      <el-form :model="formData" label-width="100px" :rules="ruleValidate">
         <el-form-item label="二维码名称">
           <el-input clearable v-model="formData.name" placeholder="请输入二维码名称" class="content_width"></el-input>
         </el-form-item>
-        <el-form-item label="二维码分组" label-width="150px">
+        <el-form-item label="二维码分组">
           <el-select clearable v-model="formData.cate_id" class="content_width">
             <el-option
               :value="item.id"
@@ -19,22 +19,7 @@
             ></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="用户标签" label-width="150px">
-          <!-- <el-select
-            v-model="formData.label_id"
-            placeholder="请选择用户标签"
-            multiple
-            class="perW20"
-            style="width: 320px"
-          >
-            <el-option
-              v-for="item in labelSelect"
-              :value="item.id"
-              :key="item.id"
-              >{{ item.label_name }}</el-option
-            >
-          </el-select>
-          <span class="addfont" @click="addLabel">新增标签</span> -->
+        <el-form-item label="用户标签">
           <div style="display: flex">
             <div class="labelInput acea-row row-between-wrapper" @click="openLabel">
               <div style="width: 90%">
@@ -50,7 +35,7 @@
             <span class="addfont" @click="addLabel">新增标签</span>
           </div>
         </el-form-item>
-        <el-form-item label="关联推广员" label-width="150px">
+        <el-form-item label="关联推广员">
           <div class="picBox" @click="customer">
             <div class="pictrue" v-if="formData.avatar">
               <img v-lazy="formData.avatar" />
@@ -66,7 +51,7 @@
             <el-radio :label="0">永久</el-radio>
             <el-radio :label="1">有效期</el-radio>
           </el-radio-group>
-          <span v-show="isReceiveTime">
+          <div v-show="isReceiveTime">
             <el-input-number
               :controls="false"
               :min="1"
@@ -77,7 +62,7 @@
               class="content_width"
             ></el-input-number>
             天
-          </span>
+          </div>
           <div class="trip">临时码过期后不能再扫码,永久二维码最大创建数量为10万个</div>
         </el-form-item>
         <el-form-item label="回复内容">
@@ -89,18 +74,21 @@
           </el-radio-group>
         </el-form-item>
             <el-form-item label="消息内容：" prop="content" v-if="formData.type === 'text' || formData.type === 'url'">
-              <textarea
+              <el-input
+                  type="textarea"
+                  rows="2"
                   clearable
                 v-model="formData.content.content"
                 :placeholder="formData.type === 'text' ? '请填写消息内容' : '请填写网址链接'"
                   class="content_width"
-              ></textarea>
+              ></el-input>
             </el-form-item>
             <el-form-item label="选取图文：" v-if="formData.type === 'news'">
               <el-button type="info" @click="modals = true">选择图文消息</el-button>
               <div class="news-box" v-if="formData.content.list.title">
                 <img class="news_pic" :src="formData.content.list.image_input[0]" />
                 <span>{{ formData.content.list.title }}</span>
+                <i class="el-icon-error del_icon" @click="delContent"></i>
               </div>
             </el-form-item>
             <el-form-item
@@ -196,7 +184,7 @@ export default {
       labelSelect: [],
 
       scrollerHeight: '600',
-      contentTop: '130',
+      contentTop: '10',
       contentWidth: '98%',
       formatImg: ['jpg', 'jpeg', 'png', 'bmp', 'gif'],
       formatVoice: ['mp3', 'wma', 'wav', 'amr'],
@@ -304,6 +292,9 @@ export default {
     getCentList(val) {
       this.formData.content.list = val.new[0];
       this.modals = false;
+    },
+    delContent(){
+      this.formData.content.list = {};
     },
     // 上传成功
     handleSuccess(res, file) {
@@ -559,12 +550,18 @@ textarea {
   background-color: #f2f2f2;
   padding: 10px;
   border-radius: 10px;
-  margin-left: 65px;
   margin-top: 20px;
+  position relative
 
   .news_pic {
     width: 100%;
     height: 150px;
+  }
+  .del_icon{
+    position absolute
+    right -8px
+    top -8px
+    cursor pointer
   }
 }
 

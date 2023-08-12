@@ -1,22 +1,21 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
       <el-form
         ref="formData"
         :model="table"
         :label-width="labelWidth"
-        :label-position="labelPosition"
+        label-position="right"
         inline
         @submit.native.prevent
       >
-        <el-form-item label="卡号：" style="width: 200px">
-          <el-input v-model="table.card_number" placeholder="请输入卡号" />
+        <el-form-item label="卡号：">
+          <el-input v-model="table.card_number" placeholder="请输入卡号" class="form_content_width" />
         </el-form-item>
-        <el-form-item label="手机号：" style="width: 200px">
-          <el-input v-model="table.phone" placeholder="请输入手机号" />
+        <el-form-item label="手机号：">
+          <el-input v-model="table.phone" placeholder="请输入手机号" class="form_content_width" />
         </el-form-item>
-        <el-form-item label="是否领取：" style="width: 200px">
-          <el-select clearable v-model="table.is_use">
+        <el-form-item label="是否领取：">
+          <el-select clearable v-model="table.is_use" class="form_content_width">
             <el-option value="1" label="已领取"></el-option>
             <el-option value="0" label="未领取"></el-option>
           </el-select>
@@ -28,7 +27,6 @@
       <el-table
         :data="data1"
         ref="table"
-        class="mt25"
         v-loading="loading"
         highlight-current-row
         no-userFrom-text="暂无数据"
@@ -51,12 +49,12 @@
         </el-table-column>
         <el-table-column label="领取人名称" min-width="100">
           <template slot-scope="scope">
-            <span>{{ scope.row.username }}</span>
+            <span>{{ scope.row.username ? scope.row.username : '-' }}</span>
           </template>
         </el-table-column>
         <el-table-column label="领取人电话" min-width="100">
           <template slot-scope="scope">
-            <span>{{ scope.row.phone }}</span>
+            <span>{{ scope.row.phone ? scope.row.phone : '-' }}</span>
           </template>
         </el-table-column>
         <el-table-column label="领取时间" min-width="100">
@@ -73,8 +71,6 @@
               :value="scope.row.status"
               @change="onchangeIsShow(scope.row)"
               size="large"
-              active-text="激活"
-              inactive-text="冻结"
             >
             </el-switch>
           </template>
@@ -89,7 +85,6 @@
           @pagination="getMemberCard"
         />
       </div>
-    </el-card>
   </div>
 </template>
 

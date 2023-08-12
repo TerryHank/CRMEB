@@ -5,16 +5,11 @@
         :title="$route.meta.title"
         :backUrl="$routeProStr + '/marketing/store_combination/index'"></pages-header>
     <cards-data :cardLists="cardLists" v-if="cardLists.length >= 0" class="ivu-mt-16"></cards-data>
-    <div>
-      <el-tabs v-model="currentTab" @tab-click="onClickTab">
-        <el-tab-pane v-for="(item, index) in tabs" :label="item.label" :name="item.type" :key="index" />
-      </el-tabs>
-    </div>
     <el-card :bordered="false" shadow="never" class="ivu-mt">
       <el-form
         ref="pagination"
         :model="pagination"
-        :label-width="labelWidth"
+        label-width="80px"
         label-position="right"
         @submit.native.prevent
         inline
@@ -39,6 +34,9 @@
           <el-button type="primary" @click="searchList">查询</el-button>
         </el-form-item>
       </el-form>
+      <el-tabs v-model="currentTab" @tab-click="onClickTab">
+        <el-tab-pane v-for="(item, index) in tabs" :label="item.label" :name="item.type" :key="index" />
+      </el-tabs>
       <el-table
         :data="tbody"
         ref="table"
@@ -89,7 +87,7 @@
       </div>
     </el-card>
     <!-- 详情模态框-->
-    <el-dialog v-model="modals" class="tableBox" title="查看详情" :close-on-click-modal="false" width="750px">
+    <el-dialog :visible.sync="modals" class="tableBox" title="查看详情" :close-on-click-modal="false" width="750px">
       <el-table
         ref="selection"
         :data="tabList3"

@@ -25,7 +25,7 @@
             </div>
             <div class="rulesBox">
               <el-tag
-                class="mr14"
+                class="mr14 mb10"
                 closable
                 color="primary"
                 v-for="(j, indexn) in item.detail"
@@ -37,7 +37,7 @@
                 placeholder="请输入属性名称"
                 v-model.trim="item.detail.attrsVal"
                 @keyup.enter.native="createAttr(item.detail.attrsVal, index)"
-                style="width: 200px"
+                class="mb10 form_content_width"
               />
             </div>
           </el-form-item>

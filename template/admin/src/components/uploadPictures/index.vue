@@ -686,7 +686,6 @@ export default {
     },
     // 选中图片
     changImage(item, index, row) {
-      if (this.$route.path == '/admin/system/file') return;
       let activeIndex = 0;
       if (!item.isSelect) {
         item.isSelect = true;

@@ -331,6 +331,13 @@ export default {
 };
 </script>
 <style lang="less" scoped>
+/deep/ .el-tabs--border-card>.el-tabs__header .el-tabs__item.is-active{
+  border-bottom: none;
+}
+/deep/ .el-tabs__item {
+  height: 40px !important;
+  line-height: 40px !important;
+}
 .head {
   padding: 30px 35px 25px;
   .full {

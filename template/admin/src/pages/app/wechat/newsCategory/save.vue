@@ -23,7 +23,7 @@
                   backgroundSize: '100% 100%',
                 }"
               >
-                <el-button type="error" shape="circle"  @click="del(i)" v-show="isDel"></el-button>
+                <el-button type="error" icon="el-icon-delete"  @click="del(i)" v-show="isDel"></el-button>
               </div>
               <span class="news_sp">{{ item.title }}</span>
             </div>

@@ -5,7 +5,7 @@
         {{ configData.title }}
       </el-col>
       <el-col :span="18" class="slider-box">
-        <Slider v-model="configData.val" show-input @change="sliderChange($event)" :min="configData.min"></Slider>
+        <el-slider v-model="configData.val" show-input @change="sliderChange($event)" :min="configData.min"></el-slider>
       </el-col>
     </div>
   </div>

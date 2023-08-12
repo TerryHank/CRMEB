@@ -5,11 +5,6 @@
         :title="$route.meta.title"
         :backUrl="$routeProStr + '/marketing/store_bargain/index'"></pages-header>
     <cards-data :cardLists="cardLists" v-if="cardLists.length" class="ivu-mt-16"></cards-data>
-    <div>
-      <el-tabs v-model="type" @tab-click="onClickTab">
-        <el-tab-pane v-for="(item, index) in tabs" :label="item.label" :name="item.type" :key="index" />
-      </el-tabs>
-    </div>
     <el-card :bordered="false" shadow="never" class="ivu-mt">
       <el-form
         ref="pagination"
@@ -39,6 +34,9 @@
           <el-button type="primary" @click="searchList">查询</el-button>
         </el-form-item>
       </el-form>
+      <el-tabs v-model="type" @tab-click="onClickTab">
+        <el-tab-pane v-for="(item, index) in tabs" :label="item.label" :name="item.type" :key="index" />
+      </el-tabs>
       <el-table
         :data="tbody"
         ref="table"
@@ -149,7 +147,7 @@ export default {
       },
       id: 0,
       tbody: [],
-      labelWidth: 75,
+      labelWidth: '80px',
       total: 0,
       tabs: [
         {
@@ -246,13 +244,13 @@ export default {
           col: 6,
           count: 0,
           name: '砍价成功数',
-          className: 'ios-speedometer-outline',
+          className: 'iconkanjiachenggong',
         },
         {
           col: 6,
           count: 0,
           name: '支付订单额（元）',
-          className: '',
+          className: 'iconzhifudingdan',
         },
         {
           col: 6,

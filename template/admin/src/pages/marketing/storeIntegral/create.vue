@@ -155,13 +155,15 @@
               <el-col :span="24">
                 <el-form-item label="规格选择：">
                   <el-table
+                      ref="multipleTable"
                     :data="specsData"
                     border
+                    :row-key="getRowKeys"
                     class="mt25"
                     highlight-current-row
                     @selection-change="changeCheckbox"
                   >
-                    <el-table-column type="selection" width="55"> </el-table-column>
+                    <el-table-column type="selection" :reserve-selection="true" width="55"> </el-table-column>
                     <el-table-column
                       :label="item.title"
                       :min-width="item.minWidth"
@@ -535,12 +537,18 @@ export default {
             }
           }
           that.formValidate.attrs = attr;
+          attr.forEach(row => {
+            that.$refs.multipleTable.toggleRowSelection(row, true)
+          });
           this.spinShow = false;
         })
         .catch((res) => {
           this.spinShow = false;
           this.$message.error(res.msg);
         });
+    },
+    getRowKeys(row){
+      return row.id;
     },
     // 下一步
     next(name) {

@@ -11,7 +11,7 @@
       </div>
     </div>
 
-    <el-card :bordered="false" shadow="never" style="margin: 0 10px">
+    <el-card :bordered="false" shadow="never">
       <div class="diy-wrapper">
         <!-- 左侧 -->
         <div class="left">
@@ -67,7 +67,10 @@
           <!--                    <div style="padding: 0 20px"><el-button type="primary" style="width: 100%" @click="saveConfig">保存</el-button></div>-->
           <div class="wrapper" v-else :style="'height:' + (clientHeight - 200) + 'px;'">
             <div class="link-item" v-for="(item, index) in urlList" :key="index">
-              <div class="name">{{ item.name }}</div>
+              <div class="acea-row row-between-wrapper">
+                <div class="name">{{ item.name }}</div>
+                <span class="copy_btn" @click="onCopy(item.example)">复制</span>
+              </div>
               <div class="link-txt">地址：{{ item.url }}</div>
               <div class="params">
                 <span class="txt">参数：</span>
@@ -75,7 +78,6 @@
               </div>
               <div class="lable">
                 <p class="txt">例如：{{ item.example }}</p>
-                <el-button size="small" @click="onCopy(item.example)">复制 </el-button>
               </div>
             </div>
           </div>
@@ -87,7 +89,9 @@
         >
           <div class="acticons">
             <el-button class="bnt mb10" @click="showTitle">页面设置</el-button>
+            <span></span>
             <el-button class="bnt mb10" @click="nameModal = true">另存模板</el-button>
+            <span></span>
             <el-button class="bnt" @click="reast">重置</el-button>
           </div>
           <div class="content">
@@ -1146,6 +1150,9 @@ export default {
       .name {
         font-size: 14px;
         color: #1890FF;
+      }
+      .copy_btn{
+        cursor pointer;
       }
 
       .link-txt {

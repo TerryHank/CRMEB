@@ -195,9 +195,7 @@ class RoutineServices extends BaseServices
         $user = app()->make(WechatUserServices::class)->wechatOauthAfter([$openid, $wechatInfo, $spreadId, $login_type, $userType]);
         $token = $this->createToken((int)$user['uid'], 'api');
         if ($token) {
-            /** @var UserVisitServices $visitServices */
-            $visitServices = app()->make(UserVisitServices::class);
-            $visitServices->loginSaveVisit($user);
+            app()->make(UserVisitServices::class)->loginSaveVisit($user);
             return [
                 'token' => $token['token'],
                 'expires_time' => $token['params']['exp'],

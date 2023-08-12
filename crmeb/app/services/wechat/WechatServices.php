@@ -19,7 +19,6 @@ use app\services\user\UserVisitServices;
 use crmeb\exceptions\ApiException;
 use crmeb\services\app\MiniProgramService;
 use crmeb\services\CacheService;
-use crmeb\services\CacheService as Cache;
 use crmeb\services\app\WechatService as WechatAuthService;
 use crmeb\services\oauth\OAuth;
 use crmeb\services\pay\Pay;
@@ -100,6 +99,99 @@ class WechatServices extends BaseServices
     {
         return json_decode(WechatAuthService::jsSdk($url), true);
     }
+
+    /**
+     * 公众号授权登录，返回token
+     * @param $spread
+     * @return array
+     * @throws \Psr\SimpleCache\InvalidArgumentException
+     * @throws \think\db\exception\DataNotFoundException
+     * @throws \think\db\exception\DbException
+     * @throws \think\db\exception\ModelNotFoundException
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/12
+     */
+    public function authLogin($spread = '')
+    {
+        /** @var OAuth $oauth */
+        $oauth = app()->make(OAuth::class);
+        $wechatInfo = $oauth->oauth();
+        if (!isset($wechatInfo['nickname'])) {
+            $wechatInfo = $oauth->getUserInfo($wechatInfo['openid']);
+            if (!isset($wechatInfo['nickname']))
+                throw new ApiException(410131);
+            if (isset($wechatInfo['tagid_list']))
+                $wechatInfo['tagid_list'] = implode(',', $wechatInfo['tagid_list']);
+        } else {
+            if (isset($wechatInfo['privilege'])) unset($wechatInfo['privilege']);
+        }
+        $wechatInfo['user_type'] = 'wechat';
+        $openid = $wechatInfo['openid'];
+        /** @var WechatUserServices $wechatUserServices */
+        $wechatUserServices = app()->make(WechatUserServices::class);
+        $user = $wechatUserServices->getAuthUserInfo($openid, 'wechat');
+        $createData = [$openid, $wechatInfo, $spread, 'wechat', 'wechat'];
+        //获取是否强制绑定手机号
+        $storeUserMobile = sys_config('store_user_mobile');
+        if ($storeUserMobile && !$user) {
+            $userInfoKey = md5($openid . '_' . time() . '_wechat');
+            CacheService::set($userInfoKey, $createData, 7200);
+            $bindPhone = false;
+            $user = app()->make(WechatUserServices::class)->getAuthUserInfo($openid, 'wechat');
+            if (sys_config('store_user_mobile') && (($user && $user['phone'] == '') || !$user)) $bindPhone = true;
+            return ['bindPhone' => $bindPhone, 'key' => $userInfoKey];
+        } else if (!$user) {
+            $user = $wechatUserServices->wechatOauthAfter($createData);
+        } else {
+            if (!$user['status']) throw new ApiException(410027);
+            //更新用户信息
+            $wechatUserServices->wechatUpdata([$user['uid'], $wechatInfo]);
+        }
+        $token = $this->createToken((int)$user['uid'], 'api');
+        if ($token) {
+            /** @var UserVisitServices $visitServices */
+            $visitServices = app()->make(UserVisitServices::class);
+            $visitServices->loginSaveVisit($user);
+            $token['userInfo'] = $user;
+            return $token;
+        } else {
+            throw new ApiException(410019);
+        }
+    }
+
+    /**
+     * 公众号强制绑定手机号
+     * @param $key
+     * @param $phone
+     * @return array
+     * @throws \Psr\SimpleCache\InvalidArgumentException
+     * @throws \think\db\exception\DataNotFoundException
+     * @throws \think\db\exception\DbException
+     * @throws \think\db\exception\ModelNotFoundException
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/12
+     */
+    public function authBindingPhone($key, $phone)
+    {
+        [$openid, $wechatInfo, $spreadId, $login_type, $userType] = CacheService::get($key);
+        $wechatInfo['phone'] = $phone;
+        //写入用户信息
+        $user = app()->make(WechatUserServices::class)->wechatOauthAfter([$openid, $wechatInfo, $spreadId, $login_type, $userType]);
+        $token = $this->createToken((int)$user['uid'], 'api');
+        if ($token) {
+            app()->make(UserVisitServices::class)->loginSaveVisit($user);
+            return [
+                'token' => $token['token'],
+                'expires_time' => $token['params']['exp'],
+                'bindName' => (int)sys_config('get_avatar') && $user['avatar'] == sys_config('h5_avatar'),
+            ];
+        } else {
+            throw new ApiException(410019);
+        }
+    }
+
 
     /**
      * 公众号授权登陆

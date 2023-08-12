@@ -81,9 +81,9 @@
             <span>{{ scope.row.add_time }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="操作" fixed="right" width="170">
+        <el-table-column label="操作" fixed="right" width="120">
           <template slot-scope="scope">
-            <el-dropdown size="small" @command="changeMenu(scope.row, $event, index)" :transfer="true">
+            <el-dropdown size="small" @command="changeMenu(scope.row, $event, scope.$index)" :transfer="true">
               <span class="el-dropdown-link">更多<i class="el-icon-arrow-down el-icon--right"></i> </span>
               <el-dropdown-menu slot="dropdown">
                 <el-dropdown-item command="1">编辑批次名</el-dropdown-item>
@@ -151,7 +151,7 @@
         <el-button type="primary" @click="onSubmit()">提交</el-button>
       </div>
     </el-dialog>
-    <el-dialog :visible.sync="cardModal" title="卡列表" width="1000px">
+    <el-dialog :visible.sync="cardModal" title="卡列表" width="900px">
       <cardList v-if="cardModal" :id="id"></cardList> </el-dialog
     >=
     <el-dialog :visible.sync="modal3" title="二维码">

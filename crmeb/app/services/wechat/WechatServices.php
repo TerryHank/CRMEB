@@ -182,6 +182,7 @@ class WechatServices extends BaseServices
             return [
                 'token' => $token['token'],
                 'expires_time' => $token['params']['exp'],
+                'bindName' => false
             ];
         } else {
             throw new ApiException(410019);

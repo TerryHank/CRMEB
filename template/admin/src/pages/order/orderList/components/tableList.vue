@@ -915,8 +915,8 @@ export default {
   display: none;
 }
 /deep/ .el-tabs__item {
-  height: 54px !important;
-  line-height: 54px !important;
+  height: 54px;
+  line-height: 54px;
 }
 img {
   height: 36px;

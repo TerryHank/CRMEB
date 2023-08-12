@@ -97,9 +97,7 @@ class RoutineServices extends BaseServices
         $user = app()->make(WechatUserServices::class)->wechatOauthAfter($createData);
         $token = $this->createToken((int)$user['uid'], 'api');
         if ($token) {
-            /** @var UserVisitServices $visitServices */
-            $visitServices = app()->make(UserVisitServices::class);
-            $visitServices->loginSaveVisit($user);
+            app()->make(UserVisitServices::class)->loginSaveVisit($user);
             return [
                 'token' => $token['token'],
                 'expires_time' => $token['params']['exp'],
@@ -161,9 +159,7 @@ class RoutineServices extends BaseServices
         $user = $wechatUserServices->wechatOauthAfter([$openid, $wechatInfo, $spreadId, $login_type, $userType]);
         $token = $this->createToken((int)$user['uid'], 'api');
         if ($token) {
-            /** @var UserVisitServices $visitServices */
-            $visitServices = app()->make(UserVisitServices::class);
-            $visitServices->loginSaveVisit($user);
+            app()->make(UserVisitServices::class)->loginSaveVisit($user);
             return [
                 'token' => $token['token'],
                 'expires_time' => $token['params']['exp'],
@@ -178,6 +174,9 @@ class RoutineServices extends BaseServices
      * 小程序手机号登录
      * @param $key
      * @param $phone
+     * @param string $spread_code
+     * @param string $spread_spid
+     * @param string $code
      * @return array
      * @throws \Psr\SimpleCache\InvalidArgumentException
      * @throws \think\db\exception\DataNotFoundException
@@ -187,12 +186,32 @@ class RoutineServices extends BaseServices
      * @email: 442384644@qq.com
      * @date: 2023/8/12
      */
-    public function phoneLogin($key, $phone)
+    public function phoneLogin($key, $phone, $spread = '', $spid = '', $code = '')
     {
-        [$openid, $wechatInfo, $spreadId, $login_type, $userType] = CacheService::get($key);
-        $wechatInfo['phone'] = $phone;
+        if ($code == '') {
+            [$openid, $routineInfo, $spid, $login_type, $userType] = CacheService::get($key);
+            $routineInfo['phone'] = $phone;
+            $createData = [$openid, $routineInfo, $spid, $login_type, $userType];
+        } else {
+            $userInfoConfig = app()->make(OAuth::class, ['mini_program'])->oauth($code, ['silence' => true]);
+            if (!isset($userInfoConfig['openid'])) {
+                throw new ApiException(410078);
+            }
+            $routineInfo = ['unionid' => $userInfoConfig['unionid'] ?? ''];
+            $info = app()->make(QrcodeServices::class)->getOne(['id' => $spread, 'status' => 1]);
+            if ($spread && $info) {
+                $spid = $info['third_id'];
+            }
+            $openid = $userInfoConfig['openid'];
+            $routineInfo['openid'] = $openid;
+            $routineInfo['spid'] = $spid;
+            $routineInfo['code'] = $spread;
+            $routineInfo['session_key'] = $userInfoConfig['session_key'];
+            $routineInfo['headimgurl'] = sys_config('h5_avatar');
+            $createData = [$openid, $routineInfo, $spid, 'routine', 'routine'];
+        }
         //写入用户信息
-        $user = app()->make(WechatUserServices::class)->wechatOauthAfter([$openid, $wechatInfo, $spreadId, $login_type, $userType]);
+        $user = app()->make(WechatUserServices::class)->wechatOauthAfter($createData);
         $token = $this->createToken((int)$user['uid'], 'api');
         if ($token) {
             app()->make(UserVisitServices::class)->loginSaveVisit($user);

@@ -97,6 +97,9 @@ class AuthController
      * @param string $key
      * @param string $phone
      * @param string $captcha
+     * @param string $spread_code
+     * @param string $spread_spid
+     * @param string $code
      * @return \think\Response
      * @throws \Psr\SimpleCache\InvalidArgumentException
      * @throws \think\db\exception\DataNotFoundException
@@ -106,7 +109,7 @@ class AuthController
      * @email: 442384644@qq.com
      * @date: 2023/8/12
      */
-    public function phoneLogin($key = '', $phone = '', $captcha = '')
+    public function phoneLogin($key = '', $phone = '', $captcha = '', $spread_code = '', $spread_spid = '', $code = '')
     {
         //验证验证码
         $verifyCode = CacheService::get('code_' . $phone);
@@ -118,7 +121,7 @@ class AuthController
             return app('json')->fail(410010);
         }
         CacheService::delete('code_' . $phone);
-        $data = $this->services->phoneLogin($key, $phone);
+        $data = $this->services->phoneLogin($key, $phone, $spread_code, $spread_spid, $code);
         return app('json')->success($data);
     }
 

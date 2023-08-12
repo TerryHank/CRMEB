@@ -6,7 +6,8 @@
 					<view class='left acea-row row-between-wrapper'>
 						<img :src="sginTip" alt="" srcset="">
 					</view>
-					<navigator class='right acea-row row-middle' hover-class='none' url='/pages/users/user_sgin_list/index'>
+					<navigator class='right acea-row row-middle' hover-class='none'
+						url='/pages/users/user_sgin_list/index'>
 						<view>{{$t(`明细`)}}</view>
 					</navigator>
 				</view>
@@ -26,7 +27,8 @@
 				<view class='list acea-row row-between-wrapper'>
 					<template v-if="signMode == 0">
 						<view class='mot-item' v-for="(item,index) in signSystemList" :key="index">
-							<view class="row" :class="{'sgin-day':e.sign_day,'last-day':e.is_sign}" v-for="(e,i) in item" :key="i">
+							<view class="row" :class="{'sgin-day':e.sign_day,'last-day':e.is_sign}"
+								v-for="(e,i) in item" :key="i">
 								<view class="type-img">
 									<img v-if="!e.is_sign" :src="getTypeImg(e.type,e.is_sign)" alt="" srcset="">
 									<text v-else class="iconfont icon-xuanzhong1"></text>
@@ -37,8 +39,8 @@
 					</template>
 					<template v-else>
 						<view class='mot-item' v-for="(item,index) in signSystemList" :key="index">
-							<view class="mot-item-box" :class="{'sgin-day':e.sign_day,'last-day':e.is_sign}" v-for="(e,i) in item"
-								:key="i">
+							<view class="mot-item-box" :class="{'sgin-day':e.sign_day,'last-day':e.is_sign}"
+								v-for="(e,i) in item" :key="i">
 								<view class="row">
 									<view class='num'>+{{e.point}}</view>
 									<view class="type-img">
@@ -232,7 +234,7 @@
 						setTimeout(function() {
 							uni.navigateBack();
 						}, 2000)
-						
+
 					}
 				})
 			},
@@ -546,10 +548,11 @@
 
 	.sign .wrapper .list {
 		.mot-item {
-			width: 100%;
 			display: flex;
 			margin-bottom: 20rpx;
+			width: 100%;
 
+			// justify-content: space-between;
 			.row.sgin-day {
 				border: 2rpx solid var(--view-op-point-eight);
 			}
@@ -589,7 +592,6 @@
 			flex-direction: column;
 			justify-content: space-between;
 			align-items: center;
-			width: 100%;
 
 			.text {
 				font-size: 24rpx;
@@ -616,17 +618,23 @@
 			}
 		}
 
+		.mot-item-box:last-child {
+			.row {
+				margin-right: 0;
+			}
+		}
+
 		.row {
 			display: flex;
 			flex-direction: column;
 			align-items: center;
 			justify-content: center;
-			width: 80rpx;
-			height: 136rpx;
+			height: 110rpx;
 			background: #F5F5F5;
 			border-radius: 16rpx;
+			width: 80rpx;
 			margin-right: 14rpx;
-			padding: 28rpx 16rpx 16rpx;
+			
 
 			.type-img {
 				display: flex;
@@ -717,7 +725,7 @@
 	}
 
 	.sign .wrapper .but.on {
-		
+
 		background-color: var(--view-minorColor) !important;
 	}
 

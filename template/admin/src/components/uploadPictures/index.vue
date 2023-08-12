@@ -92,7 +92,7 @@
         <div class="pictrueList acea-row" :class="{ 'is-modal': !isPage }">
           <div v-if="lietStyle == 'list'" style="width: 100%">
             <div v-show="isShowPic" class="imagesNo">
-              <i class="el-icon-picture" style="color:#dbdbdb;font-size: 60px;"></i>
+              <i class="el-icon-picture" style="color: #dbdbdb; font-size: 60px"></i>
               <span class="imagesNo_sp">图片库为空</span>
             </div>
             <div class="acea-row mb10">
@@ -108,11 +108,14 @@
                     <a href="#" class="demo-badge"></a>
                   </el-badge>
                 </p>
-                <img
-                  :class="item.isSelect ? 'on' : ''"
-                  v-lazy="item.satt_dir"
-                  @click.stop="changImage(item, index, pictrueList)"
-                />
+                <div class="img">
+                  <img
+                    :class="item.isSelect ? 'on' : ''"
+                    v-lazy="item.satt_dir"
+                    @click.stop="changImage(item, index, pictrueList)"
+                  />
+                </div>
+
                 <div style="operate-item " @mouseenter="enterLeave(item)" @mouseleave="enterLeave(item)">
                   <p v-if="!item.isEdit">
                     {{ item.editName }}
@@ -319,24 +322,24 @@ export default {
       let method = node.cate_id ? routeDel : routeCateDel;
       this.$msgbox({
         title: '提示',
-        message:'是否确定删除该菜单',
+        message: '是否确定删除该菜单',
         showCancelButton: true,
         cancelButtonText: '取消',
         confirmButtonText: '删除',
         iconClass: 'el-icon-warning',
-        confirmButtonClass: 'btn-custom-cancel'
-      }).then(() => {
-        method(node.id)
-          .then((res) => {
-            this.$message.success(res.msg);
-            node.remove();
-          })
-          .catch((err) => {
-            this.$message.error(err);
-          });
-      }).catch(() => {
-
+        confirmButtonClass: 'btn-custom-cancel',
       })
+        .then(() => {
+          method(node.id)
+            .then((res) => {
+              this.$message.success(res.msg);
+              node.remove();
+            })
+            .catch((err) => {
+              this.$message.error(err);
+            });
+        })
+        .catch(() => {});
     },
 
     onChangeName(params) {
@@ -683,7 +686,7 @@ export default {
     },
     // 选中图片
     changImage(item, index, row) {
-      if(this.$route.path == '/admin/system/file') return
+      if (this.$route.path == '/admin/system/file') return;
       let activeIndex = 0;
       if (!item.isSelect) {
         item.isSelect = true;
@@ -784,10 +787,19 @@ export default {
 .is-modal .pictrueList_pic {
   width: 100px;
   margin-right: 10px !important;
-
-  img {
-    width: 100%;
+  .img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
     height: 100px;
+    background-color: rgb(248, 248, 248);
+
+    img {
+      max-width: 100%;
+      max-height: 100px;
+      // object-fit: cover;
+    }
   }
 }
 .pictrueList_pic {
@@ -795,10 +807,19 @@ export default {
   width: 146px;
   cursor: pointer;
   margin-right: 19px !important;
-  img {
+  .img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 146px;
     height: 146px;
-    object-fit: cover;
+    background-color: rgb(248, 248, 248);
+
+    img {
+      max-width: 146px;
+      max-height: 146px;
+      // object-fit: cover;
+    }
   }
 
   p {
@@ -940,7 +961,7 @@ export default {
   // width: 100%;
   overflow-x: hidden;
   overflow-y: auto;
-   min-height: 463px;
+  min-height: 463px;
 }
 .right-col {
   // flex: 1;

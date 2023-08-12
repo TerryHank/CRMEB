@@ -33,7 +33,7 @@ class WechatController
 
     /**
      * 公众号授权登录，返回token
-     * @param $key
+     * @param $spread
      * @return \think\Response
      * @throws \Psr\SimpleCache\InvalidArgumentException
      * @throws \think\db\exception\DataNotFoundException
@@ -43,9 +43,9 @@ class WechatController
      * @email: 442384644@qq.com
      * @date: 2023/8/12
      */
-    public function authLogin($key)
+    public function authLogin($spread = '')
     {
-        $data = $this->services->authLogin($key);
+        $data = $this->services->authLogin($spread);
         return app('json')->success($data);
     }
 
@@ -78,6 +78,22 @@ class WechatController
         $data = $this->services->authBindingPhone($key, $phone);
         return app('json')->success($data);
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     /**
      * 公众号授权登陆

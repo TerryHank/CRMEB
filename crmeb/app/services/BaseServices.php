@@ -11,6 +11,8 @@
 
 namespace app\services;
 
+use app\services\user\UserServices;
+use crmeb\exceptions\ApiException;
 use crmeb\utils\JwtAuth;
 use think\facade\Db;
 use think\facade\Config;
@@ -92,6 +94,9 @@ abstract class BaseServices
     {
         /** @var JwtAuth $jwtAuth */
         $jwtAuth = app()->make(JwtAuth::class);
+        if ($type == 'api' && !app()->make(UserServices::class)->value(['uid' => $id], 'status')) {
+            throw new ApiException(410027);
+        }
         return $jwtAuth->createToken($id, $type, ['pwd' => md5($pwd)]);
     }
 

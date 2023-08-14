@@ -1,9 +1,9 @@
     /**
-     * {%name%}一对一关联
-     * @date {%date%}
+     * {%NAME%}一对一关联
+     * @date {%DATE%}
      * @return \think\model\relation\HasOne
      */
-    public function {%field%}HasOne()
+    public function {%FIELD%}HasOne()
     {
-        return $this->hasOne({%class%}, '{%foreignKey%}', '{%localKey%}');
+        return $this->hasOne({%CLASS%}, '{%FOREIGN_KEY%}', '{%LOCAL_KEY%}');
     }

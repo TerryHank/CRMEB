@@ -13,6 +13,8 @@
 
 namespace crmeb\services\crud;
 
+use crmeb\services\crud\enum\ActionEnum;
+use crmeb\services\crud\enum\FormTypeEnum;
 use think\helper\Str;
 
 /**
@@ -50,60 +52,186 @@ class Controller extends Make
      */
     public function handle(string $name, array $options = [])
     {
+        $this->options = $options;
+
         $path = $options['path'] ?? '';
         $field = $options['field'] ?? [];
         $hasOneFields = $options['hasOneField'] ?? [];
 
-        $contentPhp = '';
-        $var = ["{%date%}", '{%validateName%}', '{%field-php%}', '{%field%}', '{%with%}', '{%other-php%}'];
-        $fieldPhp = [$this->value['date'], $options['validateName'] ?? ''];
-        $action = ['index', 'create', 'save', 'edit', 'update', 'delete', 'read'];
+        $this->value['MODEL_NAME'] = $options['modelName'] ?? $name;
+        $this->value['NAME_CAMEL'] = Str::studly($name);
+        $this->value['PATH'] = $this->getfolderPath($path);
 
-        if ($field) {
-            $fieldStr = '';
-            foreach ($field as $k) {
-                $fieldStr .= $this->tab(3) . "['$k', ''],\n";
-            }
-            $fieldPhp[] = $fieldStr;
-        } else {
-            $fieldPhp[] = '';
+        return $this->setUseContent()
+            ->setControllerContent($field,
+                $options['searchField'] ?? [],
+                $name,
+                $options['columnField'] ?? [],
+                $hasOneFields)
+            ->setController($name, $path);
+    }
+
+    /**
+     * 设置控制器内容
+     * @param string $name
+     * @param string $path
+     * @return $this
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/12
+     */
+    protected function setController(string $name, string $path)
+    {
+        [$className, $contentController] = $this->getStubContent($name, 'controller');
+
+        $this->value['NAME'] = $className;
+
+        $contentStr = str_replace($this->var, $this->value, $contentController);
+        $filePath = $this->getFilePathName($path, $this->value['NAME_CAMEL']);
+        $this->usePath = $this->value['PATH'];
+
+        $this->setPathname($filePath);
+        $this->setContent($contentStr);
+
+        return $this;
+    }
+
+    /**
+     * 设置use内容
+     * @return $this
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/12
+     */
+    protected function setUseContent()
+    {
+        $this->value['USE_PHP'] = "use " . str_replace('/', '\\', $this->options['usePath']) . "Services;\n";
+
+        return $this;
+    }
+
+    /**
+     * 设置控制器内容
+     * @param array $field
+     * @param array $searchField
+     * @param string $name
+     * @param array $columnField
+     * @param array $hasOneFields
+     * @return $this
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/12
+     */
+    protected function setControllerContent(array $field, array $searchField, string $name, array $columnField, array $hasOneFields)
+    {
+        $var = [
+            "{%DATE%}",
+            '{%VALIDATE_NAME%}',
+            '{%FIELD_PHP%}',
+            '{%FIELD%}',
+            '{%WITH%}',
+            '{%OTHER_PHP%}'
+        ];
+
+        $replace = [
+            $this->value['DATE'],
+            $this->options['validateName'] ?? '',
+            $this->getSearchFieldContent($field),
+            $this->getSearchListFieldContent($columnField),
+            $this->getSearchListWithContent($hasOneFields),
+            $this->getSearchListOtherContent($columnField),
+        ];
+
+        $this->value['CONTENT_PHP'] = str_replace($var, $replace, $this->getStubControllerContent($name, $searchField));
+
+        return $this;
+    }
+
+    /**
+     * 获取搜索字段内容
+     * @param array $field
+     * @return string
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/12
+     */
+    protected function getSearchFieldContent(array $field)
+    {
+        $fieldStr = '';
+        foreach ($field as $k) {
+            $fieldStr .= $this->tab(3) . "['$k', ''],\n";
         }
 
-        foreach ($action as $item) {
-            [$class, $stub] = $this->getStubContent($name, $item);
+        return $fieldStr;
+    }
+
+    /**
+     * 提取控制器模板内容
+     * @param string $name
+     * @param array $searchField
+     * @return string
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/12
+     */
+    protected function getStubControllerContent(string $name, array $searchField)
+    {
+        $contentPhp = '';
+        foreach (ActionEnum::ACTION_ALL as $item) {
+            [, $stub] = $this->getStubContent($name, $item);
             //搜索替换控制器中代码
-            if ($item === 'index') {
-                $str = $this->getSearchPhpContent($options['searchField'] ?? []);
-                $stub = $str ? str_replace(['{%field-php%}'], [$str], $stub) : '';
+            if ($item === ActionEnum::INDEX) {
+                $str = $this->getSearchPhpContent($searchField);
+                $stub = $str ? str_replace([
+                    '{%FIELD_PHP%}'
+                ], [
+                    $str
+                ], $stub) : '';
                 $contentPhp .= $stub . "\r\n";
             } else {
                 $contentPhp .= $stub . "\r\n";
             }
         }
-        unset($item);
 
-        $otherContent = '';
+        return $contentPhp;
+    }
+
+    /**
+     * 设置搜索字段展示
+     * @param array $columnField
+     * @return string
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/12
+     */
+    protected function getSearchListFieldContent(array $columnField)
+    {
         $select = [];
-        foreach ($options['columnField'] ?? [] as $item) {
+        foreach ($columnField as $item) {
             //处理查询字段
-            if (in_array($item['type'], ['radio', 'select', 'checkbox'])) {
-                if ('checkbox' == $item['type']) {
-                    if (!$otherContent) {
-                        $otherContent .= "\n";
-                    }
-                    $otherContent .= $this->tab(2) . '$data[\'' . $item['field'] . '\'] = json_encode($data[\'' . $item['field'] . "']);\n";
-                }
+            if (in_array($item['type'], [FormTypeEnum::RADIO, FormTypeEnum::SELECT, FormTypeEnum::CHECKBOX])) {
                 $select[] = $item['field'] . ' as ' . $item['field'] . $this->attrPrefix;
             }
         }
         unset($item);
 
-        $fieldPhp[] = $select ? '\'*\',\'' . implode('\',\'', $select) . '\'' : '*';
+        return $select ? '\'*\',\'' . implode('\',\'', $select) . '\'' : '*';
+    }
 
+    /**
+     * 设置搜索关联内容
+     * @param array $hasOneFields
+     * @return string
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/12
+     */
+    protected function getSearchListWithContent(array $hasOneFields)
+    {
         $with = [];
         foreach ($hasOneFields as $item) {
             if (isset($item['hasOne'])) {
-                [$modelName, $foreignKey] = is_array($item['hasOne']) ? $item['hasOne'] : [$item['hasOne'], 'id'];
+                [$modelName,] = is_array($item['hasOne']) ? $item['hasOne'] : [$item['hasOne'], 'id'];
                 $modelName = Model::getHasOneNamePases($modelName);
                 if (!$modelName) {
                     continue;
@@ -113,30 +241,33 @@ class Controller extends Make
         }
         unset($item);
 
-        $fieldPhp[] = $with ? implode(',', $with) : '[]';
+        return $with ? implode(',', $with) : '[]';
+    }
 
-        $fieldPhp[] = $otherContent;
-
-        if ($var && $fieldPhp) {
-            $contentPhp = str_replace($var, $fieldPhp, $contentPhp);
+    /**
+     * 设置搜索其他内容
+     * @param array $columnField
+     * @return string
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/12
+     */
+    protected function getSearchListOtherContent(array $columnField)
+    {
+        $otherContent = '';
+        foreach ($columnField as $item) {
+            //处理查询字段
+            if (in_array($item['type'], [FormTypeEnum::RADIO, FormTypeEnum::SELECT, FormTypeEnum::CHECKBOX])) {
+                if (FormTypeEnum::CHECKBOX == $item['type']) {
+                    if (!$otherContent) {
+                        $otherContent .= "\n";
+                    }
+                    $otherContent .= $this->tab(2) . '$data[\'' . $item['field'] . '\'] = json_encode($data[\'' . $item['field'] . "']);\n";
+                }
+            }
         }
 
-        [$className, $contentController] = $this->getStubContent($name, 'controller');
-
-        $this->value['modelName'] = $options['modelName'] ?? $name;
-        $this->value['nameCamel'] = Str::studly($name);
-        $this->value['name'] = $className;
-        $this->value['path'] = $this->getfolderPath($path);
-        $this->value['content-php'] = $contentPhp;
-        $this->value['use-php'] = "use " . str_replace('/', '\\', $options['usePath']) . "Services;\n";
-
-        $contentStr = str_replace($this->var, $this->value, $contentController);
-
-        $filePath = $this->getFilePathName($path, $this->value['nameCamel']);
-        $this->usePath = $this->value['path'];
-        $this->setPathname($filePath);
-        $this->setContent($contentStr);
-        return $this;
+        return $otherContent;
     }
 
     /**

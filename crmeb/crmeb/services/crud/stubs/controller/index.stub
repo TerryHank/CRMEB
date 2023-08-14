@@ -1,12 +1,12 @@
     /**
      * 列表
-     * @date {%date%}
+     * @date {%DATE%}
      * @return \think\Response
      */
     public function index()
     {
         $where = $this->request->getMore([
-{%field-php%}
+{%FIELD_PHP%}
         ]);
         return app('json')->success($this->service->getCrudListIndex($where));
     }

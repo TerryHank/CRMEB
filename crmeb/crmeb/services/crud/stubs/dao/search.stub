@@ -3,7 +3,7 @@
      * @param array $where
      * @return \crmeb\basic\BaseModel
      * @throws \ReflectionException
-     * @date {%date%}
+     * @date {%DATE%}
      */
     public function searchCrudModel(array $where = [], $field = ['*'], string $order = '', array $with = [])
     {
@@ -11,5 +11,5 @@
             $query->order($order);
         })->when($with, function ($query) use ($with) {
             $query->with($with);
-        }){%content-search-php%}
+        }){%CONTENT_SEARCH_PHP%}
     }

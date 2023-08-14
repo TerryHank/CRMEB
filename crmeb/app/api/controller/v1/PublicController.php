@@ -688,8 +688,8 @@ class PublicController
         $data['yue_pay_status'] = sys_config('yue_pay_status') == 1 && sys_config('balance_func_status') != 0;//余额是否启用
         $data['offline_pay_status'] = sys_config('offline_pay_status') == 1;//线下是否启用
         $data['friend_pay_status'] = sys_config('friend_pay_status') == 1;//好友是否启用
-        $data['wechat_auth_switch'] = (int)sys_config('wechat_auth_switch');//微信登录开关
-        $data['phone_auth_switch'] = (int)sys_config('phone_auth_switch');//手机号登录开关
+        $data['wechat_auth_switch'] = (int)in_array(1, sys_config('routine_auth_type'));//微信登录开关
+        $data['phone_auth_switch'] = (int)in_array(2, sys_config('routine_auth_type'));//手机号登录开关
         return app('json')->success($data);
     }
 }

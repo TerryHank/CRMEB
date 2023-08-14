@@ -28,7 +28,6 @@ import {
 } from './../config/cache';
 import Routine from '@/libs/routine';
 
-const BASIC_CONFIG = uni.getStorageSync('BASIC_CONFIG')
 
 function prePage() {
 	let pages = getCurrentPages();
@@ -90,6 +89,7 @@ function _toLogin(push, pathLogin) {
 
 	// #ifdef MP
 	let url
+	const BASIC_CONFIG = Cache.get('BASIC_CONFIG')
 	if (!BASIC_CONFIG.wechat_auth_switch) {
 		url = '/pages/users/binding_phone/index?pageType=0'
 	} else {

@@ -136,6 +136,10 @@
 				this.globalData.isIframe = false;
 			}
 			// #endif
+			basicConfig().then(res => {
+				Cache.set('BASIC_CONFIG', res.data)
+				uni.setStorageSync('BASIC_CONFIG', res.data);
+			})
 			colorChange('color_change').then(res => {
 				uni.setStorageSync('is_diy', res.data.is_diy)
 				uni.$emit('is_diy', res.data.is_diy)
@@ -179,10 +183,7 @@
 				}
 				uni.setStorageSync('LANG_VERSION', version)
 			})
-			basicConfig().then(res => {
-				Cache.set('BASIC_CONFIG', res.data)
-				uni.setStorageSync('BASIC_CONFIG', res.data);
-			})
+
 			// #ifdef APP-PLUS || H5
 			uni.getSystemInfo({
 				success: function(res) {

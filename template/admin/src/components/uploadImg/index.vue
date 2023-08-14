@@ -421,8 +421,8 @@ export default {
     min-height: 500px
 }
 .pictrue {
-  width: 60px;
-  height: 60px;
+  width: 60px !important;
+  height: 60px !important;
   border: 1px dotted rgba(0, 0, 0, 0.1);
   margin-right: 10px;
   position: relative;

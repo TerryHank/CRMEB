@@ -368,6 +368,10 @@
 		height: 438rpx;
 	}
 
+	.sign {
+		padding-bottom: 40rpx;
+	}
+
 	.sign .header {
 		width: 100%;
 	}
@@ -634,7 +638,7 @@
 			border-radius: 16rpx;
 			width: 80rpx;
 			margin-right: 14rpx;
-			
+
 
 			.type-img {
 				display: flex;
@@ -744,7 +748,7 @@
 
 	.sign .wrapper2 {
 		margin-top: 15rpx;
-		padding: 73rpx 0 0 0;
+		padding: 73rpx 0 56rpx 0;
 	}
 
 	.sign .wrapper2 .tip {
@@ -797,7 +801,7 @@
 	}
 
 	.sign .list3 {
-		margin: 56rpx 37rpx 0 37rpx;
+		margin: 0rpx 37rpx 0 37rpx;
 		border-top: 1px dashed #D8D8D8;
 	}
 

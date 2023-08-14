@@ -67,6 +67,7 @@ class SystemConfigTabServices extends BaseServices
             $menusValue[] = $item->getData();
         }
         $list = get_tree_children($menusValue);
+        $count = 0;
         return compact('list', 'count');
     }
 

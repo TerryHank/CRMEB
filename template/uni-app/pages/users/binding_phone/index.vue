@@ -44,8 +44,8 @@
 			<checkbox-group @click.stop='ChangeIsDefault'>
 				<checkbox :class="inAnimation?'trembling':''" @animationend='inAnimation=false'
 					:checked="protocol ? true : false" /> <text @click.stop='ChangeIsDefault'>{{$t(`已阅读并同意`)}}</text> <text
-					class="main-color" @click="privacy(4)">{{$t(`《用户协议》`)}}</text>
-				{{$t(`与`)}}<text class="main-color" @click="privacy(3)">{{$t(`《隐私协议》`)}}</text>
+					class="main-color" @click.stop="privacy(4)">{{$t(`《用户协议》`)}}</text>
+				{{$t(`与`)}}<text class="main-color" @click.stop="privacy(3)">{{$t(`《隐私协议》`)}}</text>
 			</checkbox-group>
 		</view>
 		<Verify @success="success" :captchaType="'blockPuzzle'" :imgSize="{ width: '330px', height: '155px' }"
@@ -102,6 +102,7 @@
 			}
 		},
 		onLoad(options) {
+			console.log(uni.getStorageSync('BASIC_CONFIG'), "2222")
 			if (options.authKey) {
 				this.authKey = options.authKey
 			}

@@ -352,9 +352,7 @@ class SystemConfig extends AuthController
         if (isset($post['withdrawal_fee'])) {
             if ($post['withdrawal_fee'] < 0 || $post['withdrawal_fee'] > 100) return app('json')->fail('提现手续费范围在0-100之间');
         }
-        if (isset($post['wechat_auth_switch']) && isset($post['phone_auth_switch'])) {
-            if ($post['wechat_auth_switch'] == 0 && $post['phone_auth_switch'] == 0) return app('json')->fail('微信和手机号登录开关至少开启一个');
-        }
+        if (isset($post['routine_auth_type']) && count($post['routine_auth_type']) == 0) return app('json')->fail('微信和手机号登录开关至少开启一个');
 
         foreach ($post as $k => $v) {
             $config_one = $this->services->getOne(['menu_name' => $k]);

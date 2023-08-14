@@ -23,11 +23,11 @@
 		</view>
 		<view class="wechat_login">
 			<view class="btn-wrapper">
+				<!-- #ifdef H5 -->
+				<button hover-class="none" @click="wechatLogin" class="bg-theme btn1">{{$t(`微信登录`)}}</button>
+				<!-- #endif -->
+				<!-- #ifdef MP -->
 				<template v-if="configData.wechat_auth_switch">
-					<!-- #ifdef H5 -->
-					<button hover-class="none" @click="wechatLogin" class="bg-theme btn1">{{$t(`微信登录`)}}</button>
-					<!-- #endif -->
-					<!-- #ifdef MP -->
 					<button class="bg-theme btn1" v-if="bindPhone" open-type="getPhoneNumber"
 						@getphonenumber="getphonenumber">{{$t(`授权登录`)}}</button>
 					<button class="bg-theme btn1" v-else-if="!bindPhone" @click="getAuthLogin">
@@ -39,18 +39,18 @@
 						class="bg-theme btn1">{{$t(`授权登录`)}}</button>
 					<button v-else hover-class="none" open-type="getUserInfo" @getuserinfo="setUserInfo"
 						class="bg-theme btn1">{{$t(`授权登录`)}}</button>
-					<!-- #endif -->
 				</template>
 				<button v-if="configData.phone_auth_switch" hover-class="none" @click="phoneLogin"
 					class="btn2">{{$t(`手机号登录`)}}</button>
+				<!-- #endif -->
 			</view>
 		</view>
 		<view class="protocol">
 			<checkbox-group @click.stop='ChangeIsDefault'>
 				<checkbox :class="inAnimation?'trembling':''" @animationend='inAnimation=false'
 					:checked="protocol ? true : false" /> <text @click.stop='ChangeIsDefault'>{{$t(`已阅读并同意`)}}</text>
-				<text class="main-color" @click="privacy(4)">{{$t(`《用户协议》`)}}</text>
-				{{$t(`与`)}}<text class="main-color" @click="privacy(3)">{{$t(`《隐私协议》`)}}</text>
+				<text class="main-color" @click.stop="privacy(4)">{{$t(`《用户协议》`)}}</text>
+				{{$t(`与`)}}<text class="main-color" @click.stop="privacy(3)">{{$t(`《隐私协议》`)}}</text>
 			</checkbox-group>
 		</view>
 		<block v-if="isUp">
@@ -99,6 +99,9 @@
 	import {
 		HTTP_REQUEST_URL
 	} from '@/config/app';
+	import {
+		isWeixin
+	} from "@/utils";
 	export default {
 		mixins: [colors],
 		data() {
@@ -133,6 +136,7 @@
 			editUserModal
 		},
 		onLoad(options) {
+			console.log(uni.getStorageSync('BASIC_CONFIG'), "1111")
 			if (uni.getUserProfile) {
 				this.canUseGetUserProfile = true
 			}
@@ -383,7 +387,7 @@
 					return
 				}
 				uni.navigateTo({
-					url: `/pages/users/binding_phone/index?authKey=${this.authKey}&pageType=1`
+					url: `/pages/users/binding_phone/index?authKey=${this.authKey}&pageType=0`
 				})
 			},
 			closeEdit() {
@@ -704,6 +708,7 @@
 
 	.wrapper {
 		position: relative;
+		height: 100vh;
 
 		.bag {
 			position: absolute;
@@ -712,7 +717,10 @@
 			width: 100%;
 			opacity: .8;
 			z-index: -1;
+			/* #ifdef H5 */
+			z-index: 0;
 
+			/* #endif */
 			img {
 				width: 100%;
 				height: 838rpx;
@@ -720,13 +728,16 @@
 		}
 
 		.merchant-msg {
-			margin-top: 252rpx;
+			padding-top: 252rpx;
 			display: flex;
 			justify-content: center;
 			align-items: center;
 			flex-direction: column;
 			z-index: 2;
+			/* #ifdef H5 */
+			position: relative;
 
+			/* #endif */
 			img {
 				width: 152rpx;
 				height: 152rpx;

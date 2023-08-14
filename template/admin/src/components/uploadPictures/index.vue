@@ -108,12 +108,8 @@
                     <a href="#" class="demo-badge"></a>
                   </el-badge>
                 </p>
-                <div class="img">
-                  <img
-                    :class="item.isSelect ? 'on' : ''"
-                    v-lazy="item.satt_dir"
-                    @click.stop="changImage(item, index, pictrueList)"
-                  />
+                <div class="img" :class="item.isSelect ? 'on' : ''">
+                  <img v-lazy="item.satt_dir" @click.stop="changImage(item, index, pictrueList)" />
                 </div>
 
                 <div style="operate-item " @mouseenter="enterLeave(item)" @mouseleave="enterLeave(item)">
@@ -841,7 +837,7 @@ export default {
     top: 0;
   }
   /deep/ .el-badge__content.is-fixed {
-    top: 15px;
+    top: 13px;
     right: 25px;
   }
 }
@@ -968,7 +964,9 @@ export default {
 .conter .pictrueList img {
   width: 100%;
 }
-
+.conter .pictrueList .img.on {
+  border: 2px solid #5fb878;
+}
 .conter .pictrueList img.on {
   border: 2px solid #5fb878;
 }

@@ -386,7 +386,6 @@ class SystemRouteServices extends BaseServices
     }
 
 
-
     /**
      * 导入数据
      * @param string $filePath
@@ -444,7 +443,7 @@ class SystemRouteServices extends BaseServices
         return $this->importData($route);
     }
 
-    protected function getParameters(array $api, array $commonParameters, string $type = 'query', $parentId = '')
+    protected function getParameters(array $api, array $commonParameters = [], string $type = 'query', $parentId = '')
     {
         $parameters = [];
         // 获取参数

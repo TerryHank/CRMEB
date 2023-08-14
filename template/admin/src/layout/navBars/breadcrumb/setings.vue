@@ -375,7 +375,19 @@ export default {
       this.setLocalThemeConfig();
     },
     setLocalTheme(val) {
+      console.log(val, this.getThemeConfig.layout);
       let themeSelect = themeList[val];
+      if (['theme-1', 'theme-2'].includes(val)) {
+        themeSelect['--prev-color-primary-light-3'] = '#1870ff';
+      } else if (['theme-3', 'theme-4'].includes(val)) {
+        themeSelect['--prev-color-primary-light-3'] = '#41a584';
+      } else if (['theme-5', 'theme-6'].includes(val)) {
+        themeSelect['--prev-color-primary-light-3'] = '#6934f0';
+      } else if (['theme-7', 'theme-8'].includes(val)) {
+        themeSelect['--prev-color-primary-light-3'] = '#f32d37';
+      } else {
+        themeSelect['--prev-color-primary-light-3'] = '#1870ff';
+      }
       if (['theme-1', 'theme-3', 'theme-5', 'theme-7'].includes(val)) {
         // 这几个为黑色背景主题
         themeSelect['--prev-border-color-lighter'] = '#ebeef5';
@@ -449,7 +461,6 @@ export default {
             themeSelect['--prev-bg-topBarColor'] = '#282c34';
             themeSelect['--prev-color-primary'] = '#6954f0';
             themeSelect['--prev-bg-topBar'] = '#fff';
-
             themeSelect['--prev-bg-menuBarColor'] = '#fff';
             themeSelect['--prev-MenuActiveColor'] = '#fff';
           } else if (val == 'theme-7') {

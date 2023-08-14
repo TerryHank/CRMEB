@@ -432,7 +432,7 @@ class SystemRouteServices extends BaseServices
                         'request_type' => $value['api']['requestBody']['type'],
                         'query' => $this->getParameters($value['api'], $res['commonParameters'] ?: []),
                         'header' => $this->getParameters($value['api'], $res['commonParameters'] ?: [], 'header'),
-                        'request' => $this->getRequest($value['api']['requestBody']['parameters'] ?? []),
+                        'request' => $this->getRequest($value['api']['requestBody'] ?? []),
                         'response' => $this->getResponse($value['api']['responses'][0]['jsonSchema']['properties'] ?? []),
                         'response_example' => $this->getResponseExample($value['api']['responseExamples'] ?? []),
                     ];
@@ -527,14 +527,26 @@ class SystemRouteServices extends BaseServices
      */
     protected function getRequest(array $options)
     {
+        $parameters = $options['parameters'] ?? [];
+        $jsonSchema = $options['jsonSchema']['properties'] ?? [];
+
         $request = [];
-        foreach ($options as $option) {
+        foreach ($parameters as $option) {
             $request[] = [
                 'attribute' => $option['name'],
                 'type' => $option['type'] === 'text' ? 'string' : $option['type'],
                 'must' => 0,
                 'trip' => $option['description'],
                 'id' => $option['id'],
+            ];
+        }
+        foreach ($jsonSchema as $key => $json_option) {
+            $request[] = [
+                'attribute' => $key,
+                'type' => $json_option['type'] === 'text' ? 'string' : $json_option['type'],
+                'must' => 0,
+                'trip' => $json_option['description'] ?? '',
+                'id' => uniqid(),
             ];
         }
         return $request;

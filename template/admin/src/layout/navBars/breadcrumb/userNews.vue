@@ -1,8 +1,8 @@
 <template>
   <div class="layout-navbars-breadcrumb-user-news">
     <div class="head-box">
-      <div class="head-box-title">{{ $t('message.user.newTitle') }}</div>
-      <div class="head-box-btn" v-if="newsList.length > 0" @click="onAllReadClick">{{ $t('message.user.newBtn') }}</div>
+      <div class="head-box-title">通知</div>
+      <div class="head-box-btn" v-if="newsList.length > 0" @click="onAllReadClick">全部已读</div>
     </div>
     <div class="content-box">
       <template v-if="newsList.length > 0">
@@ -17,11 +17,10 @@
       <div class="content-box-empty" v-else>
         <div class="content-box-empty-margin">
           <i class="el-icon-s-promotion"></i>
-          <div class="mt15">{{ $t('message.user.newDesc') }}</div>
+          <div class="mt15">暂无通知</div>
         </div>
       </div>
     </div>
-    <!-- <div class="foot-box" @click="onGoToGiteeClick" v-if="newsList.length > 0">{{ $t('message.user.newGo') }}</div> -->
   </div>
 </template>
 
@@ -36,7 +35,7 @@ export default {
     return {
       newsList: [],
       newOrderAudioLink: null,
-      messageList:[]
+      messageList: [],
     };
   },
   mounted() {
@@ -160,6 +159,7 @@ export default {
     getNotict() {
       jnoticeRequest()
         .then((res) => {
+          console.log('11111');
           this.newsList = res.data || [];
           this.$emit('haveNews', !!this.newsList.length);
         })
@@ -174,6 +174,8 @@ export default {
 
 <style scoped lang="scss">
 .layout-navbars-breadcrumb-user-news {
+  width: 230px;
+
   .head-box {
     display: flex;
     border-bottom: 1px solid var(--prev-border-color-lighter);
@@ -210,6 +212,7 @@ export default {
       }
     }
     .content-box-empty {
+      width: 230px;
       height: 260px;
       display: flex;
       .content-box-empty-margin {

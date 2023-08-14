@@ -15,21 +15,23 @@
             :key="val.path"
           >
             <template slot="title">
-              <Icon :type="val.icon ? val.icon : ''" />
-              <span>{{ $t(val.title) }}</span>
+              <!-- <Icon :type="val.icon ? val.icon : ''" /> -->
+              <i class="ivu-icon" :class="val.icon ? 'el-icon-' + val.icon : ''"></i>
+              <span>{{ $t(val.title) }}1</span>
             </template>
             <SubItem :chil="val.children" />
           </el-submenu>
           <template v-else-if="val.is_show">
             <el-menu-item :index="val.path" :key="val.path">
               <template slot="title" v-if="!val.isLink || (val.isLink && val.isIframe)">
-                <Icon :type="val.icon ? val.icon : ''" />
-                {{ $t(val.title) }}
+                <!-- <Icon :type="val.icon ? val.icon : ''" /> -->
+                <i class="ivu-icon" :class="val.icon ? 'el-icon-' + val.icon : ''"></i>
+                {{ $t(val.title) }}2
               </template>
               <template slot="title" v-else>
                 <a :href="val.isLink" target="_blank">
                   <Icon :type="val.icon ? val.icon : ''" />
-                  {{ $t(val.title) }}
+                  {{ $t(val.title) }}3
                 </a>
               </template>
             </el-menu-item>

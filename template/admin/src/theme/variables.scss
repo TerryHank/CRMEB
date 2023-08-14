@@ -145,7 +145,7 @@
 ------------------------------- */
   .el-checkbox__input.is-checked + .el-checkbox__label,
   .el-checkbox-button__inner:hover {
-    color: var(--prev-color-primary);
+    color: var(--prev-color-text-regular);
   }
   .el-checkbox__input.is-checked .el-checkbox__inner {
     background-color: var(--prev-color-primary);

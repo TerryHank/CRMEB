@@ -8,17 +8,18 @@
     </div>
 
     <div class="layout-navbars-breadcrumb-user-icon">
-      <el-tooltip effect="light"
+      <el-tooltip
+        effect="light"
         placement="bottom"
         trigger="click"
         v-model="isShowUserNewsPopover"
         :width="300"
         popper-class="el-tooltip-pupop-user-news"
       >
-        <el-badge :is-dot="isDot" @click.stop="openNews" slot="reference">
+        <el-badge :is-dot="isDot" @click.stop="openNews">
           <i class="el-icon-bell" :title="$t('message.user.title4')"></i>
         </el-badge>
-        <transition name="el-zoom-in-top">
+        <transition name="el-zoom-in-top" slot="content">
           <UserNews v-show="isShowUserNewsPopover" @haveNews="initIsDot" />
         </transition>
       </el-tooltip>

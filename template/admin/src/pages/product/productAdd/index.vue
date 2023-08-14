@@ -2156,7 +2156,7 @@ export default {
       this.content = data;
     },
     cancel() {
-      this.$router.push({ path: this.$routeProStr + '/product/product_list' });
+      this.modals = false
     },
     // 上传头部token
     getToken() {

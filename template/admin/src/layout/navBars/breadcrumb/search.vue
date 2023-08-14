@@ -106,4 +106,7 @@ export default {
     transform: translateX(-50%);
   }
 }
+/deep/ .el-dialog__header{
+  border: none !important;
+}
 </style>

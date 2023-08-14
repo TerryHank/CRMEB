@@ -386,7 +386,6 @@ class SystemRouteServices extends BaseServices
     }
 
 
-
     /**
      * 导入数据
      * @param string $filePath
@@ -431,8 +430,8 @@ class SystemRouteServices extends BaseServices
                         'method' => strtoupper($value['api']['method']),
                         'path' => $path . $paramePath,
                         'request_type' => $value['api']['requestBody']['type'],
-                        'query' => $this->getParameters($value['api'], $res['commonParameters']),
-                        'header' => $this->getParameters($value['api'], $res['commonParameters'], 'header'),
+                        'query' => $this->getParameters($value['api'], $res['commonParameters'] ?: []),
+                        'header' => $this->getParameters($value['api'], $res['commonParameters'] ?: [], 'header'),
                         'request' => $this->getRequest($value['api']['requestBody']['parameters'] ?? []),
                         'response' => $this->getResponse($value['api']['responses'][0]['jsonSchema']['properties'] ?? []),
                         'response_example' => $this->getResponseExample($value['api']['responseExamples'] ?? []),
@@ -444,7 +443,7 @@ class SystemRouteServices extends BaseServices
         return $this->importData($route);
     }
 
-    protected function getParameters(array $api, array $commonParameters, string $type = 'query', $parentId = '')
+    protected function getParameters(array $api, array $commonParameters = [], string $type = 'query', $parentId = '')
     {
         $parameters = [];
         // 获取参数

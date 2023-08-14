@@ -187,7 +187,7 @@ export default {
     closeModel(params) {
       this.isShow = false;
       // noinspection JSVoidFunctionReturnValueUsed
-   
+
       this.loading = true;
       AccountLogin({
         account: this.formInline.username,
@@ -249,7 +249,7 @@ export default {
           } catch (e) {}
           PrevLoading.start();
           return this.$router.push({
-            path: findFirstNonNullChildren(res.data.menus).path || this.$routeProStr + '/',
+            path: res.data.menus.length ? findFirstNonNullChildren(res.data.menus).path : this.$routeProStr + '/',
           });
         })
         .catch((res) => {

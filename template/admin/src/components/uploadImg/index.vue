@@ -451,15 +451,15 @@ export default {
     color: #1890FF;
     cursor pointer
 }
-/deep/ .el-upload--picture-card, /deep/ .el-upload-list--picture-card .el-upload-list__item{
+.uploadCont /deep/ .el-upload--picture-card, /deep/ .el-upload-list--picture-card .el-upload-list__item{
     width 64px
     height 64px
     line-height: 72px;
     overflow inherit
 }
-/deep/ .el-upload--picture-card, /deep/ .el-upload-list--picture-card .el-upload-list__item img{
-    width 64px
-    height 64px
+.uploadCont /deep/ .el-upload--picture-card, /deep/ .el-upload-list--picture-card .el-upload-list__item img{
+    width 64px !important
+    height 64px !important
     border-radius: 6px;
     object-fit: cover;
 }

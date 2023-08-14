@@ -10,6 +10,8 @@
 // +----------------------------------------------------------------------
 namespace crmeb\services\crud;
 
+use crmeb\services\crud\enum\FormTypeEnum;
+use crmeb\services\crud\enum\ServiceActionEnum;
 use think\helper\Str;
 
 /**
@@ -18,28 +20,6 @@ use think\helper\Str;
  */
 class Service extends Make
 {
-    //等于
-    const SEARCH_TYPE_EQ = '=';
-    //小于等于
-    const SEARCH_TYPE_LTEQ = '<=';
-    //大于等于
-    const SEARCH_TYPE_GTEQ = '>=';
-    //不等于
-    const SEARCH_TYPE_NEQ = '<>';
-    //模糊搜索
-    const SEARCH_TYPE_LIKE = 'LIKE';
-    //区间-用来时间区间搜索
-    const SEARCH_TYPE_BETWEEN = 'BETWEEN';
-
-    //搜索类型
-    const SEARCH_TYPE = [
-        self::SEARCH_TYPE_EQ,
-        self::SEARCH_TYPE_LTEQ,
-        self::SEARCH_TYPE_GTEQ,
-        self::SEARCH_TYPE_NEQ,
-        self::SEARCH_TYPE_LIKE,
-        self::SEARCH_TYPE_BETWEEN,
-    ];
 
     /**
      * @var string
@@ -68,120 +48,189 @@ class Service extends Make
     public function handle(string $name, array $options = [])
     {
         $path = $options['path'] ?? '';
+        $field = $options['field'] ?? [];
+        $columnField = $options['columnField'] ?? [];
         $hasOneFields = $options['hasOneField'] ?? [];
 
-        $this->value['use-php'] = $this->getDaoClassName($name, $path);
-        $this->value['modelName'] = $options['modelName'] ?? $name;
+        $this->value['USE_PHP'] = $this->getDaoClassName($name, $path);
+        $this->value['MODEL_NAME'] = $options['modelName'] ?? $name;
+        $this->value['NAME_CAMEL'] = Str::studly($name);
+        $this->value['PATH'] = $this->getfolderPath($path);
 
+        return $this->setServiceContent($field, $name, $columnField, $hasOneFields, $options)
+            ->setService($name, $path);
+    }
 
-        $field = $options['field'] ?? [];
-        $action = ['index', 'form', 'save', 'update'];
+    /**
+     * @param string $name
+     * @param string $path
+     * @return $this
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/12
+     */
+    protected function setService(string $name, string $path)
+    {
+        //生成service
+        [$className, $content] = $this->getStubContent($name, $this->name);
+        $this->value['NAME'] = $className;
 
+        $contentStr = str_replace($this->var, $this->value, $content);
+
+        $filePath = $this->getFilePathName($path, $this->value['NAME_CAMEL']);
+        $this->usePath = $this->baseDir . '\\' . $this->value['NAME_CAMEL'];
+
+        $this->setContent($contentStr);
+        $this->setPathname($filePath);
+
+        return $this;
+    }
+
+    protected function getActionContent(string $name)
+    {
         $contentAction = '';
-        foreach ($action as $item) {
-            [$class, $stub] = $this->getStubContent($name, $item);
+        foreach (ServiceActionEnum::SERVICE_ACTION_ALL as $item) {
+            [, $stub] = $this->getStubContent($name, $item);
             $contentAction .= $stub . "\n";
         }
 
+        return $contentAction;
+    }
+
+    /**
+     * 获取列表展示字段
+     * @param array $columnField
+     * @param array $options
+     * @return string
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/12
+     */
+    protected function getSelectFieldsContent(array $columnField, array $options)
+    {
         $select = [];
-        foreach ($options['columnField'] ?? [] as $item) {
+        foreach ($columnField as $item) {
             //处理查询字段
-            if (in_array($item['type'], ['radio', 'select', 'checkbox'])) {
+            if (in_array($item['type'], [FormTypeEnum::RADIO, FormTypeEnum::SELECT, FormTypeEnum::CHECKBOX])) {
                 $select[] = $item['field'] . ' as ' . $item['field'] . $this->attrPrefix;
             } else {
                 $select[] = $item['field'];
             }
         }
-        unset($item);
 
-
-        if ($field) {
-            //生成form表单
-            $var = ['{%key%}', '{%date%}', '{%route%}', '{%form-php%}', '{%modelName%}', '{%field%}', '{%with%}'];
-            $value = [$options['key'] ?? 'id', $this->value['date'], Str::snake($options['route'] ?? $name)];
-            $from = $with = [];
-
-            foreach ($field as $item) {
-                //处理表单信息
-                switch ($item['type']) {
-                    case 'frameImageOne':
-                        $from[] = $this->tab(2) . $this->getframeImageOnePhpContent($item['field'], $item['name']) . ';';
-                        break;
-                    case 'frameImages':
-                        $from[] = $this->tab(2) . $this->getframeImagesPhpContent($item['field'], $item['name']) . ';';
-                        break;
-                    default:
-                        $valueContent = "''";
-                        $input = '$info["' . $item['field'] . '"] ?? ';
-                        if (in_array($item['type'], ['checkbox'])) {
-                            $input = "is_string($input '[]') ? array_map('intval',(array)json_decode($input '', true)) : $input []";
-                        } else if ($item['type'] == 'radio') {
-                            $valueContent = '-1';
-                            $input = '(int)(' . $input . $valueContent . ')';
-                        } else {
-                            $input = $input . $valueContent;
-                        }
-                        $from[] = $this->tab(2) . '$rule[] = FormBuilder::' . $item['type'] . '("' . $item['field'] . '", "' . $item['name'] . '",  ' . $input . ')' . $this->getOptionContent(in_array($item['type'], ['radio', 'select', 'checkbox']), $item['option'] ?? []) . ';';
-                        break;
-                }
-
-            }
-            unset($item);
-
-            foreach ($hasOneFields as $item) {
-                if (isset($item['hasOne'])) {
-                    [$modelName, $foreignKey] = is_array($item['hasOne']) ? $item['hasOne'] : [$item['hasOne'], 'id'];
-                    $modelName = Model::getHasOneNamePases($modelName);
-                    if (!$modelName) {
-                        continue;
-                    }
-                    $with[] = "'" . Str::camel($item['field']) . 'HasOne' . "'";
-                }
-            }
-            unset($item);
-
-            if ($from) {
-                $this->value['use-php'] .= "\n" . 'use crmeb\services\FormBuilder;';
-                $value[] = implode("\n", $from);
-            } else {
-                $value[] = '';
-            }
-            $value[] = $options['modelName'] ?? $options['menus'] ?? $name;
-            if (!empty($options['key'])) {
-                array_push($select, $options['key']);
-            }
-            $value[] = implode(',', $select);
-            //替换参数
-            if ($with) {
-                $value[] = '[' . implode(',', $with) . ']';
-            } else {
-                $value[] = '[]';
-            }
-            //替换模板中的变量
-            if ($value && $var) {
-                $contentAction = str_replace($var, $value, $contentAction);
-            }
+        if (!empty($options['key'])) {
+            array_push($select, $options['key']);
         }
+        return implode(',', $select);
+    }
 
-        //生成service
-        [$className, $content] = $this->getStubContent($name, $this->name);
+    /**
+     * @param array $field
+     * @param string $name
+     * @param array $columnField
+     * @param array $hasOneFields
+     * @return Service
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/12
+     */
+    protected function setServiceContent(array $field, string $name, array $columnField, array $hasOneFields, array $options = [])
+    {
+        //生成form表单
+        $var = [
+            '{%KEY%}',
+            '{%DATE%}',
+            '{%ROUTE%}',
+            '{%FORM_PHP%}',
+            '{%MODEL_NAME%}',
+            '{%FIELD%}',
+            '{%WITH%}'
+        ];
 
-        $this->value['nameCamel'] = Str::studly($name);
-        $this->value['name'] = $className;
-        $this->value['path'] = $this->getfolderPath($path);
-        $this->value['content-php'] = $contentAction;
+        $value = [
+            $options['key'] ?? 'id',
+            $this->value['DATE'],
+            Str::snake($options['route'] ?? $name),
+            $this->getFormContent($field),
+            $options['modelName'] ?? $options['menus'] ?? $name,
+            $this->getSelectFieldsContent($columnField, $options),
+            $this->getWithFieldsContent($hasOneFields)
+        ];
 
-        $contentStr = str_replace($this->var, $this->value, $content);
+        //替换模板中的变量
+        $this->value['CONTENT_PHP'] = str_replace($var, $value, $this->getActionContent($name));
 
-        $filePath = $this->getFilePathName($path, $this->value['nameCamel']);
-        $this->usePath = $this->baseDir . '\\' . $this->value['nameCamel'];
-
-        $this->setContent($contentStr);
-        $this->setPathname($filePath);
         return $this;
     }
 
     /**
+     * 获取表单创建内容
+     * @param array $field
+     * @return string
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/12
+     */
+    protected function getFormContent(array $field)
+    {
+        $this->value['USE_PHP'] .= "\n" . 'use crmeb\services\FormBuilder;';
+
+        $from = [];
+        foreach ($field as $item) {
+            //处理表单信息
+            switch ($item['type']) {
+                case FormTypeEnum::FRAME_IMAGE_ONE:
+                    $from[] = $this->tab(2) . $this->getframeImageOnePhpContent($item['field'], $item['name']) . ';';
+                    break;
+                case FormTypeEnum::FRAME_IMAGES:
+                    $from[] = $this->tab(2) . $this->getframeImagesPhpContent($item['field'], $item['name']) . ';';
+                    break;
+                default:
+                    $valueContent = "''";
+                    $input = '$info["' . $item['field'] . '"] ?? ';
+                    if (in_array($item['type'], [FormTypeEnum::CHECKBOX])) {
+                        $input = "is_string($input '[]') ? array_map('intval',(array)json_decode($input '', true)) : $input []";
+                    } else if ($item['type'] == FormTypeEnum::RADIO) {
+                        $valueContent = '-1';
+                        $input = '(int)(' . $input . $valueContent . ')';
+                    } else {
+                        $input = $input . $valueContent;
+                    }
+                    $from[] = $this->tab(2) . '$rule[] = FormBuilder::' . $item['type'] . '("' . $item['field'] . '", "' . $item['name'] . '",  ' . $input . ')' . $this->getOptionContent(in_array($item['type'], ['radio', 'select', 'checkbox']), $item['option'] ?? []) . ';';
+                    break;
+            }
+        }
+
+        return $from ? implode("\n", $from) : '';
+    }
+
+    /**
+     * 获取关联查询内容
+     * @param array $hasOneFields
+     * @return string
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/12
+     */
+    protected function getWithFieldsContent(array $hasOneFields)
+    {
+        $with = [];
+        foreach ($hasOneFields as $item) {
+            if (isset($item['hasOne'])) {
+                [$modelName,] = is_array($item['hasOne']) ? $item['hasOne'] : [$item['hasOne'], 'id'];
+                $modelName = Model::getHasOneNamePases($modelName);
+                if (!$modelName) {
+                    continue;
+                }
+                $with[] = "'" . Str::camel($item['field']) . 'HasOne' . "'";
+            }
+        }
+
+        return $with ? '[' . implode(',', $with) . ']' : '[]';
+    }
+
+    /**
+     * 获取选项内容
      * @param array $option
      * @return string
      * @author 等风来

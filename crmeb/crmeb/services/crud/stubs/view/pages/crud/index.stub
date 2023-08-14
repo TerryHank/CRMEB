@@ -1,10 +1,10 @@
 <template>
   <div>
-{%content-search-vue%}
-    <el-card shadow="never" dis-hover class="ivu-mt {%className%}">
+{%CONTENT_SEARCH_VUE%}
+    <el-card shadow="never" dis-hover class="ivu-mt {%CLASS_NAME%}">
       <el-row type="flex">
         <el-col v-bind="grid">
-          <el-button v-auth="['{%auth%}-add']" type="primary" icon="md-add" @click="add">添加{%menus%}</el-button>
+          <el-button v-auth="['{%AUTH%}-add']" type="primary" icon="md-add" @click="add">添加{%MENUS%}</el-button>
         </el-col>
       </el-row>
       <el-table
@@ -14,14 +14,14 @@
           :loading="loading"
           highlight-current-row
       >
-{%content-table-vue%}
+{%CONTENT_TABLE_VUE%}
         <el-table-column label="操作">
             <template slot-scope="scope">
               <a @click="show(scope.row)">详情</a>
               <el-divider direction="vertical" />
               <a @click="edit(scope.row.id)">修改</a>
               <el-divider direction="vertical" />
-              <a @click="del(scope.row, '删除{%menus%}', scope.$index)">删除</a>
+              <a @click="del(scope.row, '删除{%MENUS%}', scope.$index)">删除</a>
             </template>
         </el-table-column>
       </el-table>
@@ -31,8 +31,8 @@
     </el-card>
 
     <el-dialog title="查看详情" :visible.sync="dialogTableVisible">
-        <el-descriptions title="{%modelName%}">
-{%content-descriptions-vue%}
+        <el-descriptions title="{%MODEL_NAME%}">
+{%CONTENT_DESCRIPTIONS_VUE%}
         </el-descriptions>
     </el-dialog>
 
@@ -41,9 +41,9 @@
 
 <script>
 import { mapState } from 'vuex';
-import { {%nameCamel%}SaveApi, {%nameCamel%}DeleteApi, {%nameCamel%}UpdateApi, get{%nameStudly%}CreateApi, get{%nameStudly%}EditApi, get{%nameStudly%}ListApi, get{%nameStudly%}ReadApi} from '{%pathApiJs%}';
+import { {%NAME_CAMEL%}SaveApi, {%NAME_CAMEL%}DeleteApi, {%NAME_CAMEL%}UpdateApi, get{%NAME_STUDLY%}CreateApi, get{%NAME_STUDLY%}EditApi, get{%NAME_STUDLY%}ListApi, get{%NAME_STUDLY%}ReadApi} from '{%PATH_API_JS%}';
 export default {
-  name: '{%componentName%}',
+  name: '{%COMPONENT_NAME%}',
   data() {
     return {
       grid: {
@@ -54,7 +54,7 @@ export default {
         xs: 24,
       },
       loading: false,
-      from: {{%from-data-content-vue%}
+      from: {{%FROM_DATA_CONTENT_VUE%}
         page: 1,
         limit: 15,
       },
@@ -78,7 +78,7 @@ export default {
   },
   methods: {
     show(row) {
-        get{%nameStudly%}ReadApi(row.id).then(res => {
+        get{%NAME_STUDLY%}ReadApi(row.id).then(res => {
            this.dialogTableVisible = true;
            this.info = res.data;
         }).catch(res => {
@@ -87,7 +87,7 @@ export default {
     },
     // 添加
     add() {
-      this.$modalForm(get{%nameStudly%}CreateApi()).then(() => this.getList());
+      this.$modalForm(get{%NAME_STUDLY%}CreateApi()).then(() => this.getList());
     },
     // 表格搜索
     searchs() {
@@ -97,7 +97,7 @@ export default {
     //列表
     getList() {
       this.loading = true;
-      get{%nameStudly%}ListApi(this.from)
+      get{%NAME_STUDLY%}ListApi(this.from)
           .then(async (res) => {
             let data = res.data;
             this.dataList = data.list;
@@ -116,14 +116,14 @@ export default {
     },
     // 修改
     edit(id) {
-      this.$modalForm(get{%nameStudly%}EditApi(id)).then(() => this.getList());
+      this.$modalForm(get{%NAME_STUDLY%}EditApi(id)).then(() => this.getList());
     },
     // 删除
     del(row, tit, num) {
       let delfromData = {
         title: tit,
         num: num,
-        url: `{%route%}/${row.id}`,
+        url: `{%ROUTE%}/${row.id}`,
         method: 'DELETE',
         ids: '',
       };

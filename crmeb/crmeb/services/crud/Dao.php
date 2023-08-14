@@ -11,6 +11,8 @@
 namespace crmeb\services\crud;
 
 
+use crmeb\services\crud\enum\SearchEnum;
+
 /**
  * Class Business
  * @package crmeb\services
@@ -45,45 +47,51 @@ class Dao extends Make
      */
     public function handle(string $name, array $options = [])
     {
-        $this->value['content-php'] = $this->getSearchDaoPhpContent($options['searchField'] ?? []);
+        $this->setSearchDaoPhpContent($options['searchField'] ?? []);
         return parent::handle($name, $options);
     }
 
     /**
      * 获取搜索dao的php代码
      * @param array $fields
-     * @return array|false|string|string[]
+     * @return Dao
      * @author 等风来
      * @email 136327134@qq.com
      * @date 2023/8/3
      */
-    protected function getSearchDaoPhpContent(array $fields)
+    protected function setSearchDaoPhpContent(array $fields)
     {
         $templateContent = file_get_contents($this->getStub('search'));
         $contentSearchPhp = '';
-        foreach ($fields as $i => $item) {
+        foreach ($fields as $item) {
             $contentStr = <<<CONTENT
 ->when(!empty(\$where['$item[field]']), function(\$query) use (\$where) {
-    \$query->{%where%}('$item[field]', '{%search%}', \$where['$item[field]']);
+    \$query->{%WHERE%}('$item[field]', '{%SEARCH%}', \$where['$item[field]']);
 })
 CONTENT;
             if (isset($item['search']) && $item['search']) {
                 $tab2 = $this->tab(2);
                 switch ($item['search']) {
-                    case Service::SEARCH_TYPE_EQ:
-                    case Service::SEARCH_TYPE_GTEQ:
-                    case Service::SEARCH_TYPE_LTEQ:
-                    case Service::SEARCH_TYPE_NEQ:
-                        $contentSearchPhp .= str_replace(['{%where%}', '{%search%}'], ['where', $item['search']], $contentStr);
+                    case SearchEnum::SEARCH_TYPE_EQ:
+                    case SearchEnum::SEARCH_TYPE_GTEQ:
+                    case SearchEnum::SEARCH_TYPE_LTEQ:
+                    case SearchEnum::SEARCH_TYPE_NEQ:
+                        $contentSearchPhp .= str_replace([
+                            '{%WHERE%}',
+                            '{%SEARCH%}'
+                        ], [
+                            'where',
+                            $item['search']
+                        ], $contentStr);
                         break;
-                    case Service::SEARCH_TYPE_LIKE:
+                    case SearchEnum::SEARCH_TYPE_LIKE:
                         $contentSearchPhp .= <<<CONTENT
 ->when(!empty(\$where['$item[field]']), function(\$query) use (\$where) {
 $tab2    \$query->whereLike('$item[field]', '%'.\$where['$item[field]'].'%');
 $tab2})
 CONTENT;
                         break;
-                    case Service::SEARCH_TYPE_BETWEEN:
+                    case SearchEnum::SEARCH_TYPE_BETWEEN:
                         $contentSearchPhp .= <<<CONTENT
 ->when(!empty(\$where['$item[field]']), function(\$query) use (\$where) {
 $tab2    \$query->whereBetween('$item[field]', \$where['$item[field]']);
@@ -94,7 +102,9 @@ CONTENT;
             }
         }
 
-        return str_replace(['{%content-search-php%}'], [$contentSearchPhp . ';'], $templateContent);
+        $this->value['CONTENT_PHP'] = str_replace(['{%CONTENT_SEARCH_PHP%}'], [$contentSearchPhp . ';'], $templateContent);
+
+        return $this;
     }
 
     /**

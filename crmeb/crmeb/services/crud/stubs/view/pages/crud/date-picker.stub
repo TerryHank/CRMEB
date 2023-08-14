@@ -1,9 +1,9 @@
-<el-form-item label="{%name%}:">
+<el-form-item label="{%NAME%}:">
     <el-date-picker
         :editable="false"
         clearabl
         @change="searchs"
-        v-model="from.{%field%}"
+        v-model="from.{%FIELD%}"
         format="yyyy/MM/dd"
         type="daterange"
         value-format="yyyy/MM/dd"

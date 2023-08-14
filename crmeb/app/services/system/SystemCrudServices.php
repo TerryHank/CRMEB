@@ -19,6 +19,8 @@ use app\services\BaseServices;
 use crmeb\exceptions\AdminException;
 use crmeb\services\crud\Controller;
 use crmeb\services\crud\Dao;
+use crmeb\services\crud\enum\FormTypeEnum;
+use crmeb\services\crud\enum\SearchEnum;
 use crmeb\services\crud\Make;
 use crmeb\services\crud\Model;
 use crmeb\services\crud\Route;
@@ -156,69 +158,69 @@ class SystemCrudServices extends BaseServices
             ],
             'form' => [
                 [
-                    'value' => 'input',
+                    'value' => FormTypeEnum::INPUT,
                     'label' => '输入框',
                 ],
                 [
-                    'value' => 'number',
+                    'value' => FormTypeEnum::NUMBER,
                     'label' => '数字输入框',
                 ],
                 [
-                    'value' => 'textarea',
+                    'value' => FormTypeEnum::TEXTAREA,
                     'label' => '多行文本框',
                 ],
                 [
-                    'value' => 'dateTime',
+                    'value' => FormTypeEnum::DATE_TIME,
                     'label' => '单选日期时间',
                 ],
                 [
-                    'value' => 'dateTimeRange',
+                    'value' => FormTypeEnum::DATE_TIME_RANGE,
                     'label' => '日期时间区间选择',
                 ],
                 [
-                    'value' => 'checkbox',
+                    'value' => FormTypeEnum::CHECKBOX,
                     'label' => '多选框',
                 ],
                 [
-                    'value' => 'radio',
+                    'value' => FormTypeEnum::RADIO,
                     'label' => '单选框',
                 ],
                 [
-                    'value' => 'select',
+                    'value' => FormTypeEnum::SELECT,
                     'label' => '下拉框',
                 ],
                 [
-                    'value' => 'frameImageOne',
+                    'value' => FormTypeEnum::FRAME_IMAGE_ONE,
                     'label' => '单图选择'
                 ],
                 [
-                    'value' => 'frameImages',
+                    'value' => FormTypeEnum::FRAME_IMAGES,
                     'label' => '多图选择'
                 ],
             ],
             'search_type' => [
                 [
-                    'value' => Service::SEARCH_TYPE_EQ,
+                    'value' => SearchEnum::SEARCH_TYPE_EQ,
                     'label' => '等于搜索',
                 ],
                 [
-                    'value' => Service::SEARCH_TYPE_LTEQ,
+                    'value' => SearchEnum::SEARCH_TYPE_LTEQ,
                     'label' => '小于等于搜索',
                 ],
                 [
-                    'value' => Service::SEARCH_TYPE_GTEQ,
+                    'value' => SearchEnum::SEARCH_TYPE_GTEQ,
                     'label' => '大于等于搜索',
                 ],
                 [
-                    'value' => Service::SEARCH_TYPE_NEQ,
+                    'value' => SearchEnum::SEARCH_TYPE_NEQ,
                     'label' => '不等于搜索',
                 ],
                 [
-                    'value' => Service::SEARCH_TYPE_LIKE,
+                    'value' => SearchEnum::SEARCH_TYPE_LIKE,
                     'label' => '模糊搜索',
                 ],
                 [
-                    'value' => Service::SEARCH_TYPE_BETWEEN,
+                    'value' => SearchEnum::SEARCH_TYPE_BETWEEN,
                     'label' => '用来时间区间搜索',
                 ],
             ],

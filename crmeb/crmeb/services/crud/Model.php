@@ -14,6 +14,7 @@
 namespace crmeb\services\crud;
 
 
+use crmeb\services\crud\enum\FormTypeEnum;
 use think\helper\Str;
 
 /**
@@ -42,7 +43,6 @@ class Model extends Make
         return 'app' . DS . 'model' . DS . 'crud';
     }
 
-
     /**
      * @param string $name
      * @param array $options
@@ -53,33 +53,79 @@ class Model extends Make
      */
     public function handle(string $name, array $options = [])
     {
-        $this->value['key'] = $options['key'] ?? 'id';
-        if (isset($options['softDelete']) && $options['softDelete']) {
-            $this->value['use-php'] = "use think\model\concern\SoftDelete;\n";
-            $this->value['content-php'] = $this->tab() . "use SoftDelete;\n";
-        }
-        $this->value['modelName'] = $options['modelName'] ?? $name;
+        $this->options = $options;
+
         $field = $options['fromField'] ?? [];
         $hasOneFields = $options['hasOneField'] ?? [];
 
+        $this->value['KEY'] = $options['key'] ?? 'id';
+        $this->value['MODEL_NAME'] = $options['modelName'] ?? $name;
+
+        $this->setUseDeleteContent()
+            ->setAttrFnContent($field)
+            ->setHasOneContent($hasOneFields);
+
+        return parent::handle($name, $options);
+    }
+
+    /**
+     * 设置命令空间
+     * @return $this
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/12
+     */
+    protected function setUseDeleteContent()
+    {
+        if (isset($this->options['softDelete']) && $this->options['softDelete']) {
+            $this->value['USE_PHP'] = "use think\model\concern\SoftDelete;\n";
+            $this->value['CONTENT_PHP'] = $this->tab() . "use SoftDelete;\n";
+        }
+
+        return $this;
+    }
+
+    /**
+     * 设置获取字段方法内容
+     * @param array $field
+     * @return $this
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/12
+     */
+    protected function setAttrFnContent(array $field)
+    {
         $attrFnContent = [];
         foreach ($field as $item) {
-            if (in_array($item['type'], ['radio', 'select']) && !empty($item['option'])) {
+            if (in_array($item['type'], [FormTypeEnum::RADIO, FormTypeEnum::SELECT]) && !empty($item['option'])) {
                 $attrFnContent[] = $this->getAttrFnContent($item['field'], $item['name'], $item['option']);
-            } else if ('checkbox' == $item['type']) {
+            } else if (FormTypeEnum::CHECKBOX == $item['type']) {
                 $attrFnContent[] = $this->getAttrFnCheckboxContent($item['field'], $item['name'], $item['option']);
             }
         }
         if ($attrFnContent) {
-            $this->value['attr-php'] = "\n" . implode("\n", $attrFnContent);
+            $this->value['ATTR_PHP'] = "\n" . implode("\n", $attrFnContent);
         }
 
+        return $this;
+    }
+
+    /**
+     * 设置hasone方法内容
+     * @param array $hasOneFields
+     * @return $this
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/8/12
+     */
+    protected function setHasOneContent(array $hasOneFields)
+    {
         $hasOneContent = $this->getHasPhpContent($hasOneFields);
         if ($hasOneContent) {
-            $this->value['attr-php'] .= "\n" . $hasOneContent;
+            $this->value['ATTR_PHP'] .= "\n" . $hasOneContent;
         }
 
-        return parent::handle($name, $options);
+        return $this;
     }
 
     /**
@@ -94,9 +140,6 @@ class Model extends Make
      */
     protected function getAttrFnCheckboxContent(string $key, string $comment, array $options)
     {
-        $attrFnStub = file_get_contents($this->getStub('attr'));
-        $var = ['{%field%}', '{%date%}', '{%name%}', '{%content-php%}'];
-
         $optionsStr = '';
         $tab2 = $this->tab(2);
         $tab3 = $this->tab(3);
@@ -130,6 +173,14 @@ $optionsStr
 {$tab2}return implode(',', \$var);
 CONTENT;
 
+
+        $var = [
+            '{%FIELD%}',
+            '{%DATE%}',
+            '{%NAME%}',
+            '{%CONTENT_PHP%}'
+        ];
+
         $value = [
             Str::studly($key . $this->attrPrefix),
             date('Y-m-d'),
@@ -137,6 +188,7 @@ CONTENT;
             $content
         ];
 
+        $attrFnStub = file_get_contents($this->getStub('attr'));
         return str_replace($var, $value, $attrFnStub);
     }
 
@@ -152,7 +204,14 @@ CONTENT;
     protected function getAttrFnContent(string $key, string $comment, array $options)
     {
         $attrFnStub = file_get_contents($this->getStub('attr'));
-        $var = ['{%field%}', '{%date%}', '{%name%}', '{%content-php%}'];
+
+        $var = [
+            '{%FIELD%}',
+            '{%DATE%}',
+            '{%NAME%}',
+            '{%CONTENT_PHP%}'
+        ];
+
         $value = [
             Str::studly($key . $this->attrPrefix),
             date('Y-m-d'),
@@ -214,8 +273,22 @@ CONTENT;
                     continue;
                 }
                 $content .= "\n" . str_replace(
-                        ['{%name%}', '{%date%}', '{%field%}', '{%class%}', '{%foreignKey%}', '{%localKey%}'],
-                        [$item['name'], $date, Str::camel($item['field']), $modelName, $foreignKey, $item['field']],
+                        [
+                            '{%NAME%}',
+                            '{%DATE%}',
+                            '{%FIELD%}',
+                            '{%CLASS%}',
+                            '{%FOREIGN_KEY%}',
+                            '{%LOCAL_KEY%}'
+                        ],
+                        [
+                            $item['name'],
+                            $date,
+                            Str::camel($item['field']),
+                            $modelName,
+                            $foreignKey,
+                            $item['field']
+                        ],
                         $hasOneStub
                     );
             }

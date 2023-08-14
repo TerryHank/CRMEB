@@ -3,9 +3,9 @@
  * @param id
  * @return {*}
  */
-export function get{%nameStudly%}ReadApi(id) {
+export function get{%NAME_STUDLY%}ReadApi(id) {
     return request({
-        url: `{%route%}/${id}`,
+        url: `{%ROUTE%}/${id}`,
         method: 'get'
     });
 }

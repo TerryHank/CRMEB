@@ -741,11 +741,11 @@ export default {
       }).then(() => {
         writeUpdate(row.order_id)
           .then((res) => {
-            self.$Message.success(res.msg);
+            self.$message.success(res.msg);
             self.getList();
           })
           .catch((res) => {
-            self.$Message.error(res.msg);
+            self.$message.error(res.msg);
           });
       }).catch(() => {
 

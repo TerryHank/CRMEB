@@ -477,6 +477,9 @@ class StoreOrderServices extends BaseServices
                         $item['color'] = '#457856';
                         break;
                 }
+            } elseif ($item['combination_id']) {
+                $item['pink_name'] = '[拼团订单]';
+                $item['color'] = '#32c5e9';
             } elseif ($item['seckill_id']) {
                 $item['pink_name'] = '[秒杀订单]';
                 $item['color'] = '#32c5e9';

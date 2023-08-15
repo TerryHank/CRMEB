@@ -121,7 +121,7 @@
                 </li>
                 <li class="item">
                   <div>实际支付：</div>
-                  <div class="value">{{ orderDatalist.orderInfo.payPrice || '0.0' }}</div>
+                  <div class="value">{{ orderDatalist.orderInfo.pay_price || '0.0' }}</div>
                 </li>
               </ul>
             </div>

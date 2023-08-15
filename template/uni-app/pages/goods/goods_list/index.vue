@@ -303,11 +303,11 @@
 			display: flex;
 			justify-content: center;
 			align-items: center;
-			border: 1rpx solid #333;
+			border: 1rpx solid #ccc;
 			background-color: #fff;
 
 			.icon-xiangshang {
-				color: #333;
+				color: #ccc;
 				font-weight: bold;
 			}
 		}

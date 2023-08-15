@@ -61,12 +61,12 @@
           <template slot-scope="scope">
             <el-switch
               :active-value="1"
-              :inactive-value="0"
+              :inactive-value="2"
               v-model="scope.row.is_system"
               :value="scope.row.is_system"
               @change="changeSwitch($event, scope.row, 'is_system')"
               size="large"
-              :disabled="scope.row.is_system > 0 && currentTab !== 1"
+              :disabled="scope.row.is_system == 0"
             >
             </el-switch>
           </template>
@@ -75,12 +75,12 @@
           <template slot-scope="scope">
             <el-switch
               :active-value="1"
-              :inactive-value="0"
+              :inactive-value="2"
               v-model="scope.row.is_wechat"
               :value="scope.row.is_wechat"
               @change="changeSwitch($event,scope.row,'is_wechat')"
               size="large"
-              :disabled="scope.row.is_wechat > 0 && currentTab !== 1"
+              :disabled="scope.row.is_wechat == 0"
             >
             </el-switch>
           </template>
@@ -90,12 +90,12 @@
           <template slot-scope="scope">
             <el-switch
               :active-value="1"
-              :inactive-value="0"
+              :inactive-value="2"
               v-model="scope.row.is_sms"
               :value="scope.row.is_sms"
               @change="changeSwitch($event, scope.row, 'is_sms')"
               size="large"
-              :disabled="scope.row.is_sms > 0 && currentTab !== 1"
+              :disabled="scope.row.is_sms == 0"
             >
             </el-switch>
           </template>
@@ -104,12 +104,12 @@
           <template slot-scope="scope">
             <el-switch
               :active-value="1"
-              :inactive-value="0"
+              :inactive-value="2"
               v-model="scope.row.is_ent_wechat"
               :value="scope.row.is_ent_wechat"
               @change="changeSwitch($event, scope.row, 'is_ent_wechat')"
               size="large"
-              :disabled="scope.row.is_ent_wechat > 0 && currentTab !== 1"
+              :disabled="scope.row.is_ent_wechat == 0"
             >
             </el-switch>
           </template>
@@ -118,12 +118,12 @@
           <template slot-scope="scope">
             <el-switch
               :active-value="1"
-              :inactive-value="0"
+              :inactive-value="2"
               v-model="scope.row.is_routine"
               :value="scope.row.is_routine"
               @change="changeSwitch($event, scope.row, 'is_routine')"
               size="large"
-              :disabled="scope.row.is_routine > 0 && currentTab !== 1"
+              :disabled="scope.row.is_routine == 0"
             >
             </el-switch>
           </template>

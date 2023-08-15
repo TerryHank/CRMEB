@@ -357,6 +357,9 @@
 					});
 					return
 				}
+				uni.showLoading({
+					title: this.$t(`正在登录中`)
+				});
 				authLogin({
 					key: this.authKey
 				}).then(res => {
@@ -378,14 +381,14 @@
 			phoneLogin() {
 				// this.canClose = true
 				// this.isUp = true;
-				if (!this.protocol) {
-					uni.showToast({
-						title: this.$t('请先阅读并同意协议'),
-						icon: 'none',
-						duration: 2000
-					});
-					return
-				}
+				// if (!this.protocol) {
+				// 	uni.showToast({
+				// 		title: this.$t('请先阅读并同意协议'),
+				// 		icon: 'none',
+				// 		duration: 2000
+				// 	});
+				// 	return
+				// }
 				uni.navigateTo({
 					url: `/pages/users/binding_phone/index?authKey=${this.authKey}&pageType=0`
 				})

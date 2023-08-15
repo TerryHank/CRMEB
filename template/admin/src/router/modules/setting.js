@@ -113,6 +113,7 @@ export default {
       meta: {
         auth: ['setting-notification'],
         title: '消息编辑',
+        activeMenu: routePre + '/setting/notification/index',
       },
       component: () => import('@/pages/setting/notification/notificationEdit'),
     },

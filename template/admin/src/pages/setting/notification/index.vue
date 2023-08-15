@@ -13,16 +13,10 @@
       </div>
       <el-row class="mb20" v-if="currentTab == 1">
         <el-col>
-          <el-button
-            v-auth="['app-wechat-template-sync']"
-            type="success"
-            @click="routineTemplate"
+          <el-button v-auth="['app-wechat-template-sync']" type="success" @click="routineTemplate"
             >同步小程序订阅消息</el-button
           >
-          <el-button
-            v-auth="['app-wechat-template-sync']"
-            type="success"
-            @click="wechatTemplate"
+          <el-button v-auth="['app-wechat-template-sync']" type="success" @click="wechatTemplate"
             >同步微信模版消息</el-button
           >
         </el-col>
@@ -60,6 +54,7 @@
         <el-table-column label="站内信" min-width="130">
           <template slot-scope="scope">
             <el-switch
+              v-if="scope.row.is_system !== 0"
               :active-value="1"
               :inactive-value="2"
               v-model="scope.row.is_system"
@@ -69,54 +64,60 @@
               :disabled="scope.row.is_system == 0"
             >
             </el-switch>
+            <div v-else>-</div>
           </template>
         </el-table-column>
         <el-table-column label="公众号模板" min-width="130">
           <template slot-scope="scope">
             <el-switch
+              v-if="scope.row.is_wechat !== 0"
               :active-value="1"
               :inactive-value="2"
               v-model="scope.row.is_wechat"
               :value="scope.row.is_wechat"
-              @change="changeSwitch($event,scope.row,'is_wechat')"
+              @change="changeSwitch($event, scope.row, 'is_wechat')"
               size="large"
               :disabled="scope.row.is_wechat == 0"
             >
             </el-switch>
+            <div v-else>-</div>
           </template>
         </el-table-column>
 
         <el-table-column label="发送短信" min-width="130">
           <template slot-scope="scope">
             <el-switch
+              v-if="scope.row.is_sms !== 0"
               :active-value="1"
               :inactive-value="2"
               v-model="scope.row.is_sms"
               :value="scope.row.is_sms"
               @change="changeSwitch($event, scope.row, 'is_sms')"
               size="large"
-              :disabled="scope.row.is_sms == 0"
             >
             </el-switch>
+            <div v-else>-</div>
           </template>
         </el-table-column>
         <el-table-column label="企业微信" min-width="130" v-if="currentTab != 1">
           <template slot-scope="scope">
             <el-switch
+              v-if="scope.row.is_ent_wechat !== 0"
               :active-value="1"
               :inactive-value="2"
               v-model="scope.row.is_ent_wechat"
               :value="scope.row.is_ent_wechat"
               @change="changeSwitch($event, scope.row, 'is_ent_wechat')"
               size="large"
-              :disabled="scope.row.is_ent_wechat == 0"
             >
             </el-switch>
+            <div v-else>-</div>
           </template>
         </el-table-column>
         <el-table-column label="小程序订阅" min-width="130" v-if="currentTab == 1">
           <template slot-scope="scope">
             <el-switch
+              v-if="scope.row.is_routine !== 0"
               :active-value="1"
               :inactive-value="2"
               v-model="scope.row.is_routine"
@@ -126,6 +127,7 @@
               :disabled="scope.row.is_routine == 0"
             >
             </el-switch>
+            <div v-else>-</div>
           </template>
         </el-table-column>
         <el-table-column label="操作" fixed="right" width="170">
@@ -160,7 +162,7 @@ export default {
     this.changeTab(this.currentTab);
   },
   methods: {
-    changeSwitch(e,row,type) {
+    changeSwitch(e, row, type) {
       noticeStatus(type, row[type], row.id)
         .then((res) => {
           this.$message.success(res.msg);
@@ -172,6 +174,7 @@ export default {
     changeTab() {
       getNotificationList(this.currentTab).then((res) => {
         this.levelLists = res.data;
+        console.log(this.levelLists);
       });
     },
     // 同步订阅消息

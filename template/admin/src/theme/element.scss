@@ -309,6 +309,10 @@
 .el-icon-arrow-down {
   font-size: 12px;
 }
+.el-message {
+  min-width: 100px !important;
+  padding-right: 25px !important;
+}
 .el-message-box {
   position: absolute;
   top: 20%;

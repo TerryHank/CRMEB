@@ -1,12 +1,13 @@
 <template>
   <div class="edit">
     <pages-header
-        ref="pageHeader"
-        :title="$route.meta.title"
-        :backUrl="$routeProStr + '/setting/notification/index'"></pages-header>
+      ref="pageHeader"
+      :title="$route.meta.title"
+      :backUrl="$routeProStr + '/setting/notification/index'"
+    ></pages-header>
     <div class="tabs mt16">
       <el-row :gutter="32">
-        <el-col span="32" class="demo-tabs-style1" style="padding: 16px">
+        <el-col :span="32" class="demo-tabs-style1" style="padding: 16px">
           <el-tabs v-model="tagName" @tab-click="changeTabs">
             <el-tab-pane v-for="(item, index) in tabsList" :key="index" :name="item.slot" :label="item.title">
               <el-form class="form-sty" ref="formData" :model="formData" :rules="ruleValidate" label-width="85px">
@@ -29,8 +30,8 @@
                       ></el-input>
                       <div class="trip">
                         <div>请输入模板消息详细内容对应的变量。关键字个数需与已添加的模板一致。 可以使用如下变量：</div>
-                        <div v-for="(item, index) in formData.variable.split(',')" :key="index">
-                          {{ item }}
+                        <div v-for="(i, index) in formData.variable.split(',')" :key="index">
+                          {{ i }}
                         </div>
                       </div>
                     </div>
@@ -152,8 +153,8 @@
                       ></el-input>
                       <div class="trip">
                         <div>请输入模板消息详细内容对应的变量。关键字个数需与已添加的模板一致。 可以使用如下变量：</div>
-                        <div v-for="(item, index) in formData.variable.split(',')" :key="index">
-                          {{ item }}
+                        <div v-for="(i, index) in formData.variable.split(',')" :key="index">
+                          {{ i }}
                         </div>
                       </div>
                     </div>
@@ -242,13 +243,13 @@ export default {
   },
   created() {
     this.id = this.$route.query.id;
-    this.changeTabs();
+    this.getData(this.id, this.tagName, 1);
   },
   methods: {
     changeTabs() {
       this.getData(this.id, this.tagName);
     },
-    getData(id, name) {
+    getData(id, name, init) {
       this.loading = true;
       this.formData = {};
       getNotificationInfo(id, name)
@@ -260,6 +261,7 @@ export default {
               }
             });
           }
+          if (init) this.tagName = this.tabsList[0].slot;
           this.formData = res.data;
           this.formData.type = name;
           this.formData.id = id;

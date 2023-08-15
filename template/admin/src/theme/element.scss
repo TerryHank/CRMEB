@@ -22,10 +22,10 @@
 
 /* Button 按钮
 ------------------------------- */
-.el-button{
+.el-button {
   font-weight: 400 !important;
 }
-.el-button+.el-button{
+.el-button + .el-button {
   margin-left: 14px !important;
 }
 // 第三方字体图标大小
@@ -59,7 +59,7 @@
 
 .el-dialog {
   //top: -20%;
-  box-shadow:unset !important;
+  box-shadow: unset !important;
   border-radius: 6px !important;
 }
 
@@ -67,7 +67,6 @@
   border-bottom: 1px solid #eee;
   padding: 15px 20px 10px !important;
 }
-
 
 .el-dialog__title {
   height: 16px;
@@ -77,8 +76,9 @@
   color: #333;
 }
 
-.el-dialog img{
-  width: unset !important;
+.el-dialog__body > img {
+  max-width: 1000px;
+  max-height: 1000px;
 }
 
 /* Alert 警告
@@ -309,7 +309,7 @@
 .el-icon-arrow-down {
   font-size: 12px;
 }
-.el-message-box{
+.el-message-box {
   position: absolute;
   top: 20%;
   left: 50%;

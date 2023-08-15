@@ -630,7 +630,7 @@ body .v-modal {
 }
 .layout-breadcrumb-seting-bar {
   height: calc(100vh - 50px);
-  //padding: 0 15px;
+  padding: 0 15px;
   ::v-deep .el-scrollbar__view {
     overflow-x: auto !important;
   }

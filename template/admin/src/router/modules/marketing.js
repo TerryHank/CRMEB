@@ -57,6 +57,7 @@ export default {
       name: `${pre}storeCombinationStatistics`,
       meta: {
         title: '拼团统计',
+        activeMenu: routePre + '/marketing/store_combination/combina_list',
       },
       component: () => import('@/pages/marketing/storeCombination/statistics'),
     },
@@ -141,6 +142,7 @@ export default {
       name: `${pre}storeBargainStatistics`,
       meta: {
         title: '砍价统计',
+        activeMenu: routePre + '/marketing/store_bargain/index',
       },
       component: () => import('@/pages/marketing/storeBargain/statistics'),
     },
@@ -178,6 +180,7 @@ export default {
       name: `${pre}storeSeckillStatistics`,
       meta: {
         title: '秒杀统计',
+        activeMenu: routePre + '/marketing/store_seckill/statistics',
       },
       component: () => import('@/pages/marketing/storeSeckill/statistics'),
     },

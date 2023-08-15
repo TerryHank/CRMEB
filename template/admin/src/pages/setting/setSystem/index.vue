@@ -22,7 +22,13 @@
             :key="index"
           ></el-tab-pane>
         </el-tabs>
-        <form-create :option="option" :rule="rules" @submit="onSubmit" v-if="rules.length" style="padding-top: 20px;"></form-create>
+        <form-create
+          :option="option"
+          :rule="rules"
+          @submit="onSubmit"
+          v-if="rules.length"
+          style="padding-top: 20px"
+        ></form-create>
       </el-card>
     </div>
   </div>
@@ -216,18 +222,18 @@ export default {
 };
 </script>
 
-<style scoped lang="stylus">
-/deep/ .el-tabs__header{
+<style scoped lang="scss">
+/deep/ .el-tabs__header {
   margin: unset;
 }
 /deep/ .el-tabs__item {
   height: 54px !important;
   line-height: 54px !important;
 }
-/deep/ .el-input-number{
+/deep/ .el-input-number {
   width: 414px;
 }
-/deep/ .el-input{
+/deep/ .el-input {
   width: 414px;
 }
 /deep/ .el-input-number .el-input__inner {
@@ -244,5 +250,11 @@ export default {
 
 .article-manager /deep/ .ivu-form-item {
   margin-bottom: 20px !important;
+}
+// /deep/ .form-create .el-button{
+//   float: right;
+// }
+body /deep/ .el-dialog .el-dialog__header {
+  border: none !important;
 }
 </style>

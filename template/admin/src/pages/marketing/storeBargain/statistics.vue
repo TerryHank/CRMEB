@@ -151,11 +151,11 @@ export default {
       total: 0,
       tabs: [
         {
-          type: '',
+          type: '0',
           label: '活动参与人',
         },
         {
-          type: '',
+          type: '1',
           label: '活动订单',
         },
       ],
@@ -312,7 +312,7 @@ export default {
     },
     // 标签切换
     onClickTab() {
-      this.type = this.currentTab;
+      // this.type = this.currentTab;
       this.getList(this.id);
     },
     // 搜索

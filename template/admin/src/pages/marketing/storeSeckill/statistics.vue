@@ -93,11 +93,11 @@ export default {
       total: 0,
       tabs: [
         {
-          type: '',
+          type: 0,
           label: '活动参与人',
         },
         {
-          type: '',
+          type: 1,
           label: '活动订单',
         },
       ],

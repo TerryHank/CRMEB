@@ -380,7 +380,7 @@
       scrollable
       title="请选择用户标签"
       :closable="false"
-      width="500"
+      width="500px"
       :footer-hide="true"
       :mask-closable="false"
     >

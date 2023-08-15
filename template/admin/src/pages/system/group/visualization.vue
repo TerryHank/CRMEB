@@ -381,7 +381,7 @@
                     width="1024px"
                     title="上传商品图"
                     :close-on-click-modal="false"
-                    :show-close="false"
+                    :show-close="true"
                   >
                     <uploadPictures
                       :isChoice="isChoice"

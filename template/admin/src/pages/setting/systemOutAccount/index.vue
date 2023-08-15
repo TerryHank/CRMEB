@@ -94,7 +94,7 @@
       :visible.sync="modals"
       :title="type == 0 ? '添加账号' : '编辑账号'"
       :close-on-click-modal="false"
-      :show-close="false"
+      :show-close="true"
       width="700px"
     >
       <el-form
@@ -154,7 +154,7 @@
       title="设置推送"
       width="900px"
       :close-on-click-modal="false"
-      :show-close="false"
+      :show-close="true"
     >
       <el-form
         class="setting-style"

@@ -6,7 +6,7 @@
       destroy-on-close
       :modal="false"
       fullscreen
-      :show-close="false"
+      :show-close="true"
     >
       <el-autocomplete
         v-model="menuQuery"

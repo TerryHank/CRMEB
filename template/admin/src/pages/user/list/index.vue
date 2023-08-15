@@ -304,7 +304,7 @@
       ></news-category>
     </el-dialog>
     <!--修改推广人-->
-    <el-dialog :visible.sync="promoterShow" title="修改推广人" width="540px" :show-close="false">
+    <el-dialog :visible.sync="promoterShow" title="修改推广人" width="540px" :show-close="true">
       <el-form ref="formInline" :model="formInline" label-width="100px" @submit.native.prevent>
         <el-form-item v-if="formInline" label="选择推广人：" prop="image">
           <div class="picBox" @click="customer">
@@ -322,10 +322,10 @@
         <el-button type="primary" @click="putSend('formInline')">提交</el-button>
       </div>
     </el-dialog>
-    <el-dialog :visible.sync="customerShow" title="请选择商城用户" :show-close="false" width="900px">
+    <el-dialog :visible.sync="customerShow" title="请选择商城用户" :show-close="true" width="900px">
       <customerInfo v-if="customerShow" @imageObject="imageObject"></customerInfo>
     </el-dialog>
-    <el-dialog :visible.sync="labelShow" title="请选择用户标签" width="540px" :show-close="false">
+    <el-dialog :visible.sync="labelShow" title="请选择用户标签" width="540px" :show-close="true">
       <userLabel
         v-if="labelShow"
         :uid="labelActive.uid"
@@ -347,7 +347,7 @@
       :visible.sync="selectLabelShow"
       title="请选择用户标签"
       width="500px"
-      :show-close="false"
+      :show-close="true"
       :close-on-click-modal="false"
     >
       <userLabel

@@ -4,7 +4,7 @@
       :visible.sync="isUpgrade"
       width="300px"
       destroy-on-close
-      :show-close="false"
+      :show-close="true"
       :close-on-click-modal="false"
       :close-on-press-escape="false"
     >

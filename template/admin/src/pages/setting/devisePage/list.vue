@@ -68,7 +68,7 @@
       :visible.sync="isTemplate"
       title="开发移动端链接"
       width="500px"
-      :show-close="false"
+      :show-close="true"
       :close-on-click-modal="false"
     >
       <div class="article-manager">

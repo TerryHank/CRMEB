@@ -168,7 +168,7 @@
       </div>
     </el-dialog>
     <!--修改推广人-->
-    <el-dialog :visible.sync="promoterShow" title="修改推广人" width="540px" :show-close="false">
+    <el-dialog :visible.sync="promoterShow" title="修改推广人" width="540px" :show-close="true">
       <el-form ref="formInline" :model="formInline" label-width="100px" @submit.native.prevent>
         <el-form-item label="用户头像：" prop="image">
           <div class="picBox" @click="customer">
@@ -186,7 +186,7 @@
         <el-button type="primary" @click="putSend('formInline')">提交</el-button>
       </span>
     </el-dialog>
-    <el-dialog :visible.sync="customerShow" title="请选择商城用户" :show-close="false" width="980px">
+    <el-dialog :visible.sync="customerShow" title="请选择商城用户" :show-close="true" width="980px">
       <customerInfo v-if="customerShow" @imageObject="imageObject"></customerInfo>
     </el-dialog>
   </div>

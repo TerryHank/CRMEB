@@ -243,7 +243,7 @@
       :visible.sync="modals2"
       title="订单核销"
       class="paymentFooter"
-      :show-close="false"
+      :show-close="true"
       width="540px"
       @closed="changeModal"
     >

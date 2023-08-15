@@ -1,24 +1,24 @@
 <template>
   <div class="article-manager">
-    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{ padding: 0 }">
       <div class="padding-add">
         <el-form ref="artFrom" :model="artFrom" label-width="80px" label-position="right" inline @submit.native.prevent>
           <el-form-item label="商品分类：" label-for="pid">
             <el-cascader
-                v-model="artFrom.cate_id"
-                size="small"
-                :options="treeSelect"
-                :props="{ multiple: false, emitPath: false, checkStrictly: true }"
-                clearable
-                class="form_content_width"
+              v-model="artFrom.cate_id"
+              size="small"
+              :options="treeSelect"
+              :props="{ multiple: false, emitPath: false, checkStrictly: true }"
+              clearable
+              class="form_content_width"
             ></el-cascader>
           </el-form-item>
           <el-form-item label="商品搜索：" label-for="store_name">
             <el-input
-                clearable
-                placeholder="请输入商品名称/关键字/ID"
-                v-model="artFrom.store_name"
-                class="form_content_width"
+              clearable
+              placeholder="请输入商品名称/关键字/ID"
+              v-model="artFrom.store_name"
+              class="form_content_width"
             />
           </el-form-item>
           <el-form-item>
@@ -28,7 +28,7 @@
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never" class="ivu-mt mt16" :body-style="{ padding: '0 20px 20px' }">
-      <el-tabs  v-model="artFrom.type" @tab-click="onClickTab">
+      <el-tabs v-model="artFrom.type" @tab-click="onClickTab">
         <el-tab-pane
           :label="item.name + '(' + item.count + ')'"
           :name="item.type.toString()"
@@ -59,15 +59,10 @@
           v-show="artFrom.type === '1'"
           >批量下架</el-button
         >
-        <el-button
-          v-auth="['product-product-product_show']"
-          @click="onShelves"
-          v-show="artFrom.type === '2'"
+        <el-button v-auth="['product-product-product_show']" @click="onShelves" v-show="artFrom.type === '2'"
           >批量上架</el-button
         >
-        <el-button v-auth="['export-storeProduct']" class="export" @click="exports"
-          >导出</el-button
-        >
+        <el-button v-auth="['export-storeProduct']" class="export" @click="exports">导出</el-button>
       </div>
       <el-table
         ref="table"
@@ -155,12 +150,15 @@
               <el-dropdown-menu slot="dropdown">
                 <el-dropdown-item>
                   <router-link :to="{ path: $routeProStr + '/product/product_reply/' + scope.row.id }"
-                  ><a>查看评论</a></router-link>
+                    ><a>查看评论</a></router-link
+                  >
                 </el-dropdown-item>
                 <el-dropdown-item v-if="artFrom.type === '6'" @click.native="del(scope.row, '恢复商品', scope.$index)"
-                >恢复商品</el-dropdown-item>
+                  >恢复商品</el-dropdown-item
+                >
                 <el-dropdown-item v-else @click.native="del(scope.row, '移入回收站', scope.$index)"
-                >移到回收站</el-dropdown-item>
+                  >移到回收站</el-dropdown-item
+                >
               </el-dropdown-menu>
             </el-dropdown>
           </template>
@@ -191,7 +189,7 @@
       :visible.sync="batchModal"
       class="batch-box"
       title="批量设置"
-      :show-close="false"
+      :show-close="true"
       :close-on-click-modal="false"
       width="540px"
     >
@@ -206,7 +204,7 @@
       >
         <el-row :gutter="24">
           <el-col :span="24" v-if="batchType == 1">
-<!--            <el-divider content-position="left">基础设置</el-divider>-->
+            <!--            <el-divider content-position="left">基础设置</el-divider>-->
             <el-form-item label="商品分类：" prop="cate_id">
               <!-- <el-select v-model="batchFormData.cate_id" placeholder="请选择商品分类" multiple class="perW20">
                 <el-option v-for="item in treeSelect" :disabled="item.pid === 0" :value="item.id" :key="item.id">{{
@@ -219,12 +217,12 @@
                 :options="treeSelect"
                 :props="{ multiple: true, emitPath: false, checkStrictly: true }"
                 clearable
-                style="width:400px;"
+                style="width: 400px"
               ></el-cascader>
             </el-form-item>
           </el-col>
           <el-col :span="24" v-if="batchType == 2">
-<!--            <el-divider content-position="left">物流设置</el-divider>-->
+            <!--            <el-divider content-position="left">物流设置</el-divider>-->
             <el-form-item label="物流方式：" prop="logistics">
               <el-checkbox-group v-model="batchFormData.logistics" @change="logisticsBtn">
                 <el-checkbox label="1">快递</el-checkbox>
@@ -242,7 +240,7 @@
             <el-form-item label="" v-if="batchFormData.freight == 2">
               <div class="acea-row">
                 <el-input-number
-                    :controls="false"
+                  :controls="false"
                   :min="0"
                   v-model="batchFormData.postage"
                   placeholder="请输入金额"
@@ -252,7 +250,7 @@
             </el-form-item>
             <el-form-item label="" v-if="batchFormData.freight == 3" prop="temp_id">
               <div class="acea-row">
-                <el-select v-model="batchFormData.temp_id" clearable placeholder="请选择运费模板" style="width:414px;">
+                <el-select v-model="batchFormData.temp_id" clearable placeholder="请选择运费模板" style="width: 414px">
                   <el-option
                     v-for="(item, index) in templateList"
                     :value="item.id"
@@ -264,7 +262,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="24" v-if="[3, 4, 5, 6].includes(batchType)">
-<!--            <el-divider content-position="left" v-if="[3, 4, 5, 6].includes(batchType)">营销设置</el-divider>-->
+            <!--            <el-divider content-position="left" v-if="[3, 4, 5, 6].includes(batchType)">营销设置</el-divider>-->
             <el-form-item label="赠送积分：" prop="give_integral" v-if="batchType == 3">
               <el-input-number
                 :controls="false"
@@ -272,7 +270,7 @@
                 :min="0"
                 :max="9999999999"
                 placeholder="请输入积分"
-                style="width: 100%;"
+                style="width: 100%"
               />
             </el-form-item>
             <el-form-item label="赠送优惠券：" v-if="batchType == 4">
@@ -316,7 +314,13 @@
       </span>
     </el-dialog>
     <!-- 用户标签 -->
-    <el-dialog :visible.sync="labelShow" title="请选择用户标签" width="500px" :show-close="false" :close-on-click-modal="false">
+    <el-dialog
+      :visible.sync="labelShow"
+      title="请选择用户标签"
+      width="500px"
+      :show-close="true"
+      :close-on-click-modal="false"
+    >
       <userLabel ref="userLabel" @activeData="activeData" @close="labelClose"></userLabel>
     </el-dialog>
     <!-- 商品弹窗 -->

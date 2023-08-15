@@ -50,7 +50,7 @@
         width="1024px"
         scrollable
         footer-hide
-        :show-close="false"
+        :show-close="true"
         title="上传商品图"
         :mask-closable="false"
         :z-index="888"

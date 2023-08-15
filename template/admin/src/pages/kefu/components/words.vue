@@ -57,7 +57,7 @@
     <el-dialog
       :visible.sync="cateData.isCate"
       width="300px"
-      :show-close="false"
+      :show-close="true"
       custom-class="vertical-center-modal"
       class="words-box"
     >
@@ -77,7 +77,7 @@
     <el-dialog
       :visible.sync="msgData.isCateMeg"
       width="300px"
-      :show-close="false"
+      :show-close="true"
       custom-class="vertical-center-modal"
       class="words-box"
     >
@@ -148,7 +148,7 @@
     <el-dialog
       :visible.sync="editList.status"
       width="300px"
-      :show-close="false"
+      :show-close="true"
       custom-class="vertical-center-modal"
       class="words-box cate-list"
     >

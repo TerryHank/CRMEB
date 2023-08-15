@@ -125,7 +125,7 @@
     <el-dialog
       :visible.sync="buildModals"
       title="终端"
-      :show-close="false"
+      :show-close="true"
       :close-on-click-modal="false"
       width="60%"
       @close="editModalChange"
@@ -135,7 +135,7 @@
         <div v-for="(item, index) in codeBuildList" :key="index">{{ item }}</div>
       </div>
     </el-dialog>
-    <el-dialog :visible.sync="pwdModal" title="文件管理密码" :show-close="false" :close-on-click-modal="false">
+    <el-dialog :visible.sync="pwdModal" title="文件管理密码" :show-close="true" :close-on-click-modal="false">
       <el-input v-model="pwd" type="password" placeholder="请输入文件管理密码"></el-input>
       <span slot="footer" class="dialog-footer">
         <el-button @click="pwdModal = false">取 消</el-button>

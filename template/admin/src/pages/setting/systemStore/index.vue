@@ -122,7 +122,7 @@
       width="1024px"
       title="上传商品图"
       :close-on-click-modal="false"
-      :show-close="false"
+      :show-close="true"
     >
       <uploadPictures
         :isChoice="isChoice"
@@ -136,7 +136,7 @@
     <el-dialog
       :visible.sync="modalMap"
       title="上传商品图"
-      :show-close="false"
+      :show-close="true"
       :close-on-click-modal="false"
       class="mapBox"
     >

@@ -1318,7 +1318,7 @@
         :visible.sync="addVirtualModel"
         width="700px"
         title="添加卡密"
-        :show-close="false"
+        :show-close="true"
         :close-on-click-modal="false"
         @closed="initVirtualData"
       >
@@ -1413,7 +1413,7 @@
     <el-dialog
       v-model="labelShow"
       title="请选择用户标签"
-      :show-close="false"
+      :show-close="true"
       width="500px"
       :close-on-click-modal="false"
     >

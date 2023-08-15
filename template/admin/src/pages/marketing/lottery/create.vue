@@ -21,14 +21,14 @@
             <el-row>
               <el-col :span="24">
                 <el-form-item label="活动名称：" prop="name" label-for="name">
-                  <el-input placeholder="请输入活动名称" v-model="formValidate.name" class="content_width"  />
+                  <el-input placeholder="请输入活动名称" v-model="formValidate.name" class="content_width" />
                 </el-form-item>
               </el-col>
               <el-col :span="24">
                 <el-form-item label="活动时间：">
                   <div class="acea-row row-middle">
                     <el-date-picker
-                        clearable
+                      clearable
                       :editable="false"
                       type="datetimerange"
                       format="yyyy-MM-dd HH:mm"
@@ -37,7 +37,7 @@
                       start-placeholder="开始日期"
                       end-placeholder="结束日期"
                       @change="onchangeTime"
-                      style="width: 460px;"
+                      style="width: 460px"
                       v-model="formValidate.period"
                     ></el-date-picker>
                   </div>
@@ -54,7 +54,12 @@
               <el-col :span="24" v-if="formValidate.attends_user == 2">
                 <el-form-item label="" :prop="formValidate.attends_user == 2 ? 'user_level' : ''">
                   <div class="acea-row row-middle">
-                    <el-select multiple v-model="formValidate.user_level" class="content_width"  placeholder="请选择用户等级">
+                    <el-select
+                      multiple
+                      v-model="formValidate.user_level"
+                      class="content_width"
+                      placeholder="请选择用户等级"
+                    >
                       <el-option
                         v-for="item in userLevelListApi"
                         :value="item.id"
@@ -371,7 +376,7 @@
     </el-dialog>
     <!-- 用户标签 -->
     <el-dialog
-        :visible.sync="selectLabelShow"
+      :visible.sync="selectLabelShow"
       scrollable
       title="请选择用户标签"
       :closable="false"

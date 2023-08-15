@@ -96,7 +96,7 @@
       :visible.sync="modals"
       :title="`${modelTit}身份`"
       :close-on-click-modal="false"
-      :show-close="false"
+      :show-close="true"
       width="600px"
     >
       <el-form

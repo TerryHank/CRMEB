@@ -159,7 +159,7 @@
         </div>
       </div>
     </el-form>
-    <el-dialog :visible.sync="labelShow" title="请选择用户标签" :modal="false" :show-close="false" width="500px">
+    <el-dialog :visible.sync="labelShow" title="请选择用户标签" :modal="false" :show-close="true" width="500px">
       <userLabel
         v-if="labelShow"
         :only_get="true"

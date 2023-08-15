@@ -1,9 +1,10 @@
 <template>
   <div>
     <pages-header
-        ref="pageHeader"
-        :title="$route.meta.title"
-        :backUrl="$routeProStr + '/marketing/channel_code/channelCodeIndex'"></pages-header>
+      ref="pageHeader"
+      :title="$route.meta.title"
+      :backUrl="$routeProStr + '/marketing/channel_code/channelCodeIndex'"
+    ></pages-header>
     <el-card :bordered="false" shadow="never" class="mt16">
       <el-form :model="formData" label-width="100px" :rules="ruleValidate">
         <el-form-item label="二维码名称">
@@ -73,60 +74,60 @@
             <el-radio label="news">图文消息</el-radio>
           </el-radio-group>
         </el-form-item>
-            <el-form-item label="消息内容：" prop="content" v-if="formData.type === 'text' || formData.type === 'url'">
-              <el-input
-                  type="textarea"
-                  rows="2"
-                  clearable
-                v-model="formData.content.content"
-                :placeholder="formData.type === 'text' ? '请填写消息内容' : '请填写网址链接'"
-                  class="content_width"
-              ></el-input>
-            </el-form-item>
-            <el-form-item label="选取图文：" v-if="formData.type === 'news'">
-              <el-button type="info" @click="modals = true">选择图文消息</el-button>
-              <div class="news-box" v-if="formData.content.list.title">
-                <img class="news_pic" :src="formData.content.list.image_input[0]" />
-                <span>{{ formData.content.list.title }}</span>
-                <i class="el-icon-error del_icon" @click="delContent"></i>
-              </div>
-            </el-form-item>
-            <el-form-item
-              :label="formData.type === 'image' ? '图片地址：' : '语音地址：'"
-              prop="src"
-              v-if="formData.type === 'image' || formData.type === 'voice'"
+        <el-form-item label="消息内容：" prop="content" v-if="formData.type === 'text' || formData.type === 'url'">
+          <el-input
+            type="textarea"
+            rows="2"
+            clearable
+            v-model="formData.content.content"
+            :placeholder="formData.type === 'text' ? '请填写消息内容' : '请填写网址链接'"
+            class="content_width"
+          ></el-input>
+        </el-form-item>
+        <el-form-item label="选取图文：" v-if="formData.type === 'news'">
+          <el-button type="info" @click="modals = true">选择图文消息</el-button>
+          <div class="news-box" v-if="formData.content.list.title">
+            <img class="news_pic" :src="formData.content.list.image_input[0]" />
+            <span>{{ formData.content.list.title }}</span>
+            <i class="el-icon-error del_icon" @click="delContent"></i>
+          </div>
+        </el-form-item>
+        <el-form-item
+          :label="formData.type === 'image' ? '图片地址：' : '语音地址：'"
+          prop="src"
+          v-if="formData.type === 'image' || formData.type === 'voice'"
+        >
+          <div class="acea-row row-middle">
+            <el-input
+              readonly="readonly"
+              placeholder="请填入链接地址"
+              class="content_width mr15"
+              v-model="formData.content.src"
+            />
+            <el-upload
+              :show-file-list="false"
+              :action="fileUrl"
+              :on-success="handleSuccess"
+              :format="formData.type === 'image' ? formatImg : formatVoice"
+              :max-size="2048"
+              :headers="header"
+              :on-format-error="handleFormatError"
+              :on-exceeded-size="handleMaxSize"
+              class="mr20"
+              style="margin-top: 1px"
             >
-              <div class="acea-row row-middle">
-                <el-input
-                  readonly="readonly"
-                  placeholder="请填入链接地址"
-                  class="content_width mr15"
-                  v-model="formData.content.src"
-                />
-                <el-upload
-                  :show-file-list="false"
-                  :action="fileUrl"
-                  :on-success="handleSuccess"
-                  :format="formData.type === 'image' ? formatImg : formatVoice"
-                  :max-size="2048"
-                  :headers="header"
-                  :on-format-error="handleFormatError"
-                  :on-exceeded-size="handleMaxSize"
-                  class="mr20"
-                  style="margin-top: 1px"
-                >
-                  <el-button type="primary">上传</el-button>
-                </el-upload>
-              </div>
-              <span v-show="formData.type === 'image'">文件最大2Mb，支持bmp/png/jpeg/jpg/gif格式</span>
-              <span v-show="formData.type === 'voice'">文件最大2Mb，支持mp3格式,播放长度不超过60s</span>
-            </el-form-item>
+              <el-button type="primary">上传</el-button>
+            </el-upload>
+          </div>
+          <span v-show="formData.type === 'image'">文件最大2Mb，支持bmp/png/jpeg/jpg/gif格式</span>
+          <span v-show="formData.type === 'voice'">文件最大2Mb，支持mp3格式,播放长度不超过60s</span>
+        </el-form-item>
       </el-form>
       <el-button class="submit" type="primary" @click="save" :loading="loading" :disabled="disabled"
         >立即提交</el-button
       >
     </el-card>
-    <el-dialog :visible.sync="customerShow" title="请选择商城用户" :show-close="false" width="800px">
+    <el-dialog :visible.sync="customerShow" title="请选择商城用户" :show-close="true" width="800px">
       <customerInfo v-if="customerShow" @imageObject="imageObject"></customerInfo>
     </el-dialog>
     <!--图文消息 -->
@@ -141,7 +142,7 @@
       ></news-category>
     </el-dialog>
     <el-dialog
-        :visible.sync="labelShow"
+      :visible.sync="labelShow"
       scrollable
       title="请选择用户标签"
       :closable="false"
@@ -251,7 +252,7 @@ export default {
     },
     openLabel(row) {
       this.labelShow = true;
-      if(this.dataLabel.length) this.$refs.userLabel.userLabel(JSON.parse(JSON.stringify(this.dataLabel)));
+      if (this.dataLabel.length) this.$refs.userLabel.userLabel(JSON.parse(JSON.stringify(this.dataLabel)));
     },
     closeLabel(label) {
       let index = this.dataLabel.indexOf(this.dataLabel.filter((d) => d.id == label.id)[0]);
@@ -293,7 +294,7 @@ export default {
       this.formData.content.list = val.new[0];
       this.modals = false;
     },
-    delContent(){
+    delContent() {
       this.formData.content.list = {};
     },
     // 上传成功

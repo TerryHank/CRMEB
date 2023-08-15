@@ -3,7 +3,7 @@
     :visible.sync="modals"
     title="订单发送货"
     class="order_box"
-    :show-close="false"
+    :show-close="true"
     width="900px"
     @closed="changeModal"
   >

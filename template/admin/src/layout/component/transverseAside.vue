@@ -308,7 +308,7 @@ export default {
       margin-top: 5px;
       transform: translatey(0%);
       z-index: 0;
-      transition: 0.3s ease-in-out;
+      transition: 0.2s ease-in-out;
       border-radius: 3px;
     }
     .columns-card {

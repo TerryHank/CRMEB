@@ -158,119 +158,13 @@
 				state
 			} = options;
 			if (code) {
-				let spread = app.globalData.spid ? app.globalData.spid : '';
+				let spread = this.$Cache.get("spread") || '';
+				let backUrl = state ? decodeURIComponent(state) : ''
 				this.wechatAuthLogin({
 					code,
 					spread
-				}, state)
+				}, backUrl)
 			}
-			// document.body.addEventListener('focusout', () => {
-			// 	setTimeout(() => {
-			// 		const scrollHeight = document.documentElement.scrollTop || document.body
-			// 			.scrollTop ||
-			// 			0;
-			// 		window.scrollTo(0, Math.max(scrollHeight - 1, 0));
-			// 	}, 100);
-			// });
-			// const {
-			// 	code,
-			// 	state,
-			// 	scope
-			// } = options;
-			// this.options = options;
-			// // 获取确认授权code
-			// this.code = code || '';
-			// if (code && this.options.scope !== 'snsapi_base') {
-			// 	//公众号授权登录回调
-			// 	wechat
-			// 		.auth(code, state)
-			// 		.then(res => {
-			// 			if (res.key !== undefined && res.key) {
-			// 				that.authKey = res.key;
-			// 				that.isUp = true;
-			// 				that.canClose = false;
-			// 			} else {
-			// 				let time = res.expires_time - that.$Cache.time();
-			// 				that.$store.commit('LOGIN', {
-			// 					token: res.token,
-			// 					time: time
-			// 				});
-			// 				that.userInfo = res.userInfo;
-			// 				that.$store.commit('SETUID', res.userInfo.uid);
-			// 				that.$store.commit('UPDATE_USERINFO', res.userInfo);
-			// 				that.wechatPhone();
-			// 			}
-			// 		})
-			// 		.catch(err => {
-			// 			uni.hideLoading();
-			// 			uni.showToast({
-			// 				title: err,
-			// 				icon: 'none',
-			// 				duration: 2000
-			// 			});
-			// 		});
-			// } else if (code && this.options.scope == 'snsapi_base' && !this.$Cache.has('snsapiKey')) {
-			// 	//公众号静默授权
-			// 	let snsapiBase = 'snsapi_base';
-			// 	let urlData = location.pathname + location.search;
-			// 	// if (!that.$store.getters.isLogin && uni.getStorageSync('authIng')) {
-			// 	// 	uni.setStorageSync('authIng', false)
-			// 	// }
-			// 	if (options.back_url) {
-			// 		uni.setStorageSync('snRouter', options.back_url);
-			// 	}
-			// 	if (!that.$store.getters.isLogin && Auth.isWeixin()) {
-			// 		let code
-			// 		if (options.code instanceof Array) {
-			// 			code = options.code[options.code.length - 1]
-			// 		} else {
-			// 			code = options.code
-			// 		}
-			// 		if (code && code != uni.getStorageSync('snsapiCode') && !this.$Cache.has('snsapiKey')) {
-			// 			// 存储静默授权code
-			// 			uni.setStorageSync('snsapiCode', code);
-			// 			uni.setStorageSync('authIng', true)
-			// 			silenceAuth({
-			// 					code: code,
-			// 					spread: that.$Cache.get('spread'),
-			// 					spid: that.$Cache.get('spread')
-			// 				})
-			// 				.then(res => {
-			// 					// uni.setStorageSync('authIng', false)
-			// 					// uni.setStorageSync('snRouter', decodeURIComponent(decodeURIComponent(options.query
-			// 					// 	.back_url)));
-			// 					if (res.data.key !== undefined && res.data.key) {
-			// 						this.$Cache.set('snsapiKey', res.data.key);
-			// 						this.authKey = res.data.key
-			// 						uni.navigateTo({
-			// 							url: '/pages/users/wechat_login/index'
-			// 						})
-			// 					}
-			// 				})
-			// 				.catch(error => {
-			// 					uni.setStorageSync('authIng', false)
-			// 					let url = ''
-			// 					if (options.back_url instanceof Array) {
-			// 						url = options.back_url[options.back_url.length - 1]
-			// 					} else {
-			// 						url = options.back_url
-			// 					}
-			// 					if (!that.$Cache.has('snsapiKey')) {
-			// 						Auth.oAuth(snsapiBase, url);
-			// 					}
-			// 				});
-			// 		} else {
-			// 			Auth.oAuth(snsapiBase, urlData)
-			// 		}
-			// 	} else {
-			// 		if (options.query.back_url) {
-			// 			location.replace(uni.getStorageSync('snRouter'));
-			// 		}
-			// 	}
-			// } else if (!this.$Cache.has('snsapiKey')) {
-			// 	let urlData = location.href;
-			// 	Auth.oAuth('snsapi_base', urlData)
-			// }
 			// #endif
 			let pages = getCurrentPages();
 			let prePage = pages[pages.length - 2];
@@ -628,7 +522,8 @@
 							title: that.$t(`登录成功`),
 							icon: 'success'
 						}, {
-							url: back_url
+							tab: 4,
+							url: back_url || '/pages/user/index'
 						});
 						// #endif
 					}
@@ -651,6 +546,14 @@
 			},
 			// 公众号登录
 			wechatLogin() {
+				if (!this.protocol) {
+					uni.showToast({
+						title: this.$t('请先阅读并同意协议'),
+						icon: 'none',
+						duration: 2000
+					});
+					return
+				}
 				if (!this.code || this.options.scope !== 'snsapi_base') {
 					this.$wechat.oAuth('snsapi_userinfo', location.href);
 				} else {

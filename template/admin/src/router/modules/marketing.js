@@ -358,6 +358,7 @@ export default {
       meta: {
         auth: ['marketing-channel_code-statistic'],
         title: '二维码统计',
+        activeMenu: routePre + '/marketing/channel_code/channelCodeIndex',
       },
       component: () => import('@/pages/marketing/channelCode/codeStatistic'),
     },

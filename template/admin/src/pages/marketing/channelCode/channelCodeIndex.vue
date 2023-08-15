@@ -36,18 +36,8 @@
         <el-card :bordered="false" shadow="never">
           <el-row class="mb20">
             <el-col :span="20">
-              <el-button
-                v-auth="['marketing-channel_code-create']"
-                type="primary"
-                @click="add"
-                >新建二维码</el-button
-              >
-              <el-button
-                v-auth="['marketing-channel_code-create']"
-                type="success"
-                @click="addSort"
-                >添加分组</el-button
-              >
+              <el-button v-auth="['marketing-channel_code-create']" type="primary" @click="add">新建二维码</el-button>
+              <el-button v-auth="['marketing-channel_code-create']" type="success" @click="addSort">添加分组</el-button>
             </el-col>
             <el-col :span="4">
               <el-input
@@ -90,7 +80,7 @@
             </el-table-column>
             <el-table-column label="用户标签" min-width="80">
               <template slot-scope="scope">
-                <span>{{ scope.row.label_name }}</span>
+                <el-tag class="mr5" v-for="(item, index) in scope.row.label_name" :key="index">{{ item }}</el-tag>
               </template>
             </el-table-column>
             <el-table-column label="时间" min-width="80">

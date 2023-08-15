@@ -1,6 +1,6 @@
 <template>
   <div v-loading="spinShow">
-    <div class="i-layout-page-header header-title">
+    <!-- <div class="i-layout-page-header header-title">
       <div class="fl_header">
         <span>
           <el-button icon="ios-arrow-back" size="small" type="text" @click="$router.go(-1)">返回</el-button>
@@ -8,8 +8,13 @@
         <el-divider direction="vertical"></el-divider>
         <span class="ivu-page-header-title">{{ $route.meta.title }}</span>
       </div>
-    </div>
-    <cards-data :cardLists="cardLists" v-if="cardLists.length >= 0"></cards-data>
+    </div> -->
+    <pages-header
+      ref="pageHeader"
+      :title="$route.meta.title"
+      :backUrl="$routeProStr + '/marketing/channel_code/channelCodeIndex'"
+    ></pages-header>
+    <cards-data class="mt16" :cardLists="cardLists" v-if="cardLists.length >= 0"></cards-data>
     <el-card :bordered="false" shadow="never" class="ivu-mt">
       <div class="table-head">
         <h3>关注趋势</h3>

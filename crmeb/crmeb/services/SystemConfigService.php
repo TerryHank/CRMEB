@@ -39,10 +39,11 @@ class SystemConfigService
         };
 
         try {
-            if ($isCaChe) {
-                return $callable();
-            }
-            return CacheService::remember($key, $callable);
+            return $callable();
+//            if ($isCaChe) {
+//                return $callable();
+//            }
+//            return CacheService::remember($key, $callable);
         } catch (\Throwable $e) {
             return $default;
         }

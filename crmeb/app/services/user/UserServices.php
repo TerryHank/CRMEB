@@ -2048,8 +2048,9 @@ class UserServices extends BaseServices
             return false;
         }
         //根据openid查询此用户注销过，不反推广佣金
-        $openidArray = app()->make(WechatUserServices::class)->getColumn(['uid' => $uid], 'openid', 'id');
-        if ($this->dao->getCount([['openid', 'in', $openidArray], ['is_del', '=', 1]])) {
+        $wechatUserServices = app()->make(WechatUserServices::class);
+        $openidArray = $wechatUserServices->getColumn(['uid' => $uid], 'openid', 'id');
+        if ($wechatUserServices->getCount([['openid', 'in', $openidArray], ['is_del', '=', 1]])) {
             return false;
         }
 

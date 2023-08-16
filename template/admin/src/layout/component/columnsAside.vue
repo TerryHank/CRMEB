@@ -186,19 +186,15 @@ export default {
     $route: {
       handler(to) {
         this.setColumnsMenuHighlight(to.path);
-        // this.setColumnsAsideMove();
         let HeadName = getHeaderName(to, this.columnsAsideList);
         let asideList = getMenuSider(this.columnsAsideList, HeadName)[0]?.children;
         const resData = this.setSendChildren(HeadName);
         if (resData.item) {
           this.onColumnsAsideDown(resData.item[0].k);
+          this.bus.$emit('oneCatName', resData.item[0].title);
         } else {
           this.onColumnsAsideDown(0);
-          return false;
         }
-        this.onColumnsAsideDown(resData.item[0].k);
-        this.bus.$emit('oneCatName', resData.item[0].title);
-        this.bus.$emit('setSendColumnsChildren', asideList || []);
         this.$store.commit('menus/childMenuList', asideList || []);
       },
       deep: true,

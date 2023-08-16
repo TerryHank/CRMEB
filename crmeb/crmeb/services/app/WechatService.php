@@ -803,22 +803,37 @@ class WechatService
         return $message;
     }
 
+
+    /**
+     * 模板消息接口
+     * @return \crmeb\services\wechatTemplate\ProgramSubscribe
+     */
+    public static function wechatNoticeService()
+    {
+        return self::application()->wechat;
+    }
+
     /**
      * 设置模版消息行业
      */
     public static function setIndustry($industryOne, $industryTwo)
     {
-        return self::application()->notice->setIndustry($industryOne, $industryTwo);
+        return self::wechatNoticeService()->notice->setIndustry($industryOne, $industryTwo);
     }
 
     /**
      * 获得添加模版ID
-     * @param $template_id_short
+     * @param $key
+     * @param $name
+     * @return mixed
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/16
      */
-    public static function addTemplateId($template_id_short)
+    public static function addTemplateId($key, $name)
     {
         try {
-            return self::application()->notice->addTemplate($template_id_short);
+            return self::wechatNoticeService()->notice->addTemplate($key, $name);
         } catch (\Exception $e) {
             throw new AdminException(self::getMessage($e->getMessage()));
         }
@@ -831,7 +846,7 @@ class WechatService
     public static function getPrivateTemplates()
     {
         try {
-            return self::application()->notice->getPrivateTemplates();
+            return self::wechatNoticeService()->notice->getPrivateTemplates();
         } catch (\Exception $e) {
             throw new AdminException(self::getMessage($e->getMessage()));
         }
@@ -843,7 +858,7 @@ class WechatService
     public static function deleleTemplate($template_id)
     {
         try {
-            return self::application()->notice->deletePrivateTemplate($template_id);
+            return self::wechatNoticeService()->notice->deletePrivateTemplate($template_id);
         } catch (\Exception $e) {
             throw new AdminException(self::getMessage($e->getMessage()));
         }

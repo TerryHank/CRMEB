@@ -100,11 +100,11 @@ export default {
   }
 
   .swiper-box {
-    height: 375px;
+    // height: 375px;
 
     .demo-carousel {
       width: 333px;
-      height: 375px;
+      // height: 375px;
 
       img {
         width: 100%;

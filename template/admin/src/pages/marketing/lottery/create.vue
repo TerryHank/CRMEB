@@ -461,6 +461,7 @@ export default {
       modal_loading: false,
       images: [],
       templateList: [
+        { id: -1, name: '不限制会员类型' },
         { id: 0, name: '非付费会员' },
         { id: 1, name: '付费会员' },
       ],
@@ -1011,13 +1012,14 @@ export default {
 
 .labelInput {
   border: 1px solid #dcdee2;
-  padding: 0 6px;
+  padding: 0 15px;
   width: 460px;
   border-radius: 5px;
   min-height: 30px;
   cursor: pointer;
 
   .span {
+    font-size:13px;
     color: #c5c8ce;
   }
 

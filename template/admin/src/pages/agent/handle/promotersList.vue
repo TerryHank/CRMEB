@@ -18,41 +18,41 @@
         >
           <el-form-item label="时间选择：">
             <el-date-picker
-                clearable
-                :editable="false"
-                @change="onchangeTime"
-                v-model="timeVal"
-                value-format="yyyy/MM/dd"
-                type="daterange"
-                start-placeholder="开始日期"
-                end-placeholder="结束日期"
-                style="width: 250px"
+              clearable
+              :editable="false"
+              @change="onchangeTime"
+              v-model="timeVal"
+              value-format="yyyy/MM/dd"
+              type="daterange"
+              start-placeholder="开始日期"
+              end-placeholder="结束日期"
+              style="width: 250px"
             ></el-date-picker>
           </el-form-item>
           <el-form-item label="用户类型：">
             <el-select v-model="formValidate.type" clearable class="form_content_width">
               <el-option
-                  v-for="(item, i) in listTitle === 'man' ? fromList.fromTxt2 : fromList.fromTxt3"
-                  :key="i"
-                  :value="item.val"
-                  :label="item.text"
+                v-for="(item, i) in listTitle === 'man' ? fromList.fromTxt2 : fromList.fromTxt3"
+                :key="i"
+                :value="item.val"
+                :label="item.text"
               ></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="搜索：" v-if="listTitle === 'man'">
             <el-input
-                clearable
-                placeholder="请输入请姓名、电话、UID"
-                v-model="formValidate.nickname"
-                class="form_content_width"
+              clearable
+              placeholder="请输入请姓名、电话、UID"
+              v-model="formValidate.nickname"
+              class="form_content_width"
             ></el-input>
           </el-form-item>
           <el-form-item label="订单号：" v-if="listTitle === 'order'">
             <el-input
-                clearable
-                placeholder="请输入请订单号"
-                v-model="formValidate.order_id"
-                class="form_content_width"
+              clearable
+              placeholder="请输入请订单号"
+              v-model="formValidate.order_id"
+              class="form_content_width"
             ></el-input>
           </el-form-item>
           <el-form-item>
@@ -226,6 +226,7 @@ export default {
         order_id: '',
         uid: 0,
       };
+      this.timeVal = [];
     },
     // 具体日期
     onchangeTime(e) {

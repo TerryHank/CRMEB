@@ -14,11 +14,11 @@
         <div class="left-wrapper">
           <div class="tree-vis">
             <div
-                class="tab-item"
-                :class="{ active: item.id == cardShow + 1 }"
-                v-for="(item, index) in menuList"
-                :key="index"
-                @click="bindMenuItem(index)"
+              class="tab-item"
+              :class="{ active: item.id == cardShow + 1 }"
+              v-for="(item, index) in menuList"
+              :key="index"
+              @click="bindMenuItem(index)"
             >
               {{ item.name }}
             </div>
@@ -71,7 +71,9 @@
                 </el-table-column>
                 <el-table-column label="模板类型" min-width="130">
                   <template slot-scope="scope">
-                    <el-tag color="primary" size="medium" v-if="scope.row.is_diy" class="mr10">{{ scope.row.type_name }}{{ scope.row.id }}</el-tag>
+                    <el-tag color="primary" size="medium" v-if="scope.row.is_diy" class="mr10"
+                      >{{ scope.row.type_name }}{{ scope.row.id }}</el-tag
+                    >
                     <el-tag color="warning" size="medium" v-else>{{ scope.row.type_name }}</el-tag>
                     <el-tag color="success" size="medium" v-if="scope.row.status == 1">首页</el-tag>
                   </template>
@@ -119,11 +121,11 @@
                       v-if="(scope.row.id != 1 && scope.row.status != 1) || scope.row.is_diy"
                     />
                     <div style="display: inline-block" v-if="scope.row.is_diy">
-                      <a @click="preview(scope.row, index)">预览</a>
+                      <a @click="preview(scope.row, scope.$index)">预览</a>
                     </div>
                     <el-divider direction="vertical" v-if="scope.row.is_diy && scope.row.status != 1" />
                     <div style="display: inline-block" v-if="scope.row.status != 1">
-                      <a @click="setStatus(scope.row, index)">设为首页</a>
+                      <a @click="setStatus(scope.row, scope.$index)">设为首页</a>
                     </div>
                   </template>
                 </el-table-column>
@@ -199,7 +201,7 @@ import QRCode from 'qrcodejs2';
 import goodClass from './goodClass';
 import users from './users';
 import { getCookies, setCookies } from '@/libs/util';
-import {tableDelApi} from "@api/common";
+import { tableDelApi } from '@api/common';
 export default {
   name: 'devise_list',
   computed: {
@@ -323,8 +325,10 @@ export default {
     },
     preview(row) {
       this.modal = true;
-      this.creatQrCode(row.id);
-      this.routineCode(row.id);
+      this.$nextTick((e) => {
+        this.creatQrCode(row.id);
+        this.routineCode(row.id);
+      });
     },
     handleSubmit(name) {
       this.$refs[name].validate((valid) => {
@@ -425,27 +429,27 @@ export default {
     async setStatus(row) {
       this.$msgbox({
         title: '提示',
-        message:'是否把该模板设为首页',
+        message: '是否把该模板设为首页',
         showCancelButton: true,
         cancelButtonText: '取消',
         confirmButtonText: '确定',
         iconClass: 'el-icon-warning',
-        confirmButtonClass: 'btn-custom-cancel'
-      }).then(() => {
-        setStatus(row.id, {
-          type: 1,
-        })
-          .then((res) => {
-            this.refreshFrame();
-            this.$message.success(res.msg);
-            this.getList();
-          })
-          .catch((res) => {
-            this.$message.error(res.msg);
-          });
-      }).catch(() => {
-
+        confirmButtonClass: 'btn-custom-cancel',
       })
+        .then(() => {
+          setStatus(row.id, {
+            type: 1,
+          })
+            .then((res) => {
+              this.refreshFrame();
+              this.$message.success(res.msg);
+              this.getList();
+            })
+            .catch((res) => {
+              this.$message.error(res.msg);
+            });
+        })
+        .catch(() => {});
     },
     recovery(row) {
       recovery(row.id).then((res) => {

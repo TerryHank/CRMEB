@@ -3,13 +3,13 @@
     <div class="c_row-item" v-if="this.$route.query.type !== 2">
       <el-col class="label" :span="4"> 模板名称 </el-col>
       <el-col :span="19" class="slider-box">
-        <el-input v-model="name" placeholder="选填不超过15个字" maxlength="15" @change="changName" />
+        <el-input v-model="name" placeholder="选填不超过15个字" maxlength="15" @input="changName" />
       </el-col>
     </div>
     <div class="c_row-item">
       <el-col class="label" :span="4"> 页面标题 </el-col>
       <el-col :span="19" class="slider-box">
-        <el-input v-model="value" placeholder="选填不超过30个字" maxlength="30" @change="changVal" />
+        <el-input v-model="value" placeholder="选填不超过30个字" maxlength="30" @input="changVal" />
       </el-col>
     </div>
     <div class="c_row-item">
@@ -38,7 +38,7 @@
           <div class="boxs" @click="modalPicTap('单选')">
             <img :src="bgPicUrl" alt="" v-if="bgPicUrl" />
             <div class="upload-box" v-else>
-              <i class="el-icon-camera" style="font-size: 24px;"></i>
+              <i class="el-icon-camera" style="font-size: 24px"></i>
             </div>
             <div class="replace" v-if="bgPicUrl">更换图片</div>
           </div>
@@ -129,10 +129,11 @@ export default {
       this.$store.commit('mobildConfig/UPRADIO', val);
     },
     changVal(val) {
-      this.$store.commit('mobildConfig/UPTITLE', val.target.value);
+      this.$store.commit('mobildConfig/UPTITLE', val);
     },
     changName(val) {
-      this.$store.commit('mobildConfig/UPNAME', val.target.value);
+      console.log(val);
+      this.$store.commit('mobildConfig/UPNAME', val);
     },
     changeState(val) {
       this.$store.commit('mobildConfig/UPSHOW', val);

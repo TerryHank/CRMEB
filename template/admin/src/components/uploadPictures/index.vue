@@ -845,7 +845,7 @@ export default {
   width: 100%;
   border-right: 1px solid #eee;
   min-width: 220px;
-  max-width: 250px;
+  max-width: max-content;
 }
 .trees-coadd {
   width: 100%;

@@ -1,14 +1,10 @@
 <template>
   <div class="code-wapper">
-    <div class="i-layout-page-header header-title">
-      <div class="fl_header">
-        <router-link :to="{ path: $routeProStr + '/system/code_generation_list' }"
-          ><el-button size="small" type="text">返回</el-button></router-link
-        >
-        <el-divider direction="vertical"></el-divider>
-        <span class="ivu-page-header-title mr20" style="padding: 0">添加功能</span>
-      </div>
-    </div>
+    <pages-header
+      ref="pageHeader"
+      :title="$route.meta.title"
+      :backUrl="$routeProStr + '/system/code_generation_list'"
+    ></pages-header>
     <div class="message">
       <el-card :bordered="false" shadow="never" class="">
         <el-steps :active="currentTab">
@@ -58,7 +54,7 @@ import { getMenusUnique } from '@/api/systemMenus';
 import { formatFlatteningRoutes } from '@/libs/system';
 import { crudFilePath } from '@/api/systemCodeGeneration';
 import { crudDet } from '@/api/systemCodeGeneration';
-import {setStatus} from "@api/diy";
+import { setStatus } from '@api/diy';
 
 export default {
   name: 'system_code_generation',
@@ -196,31 +192,32 @@ export default {
           data.id = this.id;
           this.$msgbox({
             title: '生成提醒',
-            message:'重新提交会重新生成文件,删除、新增、修改的字段将直接从改表中进行修改,请慎重操作！！',
+            message: '重新提交会重新生成文件,删除、新增、修改的字段将直接从改表中进行修改,请慎重操作！！',
             showCancelButton: true,
             cancelButtonText: '取消',
             confirmButtonText: '确定',
             iconClass: 'el-icon-warning',
-            confirmButtonClass: 'btn-custom-cancel'
-          }).then(() => {
-            this.saveCodeCrud(data, true);
-          }).catch(() => {
-
+            confirmButtonClass: 'btn-custom-cancel',
           })
+            .then(() => {
+              this.saveCodeCrud(data, true);
+            })
+            .catch(() => {});
         } else {
           this.$msgbox({
             title: '生成提醒',
-            message:'生成后本地开发调试会直接加载生成的vue页面；如果是上线后进行生成,可以进行浏览，代码生成列表中的修改文件将不生效。需要重新打包上线！',
+            message:
+              '生成后本地开发调试会直接加载生成的vue页面；如果是上线后进行生成,可以进行浏览，代码生成列表中的修改文件将不生效。需要重新打包上线！',
             showCancelButton: true,
             cancelButtonText: '取消',
             confirmButtonText: '确定',
             iconClass: 'el-icon-warning',
-            confirmButtonClass: 'btn-custom-cancel'
-          }).then(() => {
-            this.saveCodeCrud(data, true);
-          }).catch(() => {
-
+            confirmButtonClass: 'btn-custom-cancel',
           })
+            .then(() => {
+              this.saveCodeCrud(data, true);
+            })
+            .catch(() => {});
         }
       } else {
         if (this.currentTab < 3) this.currentTab++;

@@ -118,7 +118,7 @@
             <div>{{ scope.row.spread_name }}</div>
           </template>
         </el-table-column>
-        <el-table-column label="操作" fixed="right" width="170">
+        <el-table-column label="操作" fixed="right" width="120">
           <template slot-scope="scope">
             <a @click="promoters(scope.row, 'man')">推广人</a>
             <el-divider direction="vertical"></el-divider>

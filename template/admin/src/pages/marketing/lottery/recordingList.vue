@@ -1,22 +1,22 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{ padding: 0 }">
       <div class="padding-add">
         <el-form
-            ref="tableFrom"
-            :model="tableFrom"
-            :label-width="labelWidth"
-            label-position="right"
-            @submit.native.prevent
-            inline
+          ref="tableFrom"
+          :model="tableFrom"
+          :label-width="labelWidth"
+          label-position="right"
+          @submit.native.prevent
+          inline
         >
           <el-form-item label="活动类型：" clearable>
             <el-select
-                type="button"
-                v-model="tableFrom.factor"
-                @change="selectChangeFactor"
-                class="form_content_width"
-                clearable
+              type="button"
+              v-model="tableFrom.factor"
+              @change="selectChangeFactor"
+              class="form_content_width"
+              clearable
             >
               <el-option label="积分抽取" :value="1"></el-option>
               <el-option label="订单支付" :value="3"></el-option>
@@ -25,38 +25,27 @@
           </el-form-item>
           <el-form-item label="时间选择：">
             <el-date-picker
-                clearable
-                v-model="timeVal"
-                type="daterange"
-                :editable="false"
-                @change="onchangeTime"
-                format="yyyy/MM/dd"
-                value-format="yyyy/MM/dd"
-                start-placeholder="开始日期"
-                end-placeholder="结束日期"
-                :picker-options="pickerOptions"
-                style="width: 250px"
-                class="mr20"
+              clearable
+              v-model="timeVal"
+              type="daterange"
+              :editable="false"
+              @change="onchangeTime"
+              format="yyyy/MM/dd"
+              value-format="yyyy/MM/dd"
+              start-placeholder="开始日期"
+              end-placeholder="结束日期"
+              :picker-options="pickerOptions"
+              style="width: 250px"
+              class="mr20"
             ></el-date-picker>
           </el-form-item>
           <el-form-item label="奖品类型：">
-            <el-select
-                type="button"
-                v-model="tableFrom.type"
-                @change="selectType"
-                class="form_content_width"
-                clearable
-            >
-              <el-option v-for="(item, i) in typeList" :key="i"  :label="item.text" :value="item.val"></el-option>
+            <el-select type="button" v-model="tableFrom.type" @change="selectType" class="form_content_width" clearable>
+              <el-option v-for="(item, i) in typeList" :key="i" :label="item.text" :value="item.val"></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="搜索用户：" label-for="store_name">
-            <el-input
-                clearable
-                placeholder="请输入用户信息"
-                v-model="tableFrom.keyword"
-                class="form_content_width"
-            />
+            <el-input clearable placeholder="请输入用户信息" v-model="tableFrom.keyword" class="form_content_width" />
           </el-form-item>
           <el-form-item>
             <el-button type="primary" @click="userSearchs">查询</el-button>
@@ -224,7 +213,7 @@ export default {
         date: [],
         page: 1,
         limit: 15,
-        factor: 1,
+        factor: '',
       },
       total: 0,
       timeVal: [],

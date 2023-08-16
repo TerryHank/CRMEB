@@ -65,7 +65,7 @@ export default {
       },
       tagsRefsIndex: 0,
       tagsRoutePath: this.$route.path,
-      tagsViewRoutesList: [],
+      // tagsViewRoutesList: [],
       dropdownList: [
         { id: 0, txt: 'message.tagsView.refresh', affix: false, icon: 'el-icon-refresh-right' },
         { id: 1, txt: 'message.tagsView.close', affix: false, icon: 'el-icon-close' },
@@ -87,13 +87,16 @@ export default {
     tagsViewList() {
       return this.$store.state.app.tagNavList;
     },
+    tagsViewRoutesList() {
+      return this.$store.state.app.tagNavList;
+    },
   },
   created() {
     // 监听非本页面调用 0 刷新当前，1 关闭当前，2 关闭其它，3 关闭全部
     this.bus.$on('onCurrentContextmenuClick', (data) => {
       this.onCurrentContextmenuClick(data);
     });
-    this.tagsViewRoutesList = this.$store.state.app.tagNavList;
+    // this.tagsViewRoutesList = this.$store.state.app.tagNavList;
   },
   mounted() {
     if (!this.$store.state.app.tagNavList.length) {
@@ -323,8 +326,12 @@ export default {
     // 3、关闭其它 tagsView：如果是设置了固定的（isAffix），不进行关闭
     closeOtherTagsView(path, query) {
       let tagsViewList = [];
+      console.log(path, 'path');
       this.tagsViewRoutesList.map((v) => {
-        if ((v.meta && v.meta.isAffix) || v.path === path) tagsViewList.push({ ...v });
+        console.log(v.path, 'v.path');
+        if ((v.meta && v.meta.isAffix) || v.path === path) {
+          tagsViewList.push({ ...v });
+        }
       });
       this.addBrowserSetSession(tagsViewList);
       this.$router.push({ path, query });

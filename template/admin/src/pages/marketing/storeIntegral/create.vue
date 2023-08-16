@@ -204,6 +204,7 @@
                             :controls="false"
                             v-model="scope.row.quota"
                             :min="1"
+                            :max="scope.row.stock"
                             active-change
                             class="priceBox"
                           ></el-input-number>

@@ -14,6 +14,7 @@
       :model="formItem"
       label-width="100px"
       @submit.native.prevent
+      v-loading="isLoading"
     >
       <el-form-item label="选择类型：">
         <el-radio-group v-model="formItem.type" @input="changeRadio">
@@ -116,7 +117,6 @@
               start-placeholder="开始时间"
               end-placeholder="结束时间"
               placeholder="选择时间范围"
-              @change="onchangeTime"
             />
           </el-form-item>
         </template>
@@ -289,6 +289,7 @@ export default {
       sendPrice: 0,
       ruleValidate: { sh_delivery: [{ required: true, message: '请输入送货人', trigger: 'change' }] },
       deliveryErrorMsg: '',
+      isLoading: true,
     };
   },
   watch: {
@@ -348,6 +349,7 @@ export default {
     },
     changeModal() {
       this.cancel();
+      this.isLoading = true;
     },
     changeSplitStatus(status) {
       // this.splitSwitch = status;
@@ -421,6 +423,7 @@ export default {
       kuaidiComsList().then((res) => {
         console.log(res);
         this.kuaidiExpress = res.data;
+        // this.isLoading = false;
         if (this.formItem.delivery_name) this.expressChange(this.formItem.delivery_name);
       });
     },
@@ -447,6 +450,7 @@ export default {
         .then(async (res) => {
           this.express = res.data;
           this.getSheetInfo();
+          // this.isLoading = false;
         })
         .catch((res) => {
           this.loading = false;
@@ -622,6 +626,7 @@ export default {
             this.formItem.express_record_type = '1';
           }
           // this.formItem.to_addr = data.to_add;
+          this.isLoading = false;
         })
         .catch((err) => {
           this.$message.error(err.msg);

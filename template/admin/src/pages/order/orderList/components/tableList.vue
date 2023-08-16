@@ -41,17 +41,25 @@
       </el-table-column>
       <el-table-column label="商品信息" min-width="250">
         <template slot-scope="scope">
-          <div class="tab" v-for="(item,i) in scope.row._info" :key="i">
-            <img v-lazy="item.cart_info.productInfo.attrInfo ? item.cart_info.productInfo.attrInfo.image : item.cart_info.productInfo.image" />
+          <div class="tab" v-for="(item, i) in scope.row._info" :key="i">
+            <img
+              v-lazy="
+                item.cart_info.productInfo.attrInfo
+                  ? item.cart_info.productInfo.attrInfo.image
+                  : item.cart_info.productInfo.image
+              "
+            />
             <el-tooltip placement="top" :open-delay="300">
               <div slot="content">
                 <div>
                   <span>商品名称：</span>
-                  <span>{{ item.cart_info.productInfo.store_name  || '--' }}</span>
+                  <span>{{ item.cart_info.productInfo.store_name || '--' }}</span>
                 </div>
                 <div>
                   <span>规格名称：</span>
-                  <span>{{ item.cart_info.productInfo.attrInfo ? item.cart_info.productInfo.attrInfo.suk : '---' }}</span>
+                  <span>{{
+                    item.cart_info.productInfo.attrInfo ? item.cart_info.productInfo.attrInfo.suk : '---'
+                  }}</span>
                 </div>
                 <div>
                   <span>价格：</span>
@@ -69,7 +77,7 @@
       </el-table-column>
       <el-table-column label="用户信息" min-width="150">
         <template slot-scope="scope">
-          <span class="nickname">{{ scope.row.nickname }} | {{scope.row.uid}}</span>
+          <span class="nickname">{{ scope.row.nickname }} | {{ scope.row.uid }}</span>
         </template>
       </el-table-column>
       <el-table-column label="实际支付" min-width="100">
@@ -103,15 +111,11 @@
             退款中
           </div>
           <div class="img">
-            <div
-              v-viewer
-              v-if="scope.row.status_name.pics"
-              class="pictrue"
-              v-for="(item, index) in scope.row.status_name.pics || []"
-              :key="index"
-            >
-              <img v-lazy="item" :src="item" />
-            </div>
+            <template v-if="scope.row.status_name.pics">
+              <div v-viewer class="pictrue" v-for="(item, index) in scope.row.status_name.pics || []" :key="index">
+                <img v-lazy="item" :src="item" />
+              </div>
+            </template>
           </div>
         </template>
       </el-table-column>
@@ -257,7 +261,12 @@
         @submit.native.prevent
       >
         <el-form-item prop="code" label="核销码：">
-          <el-input style="width: 414px" type="text" placeholder="请输入12位核销码" v-model.number="writeOffFrom.code" />
+          <el-input
+            style="width: 414px"
+            type="text"
+            placeholder="请输入12位核销码"
+            v-model.number="writeOffFrom.code"
+          />
         </el-form-item>
       </el-form>
       <div slot="footer">
@@ -293,7 +302,7 @@ import orderShipment from '../handle/orderShipment';
 import { exportOrderList, exportOrderDeliveryList } from '@api/export';
 import Setting from '@/setting';
 import { getCookies } from '@/libs/util';
-import {serveOpnOtherApi} from "@api/setting";
+import { serveOpnOtherApi } from '@api/setting';
 
 export default {
   name: 'table_list',
@@ -732,24 +741,24 @@ export default {
       let self = this;
       this.$msgbox({
         title: '提示',
-        message:'确定要核销该订单吗？',
+        message: '确定要核销该订单吗？',
         showCancelButton: true,
         cancelButtonText: '取消',
         confirmButtonText: '确定',
         iconClass: 'el-icon-warning',
-        confirmButtonClass: 'btn-custom-cancel'
-      }).then(() => {
-        writeUpdate(row.order_id)
-          .then((res) => {
-            self.$message.success(res.msg);
-            self.getList();
-          })
-          .catch((res) => {
-            self.$message.error(res.msg);
-          });
-      }).catch(() => {
-
+        confirmButtonClass: 'btn-custom-cancel',
       })
+        .then(() => {
+          writeUpdate(row.order_id)
+            .then((res) => {
+              self.$message.success(res.msg);
+              self.getList();
+            })
+            .catch((res) => {
+              self.$message.error(res.msg);
+            });
+        })
+        .catch(() => {});
     },
     // 订单类型  @on-changeTabs="getChangeTabs"
     getTabs() {

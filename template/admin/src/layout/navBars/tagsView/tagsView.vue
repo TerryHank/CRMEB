@@ -476,7 +476,7 @@ export default {
       }
     }
     .is-active {
-      color: var(--prev-color-primary-light-9);
+      color: var(--prev-color-primary-light-3);
       transition: all 0.3s cubic-bezier(0.2, 1, 0.3, 1);
       border-color: transparent;
       &::before {

@@ -1,26 +1,33 @@
 <template>
   <div>
-<!--    <div class="i-layout-page-header header-title">-->
-<!--      <div class="fl_header">-->
-<!--        <router-link v-if="$route.params.id != 49" :to="{ path: $routeProStr + '/system/config/system_group/index' }"-->
-<!--          ><el-button size="small" type="text">返回</el-button></router-link-->
-<!--        >-->
-<!--        <el-divider direction="vertical" v-if="$route.params.id != 49" />-->
-<!--        <span class="ivu-page-header-title mr20" style="padding: 0" v-text="$route.meta.title"></span>-->
-<!--      </div>-->
-<!--    </div>-->
-    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+    <!--    <div class="i-layout-page-header header-title">-->
+    <!--      <div class="fl_header">-->
+    <!--        <router-link v-if="$route.params.id != 49" :to="{ path: $routeProStr + '/system/config/system_group/index' }"-->
+    <!--          ><el-button size="small" type="text">返回</el-button></router-link-->
+    <!--        >-->
+    <!--        <el-divider direction="vertical" v-if="$route.params.id != 49" />-->
+    <!--        <span class="ivu-page-header-title mr20" style="padding: 0" v-text="$route.meta.title"></span>-->
+    <!--      </div>-->
+    <!--    </div>-->
+    <pages-header ref="pageHeader" :title="$route.meta.title"></pages-header>
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{ padding: 0 }">
       <div class="padding-add">
         <el-form
-            ref="formValidate"
-            :model="formValidate"
-            :label-width="labelWidth"
-            :label-position="labelPosition"
-            @submit.native.prevent
-            inline
+          ref="formValidate"
+          :model="formValidate"
+          :label-width="labelWidth"
+          :label-position="labelPosition"
+          @submit.native.prevent
+          inline
         >
           <el-form-item label="是否显示：">
-            <el-select v-model="formValidate.status" placeholder="请选择" clearable @change="userSearchs" class="form_content_width">
+            <el-select
+              v-model="formValidate.status"
+              placeholder="请选择"
+              clearable
+              @change="userSearchs"
+              class="form_content_width"
+            >
               <el-option value="1" label="显示"></el-option>
               <el-option value="0" label="不显示"></el-option>
             </el-select>
@@ -29,61 +36,56 @@
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
-          <el-button type="primary" @click="groupAdd('添加数据')" class="mr20">添加数据</el-button>
-          <el-table
-            :data="tabList"
-            ref="table"
-            class="mt16"
-            :loading="loading"
-            highlight-current-row
-            no-userFrom-text="暂无数据"
-            no-filtered-userFrom-text="暂无筛选结果"
-          >
-            <el-table-column
-              :label="item.title"
-              :min-width="item.minWidth"
-              v-for="(item, index) in columns1"
-              :key="index"
-            >
-              <template slot-scope="scope">
-                <template v-if="item.key">
-                  <div v-if="item.key !== 'slide'">
-                    <span>{{ scope.row[item.key] }}</span>
-                  </div>
-                  <div v-else>
-                    <div class="tabBox_img" v-viewer>
-                      <img v-lazy="scope.row[item.key][0]" />
-                    </div>
-                  </div>
-                </template>
-                <template v-else-if="item.slot === 'status'">
-                  <el-switch
-                    :active-value="1"
-                    :inactive-value="0"
-                    v-model="scope.row.status"
-                    :value="scope.row.status"
-                    @change="onchangeIsShow(scope.row)"
-                    size="large"
-                  >
-                  </el-switch>
-                </template>
-                <template v-else-if="item.slot === 'action'">
-                  <a @click="edit(scope.row, '编辑')">编辑</a>
-                  <el-divider direction="vertical"></el-divider>
-                  <a @click="del(scope.row, '删除这条信息', scope.$index)">删除</a>
-                </template>
-              </template>
-            </el-table-column>
-          </el-table>
-          <div class="acea-row row-right page">
-            <pagination
-              v-if="total"
-              :total="total"
-              :page.sync="formValidate.page"
-              :limit.sync="formValidate.limit"
-              @pagination="getList"
-            />
-          </div>
+      <el-button type="primary" @click="groupAdd('添加数据')" class="mr20">添加数据</el-button>
+      <el-table
+        :data="tabList"
+        ref="table"
+        class="mt16"
+        :loading="loading"
+        highlight-current-row
+        no-userFrom-text="暂无数据"
+        no-filtered-userFrom-text="暂无筛选结果"
+      >
+        <el-table-column :label="item.title" :min-width="item.minWidth" v-for="(item, index) in columns1" :key="index">
+          <template slot-scope="scope">
+            <template v-if="item.key">
+              <div v-if="item.key !== 'slide'">
+                <span>{{ scope.row[item.key] }}</span>
+              </div>
+              <div v-else>
+                <div class="tabBox_img" v-viewer>
+                  <img v-lazy="scope.row[item.key][0]" />
+                </div>
+              </div>
+            </template>
+            <template v-else-if="item.slot === 'status'">
+              <el-switch
+                :active-value="1"
+                :inactive-value="0"
+                v-model="scope.row.status"
+                :value="scope.row.status"
+                @change="onchangeIsShow(scope.row)"
+                size="large"
+              >
+              </el-switch>
+            </template>
+            <template v-else-if="item.slot === 'action'">
+              <a @click="edit(scope.row, '编辑')">编辑</a>
+              <el-divider direction="vertical"></el-divider>
+              <a @click="del(scope.row, '删除这条信息', scope.$index)">删除</a>
+            </template>
+          </template>
+        </el-table-column>
+      </el-table>
+      <div class="acea-row row-right page">
+        <pagination
+          v-if="total"
+          :total="total"
+          :page.sync="formValidate.page"
+          :limit.sync="formValidate.limit"
+          @pagination="getList"
+        />
+      </div>
     </el-card>
   </div>
 </template>

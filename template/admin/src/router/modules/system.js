@@ -170,6 +170,7 @@ export default {
       meta: {
         auth: ['system-config-system_config-list'],
         title: '组合数据列表',
+        activeMenu: routePre + '/system/config/system_group/index',
       },
       component: () => import('@/pages/system/group/list'),
     },

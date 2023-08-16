@@ -67,14 +67,6 @@
                   </el-form-item>
                 </div>
                 <div v-else-if="item.slot === 'is_wechat' && !loading">
-                  <el-form-item label="ID">
-                    <el-input
-                      v-model="formData.templage_message_id"
-                      disabled
-                      placeholder="请输入通模板编号"
-                      style="width: 500px"
-                    ></el-input>
-                  </el-form-item>
                   <el-form-item label="模板编号">
                     <el-input
                       v-model="formData.tempkey"
@@ -104,14 +96,6 @@
                   </el-form-item>
                 </div>
                 <div v-else-if="item.slot === 'is_routine' && !loading">
-                  <el-form-item label="ID">
-                    <el-input
-                      v-model="formData.templage_message_id"
-                      disabled
-                      placeholder="请输入通模板编号"
-                      style="width: 500px"
-                    ></el-input>
-                  </el-form-item>
                   <el-form-item label="模板编号">
                     <el-input
                       v-model="formData.tempkey"

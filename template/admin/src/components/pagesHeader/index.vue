@@ -24,9 +24,13 @@ export default {
   },
   methods: {
     goBack() {
-      this.$router.push({
-        path: this.backUrl,
-      });
+      if (this.backUrl) {
+        this.$router.push({
+          path: this.backUrl,
+        });
+      } else {
+        this.$router.back();
+      }
     },
   },
 };
@@ -49,7 +53,7 @@ export default {
   height: 16px;
   background: #eee;
 }
-.font-sm{
+.font-sm {
   font-size: 12px;
 }
 .ht_title {

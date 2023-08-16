@@ -93,16 +93,16 @@ body,
   }
   .layout-aside-width-default {
     width: 180px !important;
-    transition: width 0.3s ease;
+    transition: width 0.2s ease;
     box-shadow: 1px 1px 4px rgba(0, 21, 41, 0.08);
   }
   .layout-aside-width64 {
     width: 64px !important;
-    transition: width 0.3s ease;
+    transition: width 0.2s ease;
   }
   .layout-aside-width1 {
-    width: 1px !important;
-    transition: width 0.3s ease;
+    width: 0px !important;
+    transition: width 0.2s ease;
   }
   .layout-scrollbar {
     @extend .el-scrollbar;

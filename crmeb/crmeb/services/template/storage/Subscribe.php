@@ -10,7 +10,7 @@
 // +----------------------------------------------------------------------
 namespace crmeb\services\template\storage;
 
-use app\services\message\TemplateMessageServices;
+use app\services\message\SystemNotificationServices;
 use crmeb\services\template\BaseMessage;
 use crmeb\services\app\MiniProgramService;
 use think\facade\Log;
@@ -35,9 +35,7 @@ class Subscribe extends BaseMessage
      */
     public function getTempId(string $templateId)
     {
-        /** @var TemplateMessageServices $services */
-        $services = app()->make(TemplateMessageServices::class);
-        return $services->getTempId($templateId);
+        return app()->make(SystemNotificationServices::class)->value(['routine_tempkey' => $templateId], 'routine_tempid');
     }
 
     /**

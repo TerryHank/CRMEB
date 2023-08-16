@@ -57,8 +57,7 @@ class WechatTemplate extends AuthController
         $tempKeys = $this->services->getTempKey('wechat');
 
         foreach ($tempKeys as $key => $content) {
-            app()->make(SyncMessageJob::class)->syncWechat($key, $content);
-//            SyncMessageJob::dispatch('SyncWechat', [$key, $tempkey]);
+            SyncMessageJob::dispatch('SyncWechat', [$key, $content]);
         }
         return app('json')->success(100038);
     }

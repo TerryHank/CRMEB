@@ -3,9 +3,7 @@
 namespace app\jobs\notice;
 
 use app\services\message\SystemNotificationServices;
-use app\services\message\TemplateMessageServices;
 use crmeb\basic\BaseJobs;
-use crmeb\exceptions\AdminException;
 use crmeb\services\app\MiniProgramService;
 use crmeb\services\app\WechatService;
 use crmeb\traits\QueueTrait;
@@ -20,74 +18,29 @@ class SyncMessageJob extends BaseJobs
      * @param $template
      * @return bool
      */
-    public function syncSubscribe($template)
+    public function syncSubscribe($key, $content)
     {
-        $errCode = [-1, 40001, 40002, 40013, 40125, 41002, 41004, 43104, 45009, 200011, 200012, 200014];
-        /** @var TemplateMessageServices $templateMessageServices */
-        $templateMessageServices = app()->make(TemplateMessageServices::class);
-        if ($template['tempkey']) {
-            if ($template['tempid']) {
-                try {
-                    MiniProgramService::delSubscribeTemplate($template['tempid']);
-                } catch (\Throwable $e) {
-                    $wechatErr = $e->getMessage();
-                    if (is_string($wechatErr)) {
-                        Log::error('删除旧订阅消息模版失败：' . $wechatErr);
-                        return true;
-                    }
-                    if (in_array($wechatErr->getCode(), $errCode)) {
-                        Log::error('删除旧订阅消息模版失败：' . $wechatErr->getCode());
-                        return true;
-                    }
-                    Log::error('删除旧订阅消息模版失败：' . $wechatErr->getMessage());
-                    return true;
+        $works = MiniProgramService::getSubscribeTemplateKeyWords($key);
+        $kid = [];
+        if ($works) {
+            $works = array_combine(array_column($works, 'name'), $works);
+            $content = is_array($content) ? $content : explode("\n", $content);
+            foreach ($content as $c) {
+                $name = explode('{{', $c)[0] ?? '';
+                if ($name && isset($works[$name])) {
+                    $kid[] = $works[$name]['kid'];
                 }
             }
+        }
+        if ($kid) {
             try {
-                $works = MiniProgramService::getSubscribeTemplateKeyWords($template['tempkey']);
+                $tempid = MiniProgramService::addSubscribeTemplate($key, $kid);
             } catch (\Throwable $e) {
-                $wechatErr = $e->getMessage();
-                if (is_string($wechatErr)) {
-                    Log::error('获取关键词列表失败：' . $wechatErr);
-                    return true;
-                }
-                if (in_array($wechatErr->getCode(), $errCode)) {
-                    Log::error('获取关键词列表失败：' . $wechatErr->getCode());
-                    return true;
-                }
-                Log::error('获取关键词列表失败：' . $wechatErr->getMessage());
+                Log::error('同步订阅消息失败：' . $e->getMessage());
                 return true;
             }
-            $kid = [];
-            if ($works) {
-                $works = array_combine(array_column($works, 'name'), $works);
-                $content = is_array($template['content']) ? $template['content'] : explode("\n", $template['content']);
-                foreach ($content as $c) {
-                    $name = explode('{{', $c)[0] ?? '';
-                    if ($name && isset($works[$name])) {
-                        $kid[] = $works[$name]['kid'];
-                    }
-                }
-            }
-            if ($kid) {
-                try {
-                    $tempid = MiniProgramService::addSubscribeTemplate($template['tempkey'], $kid, $template['name']);
-                } catch (\Throwable $e) {
-                    $wechatErr = $e->getMessage();
-                    if (is_string($wechatErr)) {
-                        Log::error('添加订阅消息模版失败：' . $wechatErr);
-                        return true;
-                    }
-                    if (in_array($wechatErr->getCode(), $errCode)) {
-                        Log::error('添加订阅消息模版失败：' . $wechatErr->getCode());
-                        return true;
-                    }
-                    Log::error('添加订阅消息模版失败：' . $wechatErr->getMessage());
-                    return true;
-                }
-                $templateMessageServices->update($template['id'], ['tempid' => $tempid, 'kid' => json_encode($kid), 'add_time' => time()], 'id');
-                return true;
-            }
+            app()->make(SystemNotificationServices::class)->update(['routine_tempkey' => $key], ['routine_tempid' => $tempid, 'routine_kid' => json_encode($kid)]);
+            return true;
         }
         return true;
     }

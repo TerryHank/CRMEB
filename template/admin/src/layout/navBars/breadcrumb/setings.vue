@@ -25,11 +25,6 @@
                 <main class="el-main"></main>
               </section>
             </section>
-            <!-- <div class="layout-tips-warp" :class="{ 'layout-tips-warp-active': getThemeConfig.layout === 'defaults' }">
-              <div class="layout-tips-box">
-                <p class="layout-tips-txt">{{ $t('message.layout.sixDefaults') }}</p>
-              </div>
-            </div> -->
           </div>
           <!-- columns 布局 -->
           <div
@@ -45,11 +40,6 @@
                 <main class="el-main"></main>
               </section>
             </section>
-            <!-- <div class="layout-tips-warp" :class="{ 'layout-tips-warp-active': getThemeConfig.layout === 'columns' }">
-              <div class="layout-tips-box">
-                <p class="layout-tips-txt">{{ $t('message.layout.sixColumns') }}</p>
-              </div>
-            </div> -->
           </div>
           <!-- classic 布局 -->
           <div
@@ -66,11 +56,6 @@
                 </section>
               </section>
             </section>
-            <!-- <div class="layout-tips-warp" :class="{ 'layout-tips-warp-active': getThemeConfig.layout === 'classic' }">
-              <div class="layout-tips-box">
-                <p class="layout-tips-txt">{{ $t('message.layout.sixClassic') }}</p>
-              </div>
-            </div> -->
           </div>
 
           <!-- transverse 布局 -->
@@ -87,39 +72,8 @@
                 </section>
               </section>
             </section>
-            <!-- <div
-              class="layout-tips-warp"
-              :class="{ 'layout-tips-warp-active': getThemeConfig.layout === 'transverse' }"
-            >
-              <div class="layout-tips-box">
-                <p class="layout-tips-txt">{{ $t('message.layout.sixTransverse') }}</p>
-              </div>
-            </div> -->
           </div>
         </div>
-        <!-- 全局主题 -->
-        <!-- <el-divider :content-position="contentPosotion">{{ $t('message.layout.oneTitle') }}</el-divider>
-        <div class="layout-breadcrumb-seting-bar-flex">
-          <div class="layout-breadcrumb-seting-bar-flex-label">primary</div>
-          <div class="layout-breadcrumb-seting-bar-flex-value">
-            <el-color-picker v-model="getThemeConfig.primary" size="small" @change="onColorPickerChange">
-            </el-color-picker>
-          </div>
-        </div>
-        <div class="layout-breadcrumb-seting-bar-flex">
-          <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('message.layout.menuBag') }}</div>
-          <div class="layout-breadcrumb-seting-bar-flex-value">
-            <el-color-picker v-model="getThemeConfig.menuBgColor" size="small" @change="onMenuBgColorChange">
-            </el-color-picker>
-          </div>
-        </div>
-        <div class="layout-breadcrumb-seting-bar-flex mt15">
-          <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('message.layout.fourIsDark') }}</div>
-          <div class="layout-breadcrumb-seting-bar-flex-value">
-            <el-switch  v-model="getThemeConfig.isIsDark" :width="35" @change="onAddDarkChange"> </el-switch>
-          </div>
-        </div> -->
-
         <!-- 界面设置 -->
         <el-divider :content-position="contentPosotion">{{ $t('message.layout.threeTitle') }}</el-divider>
         <div class="layout-breadcrumb-seting-bar-flex mb10">
@@ -198,23 +152,6 @@
             <el-switch v-model="getThemeConfig.isTagsview" :width="35" @change="setLocalThemeConfig"> </el-switch>
           </div>
         </div>
-        <!-- <div class="layout-breadcrumb-seting-bar-flex mt15">
-          <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('message.layout.fourIsTagsviewIcon') }}</div>
-          <div class="layout-breadcrumb-seting-bar-flex-value">
-            <el-switch
-              v-model="getThemeConfig.isTagsviewIcon"
-              :disabled="!getThemeConfig.isTagsview"
-              :width="35"
-              @change="setLocalThemeConfig"
-            > </el-switch>
-          </div>
-        </div> -->
-        <!-- <div class="layout-breadcrumb-seting-bar-flex mt15">
-          <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('message.layout.fourIsCacheTagsView') }}</div>
-          <div class="layout-breadcrumb-seting-bar-flex-value">
-            <el-switch  v-model="getThemeConfig.isCacheTagsView" :width="35" @change="setLocalThemeConfig"> </el-switch>
-          </div>
-        </div> -->
         <div class="layout-breadcrumb-seting-bar-flex mt15">
           <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('message.layout.fourIsFooter') }}</div>
           <div class="layout-breadcrumb-seting-bar-flex-value">
@@ -240,17 +177,6 @@
         <div class="layout-breadcrumb-seting-bar-flex mt15">
           <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('message.layout.fiveTagsStyle') }}</div>
           <div class="layout-breadcrumb-seting-bar-flex-value">
-            <!-- <el-select
-              v-model="getThemeConfig.tagsStyle"
-              placeholder="请选择"
-              size="mini"
-              style="width: 90px"
-              @change="setLocalThemeConfig"
-            >
-              <el-option label="风格1" value="tags-style-one"></el-option>
-              <el-option label="风格2" value="tags-style-four"></el-option>
-              <el-option label="风格3" value="tags-style-five"></el-option>
-            </el-select> -->
             <el-radio-group
               v-model="getThemeConfig.tagsStyle"
               :disabled="!getThemeConfig.isTagsview"
@@ -297,27 +223,6 @@
             </el-radio-group>
           </div>
         </div>
-        <!-- <div class="copy-config">
-          <el-alert :title="$t('message.layout.tipText')" type="warning" :closable="false"> </el-alert>
-          <el-button
-            size="small"
-            class="copy-config-btn"
-            icon="el-icon-document-copy"
-            type="primary"
-            ref="copyConfigBtnRef"
-            @click="onCopyConfigClick"
-            >{{ $t('message.layout.copyText') }}
-          </el-button>
-          <el-button
-            size="small"
-            class="copy-config-btn-reset"
-            type="info"
-            icon="el-icon-refresh-right"
-            @click="onResetConfigClick"
-          >
-            {{ $t('message.layout.resetText') }}
-          </el-button>
-        </div> -->
       </el-scrollbar>
     </el-drawer>
   </div>

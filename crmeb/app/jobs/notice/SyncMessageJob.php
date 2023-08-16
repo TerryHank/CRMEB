@@ -24,7 +24,7 @@ class SyncMessageJob extends BaseJobs
         $kid = [];
         if ($works) {
             $works = array_combine(array_column($works, 'name'), $works);
-            $content = is_array($data['content']) ? $data['content'] : explode("\n", $data['content']);
+            $content = is_array($data['routine_content']) ? $data['routine_content'] : explode("\n", $data['routine_content']);
             foreach ($content as $c) {
                 $name = explode('{{', $c)[0] ?? '';
                 if ($name && isset($works[$name])) {
@@ -54,9 +54,9 @@ class SyncMessageJob extends BaseJobs
      * @email: 442384644@qq.com
      * @date: 2023/8/16
      */
-    public function syncWechat($key, $data)
+    public function syncWechat($key, $content)
     {
-        $content = is_array($data['content']) ? $data['content'] : explode("\n", $data['content']);
+        $content = is_array($content) ? $content : explode("\n", $content);
         $name = [];
         foreach ($content as $c) {
             $name[] = explode('{{', $c)[0] ?? '';

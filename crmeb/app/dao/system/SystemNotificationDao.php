@@ -83,7 +83,7 @@ class SystemNotificationDao extends BaseDao
     {
         $whereField = 'is_' . $type;
         $field = $type . '_tempkey';
-        $content = $type . '_content';
+        $content = $type . '_content,name';
         return array_unique($this->getModel()->where($whereField, 1)->column($content, $field));
     }
 

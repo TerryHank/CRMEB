@@ -18,13 +18,13 @@ class SyncMessageJob extends BaseJobs
      * @param $template
      * @return bool
      */
-    public function syncSubscribe($key, $content)
+    public function syncSubscribe($key, $data)
     {
         $works = MiniProgramService::getSubscribeTemplateKeyWords($key);
         $kid = [];
         if ($works) {
             $works = array_combine(array_column($works, 'name'), $works);
-            $content = is_array($content) ? $content : explode("\n", $content);
+            $content = is_array($data['content']) ? $data['content'] : explode("\n", $data['content']);
             foreach ($content as $c) {
                 $name = explode('{{', $c)[0] ?? '';
                 if ($name && isset($works[$name])) {
@@ -34,7 +34,7 @@ class SyncMessageJob extends BaseJobs
         }
         if ($kid) {
             try {
-                $tempid = MiniProgramService::addSubscribeTemplate($key, $kid);
+                $tempid = MiniProgramService::addSubscribeTemplate($key, $kid, $data['name']);
             } catch (\Throwable $e) {
                 Log::error('同步订阅消息失败：' . $e->getMessage());
                 return true;
@@ -54,9 +54,9 @@ class SyncMessageJob extends BaseJobs
      * @email: 442384644@qq.com
      * @date: 2023/8/16
      */
-    public function syncWechat($key, $content)
+    public function syncWechat($key, $data)
     {
-        $content = is_array($content) ? $content : explode("\n", $content);
+        $content = is_array($data['content']) ? $data['content'] : explode("\n", $data['content']);
         $name = [];
         foreach ($content as $c) {
             $name[] = explode('{{', $c)[0] ?? '';

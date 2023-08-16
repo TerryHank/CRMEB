@@ -60,8 +60,8 @@ class RoutineTemplate extends AuthController
             MiniProgramService::delSubscribeTemplate($v['priTmplId']);
         }
 
-        $tempIds = $this->services->getTempId('routine');
-        foreach ($tempIds as $key => $content) {
+        $tempKeys = $this->services->getTempKey('routine');
+        foreach ($tempKeys as $key => $content) {
             SyncMessageJob::dispatch('SyncSubscribe', [$key, $content]);
         }
 

@@ -26,7 +26,7 @@ class ProgramProvider implements ServiceProviderInterface
             );
         };
 
-        $pimple['wechat.notice'] = function ($pimple) {
+        $pimple['new_notice'] = function ($pimple) {
             return new ProgramTemplate($pimple['wechat.access_token']);
         };
     }

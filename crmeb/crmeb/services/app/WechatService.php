@@ -26,7 +26,6 @@ use EasyWeChat\Message\News;
 use EasyWeChat\Message\Text;
 use EasyWeChat\Message\Video;
 use EasyWeChat\Message\Voice;
-use EasyWeChat\Payment\MerchantPay\MerchantPay;
 use EasyWeChat\Payment\Order;
 use EasyWeChat\Payment\Payment;
 use EasyWeChat\Server\Guard;
@@ -803,22 +802,12 @@ class WechatService
         return $message;
     }
 
-
-    /**
-     * 模板消息接口
-     * @return \crmeb\services\wechatTemplate\ProgramSubscribe
-     */
-    public static function wechatNoticeService()
-    {
-        return self::application()->wechat;
-    }
-
     /**
      * 设置模版消息行业
      */
     public static function setIndustry($industryOne, $industryTwo)
     {
-        return self::wechatNoticeService()->notice->setIndustry($industryOne, $industryTwo);
+        return self::application()->new_notice->setIndustry($industryOne, $industryTwo);
     }
 
     /**
@@ -833,7 +822,7 @@ class WechatService
     public static function addTemplateId($key, $name)
     {
         try {
-            return self::wechatNoticeService()->notice->addTemplate($key, $name);
+            return self::application()->new_notice->addTemplate($key, $name);
         } catch (\Exception $e) {
             throw new AdminException(self::getMessage($e->getMessage()));
         }
@@ -846,7 +835,7 @@ class WechatService
     public static function getPrivateTemplates()
     {
         try {
-            return self::wechatNoticeService()->notice->getPrivateTemplates();
+            return self::application()->new_notice->getPrivateTemplates();
         } catch (\Exception $e) {
             throw new AdminException(self::getMessage($e->getMessage()));
         }
@@ -858,7 +847,7 @@ class WechatService
     public static function deleleTemplate($template_id)
     {
         try {
-            return self::wechatNoticeService()->notice->deletePrivateTemplate($template_id);
+            return self::application()->new_notice->deletePrivateTemplate($template_id);
         } catch (\Exception $e) {
             throw new AdminException(self::getMessage($e->getMessage()));
         }

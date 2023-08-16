@@ -2,6 +2,7 @@
 
 namespace app\jobs\notice;
 
+use app\services\message\SystemNotificationServices;
 use app\services\message\TemplateMessageServices;
 use crmeb\basic\BaseJobs;
 use crmeb\exceptions\AdminException;
@@ -93,21 +94,28 @@ class SyncMessageJob extends BaseJobs
 
     /**
      * 同步公众号模版消息
-     * @param $template
+     * @param $key
+     * @param $content
      * @return bool
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/16
      */
-    public function syncWechat($template)
+    public function syncWechat($key, $content)
     {
-        /** @var TemplateMessageServices $templateMessageServices */
-        $templateMessageServices = app()->make(TemplateMessageServices::class);
+        $content = is_array($content) ? $content : explode("\n", $content);
+        $name = [];
+        foreach ($content as $c) {
+            $name[] = explode('{{', $c)[0] ?? '';
+        }
         try {
-            $res = WechatService::addTemplateId($template['tempkey']);
+            $res = WechatService::addTemplateId($key, $name);
         } catch (\Throwable $e) {
             Log::error('同步模版消息失败：' . $e->getMessage());
             return true;
         }
-        if(!$res->errcode && $res->template_id){
-            $templateMessageServices->update($template['id'],['tempid'=>$res->template_id]);
+        if (!$res->errcode && $res->template_id) {
+            app()->make(SystemNotificationServices::class)->update(['wechat_tempkey' => $key], ['wechat_tempid' => $res->template_id]);
         }
         return true;
     }

@@ -36,7 +36,7 @@ class RoutineTemplateListService extends NoticeService
         if ($isDel) {
             $openid = '';
         } else {
-            $openid = app()->make(WechatUserServices::class)->uidToOpenid($uid, 'wechat');
+            $openid = app()->make(WechatUserServices::class)->uidToOpenid($uid, 'routine');
         }
         return $openid;
     }

@@ -60,9 +60,9 @@ class NoticeListener implements ListenerInterface
             $UserServices = app()->make(UserServices::class);
 
             if ($mark) {
-                $WechatTemplateList->setEvent($mark);
                 $SystemMsg->setEvent($mark);
                 $NoticeSms->setEvent($mark);
+                $WechatTemplateList->setEvent($mark);
                 $RoutineTemplateList->setEvent($mark);
                 $EnterpriseWechat->setEvent($mark);
                 switch ($mark) {
@@ -70,11 +70,8 @@ class NoticeListener implements ListenerInterface
                     case 'bind_spread_uid':
                         if (isset($data['spreadUid']) && $data['spreadUid']) {
                             $name = $data['nickname'] ?? '';
-                            crmebLog('绑定推广关系');
                             //站内信
                             $SystemMsg->sendMsg($data['spreadUid'], ['nickname' => $name]);
-                            //模板消息公众号模版消息
-                            $WechatTemplateList->sendBindSpreadUidSuccess($data['spreadUid'], $name);
                         }
                         break;
                     //支付成功给用户

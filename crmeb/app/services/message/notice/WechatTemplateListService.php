@@ -27,25 +27,6 @@ use think\facade\Log;
  */
 class WechatTemplateListService extends NoticeService
 {
-
-    /**
-     * 判断是否开启权限
-     * @var bool
-     */
-    private $isOpen = true;
-
-    /**
-     * 是否开启权限
-     * @param string $mark
-     * @return $this
-     */
-    public function isOpen(string $mark)
-    {
-        $this->isOpen = $this->noticeInfo['is_wechat'] === 1;
-        return $this;
-
-    }
-
     /**
      * 根据UID获取openid
      * @param int $uid
@@ -73,34 +54,17 @@ class WechatTemplateListService extends NoticeService
     public function sendTemplate(int $uid, array $data, string $link = null, string $color = null)
     {
         try {
-            $this->isOpen = $this->noticeInfo['is_wechat'] === 1;
-            if ($this->isOpen) {
+            if ($this->noticeInfo['is_wechat'] === 1) {
                 $openid = $this->getOpenidByUid($uid);
                 if ($openid != '') {
                     //放入队列执行
-                    TemplateJob::dispatch('doJob', ['wechat', $openid, $this->noticeInfo['mark'], $data, $link, $color]);
+                    TemplateJob::dispatch('doJob', ['wechat', $openid, $this->noticeInfo['wechat_tempid'], $data, $link, $color]);
                 }
             }
         } catch (\Exception $e) {
             Log::error($e->getMessage());
             return true;
         }
-    }
-
-    /**
-     * 绑定成功通知
-     * @param string $uid
-     * @param string $userName
-     * @return bool|void
-     */
-    public function sendBindSpreadUidSuccess(string $uid, string $userName)
-    {
-        return $this->sendTemplate((int)$uid, [
-            'first' => '恭喜，加入您的团队',
-            'keyword1' => $userName,
-            'keyword2' => date('Y-m-d H:i:s', time()),
-            'remark' => '授人以鱼不如授人以渔，一起分享赚钱吧，点击查看详情！'
-        ], '/pages/users/promoter-list/index');
     }
 
     /**

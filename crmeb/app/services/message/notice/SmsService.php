@@ -31,28 +31,10 @@ use think\facade\Log;
 class SmsService extends NoticeService
 {
     /**
-     * 判断是否开启权限
-     * @var bool
-     */
-    private $isOpen = true;
-
-    /**
      * 短信类型
      * @var string[]
      */
     private $smsType = ['yihaotong', 'aliyun', 'tencent'];
-
-    /**
-     * 是否开启权限
-     * @param string $mark
-     * @return $this
-     */
-    public function isOpen(string $mark)
-    {
-        $this->isOpen = $this->noticeInfo['is_sms'] === 1;
-        return $this;
-
-    }
 
     /**
      * 发送短信消息
@@ -63,18 +45,13 @@ class SmsService extends NoticeService
     public function sendSms($phone, array $data)
     {
         try {
-            $this->isOpen = $this->noticeInfo['is_sms'] === 1;
-            $mark = $this->noticeInfo['mark'];
-            if ($this->isOpen) {
+            if ($this->noticeInfo['is_sms'] == 1) {
                 try {
-                    /** @var SmsService $smsServices */
-                    $smsServices = app()->make(SmsService::class);
-                    $smsServices->send(true, $phone, $data, $mark);
+                    $this->send(true, $phone, $data, $this->noticeInfo['mark']);
                     return true;
                 } catch (\Throwable $e) {
                     Log::error('发送短信失败,失败原因:' . $e->getMessage());
                 }
-                //SmsJob::dispatch('doJob', [$phone, $data, $mark]);
             }
         } catch (\Exception $e) {
             Log::error($e->getMessage());
@@ -95,14 +72,6 @@ class SmsService extends NoticeService
         if ($switch && $phone) {
             /** @var ServeServices $services */
             $services = app()->make(ServeServices::class);
-            //获取短信ID
-            $templateId = CacheService::get('NOTICE_SMS_' . $mark);
-            if (!$templateId) {
-                /** @var SystemNotificationServices $notifyServices */
-                $notifyServices = app()->make(SystemNotificationServices::class);
-                $templateId = $notifyServices->value(['mark' => $mark], 'sms_id') ?? 0;
-                CacheService::set('NOTICE_SMS_' . $mark, $templateId);
-            }
 
             //获取发送短信驱动类型
             $type = $this->smsType[sys_config('sms_type', 0)];
@@ -110,8 +79,9 @@ class SmsService extends NoticeService
                 $data = $this->handleTencent($mark, $data);
             }
             $smsMake = $services->sms($type);
+
             //发送短信
-            $res = $smsMake->send($phone, $templateId, $data);
+            $res = $smsMake->send($phone, $this->noticeInfo['sms_id'], $data);
             if ($res === false) {
                 throw new ApiException($smsMake->getError());
             }
@@ -153,7 +123,7 @@ class SmsService extends NoticeService
         $adminList = $StoreServiceServices->getStoreServiceOrderNotice();
         foreach ($adminList as $item) {
             $data = ['order_id' => $order['order_id'], 'admin_name' => $item['nickname']];
-            $this->sendSms($item['phone'], $data, 'send_admin_confirm_take_over');
+            $this->sendSms($item['phone'], $data);
         }
         return true;
     }
@@ -173,7 +143,7 @@ class SmsService extends NoticeService
         $adminList = $StoreServiceServices->getStoreServiceOrderNotice();
         foreach ($adminList as $item) {
             $data = ['order_id' => $order['order_id'], 'admin_name' => $item['nickname']];
-            $this->sendSms($item['phone'], $data, 'admin_pay_success_code');
+            $this->sendSms($item['phone'], $data);
         }
         return true;
     }

@@ -1,38 +1,38 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{padding:0}">
+    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{ padding: 0 }">
       <div class="padding-add">
         <el-form
-            ref="formValidate"
-            :model="formValidate"
-            :label-width="labelWidth"
-            :label-position="labelPosition"
-            inline
-            @submit.native.prevent
+          ref="formValidate"
+          :model="formValidate"
+          :label-width="labelWidth"
+          :label-position="labelPosition"
+          inline
+          @submit.native.prevent
         >
           <el-form-item label="时间选择：">
             <el-date-picker
-                clearable
-                v-model="timeVal"
-                type="daterange"
-                :editable="false"
-                @change="onchangeTime"
-                format="yyyy/MM/dd"
-                value-format="yyyy/MM/dd"
-                start-placeholder="开始日期"
-                end-placeholder="结束日期"
-                :picker-options="pickerOptions"
-                style="width: 250px"
-                class="mr20"
+              clearable
+              v-model="timeVal"
+              type="daterange"
+              :editable="false"
+              @change="onchangeTime"
+              format="yyyy/MM/dd"
+              value-format="yyyy/MM/dd"
+              start-placeholder="开始日期"
+              end-placeholder="结束日期"
+              :picker-options="pickerOptions"
+              style="width: 250px"
+              class="mr20"
             ></el-date-picker>
           </el-form-item>
           <el-form-item label="支付类型：">
             <el-select
-                clearable
-                v-model="formValidate.paid"
-                placeholder="请选择"
-                @change="selChange"
-                class="form_content_width"
+              clearable
+              v-model="formValidate.paid"
+              placeholder="请选择"
+              @change="selChange"
+              class="form_content_width"
             >
               <el-option value="" label="全部"></el-option>
               <el-option value="1" label="已支付"></el-option>
@@ -41,10 +41,10 @@
           </el-form-item>
           <el-form-item label="搜索：">
             <el-input
-                clearable
-                placeholder="请输入用户昵称、订单号"
-                v-model="formValidate.nickname"
-                class="form_content_width"
+              clearable
+              placeholder="请输入用户昵称、订单号"
+              v-model="formValidate.nickname"
+              class="form_content_width"
             />
           </el-form-item>
           <el-form-item>
@@ -55,8 +55,7 @@
     </el-card>
     <cards-data :cardLists="cardLists" v-if="cardLists.length >= 0"></cards-data>
     <el-card :bordered="false" shadow="never">
-      <el-button v-auth="['export-userRecharge']" class="mr" @click="exports"
-      >导出</el-button>
+      <el-button v-auth="['export-userRecharge']" class="mr" @click="exports">导出</el-button>
       <el-table ref="table" :data="tabList" class="mt16" :loading="loading" empty-text="暂无数据"
         ><el-table-column label="ID" width="80">
           <template slot-scope="scope">
@@ -100,7 +99,7 @@
             <span>{{ scope.row._pay_time }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="操作" fixed="right" width="170">
+        <el-table-column label="操作" width="100">
           <template slot-scope="scope">
             <a
               href="javascript:void(0);"
@@ -109,7 +108,10 @@
               >退款</a
             >
             <!--                    <el-divider direction="vertical"  v-if="scope.row.paid"/>-->
-            <a href="javascript:void(0);" v-if="scope.row.paid === 0" @click="del(scope.row, '此条充值记录', scope.$index)"
+            <a
+              href="javascript:void(0);"
+              v-if="scope.row.paid === 0"
+              @click="del(scope.row, '此条充值记录', scope.$index)"
               >删除</a
             >
             <span class="refund" v-if="scope.row.refund_price > 0">已退款</span>

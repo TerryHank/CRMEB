@@ -57,7 +57,7 @@ class Subscribe extends BaseMessage
             $this->clear();
             return $res;
         } catch (\Throwable $e) {
-            $this->isLog() && Log::error('发送给openid为:' . $this->openId . '小程序订阅消息失败,模板id为:' . $tempid . ';错误原因为:' . $e->getMessage());
+            Log::error('发送给openid为:' . $this->openId . '小程序订阅消息失败,模板id为:' . $tempid . ';错误原因为:' . $e->getMessage());
             return $this->setError($e->getMessage());
         }
     }

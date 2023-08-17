@@ -285,17 +285,20 @@ class WechatService
     }
 
     /**
-     * 模板消息接口
-     * @return \EasyWeChat\Notice\Notice
+     * 发送模版消息
+     * @param $openid
+     * @param $templateId
+     * @param array $data
+     * @param null $url
+     * @param null $defaultColor
+     * @return mixed
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/17
      */
-    public static function noticeService()
-    {
-        return self::application()->notice;
-    }
-
     public static function sendTemplate($openid, $templateId, array $data, $url = null, $defaultColor = null)
     {
-        $notice = self::noticeService()->to($openid)->template($templateId)->andData($data);
+        $notice = self::application()->new_notice->to($openid)->template($templateId)->andData($data);
         if ($url !== null) $notice->url($url);
         if ($defaultColor !== null) $notice->defaultColor($defaultColor);
         return $notice->send();

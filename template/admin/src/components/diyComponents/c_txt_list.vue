@@ -10,7 +10,7 @@
           <div class="content">
             <div class="con-item" v-for="(list, key) in item.chiild" :key="key">
               <div class="dif" v-if="list.title === '链接'">
-                <el-col class="label">
+                <el-col class="label" :span="4">
                   <span>{{ list.title }}</span>
                 </el-col>
                 <el-col class="slider-box">
@@ -26,7 +26,7 @@
                 </el-col>
               </div>
               <div class="dif" v-else>
-                <el-col class="label">
+                <el-col class="label" :span="4">
                   <span>{{ list.title }}</span>
                 </el-col>
                 <el-col :span="19" class="slider-box">

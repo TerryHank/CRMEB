@@ -17,7 +17,7 @@
             <template slot="title">
               <!-- <Icon :type="val.icon ? val.icon : ''" /> -->
               <i class="ivu-icon" :class="val.icon ? 'el-icon-' + val.icon : ''"></i>
-              <span>{{ $t(val.title) }}1</span>
+              <span>{{ $t(val.title) }}</span>
             </template>
             <SubItem :chil="val.children" />
           </el-submenu>
@@ -26,12 +26,12 @@
               <template slot="title" v-if="!val.isLink || (val.isLink && val.isIframe)">
                 <!-- <Icon :type="val.icon ? val.icon : ''" /> -->
                 <i class="ivu-icon" :class="val.icon ? 'el-icon-' + val.icon : ''"></i>
-                {{ $t(val.title) }}2
+                {{ $t(val.title) }}
               </template>
               <template slot="title" v-else>
                 <a :href="val.isLink" target="_blank">
                   <Icon :type="val.icon ? val.icon : ''" />
-                  {{ $t(val.title) }}3
+                  {{ $t(val.title) }}
                 </a>
               </template>
             </el-menu-item>

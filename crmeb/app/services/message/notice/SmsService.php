@@ -70,18 +70,15 @@ class SmsService extends NoticeService
     public function send(bool $switch, $phone, array $data, string $mark)
     {
         if ($switch && $phone) {
-            /** @var ServeServices $services */
-            $services = app()->make(ServeServices::class);
-
             //获取发送短信驱动类型
             $type = $this->smsType[sys_config('sms_type', 0)];
             if ($type == 'tencent') {
                 $data = $this->handleTencent($mark, $data);
             }
-            $smsMake = $services->sms($type);
-
+            $smsMake = app()->make(ServeServices::class)->sms($type);
+            $smsId = $mark == 'verify_code' ? app()->make(SystemNotificationServices::class)->value(['mark' => 'verify_code'], 'sms_id') : $this->noticeInfo['sms_id'];
             //发送短信
-            $res = $smsMake->send($phone, $this->noticeInfo['sms_id'], $data);
+            $res = $smsMake->send($phone, $smsId, $data);
             if ($res === false) {
                 throw new ApiException($smsMake->getError());
             }
@@ -98,13 +95,15 @@ class SmsService extends NoticeService
      */
     public function sendAdminRefund($order)
     {
-        /** @var StoreServiceServices $StoreServiceServices */
-        $StoreServiceServices = app()->make(StoreServiceServices::class);
-        $adminList = $StoreServiceServices->getStoreServiceOrderNotice();
+        if ($this->noticeInfo['is_sms'] == 1) {
+            /** @var StoreServiceServices $StoreServiceServices */
+            $StoreServiceServices = app()->make(StoreServiceServices::class);
+            $adminList = $StoreServiceServices->getStoreServiceOrderNotice();
 
-        foreach ($adminList as $item) {
-            $data = ['order_id' => $order['order_id'], 'admin_name' => $item['nickname']];
-            $this->sendSms($item['phone'], $data, 'send_order_apply_refund');
+            foreach ($adminList as $item) {
+                $data = ['order_id' => $order['order_id'], 'admin_name' => $item['nickname']];
+                $this->sendSms($item['phone'], $data);
+            }
         }
         return true;
     }
@@ -118,12 +117,14 @@ class SmsService extends NoticeService
      */
     public function sendAdminConfirmTakeOver($order)
     {
-        /** @var StoreServiceServices $StoreServiceServices */
-        $StoreServiceServices = app()->make(StoreServiceServices::class);
-        $adminList = $StoreServiceServices->getStoreServiceOrderNotice();
-        foreach ($adminList as $item) {
-            $data = ['order_id' => $order['order_id'], 'admin_name' => $item['nickname']];
-            $this->sendSms($item['phone'], $data);
+        if ($this->noticeInfo['is_sms'] == 1) {
+            /** @var StoreServiceServices $StoreServiceServices */
+            $StoreServiceServices = app()->make(StoreServiceServices::class);
+            $adminList = $StoreServiceServices->getStoreServiceOrderNotice();
+            foreach ($adminList as $item) {
+                $data = ['order_id' => $order['order_id'], 'admin_name' => $item['nickname']];
+                $this->sendSms($item['phone'], $data);
+            }
         }
         return true;
     }
@@ -137,13 +138,14 @@ class SmsService extends NoticeService
      */
     public function sendAdminPaySuccess($order)
     {
-
-        /** @var StoreServiceServices $StoreServiceServices */
-        $StoreServiceServices = app()->make(StoreServiceServices::class);
-        $adminList = $StoreServiceServices->getStoreServiceOrderNotice();
-        foreach ($adminList as $item) {
-            $data = ['order_id' => $order['order_id'], 'admin_name' => $item['nickname']];
-            $this->sendSms($item['phone'], $data);
+        if ($this->noticeInfo['is_sms'] == 1) {
+            /** @var StoreServiceServices $StoreServiceServices */
+            $StoreServiceServices = app()->make(StoreServiceServices::class);
+            $adminList = $StoreServiceServices->getStoreServiceOrderNotice();
+            foreach ($adminList as $item) {
+                $data = ['order_id' => $order['order_id'], 'admin_name' => $item['nickname']];
+                $this->sendSms($item['phone'], $data);
+            }
         }
         return true;
     }
@@ -161,6 +163,7 @@ class SmsService extends NoticeService
             case 'verify_code':
                 $result = [(string)$data['code'], (string)$data['time']];
                 break;
+            case 'send_order_refund_no_status':
             case 'order_pay_false':
                 $result = [$data['order_id']];
                 break;
@@ -182,6 +185,13 @@ class SmsService extends NoticeService
             case 'order_postage_success':
                 $result = [$data['nickname'], $data['store_name'], $data['order_id']];
                 break;
+            case 'order_refund':
+                $result = [$data['order_id'], $data['refund_price']];
+                break;
+            case 'recharge_success':
+                $result = [$data['price'], $data['now_money']];
+                break;
+
         }
         return $result;
     }

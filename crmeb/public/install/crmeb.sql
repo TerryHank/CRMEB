@@ -48557,63 +48557,71 @@ CREATE TABLE IF NOT EXISTS `eb_system_notice_admin` (
 -- 表的结构 `eb_system_notification`
 --
 
-CREATE TABLE IF NOT EXISTS `eb_system_notification` (
+
+CREATE TABLE `eb_system_notification` (
   `id` int(10) NOT NULL AUTO_INCREMENT COMMENT '自增ID',
   `mark` varchar(50) NOT NULL DEFAULT '' COMMENT '标识',
   `name` varchar(50) NOT NULL DEFAULT '' COMMENT '通知类型',
   `title` varchar(100) NOT NULL DEFAULT '' COMMENT '通知场景说明',
   `is_system` tinyint(1) NOT NULL DEFAULT '0' COMMENT '站内信（0：不存在，1：开启，2：关闭）',
-  `is_app` tinyint(1) NOT NULL DEFAULT '0' COMMENT 'APP推送（0：不存在，1：开启，2：关闭）',
-  `is_wechat` tinyint(1) NOT NULL DEFAULT '0' COMMENT '公众号模板消息（0：不存在，1：开启，2：关闭）',
-  `is_routine` tinyint(1) NOT NULL DEFAULT '0' COMMENT '小程序订阅消息（0：不存在，1：开启，2：关闭）',
-  `is_sms` tinyint(1) NOT NULL DEFAULT '0' COMMENT '发送短信（0：不存在，1：开启，2：关闭）',
-  `is_ent_wechat` tinyint(1) NOT NULL DEFAULT '0' COMMENT '企业微信群通知（0：不存在，1：开启，2：关闭）',
   `system_title` varchar(256) NOT NULL DEFAULT '' COMMENT '站内信标题',
   `system_text` varchar(512) NOT NULL DEFAULT '' COMMENT '系统消息id',
-  `app_id` int(11) NOT NULL DEFAULT '0' COMMENT 'app推送id',
+  `is_wechat` tinyint(1) NOT NULL DEFAULT '0' COMMENT '公众号模板消息（0：不存在，1：开启，2：关闭）',
+  `wechat_tempkey` varchar(255) NOT NULL DEFAULT '' COMMENT '模版消息tempkey',
+  `wechat_content` varchar(255) NOT NULL DEFAULT '' COMMENT '模版消息内容',
+  `wechat_kid` varchar(255) NOT NULL DEFAULT '' COMMENT '模版消息kid',
+  `wechat_tempid` varchar(255) NOT NULL DEFAULT '' COMMENT '模版消息tempid',
+  `is_routine` tinyint(1) NOT NULL DEFAULT '0' COMMENT '小程序订阅消息（0：不存在，1：开启，2：关闭）',
+  `routine_tempkey` varchar(255) NOT NULL DEFAULT '' COMMENT '订阅消息id',
+  `routine_content` varchar(255) NOT NULL DEFAULT '' COMMENT '订阅消息内容',
+  `routine_kid` varchar(255) NOT NULL DEFAULT '' COMMENT '订阅消息kid',
+  `routine_tempid` varchar(255) NOT NULL DEFAULT '' COMMENT '订阅消息tempid',
+  `is_sms` tinyint(1) NOT NULL DEFAULT '0' COMMENT '发送短信（0：不存在，1：开启，2：关闭）',
   `sms_id` varchar(32) NOT NULL DEFAULT '' COMMENT '短信id',
   `sms_text` varchar(255) NOT NULL DEFAULT '' COMMENT '短信模版内容',
-  `wechat_id` int(10) NOT NULL DEFAULT '0' COMMENT '模版消息id',
-  `routine_id` int(10) NOT NULL DEFAULT '0' COMMENT '订阅消息id',
+  `is_ent_wechat` tinyint(1) NOT NULL DEFAULT '0' COMMENT '企业微信群通知（0：不存在，1：开启，2：关闭）',
   `ent_wechat_text` varchar(512) NOT NULL DEFAULT '' COMMENT '企业微信消息',
-  `variable` varchar(256) NOT NULL DEFAULT '' COMMENT '变量',
   `url` varchar(512) NOT NULL DEFAULT '' COMMENT '群机器人链接',
+  `is_app` tinyint(1) NOT NULL DEFAULT '0' COMMENT 'APP推送（0：不存在，1：开启，2：关闭）',
+  `app_id` int(11) NOT NULL DEFAULT '0' COMMENT 'app推送id',
+  `variable` varchar(256) NOT NULL DEFAULT '' COMMENT '变量',
   `type` tinyint(1) NOT NULL DEFAULT '1' COMMENT '类型（1：用户，2：管理员）',
   `add_time` int(11) NOT NULL DEFAULT '0' COMMENT '添加时间',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=28 DEFAULT CHARSET=utf8 COMMENT='通知设置';
+) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf8 COMMENT='通知设置';
 
 --
 -- 转存表中的数据 `eb_system_notification`
 --
 
-INSERT INTO `eb_system_notification` (`id`, `mark`, `name`, `title`, `is_system`, `is_app`, `is_wechat`, `is_routine`, `is_sms`, `is_ent_wechat`, `system_title`, `system_text`, `app_id`, `sms_id`, `sms_text`, `wechat_id`, `routine_id`, `ent_wechat_text`, `variable`, `url`, `type`, `add_time`) VALUES
-(1, 'bind_spread_uid', '绑定推广关系', '注册完成给上级发送', 1, 0, 1, 0, 0, 0, '绑定下级通知', '恭喜，又一员猛将将永久绑定到您的团队，用户{nickname}加入您的队伍！', 0, '0', '', 31, 4, '0', '{nikename}用户名', '', 1, 0),
-(2, 'order_pay_success', '支付成功给用户发送', '支付成功给用户发送', 1, 0, 1, 1, 2, 0, '购买成功通知', '您购买的商品已支付成功，支付金额{pay_price}元，订单号{order_id},感谢您的光临！', 0, '520268', '您购买的商品已支付成功，支付金额{$pay_price}元，订单号{$order_id},感谢您的光临！', 26, 12, '0', '{order_id}订单号,{total_num}商品总数,{pay_price}支付金额', '', 1, 0),
-(3, 'order_take', '确认收货提醒发送', '确认收货用户提醒发送', 1, 0, 1, 1, 2, 0, '确认收货通知', '亲，您的订单{order_id},商品{store_name}已确认收货,感谢您的光临！', 0, '520271', '亲，您的订单{$order_id},商品{$store_name}已确认收货,感谢您的光临！', 17, 3, '0', '{order_id}订单号,{store_name}商品名称', '', 1, 0),
-(4, 'price_revision', '改价提醒发送', '改价给用户提醒发送', 1, 0, 1, 0, 2, 0, '改价通知', '您的订单{order_id}，实际支付金额已被修改为{pay_price}', 0, '528288', '您的订单{$order_id}，实际支付金额已被修改为{$pay_price}', 36, 0, '0', '{order_id}订单号,{pay_price}订单金额', '', 1, 0),
-(5, 'order_refund', '退款成功提醒发送', '退款给用户提醒发送', 1, 0, 1, 1, 0, 0, '退款成功通知', '您的订单{order_id}已同意退款,退款金额{refund_price}元。', 0, '0', '', 18, 10, '0', '{order_id}订单号,{refund_price}退款金额,{pay_price}订单金额', '', 1, 0),
-(7, 'recharge_success', '充值成功提醒发送', '充值成功给用户提醒发送', 1, 0, 1, 1, 0, 0, '充值成功通知', '您成功充值￥{price}，现剩余余额￥{now_money}元', 0, '0', '', 37, 11, '0', '{order_id}充值订单,{price}充值金额,{now_money}现有余额', '', 1, 0),
-(8, 'integral_accout', '积分到账提醒发送', '积分到账给用户提醒发送', 1, 0, 1, 1, 0, 0, '积分到账通知', '亲，您成功获得积分{gain_integral}，现有积分{integral}', 0, '0', '', 41, 14, '0', '{order_id}订单号,{store_name}商品名称,{pay_price}支付金额,{gain_integral}获取积分,{integral}现有积分', '', 1, 0),
-(9, 'order_brokerage', '佣金到账提醒发送', '佣金到账给用户提醒发送', 1, 0, 1, 0, 0, 0, '佣金到账通知', '亲，恭喜您成功获得佣金{brokerage_price}元', 0, '0', '', 30, 1, '0', '{goods_name}商品名称,{goods_price}商品金额,{brokerage_price}分佣金额', '', 1, 0),
-(10, 'bargain_success', '砍价成功提醒发送', '砍价成功给用户提醒发送', 1, 0, 1, 1, 0, 0, '砍价成功通知', '亲，好腻害！你的朋友们已经帮你砍到底价了，商品名称{title}，底价{min_price}', 0, '0', '', 27, 7, '0', '{title}活动名称{min_price}最低价', '', 1, 0),
-(11, 'order_user_groups_success', '拼团成功提醒发送', '拼团成功给用户提醒发送', 1, 0, 1, 1, 0, 0, '拼团成功通知', '亲，您的拼团已经完成了，拼团名称{title}，团长{nickname}', 0, '0', '', 23, 6, '0', '{title}活动名称,{nickname}团长,{count}拼团人数,{pink_time}开团时间', '', 1, 0),
-(12, 'send_order_pink_fial', '拼团失败提醒发送', '拼团失败给用户提醒发送', 1, 0, 1, 0, 0, 0, '拼团失败通知', '亲，您的拼团失败，活动名称{title}', 0, '0', '', 24, 15, '0', '{title}活动名称{count}拼团人数', '', 1, 0),
-(13, 'open_pink_success', '开团成功提醒发送', '开团成功给用户提醒发送', 1, 0, 1, 0, 0, 0, '开团成功通知', '亲，您已成功参与拼团，活动名称{title}', 0, '0', '', 28, 6, '0', '{title}活动名称,{nickname}团长,{count}拼团人数,{pink_time}开团时间', '', 1, 0),
-(14, 'user_extract', '提现成功提醒发送', '提现成功给用户提醒发送', 1, 0, 1, 1, 0, 0, '提现成功通知', '亲，您成功提现佣金{extract_number}元', 0, '0', '', 38, 2, '0', '{extract_number}提现金额,{nickname}用户昵称,{date}提现时间', '', 1, 0),
-(15, 'user_balance_change', '提现失败提醒发送', '提现失败给用户提醒发送', 1, 0, 1, 1, 0, 0, '提现失败通知', '亲，您发起的提现被驳回，返回佣金{extract_number}元', 0, '0', '', 39, 2, '0', '{extract_number}提现金额,{nickname}用户昵称,{date}提现时间,{message}失败原因', '', 1, 0),
-(16, 'recharge_order_refund_status', '充值退款提醒发送', '充值退款给用户提醒发送', 1, 0, 1, 0, 0, 0, '充值退款通知', '亲，您充值的金额已退款,本次退款{refund_price}元', 0, '0', '', 18, 0, '0', '{refund_price}退款金额,{order_id}充值订单,{price}充值金额', '', 1, 0),
-(17, 'send_order_refund_no_status', '退款申请未通过提醒发送', '退款申请未通过给用户提醒发送', 1, 0, 1, 1, 0, 0, '退款申请拒绝通知', '您好！您的订单{order_id}已拒绝退款。', 0, '0', '', 18, 10, '0', '{order_id}订单号,{store_name}商品名称,{pay_price}订单金额', '', 1, 0),
-(18, 'send_order_apply_refund', '申请退款给客服发消息', '申请退款给客服发消息', 1, 0, 1, 0, 2, 1, '您有新的退款待处理', '您有一笔退款订单待处理，订单号{order_id}!', 0, '520274', '{$admin_name}管理员,您有一笔退款订单待处理，订单号{$order_id}!', 0, 0, '您有个订单退款请注意查收\\n订单号：{order_id}', '{admin_name}管理员,{order_id}订单号', '', 2, 0),
-(19, 'admin_pay_success_code', '下单给客服发消息', '下单支付给客服发消息', 1, 0, 1, 0, 2, 1, '您有新的订单待处理', '您有一笔支付成功的订单待处理，订单号{order_id}!', 0, '520273', '{$admin_name}管理员,您有一笔支付成功的订单待处理，订单号{$order_id}!', 0, 0, '您有个新订单请注意查收\\n订单号：{order_id}', '{admin_name}管理员,{order_id}订单号', '', 2, 0),
-(20, 'order_deliver_success', '发货提醒发送', '发货用户提醒发送', 1, 0, 1, 1, 2, 0, '发货通知', '亲爱的用户{nickname}您的商品{store_name}，订单号{order_id}已发货，请注意查收', 0, '520269', '亲爱的用户{$nickname}您的商品{$store_name}，订单号{$order_id}已发货，请注意查收', 20, 9, '0', '{nickname}用户昵称,{store_name}商品名称,{order_id}订单号,{delivery_name}配送员姓名,{delivery_id}配送员电话,{user_address}收货地址', '', 1, 0),
-(21, 'order_postage_success', '发货快递提醒发送', '发货快递用户提醒发送', 1, 0, 1, 1, 2, 0, '发货通知', '亲爱的用户{nickname}您的商品{store_name}，订单号{order_id}已发货，请注意查收', 0, '520269', '亲爱的用户{$nickname}您的商品{$store_name}，订单号{$order_id}已发货，请注意查收', 16, 5, '0', '{nickname}用户昵称,{store_name}商品名称,{order_id}订单号,{delivery_name}快递名称,{delivery_id}快递单号,{user_address}收货地址', '', 1, 0),
-(22, 'send_order_pink_clone', '取消拼团提醒发送', '取消拼团给用户提醒发送', 1, 0, 1, 0, 0, 0, '取消拼团通知', '亲，您的拼团取消，活动名称{title}', 0, '0', '', 24, 15, '0', '{title}活动名称{count}拼团人数', '', 1, 0),
-(23, 'can_pink_success', '参团成功提醒发送', '参团成功给用户提醒发送', 1, 0, 1, 0, 0, 0, '参团成功通知', '亲，您已成功参与拼团，活动名称{title}', 0, '0', '', 23, 6, '0', '{title}活动名称,{nickname}团长,{count}拼团人数,{pink_time}开团时间', '', 1, 0),
-(24, 'kefu_send_extract_application', '提现申请给客服发消息', '提现申请给客服发消息', 1, 0, 0, 0, 0, 1, '你有个新的提现申请待处理', '您有一笔提现申请待处理，提现金额{money}!', 0, '0', '', 0, 0, '您有个提现申请请注意查收\\n>提现金额{money}', '{nickname}用户昵称,{money}提现金额', 'https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=ae3s-safwea-aa', 2, 0),
-(25, 'send_admin_confirm_take_over', '收货给客服发消息', '收货给客服发消息', 1, 0, 1, 0, 2, 1, '你有个新的用户收货待处理', '您有一笔订单已经确认收货，订单号{order_id}!', 0, '520422', '{$admin_name}管理员,您有一笔订单已经确认收货，订单号{$order_id}!', 0, 0, '您有个订单确认收货\\n>订单号{order_id}', '{storeTitle}商品名称,{order_id}订单号', '', 2, 0),
-(26, 'order_pay_false', '提醒付款通知', '提醒付款通知用户提醒发送', 1, 0, 1, 0, 2, 0, '提醒付款通知', '您有未付款订单,订单号为:{order_id}，商品数量有限，请及时付款。', 0, '528116', '您有未付款订单,订单号为:{$order_id}，商品数量有限，请及时付款。', 40, 0, '0', '', '', 1, 0),
-(27, 'verify_code', '短信验证码', '短信验证码', 1, 0, 1, 0, 1, 0, '短信验证码', '您的验证码是：{code}，有效期为{time}分钟。如非本人操作，可不予理会。', 0, '538393', '您的验证码是：{$code}，有效期为{$time}分钟。如非本人操作，可不予理会。', 0, 0, '0', '', '', 1, 0);
+INSERT INTO `eb_system_notification` (`id`, `mark`, `name`, `title`, `is_system`, `system_title`, `system_text`, `is_wechat`, `wechat_tempkey`, `wechat_content`, `wechat_kid`, `wechat_tempid`, `is_routine`, `routine_tempkey`, `routine_content`, `routine_kid`, `routine_tempid`, `is_sms`, `sms_id`, `sms_text`, `is_ent_wechat`, `ent_wechat_text`, `url`, `is_app`, `app_id`, `variable`, `type`, `add_time`) VALUES
+(1, 'verify_code', '短信验证码', '短信验证码', 0, '短信验证码', '您的验证码是：{code}，有效期为{time}分钟。如非本人操作，可不予理会。', 0, '', '', '', '', 0, '', '', '', '', 1, '538393', '您的验证码是：{$code}，有效期为{$time}分钟。如非本人操作，可不予理会。', 0, '', '', 0, 0, '', 1, 0),
+(2, 'bind_spread_uid', '绑定推广关系消息', '绑定推广关系消息', 1, '绑定下级通知', '恭喜，又一员猛将将永久绑定到您的团队，用户{nickname}加入您的队伍！', 0, '', '', '', '', 0, '', '', '', '', 0, '', '', 0, '', '', 0, 0, '{nikename}用户名', 1, 0),
+(3, 'order_pay_success', '支付成功提醒消息', '支付成功提醒消息', 1, '购买成功通知', '您购买的商品已支付成功，支付金额{pay_price}元，订单号{order_id},感谢您的光临！', 1, '43216', '订单号{{character_string2.DATA}}\n下单时间{{time4.DATA}}\n商品名称{{thing3.DATA}}\n支付金额{{amount5.DATA}}', '', '', 1, '1927', '付款单号{{character_string1.DATA}}\n付款金额{{amount2.DATA}}\n付款时间{{date3.DATA}}', '', '', 1, '520268', '您购买的商品已支付成功，支付金额{$pay_price}元，订单号{$order_id},感谢您的光临！', 0, '', '', 0, 0, '{order_id}订单号,{total_num}商品总数,{pay_price}支付金额', 1, 0),
+(4, 'order_postage_success', '发货提醒消息', '发货提醒消息', 1, '发货通知', '亲爱的用户{nickname}您的商品{store_name}，订单号{order_id}已发货，请注意查收', 1, '42984', '订单编号{{character_string2.DATA}}\n发货时间{{time12.DATA}}\n商品名称{{thing4.DATA}}\n快递公司{{thing13.DATA}}\n快递单号{{character_string14.DATA}}', '', '', 1, '1458', '快递单号{{character_string2.DATA}}\n快递公司{{thing1.DATA}}\n发货时间{{time3.DATA}}\n订单商品{{thing5.DATA}}', '', '', 1, '520269', '亲爱的用户{$nickname}您的商品{$store_name}，订单号{$order_id}已发货，请注意查收', 0, '', '', 0, 0, '{nickname}用户昵称,{store_name}商品名称,{order_id}订单号,{delivery_name}快递名称,{delivery_id}快递单号,{user_address}收货地址', 1, 0),
+(5, 'order_deliver_success', '送货提醒消息', '送货提醒消息', 1, '发货通知', '亲爱的用户{nickname}您的商品{store_name}，订单号{order_id}已发货，请注意查收', 1, '50079', '订单号{{character_string1.DATA}}\n配送时间{{time8.DATA}}\n商品名称{{thing5.DATA}}\n配送员{{thing9.DATA}}\n配送员电话{{phone_number10.DATA}}', '', '', 1, '1128', '商品信息{{thing8.DATA}}\r\n订单编号{{character_string1.DATA}}\r\n配送人{{name4.DATA}}\r\n配送员电话{{phone_number10.DATA}}', '', '', 1, '520269', '亲爱的用户{$nickname}您的商品{$store_name}，订单号{$order_id}已发货，请注意查收', 0, '', '', 0, 0, '{nickname}用户昵称,{store_name}商品名称,{order_id}订单号,{delivery_name}配送员姓名,{delivery_id}配送员电话,{user_address}收货地址', 1, 0),
+(6, 'order_take', '确认收货提醒消息', '确认收货提醒消息', 1, '确认收货通知', '亲，您的订单{order_id},商品{store_name}已确认收货,感谢您的光临！', 1, '42985', '订单编号{{character_string2.DATA}}\n签收时间{{character_string7.DATA}}\n商品名称{{thing4.DATA}}\n订单金额{{amount9.DATA}}', '', '', 1, '1481', '订单类型{{thing1.DATA}}\n订单商品{{thing2.DATA}}\n收货时间{{date5.DATA}}', '', '', 1, '520271', '亲，您的订单{$order_id},商品{$store_name}已确认收货,感谢您的光临！', 0, '', '', 0, 0, '{order_id}订单号,{store_name}商品名称', 1, 0),
+(7, 'order_refund', '退款成功提醒消息', '退款成功提醒消息', 1, '退款成功通知', '您的订单{order_id}已同意退款,退款金额{refund_price}元。', 1, '46622', '订单编号{{character_string1.DATA}}\n退款时间{{time5.DATA}}\n商品名称{{thing2.DATA}}\n退款金额{{amount3.DATA}}', '', '', 1, '1451', '退款状态{{thing1.DATA}}\n退款商品{{thing2.DATA}}\n退款金额{{amount3.DATA}}\n退款单号{{character_string6.DATA}}', '', '', 1, '979010', '您的订单{$order_id}已同意退款,退款金额{$refund_price}元。', 0, '', '', 0, 0, '{order_id}订单号,{refund_price}退款金额,{pay_price}订单金额', 1, 0),
+(8, 'send_order_refund_no_status', '退款失败提醒消息', '退款失败提醒消息', 1, '退款申请拒绝通知', '您好！您的订单{order_id}已拒绝退款。', 1, '46623', '订单编号{{character_string1.DATA}}\n商品名称{{thing2.DATA}}\n退款金额{{amount3.DATA}}\n驳回原因{{thing4.DATA}}', '', '', 1, '1451', '退款状态{{thing1.DATA}}\n退款商品{{thing2.DATA}}\n退款金额{{amount3.DATA}}\n退款单号{{character_string6.DATA}}', '', '', 1, '979001', '亲，您的订单{$order_id}退款申请已被拒绝，有疑问可咨询商城客服哈～', 0, '', '', 0, 0, '{order_id}订单号,{store_name}商品名称,{pay_price}订单金额', 1, 0),
+(9, 'price_revision', '改价提醒消息', '改价提醒消息', 1, '改价通知', '您的订单{order_id}，实际支付金额已被修改为{pay_price}', 0, '', '', '', '', 0, '', '', '', '', 1, '528288', '您的订单{$order_id}，实际支付金额已被修改为{$pay_price}', 0, '', '', 0, 0, '{order_id}订单号,{pay_price}订单金额', 1, 0),
+(10, 'order_pay_false', '未付款提醒消息', '未付款提醒消息', 1, '提醒付款通知', '您有未付款订单,订单号为:{order_id}，商品数量有限，请及时付款。', 0, '', '', '', '', 0, '', '', '', '', 1, '528116', '您有未付款订单,订单号为:{$order_id}，商品数量有限，请及时付款。', 0, '', '', 0, 0, '{order_id}订单号', 1, 0),
+(11, 'recharge_success', '充值成功提醒消息', '充值成功提醒消息', 1, '充值成功通知', '您成功充值￥{price}，现剩余余额￥{now_money}元', 1, '52552', '充值时间{{time1.DATA}}\n充值金额{{amount3.DATA}}\n赠送金额{{amount4.DATA}}\n当前余额{{amount5.DATA}}', '', '', 1, '755', '交易单号{{character_string1.DATA}}\n充值金额{{amount3.DATA}}\n账户余额{{amount4.DATA}}\n充值时间{{date5.DATA}}', '', '', 1, '811355', '您成功充值￥{$price}，现剩余余额￥{$now_money}元', 0, '', '', 0, 0, '{order_id}充值订单,{price}充值金额,{now_money}现有余额', 1, 0),
+(12, 'recharge_order_refund_status', '充值退款提醒消息', '充值退款提醒消息', 1, '充值退款通知', '亲，您充值的金额已退款,本次退款{refund_price}元', 1, '46622', '订单编号{{character_string1.DATA}}\n退款时间{{time5.DATA}}\n商品名称{{thing2.DATA}}\n退款金额{{amount3.DATA}}', '', '', 0, '', '', '', '', 1, '811356', '亲，您充值的金额已退款,本次退款￥{$refund_price}元', 0, '', '', 0, 0, '{refund_price}退款金额,{order_id}充值订单,{price}充值金额', 1, 0),
+(13, 'user_extract', '提现成功提醒消息', '提现成功提醒消息', 1, '提现成功通知', '亲，您成功提现佣金{extract_number}元', 1, '52381', '提现时间{{time3.DATA}}\n提现金额{{amount2.DATA}}', '', '', 1, '1470', '提现状态{{thing1.DATA}}\n提现金额{{amount2.DATA}}\n提现账号{{thing3.DATA}}\n提现时间{{date4.DATA}}', '', '', 1, '980195', '亲，您的提现申请已经通过，{$price}元已经到账，请及时查收。', 0, '', '', 0, 0, '{extract_number}提现金额,{nickname}用户昵称,{date}提现时间', 1, 0),
+(14, 'user_balance_change', '提现失败提醒消息', '提现失败提醒消息', 1, '提现失败通知', '亲，您发起的提现被驳回，返回佣金{extract_number}元', 0, '', '', '', '', 1, '1470', '提现状态{{thing1.DATA}}\n提现金额{{amount2.DATA}}\n提现账号{{thing3.DATA}}\n提现时间{{date4.DATA}}', '', '', 1, '979002', '亲，您的提现申请被驳回，返回佣金{$extract_number}元，有疑问可咨询商城客服哈～', 0, '', '', 0, 0, '{extract_number}提现金额,{nickname}用户昵称,{date}提现时间,{message}失败原因', 1, 0),
+(15, 'order_brokerage', '佣金到账提醒消息', '佣金到账提醒消息', 1, '佣金到账通知', '亲，恭喜您成功获得佣金{brokerage_price}元', 0, '', '', '', '', 0, '', '', '', '', 1, '979008', '亲，恭喜您成功获得佣金{$brokerage_price}元。', 0, '', '', 0, 0, '{goods_name}商品名称,{goods_price}商品金额,{brokerage_price}分佣金额', 1, 0),
+(16, 'integral_accout', '积分到账提醒消息', '积分到账提醒消息', 1, '积分到账通知', '亲，您成功获得积分{gain_integral}，现有积分{integral}', 0, '', '', '', '', 1, '335', '订单编号{{character_string2.DATA}}\n商品名称{{thing3.DATA}}\n支付金额{{amount4.DATA}}\n获得积分{{number5.DATA}}\n累计积分{{number6.DATA}}', '', '', 1, '979009', '亲，您成功获得积分{$gain_integral}，现有积分{$integral}。', 0, '', '', 0, 0, '{order_id}订单号,{store_name}商品名称,{pay_price}支付金额,{gain_integral}获取积分,{integral}现有积分', 1, 0),
+(17, 'bargain_success', '砍价成功提醒消息', '砍价成功提醒消息', 1, '砍价成功通知', '亲，好腻害！你的朋友们已经帮你砍到底价了，商品名称{title}，底价{min_price}', 0, '', '', '', '', 1, '2727', '商品名称{{thing1.DATA}}\n底价{{amount2.DATA}}\n备注{{thing3.DATA}}', '', '', 1, '979007', '亲，好腻害！你的朋友们已经帮你砍到底价了，商品名称{$title}，底价{$min_price}。', 0, '', '', 0, 0, '{title}活动名称{min_price}最低价', 1, 0),
+(18, 'open_pink_success', '开团成功提醒消息', '开团成功提醒消息', 1, '开团成功通知', '亲，您已成功参与拼团，活动名称{title}', 0, '', '', '', '', 1, '3353', '商品名称{{thing2.DATA}}\n拼团人数{{thing1.DATA}}\n备注{{thing3.DATA}}', '', '', 1, '979005', '亲，您已成功参与拼团，拼团名称{$title}。', 0, '', '', 0, 0, '{title}活动名称,{nickname}团长,{count}拼团人数,{pink_time}开团时间', 1, 0),
+(19, 'can_pink_success', '参团成功提醒消息', '参团成功提醒消息', 1, '参团成功通知', '亲，您已成功参与拼团，活动名称{title}', 0, '', '', '', '', 1, '3353', '商品名称{{thing2.DATA}}\n拼团人数{{thing1.DATA}}\n备注{{thing3.DATA}}', '', '', 1, '978999', '亲，您已成功参与拼团，订单号是{$order_id}，商品名称{$title}。', 0, '', '', 0, 0, '{title}活动名称,{nickname}团长,{count}拼团人数,{pink_time}开团时间', 1, 0),
+(20, 'order_user_groups_success', '拼团成功提醒消息', '拼团成功提醒消息', 1, '拼团成功通知', '亲，您的拼团已经完成了，拼团名称{title}，团长{nickname}', 0, '', '', '', '', 1, '3098', '活动名称{{thing1.DATA}}\n团长昵称{{thing12.DATA}}\n开团时间{{date5.DATA}}\n成团人数{{number2.DATA}}', '', '', 1, '979006', '亲，您已经成功拼团，拼团名称{$title}，团长{$nickname}，快去支付吧～', 0, '', '', 0, 0, '{title}活动名称,{nickname}团长,{count}拼团人数,{pink_time}开团时间', 1, 0),
+(21, 'send_order_pink_fial', '拼团失败提醒消息', '拼团失败提醒消息', 1, '拼团失败通知', '亲，您的拼团失败，活动名称{title}', 0, '', '', '', '', 1, '3353', '商品名称{{thing2.DATA}}\n拼团人数{{thing1.DATA}}\n备注{{thing3.DATA}}', '', '', 1, '980197', '亲，您的拼团已经失败，拼团名称{$title}。', 0, '', '', 0, 0, '{title}活动名称{count}拼团人数', 1, 0),
+(22, 'send_order_pink_clone', '取消拼团提醒消息', '取消拼团提醒消息', 1, '取消拼团通知', '亲，您的拼团取消，活动名称{title}', 0, '', '', '', '', 1, '3353', '商品名称{{thing2.DATA}}\n拼团人数{{thing1.DATA}}\n备注{{thing3.DATA}}', '', '', 1, '979000', '亲，您的拼团已取消，拼团名称{$title}。', 0, '', '', 0, 0, '{title}活动名称{count}拼团人数', 1, 0),
+(23, 'sign_remind', '签到提醒', '签到提醒', 1, '签到提醒', '亲，{$site_name}提醒您，今日记得签到并领取奖励哦～', 0, '', '', '', '', 0, '', '', '', '', 1, '980181', '亲，{$site_name}提醒您，今日记得签到并领取奖励哦～', 0, '', '', 0, 0, '{site_name}商品名称', 1, 0),
+(24, 'admin_pay_success_code', '用户下单客服提醒消息', '用户下单客服提醒消息', 1, '您有新的订单待处理', '您有一笔支付成功的订单待处理，订单号{order_id}!', 1, '48089', '订单类型{{short_thing6.DATA}}\n订单编号{{character_string1.DATA}}\n订单时间{{time2.DATA}}', '', '', 0, '', '', '', '', 1, '520273', '{$admin_name}管理员,您有一笔支付成功的订单待处理，订单号{$order_id}!', 1, '您有个新订单请注意查收\\n订单号：{order_id}', '', 0, 0, '{admin_name}管理员,{order_id}订单号', 2, 0),
+(25, 'kefu_send_extract_application', '用户提现申请客服提醒消息', '用户提现申请客服提醒消息', 1, '你有个新的提现申请待处理', '您有一笔提现申请待处理，提现金额{money}!', 1, '48089', '订单类型{{short_thing6.DATA}}\n订单编号{{character_string1.DATA}}\n订单时间{{time2.DATA}}', '', '', 0, '', '', '', '', 1, '980196', '{$admin_name}管理员,您有一笔提现申请待处理，订单号{$order_id}!', 1, '您有个提现申请请注意查收\\n>提现金额{money}', '', 0, 0, '{nickname}用户昵称,{money}提现金额', 2, 0),
+(26, 'send_admin_confirm_take_over', '用户收货客服提醒消息', '用户收货客服提醒消息', 1, '你有个新的用户收货待处理', '您有一笔订单已经确认收货，订单号{order_id}!', 1, '48089', '订单类型{{short_thing6.DATA}}\n订单编号{{character_string1.DATA}}\n订单时间{{time2.DATA}}', '', '', 0, '', '', '', '', 1, '520422', '{$admin_name}管理员,您有一笔订单已经确认收货，订单号{$order_id}!', 1, '您有个订单确认收货\\n>订单号{order_id}', '', 0, 0, '{storeTitle}商品名称,{order_id}订单号', 2, 0),
+(27, 'send_order_apply_refund', '用户申请退款客服提醒消息', '用户申请退款客服提醒消息', 1, '您有新的退款待处理', '您有一笔退款订单待处理，订单号{order_id}!', 1, '48089', '订单类型{{short_thing6.DATA}}\n订单编号{{character_string1.DATA}}\n订单时间{{time2.DATA}}', '', '', 0, '', '', '', '', 1, '520274', '{$admin_name}管理员,您有一笔退款订单待处理，订单号{$order_id}!', 1, '您有个订单退款请注意查收\\n订单号：{order_id}', '', 0, 0, '{admin_name}管理员,{order_id}订单号', 2, 0);
 
 -- --------------------------------------------------------
 
@@ -50170,64 +50178,6 @@ INSERT INTO `eb_system_user_level` (`id`, `mer_id`, `name`, `money`, `valid_date
 (3, 0, 'V3', '0.00', 0, 1, 0, 1, 3, '95.00', '/statics/system_images/user_level_3_bgimg.jpeg', '/statics/system_images/user_level_3_icon.jpeg', 'V3', 1553824797, 0, 3000),
 (4, 0, 'V4', '0.00', 0, 1, 0, 1, 4, '93.00', '/statics/system_images/user_level_4_bgimg.jpeg', '/statics/system_images/user_level_4_icon.jpeg', 'V4', 1553824837, 0, 8000),
 (5, 0, 'V5', '0.00', 0, 1, 0, 1, 5, '70.00', '/statics/system_images/user_level_5_bgimg.jpeg', '/statics/system_images/user_level_5_icon.jpeg', 'V5', 1553824871, 0, 15000);
-
--- --------------------------------------------------------
-
---
--- 表的结构 `eb_template_message`
---
-
-CREATE TABLE IF NOT EXISTS `eb_template_message` (
-  `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '模板id',
-  `notification_id` int(11) NOT NULL DEFAULT '0' COMMENT '模版通知场景ID',
-  `type` tinyint(1) NOT NULL DEFAULT '0' COMMENT '0=订阅消息,1=微信模板消息',
-  `tempkey` char(50) NOT NULL DEFAULT '' COMMENT '模板编号',
-  `name` char(100) NOT NULL DEFAULT '' COMMENT '模板名',
-  `kid` varchar(255) NOT NULL DEFAULT '' COMMENT '订阅消息kid',
-  `content` varchar(1000) NOT NULL DEFAULT '' COMMENT '回复内容',
-  `example` varchar(300) NOT NULL DEFAULT '' COMMENT '模版示例',
-  `tempid` char(100) NOT NULL DEFAULT '' COMMENT '模板ID',
-  `add_time` varchar(15) NOT NULL DEFAULT '' COMMENT '添加时间',
-  `status` tinyint(4) NOT NULL DEFAULT '0' COMMENT '状态',
-  PRIMARY KEY (`id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=43 DEFAULT CHARSET=utf8 COMMENT='微信模板' ROW_FORMAT=COMPACT;
-
---
--- 转存表中的数据 `eb_template_message`
---
-
-INSERT INTO `eb_template_message` (`id`, `notification_id`, `type`, `tempkey`, `name`, `kid`, `content`, `example`, `tempid`, `add_time`, `status`) VALUES
-(1, 9, 0, '14403', '佣金到账通知', '', '商品名称{{thing2.DATA}}\n获得佣金{{amount4.DATA}}\n到账时间{{time1.DATA}}', '', '', '1636623097', 1),
-(2, 14, 0, '1470', '提现结果通知', '', '提现状态{{thing1.DATA}}\n提现金额{{amount2.DATA}}\n提现账号{{thing3.DATA}}\n提现时间{{date4.DATA}}', '', '', '1636623097', 1),
-(3, 3, 0, '1481', '收货结果通知', '', '订单类型{{thing1.DATA}}\n订单商品{{thing2.DATA}}\n收货时间{{date5.DATA}}', '', '', '1636623097', 1),
-(4, 1, 0, '3801', '绑定下级推广人成功提醒', '', '会员姓名{{name3.DATA}}\n邀请时间{{date4.DATA}}', '', '', '1636623097', 1),
-(5, 21, 0, '1458', '发货通知', '', '快递单号{{character_string2.DATA}}\n快递公司{{thing1.DATA}}\n发货时间{{time3.DATA}}\n订单商品{{thing5.DATA}}', '', '', '1636623097', 1),
-(6, 11, 0, '3098', '拼团成功通知', '', '活动名称{{thing1.DATA}}\n团长昵称{{thing12.DATA}}\n开团时间{{date5.DATA}}\n成团人数{{number2.DATA}}', '', '', '1637554360', 1),
-(7, 10, 0, '2727', '砍价成功通知', '', '商品名称{{thing1.DATA}}\n底价{{amount2.DATA}}\n备注{{thing3.DATA}}', '', '', '1637554360', 1),
-(9, 20, 0, '1128', '送货通知', '', '商品信息{{thing8.DATA}}\r\n订单编号{{character_string1.DATA}}\r\n配送人{{name4.DATA}}\r\n配送员电话{{phone_number10.DATA}}', '', '', '1637554360', 1),
-(10, 5, 0, '1451', ' 退款通知', '', '退款状态{{thing1.DATA}}\n退款商品{{thing2.DATA}}\n退款金额{{amount3.DATA}}\n退款单号{{character_string6.DATA}}', '', '', '1637554360', 1),
-(11, 7, 0, '755', ' 充值成功通知', '', '交易单号{{character_string1.DATA}}\n充值金额{{amount3.DATA}}\n账户余额{{amount4.DATA}}\n充值时间{{date5.DATA}}', '', '', '1637554360', 1),
-(12, 2, 0, '1927', '付款成功通知', '', '付款单号{{character_string1.DATA}}\n付款金额{{amount2.DATA}}\n付款时间{{date3.DATA}}', '', '', '1637554360', 1),
-(14, 8, 0, '335', '积分到账提醒', '', '订单编号{{character_string2.DATA}}\n商品名称{{thing3.DATA}}\n支付金额{{amount4.DATA}}\n获得积分{{number5.DATA}}\n累计积分{{number6.DATA}}', '', '', '1637554360', 1),
-(15, 12, 0, '3353', '拼团状态通知', '', '商品名称{{thing2.DATA}}\n拼团人数{{thing1.DATA}}\n备注{{thing3.DATA}}', '', '', '1637554360', 1),
-(16, 21, 1, 'OPENTM415939287', '订单发货通知', '', '{{first.DATA}}\n订单编号：{{keyword1.DATA}}\n发货日期：{{keyword2.DATA}}\n商品详细：{{keyword3.DATA}}\n物流公司：{{keyword4.DATA}}\n物流单号：{{keyword5.DATA}}\n{{remark.DATA}}', '', '', '1515052638', 1),
-(17, 3, 1, 'OPENTM418528119', '订单收货通知', '', '{{first.DATA}}\n订单编号：{{keyword1.DATA}}\n商品名称：{{keyword2.DATA}}\n金额：{{keyword3.DATA}}\n时间：{{keyword4.DATA}}\n{{remark.DATA}}', '', '', '1515052765', 1),
-(18, 5, 1, 'OPENTM207284059', '退款通知', '', '{{first.DATA}}\r\n退款金额：{{keyword1.DATA}}\r\n退款时间：{{keyword2.DATA}}\r\n订单编号：{{keyword3.DATA}}\r\n{{remark.DATA}}', '', '', '1515053049', 1),
-(20, 20, 1, 'OPENTM416122303', '订单配送通知', '', '{{first.DATA}}\r\n订单编号：{{keyword1.DATA}}\r\n订单金额：{{keyword2.DATA}}\r\n配送员：{{keyword3.DATA}}\r\n联系电话：{{keyword4.DATA}}\r\n{{remark.DATA}}', '', '', '1515053313', 1),
-(23, 11, 1, 'OPENTM409367318', '拼团成功通知', '', '{{first.DATA}}\r\n订单号：{{keyword1.DATA}}\r\n商品信息：{{keyword2.DATA}}\r\n拼团价格：{{keyword3.DATA}}\r\n组团信息：{{keyword4.DATA}}\r\n{{remark.DATA}}', '', '', '1520063823', 1),
-(24, 12, 1, 'OPENTM418350969', '拼团失败通知', '', '{{first.DATA}}\r\n订单号：{{keyword1.DATA}}\r\n商品信息：{{keyword2.DATA}}\r\n失败类型：{{keyword3.DATA}}\r\n失败原因：{{keyword4.DATA}}\r\n{{remark.DATA}}', '', '', '1520064059', 1),
-(26, 2, 1, 'OPENTM418062102', '订单支付成功通知', '', '{{first.DATA}}\n订单号：{{keyword1.DATA}}\n商品名称：{{keyword2.DATA}}\n支付金额：{{keyword3.DATA}}\n下单人：{{keyword4.DATA}}\n订单支付时间：{{keyword5.DATA}}\n{{remark.DATA}}', '', '', '1528966759', 1),
-(27, 10, 1, 'OPENTM418554923', '砍价成功通知', '', '{{first.DATA}}\n商品名称：{{keyword1.DATA}}\n底价：{{keyword2.DATA}}\n{{remark.DATA}}', '', '', '1564566678', 1),
-(28, 23, 1, 'OPENTM410867947', '开团成功提醒', '', '{{first.DATA}}\r\n商品信息：{{keyword1.DATA}}\r\n团长：{{keyword2.DATA}}\r\n拼团人数：{{keyword3.DATA}}\r\n截止时间：{{keyword4.DATA}}\r\n{{remark.DATA}}', '', '', '1564567037', 1),
-(30, 9, 1, 'OPENTM400590844', '佣金提醒', '', '{{first.DATA}}\r\n佣金金额：{{keyword1.DATA}}\r\n时间：{{keyword2.DATA}}\r\n{{remark.DATA}}', '', '', '1602500478', 1),
-(31, 1, 1, 'OPENTM409880752', '绑定成功通知', '', '{{first.DATA}}\r\n姓名：{{keyword1.DATA}}\r\n绑定时间：{{keyword2.DATA}}\r\n{{remark.DATA}}', '', '', '1602558146', 1),
-(36, 4, 1, 'OPENTM401202515', '订单修改价格通知', '', '{{first.DATA}}\n订单号：{{keyword1.DATA}}\n商品名称：{{keyword2.DATA}}\n下单时间：{{keyword3.DATA}}\n订单总价：{{keyword4.DATA}}\n订单状态：{{keyword5.DATA}}\n{{remark.DATA}}', '', '', '1632305076', 1),
-(37, 7, 1, 'OPENTM414089457', '充值成功通知', '', '{{first.DATA}}\r\n充值时间：{{keyword1.DATA}}\r\n充值金额：{{keyword2.DATA}}\r\n充值状态：{{keyword3.DATA}}\r\n{{remark.DATA}}', '', '', '1632305076', 1),
-(38, 14, 1, 'OPENTM405876306', '提现审核通知', '', '{{first.DATA}}\n提现金额：{{keyword1.DATA}}\n申请时间：{{keyword2.DATA}}\n审核状态：{{keyword3.DATA}}\n原因说明：{{keyword4.DATA}}\n{{remark.DATA}}', '', '', '1632305076', 1),
-(39, 15, 1, 'OPENTM403167119', '提现失败通知', '', '{{first.DATA}}\r\n提现金额：{{keyword1.DATA}}\r\n提现时间：{{keyword2.DATA}}\r\n原因说明：{{keyword3.DATA}}\r\n{{remark.DATA}}', '', '', '1632305076', 1),
-(40, 26, 1, 'OPENTM408199008', '订单待支付提醒', '', '{{first.DATA}}\r\n订单金额：{{keyword1.DATA}}\r\n订单详情：{{keyword2.DATA}}\r\n订单编号：{{keyword3.DATA}}\r\n{{remark.DATA}}', '', '', '1632305076', 1),
-(41, 8, 1, 'OPENTM201661503', '消费成功通知', '', '{{first.DATA}}\r\n商品名称：{{keyword1.DATA}}\r\n消费金额：{{keyword2.DATA}}\r\n抵扣积分：{{keyword3.DATA}}\r\n获得积分：{{keyword4.DATA}}\r\n消费时间：{{keyword5.DATA}}\r\n{{remark.DATA}}', '', '', '1632305076', 1),
-(42, 8, 1, 'OPENTM415269411', '订单进度提醒', '', '{{first.DATA}}\r\n订单编号：{{keyword1.DATA}}\r\n订单内容：{{keyword2.DATA}}\r\n订单状态：{{keyword3.DATA}}\r\n时间：{{keyword4.DATA}}\r\n{{remark.DATA}}', '', '', '1632305076', 1);
 
 -- --------------------------------------------------------
 

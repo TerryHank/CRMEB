@@ -36,7 +36,7 @@ export default {
     pageSizes: {
       type: Array,
       default() {
-        return [20, 30, 50];
+        return [15, 20, 30, 50];
       },
     },
     layout: {
@@ -55,10 +55,10 @@ export default {
       type: Boolean,
       default: false,
     },
-    pageCount:{
+    pageCount: {
       type: Number,
       default: 7,
-    }
+    },
   },
   computed: {
     currentPage: {

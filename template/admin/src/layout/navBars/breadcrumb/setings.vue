@@ -271,7 +271,6 @@ export default {
       // 颜色加深
       // document.documentElement.style.setProperty('--prev-color-primary', this.getThemeConfig.primary);
       // 颜色变浅
-      console.log(this.getThemeConfig.primary, 'this.getThemeConfig.primary');
       for (let i = 1; i <= 9; i++) {
         document.documentElement.style.setProperty(
           `--prev-color-primary-light-${i}`,
@@ -281,7 +280,6 @@ export default {
       this.setLocalThemeConfig();
     },
     setLocalTheme(val) {
-      console.log(val, this.getThemeConfig.layout);
       let themeSelect = themeList[val];
 
       themeSelect['--prev-border-color-lighter'] = '#ebeef5';

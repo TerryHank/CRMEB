@@ -143,7 +143,7 @@ export default {
           this.$message.error(res.msg);
         });
     },
-    changeTab(tab){
+    changeTab(tab) {
       this.activeName = tab.name;
       this.changeType();
     },

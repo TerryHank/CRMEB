@@ -101,18 +101,18 @@
             </el-form-item>
             <el-form-item label="访问时间：" label-for="user_time" v-if="user_time_type">
               <el-date-picker
-                  clearable
-                  v-model="timeVal"
-                  type="daterange"
-                  :editable="false"
-                  @change="onchangeTime"
-                  format="yyyy/MM/dd"
-                  value-format="yyyy/MM/dd"
-                  start-placeholder="开始日期"
-                  end-placeholder="结束日期"
-                  :picker-options="pickerOptions"
-                  style="width: 250px"
-                  class="mr20"
+                clearable
+                v-model="timeVal"
+                type="daterange"
+                :editable="false"
+                @change="onchangeTime"
+                format="yyyy/MM/dd"
+                value-format="yyyy/MM/dd"
+                start-placeholder="开始日期"
+                end-placeholder="结束日期"
+                :picker-options="pickerOptions"
+                style="width: 250px"
+                class="mr20"
               ></el-date-picker>
             </el-form-item>
             <el-form-item label="地区：" label-for="country">

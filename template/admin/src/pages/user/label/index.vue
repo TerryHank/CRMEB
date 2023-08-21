@@ -18,7 +18,7 @@
                 <i class="icon el-icon-folder-remove"></i>
                 {{ data.name }}</span
               >
-              <span>
+              <span v-if="data.id">
                 <el-dropdown @command="(command) => clickMenu(data, command)">
                   <i class="el-icon-more el-icon--right"></i>
                   <template slot="dropdown">
@@ -37,15 +37,8 @@
         <el-card :bordered="false" shadow="never">
           <el-row>
             <el-col>
-              <el-button v-auth="['admin-user-label_add']" type="primary" @click="add"
-                >添加标签</el-button
-              >
-              <el-button
-                v-auth="['admin-user-label_add']"
-                type="success"
-                @click="addSort"
-                >添加分类</el-button
-              >
+              <el-button v-auth="['admin-user-label_add']" type="primary" @click="add">添加标签</el-button>
+              <el-button v-auth="['admin-user-label_add']" type="success" @click="addSort">添加分类</el-button>
             </el-col>
           </el-row>
           <el-table

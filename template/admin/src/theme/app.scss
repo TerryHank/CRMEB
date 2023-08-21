@@ -38,7 +38,7 @@
   --prev-border-color-extra-light: #f2f6fc;
   --prev-tag-active-color: #fff;
   --prev-MenuActiveColor: #fff;
-  --prev-table-header-bag: #F2F6FF;
+  --prev-table-header-bag: #f2f6ff;
 }
 
 html,
@@ -164,6 +164,7 @@ body,
 }
 .h100 {
   height: 100% !important;
+  min-height: calc(100vh - 190px);
 }
 .vh100 {
   height: 100vh !important;

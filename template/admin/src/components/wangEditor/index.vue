@@ -5,7 +5,7 @@
     </div>
     <div v-if="monacoBox">
       <el-button type="primary" class="bottom" @click="getHtmlint">可视化界面</el-button>
-      <monaco @change="changeValue" :value="newHtml" />
+      <monaco class="monaco-box" @change="changeValue" :value="newHtml" />
     </div>
 
     <el-dialog :visible.sync="modalPic" width="1024px" title="上传图片" :close-on-click-modal="false">
@@ -188,5 +188,8 @@ export default {
 .bottom {
   margin-bottom: 10px;
   cursor: pointer;
+}
+.monaco-box /deep/ .el-textarea__inner{
+  height: 600px;
 }
 </style>

@@ -1,12 +1,6 @@
 <template>
   <div>
-    <el-drawer
-        :with-header="false"
-        :size="1000"
-        :visible.sync="modals"
-        direction="rtl"
-        :before-close="handleClose"
-    >
+    <el-drawer title="订单详情" :size="1000" :visible.sync="modals" :before-close="handleClose">
       <div>
         <div class="head">
           <div class="full">
@@ -27,10 +21,10 @@
                   orderDatalist.orderInfo.refund &&
                   orderDatalist.orderInfo.refund.length &&
                   orderDatalist.orderInfo.refund_status < 2
-                      ? orderDatalist.orderInfo.is_all_refund
-                          ? '退款中'
-                          : '部分退款中'
-                      : ''
+                    ? orderDatalist.orderInfo.is_all_refund
+                      ? '退款中'
+                      : '部分退款中'
+                    : ''
                 }}
               </div>
             </li>
@@ -40,15 +34,15 @@
             </li>
             <li class="item">
               <div class="title">支付方式</div>
-              <div>{{orderDatalist.orderInfo.pay_type | payType}}</div>
+              <div>{{ orderDatalist.orderInfo.pay_type | payType }}</div>
             </li>
             <li class="item">
               <div class="title">支付时间</div>
-              <div>{{orderDatalist.orderInfo._pay_time}}</div>
+              <div>{{ orderDatalist.orderInfo._pay_time }}</div>
             </li>
           </ul>
         </div>
-        <el-tabs type="border-card" v-model="activeName" @tab-click="tabClick">
+        <el-tabs v-model="activeName" @tab-click="tabClick">
           <el-tab-pane label="订单信息" name="detail">
             <div class="section">
               <div class="title">用户信息</div>
@@ -70,18 +64,18 @@
                   <div>收货信息：</div>
                   <div class="value">{{ orderDatalist.orderInfo.user_address || '' }}</div>
                 </li>
-<!--                <li class="item">-->
-<!--                  <div>收货人：</div>-->
-<!--                  <div class="value">{{ orderDetailList.real_name ? orderDetailList.real_name : '-' }}</div>-->
-<!--                </li>-->
-<!--                <li class="item">-->
-<!--                  <div>收货电话：</div>-->
-<!--                  <div class="value">{{ orderDetailList.user_phone ? orderDetailList.user_phone : '-' }}</div>-->
-<!--                </li>-->
-<!--                <li class="item">-->
-<!--                  <div>收货地址：</div>-->
-<!--                  <div class="value">{{ orderDetailList.user_address ? orderDetailList.user_address : '-' }}</div>-->
-<!--                </li>-->
+                <!--                <li class="item">-->
+                <!--                  <div>收货人：</div>-->
+                <!--                  <div class="value">{{ orderDetailList.real_name ? orderDetailList.real_name : '-' }}</div>-->
+                <!--                </li>-->
+                <!--                <li class="item">-->
+                <!--                  <div>收货电话：</div>-->
+                <!--                  <div class="value">{{ orderDetailList.user_phone ? orderDetailList.user_phone : '-' }}</div>-->
+                <!--                </li>-->
+                <!--                <li class="item">-->
+                <!--                  <div>收货地址：</div>-->
+                <!--                  <div class="value">{{ orderDetailList.user_address ? orderDetailList.user_address : '-' }}</div>-->
+                <!--                </li>-->
               </ul>
             </div>
             <div class="section">
@@ -130,7 +124,9 @@
               <ul class="list">
                 <li class="item">
                   <div>物流公司：</div>
-                  <div class="value">{{ orderDatalist.orderInfo.delivery_name ? orderDatalist.orderInfo.delivery_name : '-' }}</div>
+                  <div class="value">
+                    {{ orderDatalist.orderInfo.delivery_name ? orderDatalist.orderInfo.delivery_name : '-' }}
+                  </div>
                 </li>
                 <li class="item">
                   <div>物流单号：</div>
@@ -162,16 +158,18 @@
                   <div class="tab">
                     <div class="demo-image__preview">
                       <el-image
-                        :src="scope.row.productInfo.attrInfo ? scope.row.productInfo.attrInfo.image : scope.row.productInfo.image"
+                        :src="
+                          scope.row.productInfo.attrInfo
+                            ? scope.row.productInfo.attrInfo.image
+                            : scope.row.productInfo.image
+                        "
                         :preview-src-list="[scope.row.productInfo.attrInfo.image]"
                       />
                     </div>
                     <div>
                       <div class="line">{{ scope.row.productInfo.store_name }}</div>
                       <div class="line1 gary">
-                        规格：{{
-                          scope.row.productInfo.attrInfo ? scope.row.productInfo.attrInfo.suk : '默认'
-                        }}
+                        规格：{{ scope.row.productInfo.attrInfo ? scope.row.productInfo.attrInfo.suk : '默认' }}
                       </div>
                     </div>
                   </div>
@@ -254,39 +252,40 @@ export default {
         page: 1, // 当前页
         limit: 10, // 每页显示条数
       },
-      loading:false
+      loading: false,
     };
   },
   props: {
     orderDatalist: {
       type: Object,
-      default:()=>{
-        orderInfo:{}
-      }
+      default: () => {
+        orderInfo: {
+        }
+      },
     },
     orderId: Number,
     is_refund: {
       type: Number,
-      default: 0
+      default: 0,
     },
   },
-  watch:{
-    modals(val){
-      if(val){
+  watch: {
+    modals(val) {
+      if (val) {
         this.activeName = 'detail';
       }
-    }
+    },
   },
-  filters:{
-    payType(val){
+  filters: {
+    payType(val) {
       let obj = {
-        'yue':'余额',
-        'weixin':'微信支付',
-        'alipay':'支付宝支付',
-        'offline':'线下支付'
+        yue: '余额',
+        weixin: '微信支付',
+        alipay: '支付宝支付',
+        offline: '线下支付',
       };
-      return obj[val]
-    }
+      return obj[val];
+    },
   },
   methods: {
     openLogistics() {
@@ -296,19 +295,19 @@ export default {
     // 获取订单物流信息
     getOrderData() {
       getExpress(this.orderId)
-          .then(async (res) => {
-            this.result = res.data.result;
-          })
-          .catch((res) => {
-            this.$message.error(res.msg);
-          });
+        .then(async (res) => {
+          this.result = res.data.result;
+        })
+        .catch((res) => {
+          this.$message.error(res.msg);
+        });
     },
-    tabClick(tab){
-      if(tab.name == 'orderList'){
+    tabClick(tab) {
+      if (tab.name == 'orderList') {
         this.getRecordList();
       }
     },
-    handleClose(){
+    handleClose() {
       this.modals = false;
     },
     getRecordList() {
@@ -318,20 +317,20 @@ export default {
       };
       this.loading = true;
       getOrderRecord(data)
-          .then(async (res) => {
-            this.recordData = res.data;
-            this.loading = false;
-          })
-          .catch((res) => {
-            this.loading = false;
-            this.$message.error(res.msg);
-          });
+        .then(async (res) => {
+          this.recordData = res.data;
+          this.loading = false;
+        })
+        .catch((res) => {
+          this.loading = false;
+          this.$message.error(res.msg);
+        });
     },
   },
 };
 </script>
 <style lang="less" scoped>
-/deep/ .el-tabs--border-card>.el-tabs__header .el-tabs__item.is-active{
+/deep/ .el-tabs--border-card > .el-tabs__header .el-tabs__item.is-active {
   border-bottom: none;
 }
 /deep/ .el-tabs__item {
@@ -339,7 +338,7 @@ export default {
   line-height: 40px !important;
 }
 .head {
-  padding: 30px 35px 25px;
+  padding: 30px 0px 25px;
   .full {
     display: flex;
     align-items: center;
@@ -434,7 +433,7 @@ export default {
     display: flex;
     margin-top: 16px;
     font-size: 13px;
-    color: #606266;
+    color: #666666;
     &:nth-child(3n + 1) {
       padding-right: 20px;
     }
@@ -469,7 +468,7 @@ export default {
   }
 }
 /deep/.el-drawer__body {
-  padding: 0;
+  // padding: 0;
   overflow: auto;
 }
 .gary {

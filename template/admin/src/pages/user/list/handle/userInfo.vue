@@ -166,7 +166,7 @@ export default {
       display: flex;
       margin: 16px 30px 0 0;
       font-size: 13px;
-      color: #606266;
+      color: #666;
 
       &:nth-child(3n + 3) {
         margin: 16px 0 0;

@@ -96,7 +96,6 @@ export default {
     this.bus.$on('onCurrentContextmenuClick', (data) => {
       this.onCurrentContextmenuClick(data);
     });
-    // this.tagsViewRoutesList = this.$store.state.app.tagNavList;
   },
   mounted() {
     if (!this.$store.state.app.tagNavList.length) {
@@ -152,6 +151,8 @@ export default {
     tagsViewmoveToCurrentTag() {
       this.$nextTick(() => {
         const tagsRefs = this.$refs.tagsRefs;
+        console.log(tagsRefs, 'tagsRefs');
+        if (!tagsRefs) return;
         if (tagsRefs.length <= 0) return false;
         // 当前 li 元素
         let liDom = tagsRefs[this.tagsRefsIndex];
@@ -230,8 +231,8 @@ export default {
     // 获取 vuex 中的 tagsViewRoutes 列表
     getTagsViewRoutes() {
       this.tagsRoutePath = this.$route.path;
-      // if (!this.$store.state.themeConfig.themeConfig.isCacheTagsView) Session.remove('tagsViewList');
-      this.tagsViewRoutesList = this.$store.state.menus.oneLvMenus;
+      this.setTagNavList(this.$store.state.menus.oneLvMenus);
+
       this.initTagsViewList();
     },
     // 存储 tagsViewList 到浏览器临时缓存中，页面刷新时，保留记录

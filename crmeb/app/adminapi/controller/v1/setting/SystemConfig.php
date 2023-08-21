@@ -335,16 +335,16 @@ class SystemConfig extends AuthController
         }
 
         if (isset($post['sign_remind_time'])) {
-            if (!is_int($post['sign_remind_time']) || $post['sign_remind_time'] > 23 || $post['sign_remind_time'] < 0) return app('json')->fail('请填写0-23的整数');
+            if (!ctype_digit($post['sign_remind_time']) || $post['sign_remind_time'] > 23 || $post['sign_remind_time'] < 0) return app('json')->fail('请填写0-23的整数');
         }
         if (isset($post['sign_give_point'])) {
-            if (!is_int($post['sign_give_point']) || $post['sign_give_point'] < 0) return app('json')->fail('签到赠送积分请填写大于等于0的整数');
+            if (!ctype_digit($post['sign_give_point']) || $post['sign_give_point'] < 0) return app('json')->fail('签到赠送积分请填写大于等于0的整数');
         }
         if (isset($post['sign_give_exp'])) {
-            if (!is_int($post['sign_give_exp']) || $post['sign_give_exp'] < 0) return app('json')->fail('签到赠送经验请填写大于等于0的整数');
+            if (!ctype_digit($post['sign_give_exp']) || $post['sign_give_exp'] < 0) return app('json')->fail('签到赠送经验请填写大于等于0的整数');
         }
         if (isset($post['integral_frozen'])) {
-            if (!is_int($post['integral_frozen']) || $post['integral_frozen'] < 0) return app('json')->fail('积分冻结天数请填写大于等于0的整数');
+            if (!ctype_digit($post['integral_frozen']) || $post['integral_frozen'] < 0) return app('json')->fail('积分冻结天数请填写大于等于0的整数');
         }
         if (isset($post['store_free_postage'])) {
             if (!is_int($post['store_free_postage']) || $post['store_free_postage'] < 0) return app('json')->fail('满额包邮请填写大于等于0的整数');
@@ -353,6 +353,9 @@ class SystemConfig extends AuthController
             if ($post['withdrawal_fee'] < 0 || $post['withdrawal_fee'] > 100) return app('json')->fail('提现手续费范围在0-100之间');
         }
         if (isset($post['routine_auth_type']) && count($post['routine_auth_type']) == 0) return app('json')->fail('微信和手机号登录开关至少开启一个');
+        if (isset($post['integral_max_num'])) {
+            if (!ctype_digit($post['integral_max_num']) || $post['integral_max_num'] < 0) return app('json')->fail('积分抵扣上限请填写大于等于0的整数');
+        }
 
         foreach ($post as $k => $v) {
             $config_one = $this->services->getOne(['menu_name' => $k]);

@@ -197,6 +197,7 @@
   // input
   .el-input__inner,
   .el-textarea__inner {
+    font-size: 12px;
     background-color: var(--prev-bg-white);
     border-color: var(--prev-border-color-base);
     color: var(--prev-color-text-regular);
@@ -523,6 +524,11 @@
   }
   .el-table thead {
     color: var(--prev-color-text-secondary);
+    background-color: var(--prev-table-header-bag) !important;
+  }
+  .el-table th.el-table__cell.is-leaf{
+    border-bottom: none;
+    // border-radius: 4px;
   }
   .el-table td.el-table__cell,
   .el-table th.el-table__cell.is-leaf,
@@ -532,7 +538,10 @@
   }
   .el-table th.el-table__cell,
   .el-table tr {
-    background-color: var(--prev-bg-white);
+    // background-color: var(--prev-bg-white);
+  }
+  .el-table .el-table__header-wrapper th,
+  .el-table .el-table__fixed-header-wrapper th {
   }
   .el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell,
   .el-table--enable-row-hover .el-table__body tr:hover > td.el-table__cell {
@@ -819,7 +828,7 @@
   /* Popover 弹出框
 ------------------------------- */
   .el-tooltip {
-    background-color: var(--prev-bg-white);
+    // background-color: var(--prev-bg-white);
     border-color: var(--prev-border-color-lighter);
     color: var(--prev-color-text-regular);
   }

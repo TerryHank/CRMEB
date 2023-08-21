@@ -40,7 +40,7 @@
           </el-switch>
         </template>
       </el-table-column>
-      <el-table-column label="操作" fixed="right" width="170">
+      <el-table-column label="操作" width="170">
         <template slot-scope="scope">
           <a @click="edit(scope.row.id)">编辑</a>
           <el-divider direction="vertical"></el-divider>

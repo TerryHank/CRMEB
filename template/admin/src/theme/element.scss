@@ -320,3 +320,8 @@
   -webkit-transform: translate(-50%);
   transform: translate(-50%);
 }
+
+.vxe-table--render-default.border--default .vxe-table--header-wrapper {
+  color: var(--prev-color-text-secondary);
+  background-color: var(--prev-table-header-bag) !important;
+}

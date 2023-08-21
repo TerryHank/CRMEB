@@ -21,6 +21,7 @@ use app\services\system\SystemCrudDataService;
 use app\services\system\SystemCrudServices;
 use app\services\system\SystemMenusServices;
 use crmeb\services\CacheService;
+use crmeb\services\crud\enum\FormTypeEnum;
 use crmeb\services\crud\Make;
 use crmeb\services\crud\Service;
 use crmeb\services\FileService;
@@ -95,7 +96,7 @@ class SystemCrud extends AuthController
 
         foreach ($data['tableField'] as $item) {
             //判断字段长度
-            if (in_array($item['field_type'], ['datetime', 'timestamp', 'time', 'date', 'year']) && $item['limit'] > 6) {
+            if (in_array($item['field_type'], [FormTypeEnum::DATE_TIME, 'timestamp', 'time', 'date', 'year']) && $item['limit'] > 6) {
                 return app('json')->fail('字段' . $item['field'] . '长度不能大于6');
             }
             if ($item['field_type'] == 'enum' && !is_array($item['limit'])) {
@@ -118,7 +119,7 @@ class SystemCrud extends AuthController
                 if (!$name) {
                     return app('json')->fail(500048, [], ['field' => $item['field']]);
                 }
-                if (!$option && in_array($item['from_type'], ['radio', 'select'])) {
+                if (!$option && in_array($item['from_type'], [FormTypeEnum::RADIO, FormTypeEnum::SELECT])) {
                     return app('json')->fail('表单类型为radio或select时,options字段不能为空');
                 }
                 $fromField[] = [
@@ -726,15 +727,15 @@ class SystemCrud extends AuthController
 
             $prefix = app()->make(Service::class)->getAttrPrefix();
             $readFields['all'][] = [
-                'field' => in_array($item['from_type'], ['radio', 'select', 'checkbox']) ? $item['field'] . $prefix : $item['field'],
+                'field' => in_array($item['from_type'], [FormTypeEnum::RADIO, FormTypeEnum::SELECT, FormTypeEnum::CHECKBOX]) ? $item['field'] . $prefix : $item['field'],
                 'comment' => $item['comment']
             ];
 
             if (isset($item['is_table']) && $item['is_table']) {
                 $label = '';
-                if (in_array($item['from_type'], ['frameImageOne', 'frameImages'])) {
+                if (in_array($item['from_type'], [FormTypeEnum::FRAME_IMAGE_ONE, FormTypeEnum::FRAME_IMAGES])) {
                     $keyName = 'slot';
-                } elseif (in_array($item['from_type'], ['radio', 'select', 'checkbox'])) {
+                } elseif (in_array($item['from_type'], [FormTypeEnum::RADIO, FormTypeEnum::SELECT, FormTypeEnum::CHECKBOX])) {
                     $label = $prefix;
                     $keyName = 'key';
                 } else {
@@ -754,15 +755,15 @@ class SystemCrud extends AuthController
         $search = [];
         foreach ((array)$searchField as $item) {
             if (!$item['type']) {
-                $item['type'] = 'input';
+                $item['type'] = FormTypeEnum::INPUT;
             }
             if ($item['search'] == 'BETWEEN') {
                 $item['type'] = 'date-picker';
             } else {
-                if (in_array($item['type'], ['checkbox', 'radio', 'select'])) {
-                    $item['type'] = 'select';
+                if (in_array($item['type'], [FormTypeEnum::CHECKBOX, FormTypeEnum::RADIO, FormTypeEnum::SELECT])) {
+                    $item['type'] = FormTypeEnum::SELECT;
                 } else {
-                    $item['type'] = 'input';
+                    $item['type'] = FormTypeEnum::INPUT;
                 }
             }
 

@@ -195,8 +195,9 @@
 						this.getUserInfo(0, back_url)
 					}
 				}).catch(err => {
+					uni.hideLoading();
 					uni.showToast({
-						title: err.msg,
+						title: err,
 						icon: 'none',
 						duration: 2000
 					});
@@ -264,7 +265,14 @@
 						time: time
 					});
 					this.getUserInfo(res.data.bindName)
-				})
+				}).catch(err => {
+					uni.hideLoading();
+					uni.showToast({
+						title: err,
+						icon: 'none',
+						duration: 2000
+					});
+				});
 			},
 			ChangeIsDefault(e) {
 				this.$set(this, 'protocol', !this.protocol);
@@ -439,10 +447,10 @@
 									this.getUserInfo()
 								}
 							})
-							.catch(res => {
+							.catch(err => {
 								uni.hideLoading();
 								uni.showToast({
-									title: res.msg,
+									title: err,
 									icon: 'none',
 									duration: 2000
 								});
@@ -481,10 +489,10 @@
 									});
 								}
 							})
-							.catch(res => {
+							.catch(err => {
 								uni.hideLoading();
 								uni.showToast({
-									title: res.msg,
+									title: err,
 									icon: 'none',
 									duration: 2000
 								});
@@ -527,6 +535,13 @@
 						});
 						// #endif
 					}
+				}).catch(err => {
+					uni.hideLoading();
+					uni.showToast({
+						title: err.msg,
+						icon: 'none',
+						duration: 2000
+					});
 				});
 			},
 			// #ifdef H5

@@ -284,101 +284,91 @@ export default {
       console.log(val, this.getThemeConfig.layout);
       let themeSelect = themeList[val];
 
-      if (['theme-1', 'theme-3', 'theme-5', 'theme-7'].includes(val)) {
-        // 这几个为黑色背景主题
-        themeSelect['--prev-border-color-lighter'] = '#ebeef5';
+      themeSelect['--prev-border-color-lighter'] = '#ebeef5';
 
-        if (['classic', 'transverse'].includes(this.getThemeConfig.layout)) {
-          themeSelect['--prev-bg-topBar'] = '#282c34';
-          themeSelect['--prev-bg-topBarColor'] = '#fff';
-          themeSelect['--prev-bg-menuBarColor'] = '#fff';
-          themeSelect['--prev-MenuActiveColor'] = '#fff';
-          if (val == 'theme-1') {
-            themeSelect['--prev-bg-menu-hover-ba-color'] = '#1890ff';
-            themeSelect['--prev-bg-menuBar'] = '#282c34';
-            themeSelect['--prev-border-color-lighter'] = '#282c34';
-            this.$store.state.themeConfig.themeConfig.primary = '#1890ff';
-          } else if (val == 'theme-3') {
-            themeSelect['--prev-bg-menu-hover-ba-color'] = '#41b584';
-            themeSelect['--prev-bg-menuBar'] = '#282c34';
-            themeSelect['--prev-border-color-lighter'] = '#282c34';
-            this.$store.state.themeConfig.themeConfig.primary = '#41b584';
-          } else if (val == 'theme-5') {
-            themeSelect['--prev-bg-menu-hover-ba-color'] = '#6954f0';
-            themeSelect['--prev-bg-menuBar'] = '#282c34';
-            themeSelect['--prev-border-color-lighter'] = '#282c34';
-            this.$store.state.themeConfig.themeConfig.primary = '#6954f0';
-          } else if (val == 'theme-7') {
-            themeSelect['--prev-bg-menu-hover-ba-color'] = '#f34d37';
-            themeSelect['--prev-bg-menuBar'] = '#282c34';
-            themeSelect['--prev-border-color-lighter'] = '#282c34';
-            this.$store.state.themeConfig.themeConfig.primary = '#f34d37';
-          }
-        } else if (this.getThemeConfig.layout === 'columns') {
-          themeSelect['--prev-bg-topBar'] = '#fff';
-          themeSelect['--prev-bg-topBarColor'] = '#515a6e';
-          themeSelect['--prev-bg-menuBar'] = '#fff';
-          themeSelect['--prev-bg-menuBarColor'] = '#303133';
-          themeSelect['--prev-border-color-lighter'] = '#ebeef5';
-          if (val == 'theme-1') {
-            themeSelect['--prev-bg-menu-hover-ba-color'] = '#e8f4ff';
-            themeSelect['--prev-color-primary'] = '#1890ff';
-            themeSelect['--prev-MenuActiveColor'] = '#1890ff';
-          } else if (val == 'theme-3') {
-            themeSelect['--prev-bg-menu-hover-ba-color'] = '#ecf8f3';
-            themeSelect['--prev-color-primary'] = '#41b584';
-            themeSelect['--prev-MenuActiveColor'] = '#41b584';
-          } else if (val == 'theme-5') {
-            themeSelect['--prev-bg-menu-hover-ba-color'] = '#f0eefe';
-            themeSelect['--prev-color-primary'] = '#6954f0';
-            themeSelect['--prev-MenuActiveColor'] = '#6954f0';
-          } else if (val == 'theme-7') {
-            themeSelect['--prev-bg-menu-hover-ba-color'] = '#feedeb';
-            themeSelect['--prev-color-primary'] = '#f34d37';
-            themeSelect['--prev-MenuActiveColor'] = '#f34d37';
-          }
-        } else {
-          if (val == 'theme-1') {
-            themeSelect['--prev-bg-menuBar'] = '#282c34';
-            themeSelect['--prev-bg-menu-hover-ba-color'] = '#1890ff';
-            themeSelect['--prev-color-primary'] = '#1890ff';
-            themeSelect['--prev-bg-topBarColor'] = '#282c34';
-            themeSelect['--prev-bg-topBar'] = '#fff';
-            themeSelect['--prev-bg-menuBarColor'] = '#fff';
-            themeSelect['--prev-MenuActiveColor'] = '#fff';
-          } else if (val == 'theme-3') {
-            themeSelect['--prev-bg-menuBar'] = '#282c34';
-            themeSelect['--prev-bg-menu-hover-ba-color'] = '#41b584';
-            themeSelect['--prev-color-primary'] = '#41b584';
-            themeSelect['--prev-bg-topBar'] = '#fff';
-            themeSelect['--prev-bg-topBarColor'] = '#282c34';
-            themeSelect['--prev-bg-menuBarColor'] = '#fff';
-            themeSelect['--prev-MenuActiveColor'] = '#fff';
-          } else if (val == 'theme-5') {
-            themeSelect['--prev-bg-menuBar'] = '#282c34';
-            themeSelect['--prev-bg-menu-hover-ba-color'] = '#6954f0';
-            themeSelect['--prev-bg-topBarColor'] = '#282c34';
-            themeSelect['--prev-color-primary'] = '#6954f0';
-            themeSelect['--prev-bg-topBar'] = '#fff';
-            themeSelect['--prev-bg-menuBarColor'] = '#fff';
-            themeSelect['--prev-MenuActiveColor'] = '#fff';
-          } else if (val == 'theme-7') {
-            themeSelect['--prev-bg-menuBar'] = '#282c34';
-            themeSelect['--prev-bg-topBar'] = '#fff';
-            themeSelect['--prev-bg-topBarColor'] = '#282c34';
-            themeSelect['--prev-bg-menu-hover-ba-color'] = '#f34d37';
-            themeSelect['--prev-color-primary'] = '#f34d37';
-            themeSelect['--prev-bg-menuBarColor'] = '#fff';
-            themeSelect['--prev-MenuActiveColor'] = '#fff';
-          }
+      if (['classic', 'transverse'].includes(this.getThemeConfig.layout)) {
+        themeSelect['--prev-bg-topBar'] = '#282c34';
+        themeSelect['--prev-bg-topBarColor'] = '#fff';
+        themeSelect['--prev-bg-menuBarColor'] = '#fff';
+        themeSelect['--prev-MenuActiveColor'] = '#fff';
+        if (val == 'theme-1') {
+          themeSelect['--prev-bg-menu-hover-ba-color'] = '#1890ff';
+          themeSelect['--prev-bg-menuBar'] = '#282c34';
+          themeSelect['--prev-border-color-lighter'] = '#282c34';
+        } else if (val == 'theme-3') {
+          themeSelect['--prev-bg-menu-hover-ba-color'] = '#41b584';
+          themeSelect['--prev-bg-menuBar'] = '#282c34';
+          themeSelect['--prev-border-color-lighter'] = '#282c34';
+        } else if (val == 'theme-5') {
+          themeSelect['--prev-bg-menu-hover-ba-color'] = '#6954f0';
+          themeSelect['--prev-bg-menuBar'] = '#282c34';
+          themeSelect['--prev-border-color-lighter'] = '#282c34';
+        } else if (val == 'theme-7') {
+          themeSelect['--prev-bg-menu-hover-ba-color'] = '#f34d37';
+          themeSelect['--prev-bg-menuBar'] = '#282c34';
+          themeSelect['--prev-border-color-lighter'] = '#282c34';
+        }
+      } else if (this.getThemeConfig.layout === 'columns') {
+        themeSelect['--prev-bg-topBar'] = '#fff';
+        themeSelect['--prev-bg-topBarColor'] = '#515a6e';
+        themeSelect['--prev-bg-menuBar'] = '#fff';
+        themeSelect['--prev-bg-menuBarColor'] = '#303133';
+        themeSelect['--prev-border-color-lighter'] = '#ebeef5';
+        if (val == 'theme-1') {
+          themeSelect['--prev-bg-menu-hover-ba-color'] = '#e8f4ff';
+          themeSelect['--prev-color-primary'] = '#1890ff';
+          themeSelect['--prev-MenuActiveColor'] = '#1890ff';
+        } else if (val == 'theme-3') {
+          themeSelect['--prev-bg-menu-hover-ba-color'] = '#ecf8f3';
+          themeSelect['--prev-color-primary'] = '#41b584';
+          themeSelect['--prev-MenuActiveColor'] = '#41b584';
+        } else if (val == 'theme-5') {
+          themeSelect['--prev-bg-menu-hover-ba-color'] = '#f0eefe';
+          themeSelect['--prev-color-primary'] = '#6954f0';
+          themeSelect['--prev-MenuActiveColor'] = '#6954f0';
+        } else if (val == 'theme-7') {
+          themeSelect['--prev-bg-menu-hover-ba-color'] = '#feedeb';
+          themeSelect['--prev-color-primary'] = '#f34d37';
+          themeSelect['--prev-MenuActiveColor'] = '#f34d37';
         }
       } else {
-        themeSelect['--prev-border-color-lighter'] = '#ebeef5';
+        if (val == 'theme-1') {
+          themeSelect['--prev-bg-menuBar'] = '#282c34';
+          themeSelect['--prev-bg-menu-hover-ba-color'] = '#1890ff';
+          themeSelect['--prev-color-primary'] = '#1890ff';
+          themeSelect['--prev-bg-topBarColor'] = '#282c34';
+          themeSelect['--prev-bg-topBar'] = '#fff';
+          themeSelect['--prev-bg-menuBarColor'] = '#fff';
+          themeSelect['--prev-MenuActiveColor'] = '#fff';
+        } else if (val == 'theme-3') {
+          themeSelect['--prev-bg-menuBar'] = '#282c34';
+          themeSelect['--prev-bg-menu-hover-ba-color'] = '#41b584';
+          themeSelect['--prev-color-primary'] = '#41b584';
+          themeSelect['--prev-bg-topBar'] = '#fff';
+          themeSelect['--prev-bg-topBarColor'] = '#282c34';
+          themeSelect['--prev-bg-menuBarColor'] = '#fff';
+          themeSelect['--prev-MenuActiveColor'] = '#fff';
+        } else if (val == 'theme-5') {
+          themeSelect['--prev-bg-menuBar'] = '#282c34';
+          themeSelect['--prev-bg-menu-hover-ba-color'] = '#6954f0';
+          themeSelect['--prev-bg-topBarColor'] = '#282c34';
+          themeSelect['--prev-color-primary'] = '#6954f0';
+          themeSelect['--prev-bg-topBar'] = '#fff';
+          themeSelect['--prev-bg-menuBarColor'] = '#fff';
+          themeSelect['--prev-MenuActiveColor'] = '#fff';
+        } else if (val == 'theme-7') {
+          themeSelect['--prev-bg-menuBar'] = '#282c34';
+          themeSelect['--prev-bg-topBar'] = '#fff';
+          themeSelect['--prev-bg-topBarColor'] = '#282c34';
+          themeSelect['--prev-bg-menu-hover-ba-color'] = '#f34d37';
+          themeSelect['--prev-color-primary'] = '#f34d37';
+          themeSelect['--prev-bg-menuBarColor'] = '#fff';
+          themeSelect['--prev-MenuActiveColor'] = '#fff';
+        }
       }
       if (['theme-1', 'theme-2'].includes(val)) {
         this.$store.state.themeConfig.themeConfig.primary = '#1890ff';
       } else if (['theme-3', 'theme-4'].includes(val)) {
-        console.log('111');
         this.$store.state.themeConfig.themeConfig.primary = '#41a584';
       } else if (['theme-5', 'theme-6'].includes(val)) {
         this.$store.state.themeConfig.themeConfig.primary = '#6954f0';

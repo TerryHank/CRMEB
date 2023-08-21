@@ -565,7 +565,7 @@ export default {
 }
 .el-dropdown-link {
   cursor: pointer;
-  color: #409eff;
+  color: var(--prev-color-primary);
   font-size: 12px;
   margin-left: 6px;
 }

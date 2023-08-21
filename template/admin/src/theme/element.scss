@@ -304,7 +304,7 @@
 }
 .el-dropdown-link {
   cursor: pointer;
-  color: #2d8cf0;
+  color: var(--prev-color-primary);
 }
 .el-icon-arrow-down {
   font-size: 12px;

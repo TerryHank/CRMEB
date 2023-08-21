@@ -544,6 +544,11 @@
 					});
 				});
 			},
+			privacy(type) {
+				uni.navigateTo({
+					url: "/pages/users/privacy/index?type=" + type
+				})
+			},
 			// #ifdef H5
 			// 获取url后面的参数
 			getQueryString(name) {
@@ -581,11 +586,7 @@
 				}
 			},
 
-			privacy(type) {
-				uni.navigateTo({
-					url: "/pages/users/privacy/index?type=" + type
-				})
-			},
+		
 			// 输入手机号后的回调
 			wechatPhone() {
 				this.$Cache.clear('snsapiKey');

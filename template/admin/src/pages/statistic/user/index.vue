@@ -1,19 +1,15 @@
 <template>
   <div class="article-manager">
-    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{padding:0}">
+    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{ padding: 0 }">
       <div class="padding-add">
-        <el-form
-            ref="formInline"
-           label-width="80px"
-           label-position="right"
-            :model="formInline" inline>
+        <el-form ref="formInline" label-width="80px" label-position="right" :model="formInline" inline>
           <el-form-item label="用户渠道：">
             <el-select
-                clearable
-                v-model="channel_type"
-                placeholder="用户渠道"
-                @change="changeTxt"
-                class="form_content_width"
+              clearable
+              v-model="channel_type"
+              placeholder="请选择用户渠道"
+              @change="changeTxt"
+              class="form_content_width"
             >
               <el-option value="all" label="全部"></el-option>
               <el-option value="wechat" label="公众号"></el-option>
@@ -24,18 +20,18 @@
           </el-form-item>
           <el-form-item label="选择时间:">
             <el-date-picker
-                clearable
-                v-model="timeVal"
-                type="daterange"
-                :editable="false"
-                @change="onchangeTime"
-                format="yyyy/MM/dd"
-                value-format="yyyy/MM/dd"
-                start-placeholder="开始日期"
-                end-placeholder="结束日期"
-                :picker-options="pickerOptions"
-                style="width: 250px"
-                class="mr20"
+              clearable
+              v-model="timeVal"
+              type="daterange"
+              :editable="false"
+              @change="onchangeTime"
+              format="yyyy/MM/dd"
+              value-format="yyyy/MM/dd"
+              start-placeholder="开始日期"
+              end-placeholder="结束日期"
+              :picker-options="pickerOptions"
+              style="width: 250px"
+              class="mr20"
             ></el-date-picker>
           </el-form-item>
           <el-form-item>
@@ -75,7 +71,7 @@ export default {
       channel_type: 'all',
       timeVal: [],
       isShow: false,
-      pickerOptions: this.$timeOptions
+      pickerOptions: this.$timeOptions,
     };
   },
   created() {

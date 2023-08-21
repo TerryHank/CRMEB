@@ -30,9 +30,9 @@
           <el-row v-if="cardShow == 0" type="flex">
             <el-col style="width: 310px; height: 550px; margin-right: 30px" v-if="isDiy">
               <iframe class="iframe-box" :src="iframeUrl" frameborder="0" ref="iframe"></iframe>
-              <div class="mask"></div>
+              <!-- <div class="mask"></div> -->
             </el-col>
-            <el-col :span="isDiy ? '' : 24" v-bind="isDiy ? grid : ''" :class="isDiy ? 'table' : ''">
+            <el-col :span="isDiy ? 0 : 24" v-bind="isDiy ? grid : ''" :class="isDiy ? 'table' : ''">
               <div class="acea-row row-between-wrapper">
                 <el-row>
                   <el-col v-bind="grid">

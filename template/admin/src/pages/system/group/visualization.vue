@@ -417,7 +417,7 @@
               <div>
                 <el-form :model="formItem" label-width="85px">
                   <el-form-item label="开屏广告:">
-                    <el-switch :active-value="1" :inactive-value="0" v-model="formItem.status" size="large">
+                    <el-switch active-value="1" inactive-value="0" v-model="formItem.status" size="large">
                     </el-switch>
                   </el-form-item>
                   <el-form-item label="广告时间:">

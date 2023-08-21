@@ -271,6 +271,7 @@ export default {
       // 颜色加深
       // document.documentElement.style.setProperty('--prev-color-primary', this.getThemeConfig.primary);
       // 颜色变浅
+      console.log(this.getThemeConfig.primary, 'this.getThemeConfig.primary');
       for (let i = 1; i <= 9; i++) {
         document.documentElement.style.setProperty(
           `--prev-color-primary-light-${i}`,
@@ -282,17 +283,7 @@ export default {
     setLocalTheme(val) {
       console.log(val, this.getThemeConfig.layout);
       let themeSelect = themeList[val];
-      if (['theme-1', 'theme-2'].includes(val)) {
-        themeSelect['--prev-color-primary-light-3'] = '#1870ff';
-      } else if (['theme-3', 'theme-4'].includes(val)) {
-        themeSelect['--prev-color-primary-light-3'] = '#41a584';
-      } else if (['theme-5', 'theme-6'].includes(val)) {
-        themeSelect['--prev-color-primary-light-3'] = '#6934f0';
-      } else if (['theme-7', 'theme-8'].includes(val)) {
-        themeSelect['--prev-color-primary-light-3'] = '#f32d37';
-      } else {
-        themeSelect['--prev-color-primary-light-3'] = '#1870ff';
-      }
+
       if (['theme-1', 'theme-3', 'theme-5', 'theme-7'].includes(val)) {
         // 这几个为黑色背景主题
         themeSelect['--prev-border-color-lighter'] = '#ebeef5';
@@ -306,18 +297,22 @@ export default {
             themeSelect['--prev-bg-menu-hover-ba-color'] = '#1890ff';
             themeSelect['--prev-bg-menuBar'] = '#282c34';
             themeSelect['--prev-border-color-lighter'] = '#282c34';
+            this.$store.state.themeConfig.themeConfig.primary = '#1890ff';
           } else if (val == 'theme-3') {
             themeSelect['--prev-bg-menu-hover-ba-color'] = '#41b584';
             themeSelect['--prev-bg-menuBar'] = '#282c34';
             themeSelect['--prev-border-color-lighter'] = '#282c34';
+            this.$store.state.themeConfig.themeConfig.primary = '#41b584';
           } else if (val == 'theme-5') {
             themeSelect['--prev-bg-menu-hover-ba-color'] = '#6954f0';
             themeSelect['--prev-bg-menuBar'] = '#282c34';
             themeSelect['--prev-border-color-lighter'] = '#282c34';
+            this.$store.state.themeConfig.themeConfig.primary = '#6954f0';
           } else if (val == 'theme-7') {
             themeSelect['--prev-bg-menu-hover-ba-color'] = '#f34d37';
             themeSelect['--prev-bg-menuBar'] = '#282c34';
             themeSelect['--prev-border-color-lighter'] = '#282c34';
+            this.$store.state.themeConfig.themeConfig.primary = '#f34d37';
           }
         } else if (this.getThemeConfig.layout === 'columns') {
           themeSelect['--prev-bg-topBar'] = '#fff';
@@ -325,7 +320,6 @@ export default {
           themeSelect['--prev-bg-menuBar'] = '#fff';
           themeSelect['--prev-bg-menuBarColor'] = '#303133';
           themeSelect['--prev-border-color-lighter'] = '#ebeef5';
-
           if (val == 'theme-1') {
             themeSelect['--prev-bg-menu-hover-ba-color'] = '#e8f4ff';
             themeSelect['--prev-color-primary'] = '#1890ff';
@@ -381,9 +375,22 @@ export default {
       } else {
         themeSelect['--prev-border-color-lighter'] = '#ebeef5';
       }
+      if (['theme-1', 'theme-2'].includes(val)) {
+        this.$store.state.themeConfig.themeConfig.primary = '#1890ff';
+      } else if (['theme-3', 'theme-4'].includes(val)) {
+        console.log('111');
+        this.$store.state.themeConfig.themeConfig.primary = '#41a584';
+      } else if (['theme-5', 'theme-6'].includes(val)) {
+        this.$store.state.themeConfig.themeConfig.primary = '#6954f0';
+      } else if (['theme-7', 'theme-8'].includes(val)) {
+        this.$store.state.themeConfig.themeConfig.primary = '#f34d37';
+      } else {
+        this.$store.state.themeConfig.themeConfig.primary = '#1890ff';
+      }
       for (let key in themeSelect) {
         document.documentElement.style.setProperty(key, themeSelect[key]);
       }
+      this.onColorPickerChange();
     },
     onMenuBgColorChange() {
       if (!this.getThemeConfig.menuBgColor) return;

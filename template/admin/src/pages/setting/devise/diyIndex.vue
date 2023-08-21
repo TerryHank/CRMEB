@@ -31,8 +31,8 @@
               <div class="tips" @click="item.isOpen = !item.isOpen">
                 {{ item.title }}
 
-                <i class="el-icon-arrow-right" style="font-size: 16px;" v-if="!item.isOpen" />
-                <i type="ios-el-icon-arrow-down" style="font-size: 16px;" v-else />
+                <i class="el-icon-arrow-right" style="font-size: 16px" v-if="!item.isOpen" />
+                <i type="ios-el-icon-arrow-down" style="font-size: 16px" v-else />
               </div>
               <draggable
                 class="dragArea list-group"
@@ -122,7 +122,7 @@
                       (colorTxt ? colorPickerTxt : '') +
                       ';background-image: url(' +
                       (picTxt ? picUrlTxt : '') +
-                      ');height:calc(100vh - 200px)'
+                      ');height: calc(100vh - 245px);'
                     "
                     ref="imgContainer"
                   >
@@ -242,7 +242,7 @@ import footPage from '@/components/pagesFoot';
 import { mapState } from 'vuex';
 import html2canvas from 'html2canvas';
 import QRCode from 'qrcodejs2';
-import {writeUpdate} from "@api/order";
+import { writeUpdate } from '@api/order';
 
 let idGlobal = 0;
 export default {
@@ -403,20 +403,20 @@ export default {
     closeWindow() {
       this.$msgbox({
         title: '提示',
-        message:'关闭页面前请先保存数据，未保存的话数据会丢失',
+        message: '关闭页面前请先保存数据，未保存的话数据会丢失',
         showCancelButton: true,
         cancelButtonText: '取消',
         confirmButtonText: '确定',
         iconClass: 'el-icon-warning',
-        confirmButtonClass: 'btn-custom-cancel'
-      }).then(() => {
-        setTimeout(() => {
-          // this.saveConfig();
-          window.close();
-        }, 1000);
-      }).catch(() => {
-
+        confirmButtonClass: 'btn-custom-cancel',
       })
+        .then(() => {
+          setTimeout(() => {
+            // this.saveConfig();
+            window.close();
+          }, 1000);
+        })
+        .catch(() => {});
     },
     leftRemove({ to, from, item, clone, oldIndex, newIndex }) {
       if (this.isSearch && newIndex == 0) {
@@ -452,46 +452,46 @@ export default {
     setmoren() {
       this.$msgbox({
         title: '保存为默认数据',
-        message:'您确定将当前设计设为默认数据吗',
+        message: '您确定将当前设计设为默认数据吗',
         showCancelButton: true,
         cancelButtonText: '取消',
         confirmButtonText: '确定',
         iconClass: 'el-icon-warning',
-        confirmButtonClass: 'btn-custom-cancel'
-      }).then(() => {
-        setDefault(this.pageId)
-          .then((res) => {
-            this.$message.success(res.msg);
-          })
-          .catch((err) => {
-            this.$message.error(err.msg);
-          });
-      }).catch(() => {
-
+        confirmButtonClass: 'btn-custom-cancel',
       })
+        .then(() => {
+          setDefault(this.pageId)
+            .then((res) => {
+              this.$message.success(res.msg);
+            })
+            .catch((err) => {
+              this.$message.error(err.msg);
+            });
+        })
+        .catch(() => {});
     },
     //恢复默认
     getmoren() {
       this.$msgbox({
         title: '恢复默认数据',
-        message:'您确定恢复为之前保存的默认数据吗',
+        message: '您确定恢复为之前保存的默认数据吗',
         showCancelButton: true,
         cancelButtonText: '取消',
         confirmButtonText: '确定',
         iconClass: 'el-icon-warning',
-        confirmButtonClass: 'btn-custom-cancel'
-      }).then(() => {
-        recovery(this.pageId)
-          .then((res) => {
-            this.$message.success(res.msg);
-            this.reload();
-          })
-          .catch((err) => {
-            this.$message.error(err.msg);
-          });
-      }).catch(() => {
-
+        confirmButtonClass: 'btn-custom-cancel',
       })
+        .then(() => {
+          recovery(this.pageId)
+            .then((res) => {
+              this.$message.success(res.msg);
+              this.reload();
+            })
+            .catch((err) => {
+              this.$message.error(err.msg);
+            });
+        })
+        .catch(() => {});
     },
     // 获取url
     getUrlList() {
@@ -916,20 +916,20 @@ export default {
       } else {
         this.$msgbox({
           title: '提示',
-          message:'重置会恢复到上次保存的数据，确定不保存当前操作吗？',
+          message: '重置会恢复到上次保存的数据，确定不保存当前操作吗？',
           showCancelButton: true,
           cancelButtonText: '取消',
           confirmButtonText: '确定',
           iconClass: 'el-icon-warning',
-          confirmButtonClass: 'btn-custom-cancel'
-        }).then(() => {
-          this.mConfig = [];
-          this.rConfig = [];
-          this.activeIndex = -99;
-          this.getDefaultConfig();
-        }).catch(() => {
-
+          confirmButtonClass: 'btn-custom-cancel',
         })
+          .then(() => {
+            this.mConfig = [];
+            this.rConfig = [];
+            this.activeIndex = -99;
+            this.getDefaultConfig();
+          })
+          .catch(() => {});
       }
     },
   },
@@ -1092,7 +1092,7 @@ export default {
   min-width: 1100px;
   display: flex;
   justify-content: space-between;
-  height: 100%;
+  height: calc(100vh - 100px);
   .left {
     min-width: 300px;
     max-width: 300px;

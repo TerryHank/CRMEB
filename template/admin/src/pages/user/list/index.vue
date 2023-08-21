@@ -24,13 +24,23 @@
             <el-form-item>
               <el-button type="primary" @click="userSearchs">搜索</el-button>
               <el-button class="ResetSearch" @click="reset('userFrom')">重置</el-button>
-              <a class="ivu-ml-8 font14 ml10" @click="collapse = !collapse">
+              <a class="ivu-ml-8 font12 ml10" @click="collapse = !collapse">
                 <template v-if="!collapse"> 展开 <i class="el-icon-arrow-down" /> </template>
                 <template v-else> 收起 <i class="el-icon-arrow-up" /> </template>
               </a>
             </el-form-item>
           </div>
           <div v-if="collapse">
+            <el-form-item label="用户搜索：" label-for="nickname">
+              <el-input v-model="userFrom.nickname" placeholder="请输入用户" clearable class="form_content_width">
+                <el-select v-model="field_key" slot="prepend" style="width: 100px">
+                  <el-option value="all" label="全部"></el-option>
+                  <el-option value="uid" label="UID"></el-option>
+                  <el-option value="phone" label="手机号"></el-option>
+                  <el-option value="nickname" label="用户昵称"></el-option>
+                </el-select>
+              </el-input>
+            </el-form-item>
             <el-form-item label="用户标签：" label-for="label_id">
               <div class="labelInput acea-row row-between-wrapper" @click="openSelectLabel">
                 <div style="width: 222px">
@@ -136,10 +146,11 @@
                 clearable
               ></el-cascader>
             </el-form-item>
+
             <el-form-item>
               <el-button type="primary" label="default" @click="userSearchs">搜索</el-button>
               <el-button class="ResetSearch" @click="reset('userFrom')">重置</el-button>
-              <a class="ivu-ml-8 font14 ml10" @click="collapse = !collapse">
+              <a class="ivu-ml-8 font12 ml10" @click="collapse = !collapse">
                 <template v-if="!collapse"> 展开 <i class="el-icon-arrow-down" /> </template>
                 <template v-else> 收起 <i class="el-icon-arrow-up" /> </template>
               </a>
@@ -1151,11 +1162,11 @@ img {
 .labelInput {
   width: 250px;
   border: 1px solid #dcdee2;
-  padding: 0 6px;
+  padding: 0 15px;
   border-radius: 5px;
   min-height: 30px;
   cursor: pointer;
-
+  font-size: 12px;
   .span {
     color: #c5c8ce;
   }

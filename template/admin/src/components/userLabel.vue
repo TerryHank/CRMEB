@@ -173,7 +173,9 @@ export default {
     }
   }
 }
-
+.label-box{
+  margin-bottom 10px
+}
 .btn {
   width: 60px;
   height: 24px;

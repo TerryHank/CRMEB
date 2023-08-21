@@ -372,7 +372,7 @@ export default {
       ],
       activeUserInfo: '', //用户详情
       curStatus: this.status,
-      limit: 10,
+      limit: 15,
       orderConfig: {
         page: 1,
         type: '',

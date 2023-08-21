@@ -281,7 +281,7 @@ export default {
       total: 0, // 总条数
       orderData: {
         page: 1, // 当前页
-        limit: 10, // 每页显示条数
+        limit: 15, // 每页显示条数
         status: '',
         data: '',
         real_name: '',

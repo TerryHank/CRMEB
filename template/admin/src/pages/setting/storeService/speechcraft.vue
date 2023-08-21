@@ -325,7 +325,7 @@ export default {
     cancel() {
       this.formValidate = {
         page: 1,
-        limit: 10,
+        limit: 15,
         data: '',
         type: '',
         nickname: '',

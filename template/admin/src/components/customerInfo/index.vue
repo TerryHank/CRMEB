@@ -3,24 +3,24 @@
     <el-form ref="formValidate" :model="formValidate" label-width="80px" inline @submit.native.prevent>
       <el-form-item label="搜索日期：">
         <el-date-picker
-            :editable="false"
-            @change="onchangeTime"
-            v-model="timeVal"
-            value-format="yyyy/MM/dd"
-            type="daterange"
-            placement="bottom-end"
-            range-separator="-"
-            start-placeholder="开始日期"
-            end-placeholder="结束日期"
-            style="width: 250px"
+          :editable="false"
+          @change="onchangeTime"
+          v-model="timeVal"
+          value-format="yyyy/MM/dd"
+          type="daterange"
+          placement="bottom-end"
+          range-separator="-"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
+          style="width: 250px"
         ></el-date-picker>
       </el-form-item>
       <el-form-item label="用户名称：">
         <el-input
-            clearable
-            placeholder="请输入用户名称"
-            v-model="formValidate.nickname"
-            class="form_content_width"
+          clearable
+          placeholder="请输入用户名称"
+          v-model="formValidate.nickname"
+          class="form_content_width"
         ></el-input>
       </el-form-item>
       <el-form-item>
@@ -28,12 +28,14 @@
       </el-form-item>
     </el-form>
     <el-table
+      class="mt15"
       v-loading="loading2"
       highlight-current-row
       no-userFrom-text="暂无数据"
       no-filtered-userFrom-text="暂无筛选结果"
       ref="selection"
       :data="tableList2"
+      height="450"
     >
       <el-table-column width="50">
         <template slot-scope="scope">
@@ -82,14 +84,14 @@
           <span v-show="scope.row.sex === null">--</span>
         </template>
       </el-table-column>
-<!--      <el-table-column label="地区" min-width="130">-->
-<!--        <template slot-scope="scope">-->
-<!--          <span v-if="scope.row.country || scope.row.province || scope.row.city">{{-->
-<!--            scope.row.country + scope.row.province + scope.row.city-->
-<!--          }}</span>-->
-<!--          <span v-else>&#45;&#45;</span>-->
-<!--        </template>-->
-<!--      </el-table-column>-->
+      <!--      <el-table-column label="地区" min-width="130">-->
+      <!--        <template slot-scope="scope">-->
+      <!--          <span v-if="scope.row.country || scope.row.province || scope.row.city">{{-->
+      <!--            scope.row.country + scope.row.province + scope.row.city-->
+      <!--          }}</span>-->
+      <!--          <span v-else>&#45;&#45;</span>-->
+      <!--        </template>-->
+      <!--      </el-table-column>-->
       <el-table-column label="是否关注公众号" min-width="130">
         <template slot-scope="scope">
           <span v-text="scope.row.subscribe === 1 ? '关注' : '未关注'"></span>
@@ -207,7 +209,10 @@ export default {
 </script>
 
 <style scoped lang="stylus">
-
+.customer{
+  height 100%
+  background-color: #fff;
+}
 .tabBox_img
     width 36px
     height 36px
@@ -234,5 +239,8 @@ export default {
 .footer{
     margin: 15px 0;
     padding-right: 20px;
+}
+/deep/ .el-form--inline .el-form-item{
+  margin-bottom 0
 }
 </style>

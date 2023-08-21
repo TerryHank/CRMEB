@@ -245,7 +245,7 @@ export default {
       diyFrom: {
         type: '',
         page: 1,
-        limit: 10,
+        limit: 15,
       },
       total: 0,
       formItem: {

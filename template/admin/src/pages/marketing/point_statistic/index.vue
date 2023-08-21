@@ -21,13 +21,13 @@
     </el-card>
     <cards-data :cardLists="cardLists" v-if="cardLists.length >= 0"></cards-data>
     <el-card :bordered="false" shadow="never">
-      <h3>积分使用趋势</h3>
+      <h4>积分使用趋势</h4>
       <echarts-new :option-data="optionData" :styles="style" height="100%" width="100%" v-if="optionData"></echarts-new>
     </el-card>
     <div class="code-row-bg">
       <el-card :bordered="false" shadow="never" class="ivu-mt mt10 mr10">
         <div class="acea-row row-between-wrapper">
-          <h3 class="header-title">积分来源分析</h3>
+          <h4 class="header-title">积分来源分析</h4>
           <div class="change-style" @click="echartLeft = !echartLeft">切换样式</div>
         </div>
         <div class="ech-box">
@@ -67,7 +67,7 @@
       </el-card>
       <el-card :bordered="false" shadow="never" class="ivu-mt mt10">
         <div class="acea-row row-between-wrapper">
-          <h3 class="header-title">积分消耗</h3>
+          <h4 class="header-title">积分消耗</h4>
           <div class="change-style" @click="echartRight = !echartRight">切换样式</div>
         </div>
         <div class="ech-box">

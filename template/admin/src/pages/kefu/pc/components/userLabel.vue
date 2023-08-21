@@ -114,6 +114,9 @@ export default {
         margin-top 40px
         button
             margin-left 10px
+    .label-box{
+      margin-bottom 10px
+    }
 .btn
     width 60px
     height 24px

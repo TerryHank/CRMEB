@@ -12,17 +12,17 @@
         >
           <el-form-item label="评论时间：">
             <el-date-picker
-                clearable
-                v-model="timeVal"
-                type="daterange"
-                @change="onchangeTime"
-                format="yyyy/MM/dd"
-                value-format="yyyy/MM/dd"
-                start-placeholder="开始日期"
-                end-placeholder="结束日期"
-                :picker-options="pickerOptions"
-                style="width: 250px"
-                class="mr20"
+              clearable
+              v-model="timeVal"
+              type="daterange"
+              @change="onchangeTime"
+              format="yyyy/MM/dd"
+              value-format="yyyy/MM/dd"
+              start-placeholder="开始日期"
+              end-placeholder="结束日期"
+              :picker-options="pickerOptions"
+              style="width: 250px"
+              class="mr20"
             ></el-date-picker>
           </el-form-item>
           <el-form-item label="评价状态：">
@@ -63,7 +63,9 @@
     <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
       <el-row>
         <el-col v-bind="grid">
-          <el-button v-auth="['product-reply-save_fictitious_reply']" type="primary" @click="add">添加自评</el-button>
+          <el-button v-auth="['product-reply-save_fictitious_reply']" type="primary" @click="addRep"
+            >添加自评</el-button
+          >
         </el-col>
       </el-row>
       <el-table
@@ -145,7 +147,12 @@
       </div>
     </el-dialog>
     <addReply
-      :visible.sync="replyModal"
+      @close="
+        (e) => {
+          replyModal = e;
+        }
+      "
+      :visible="replyModal"
       :goods="goodsData"
       :attr="attrData"
       :avatar="avatarData"
@@ -304,7 +311,8 @@ export default {
   },
   methods: {
     // 添加虚拟评论；
-    add() {
+    addRep() {
+      console.log('1sss');
       // this.$modalForm(fictitiousReply(this.formValidate.product_id)).then(() => this.getList());
       this.replyModal = true;
     },

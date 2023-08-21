@@ -1,27 +1,33 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{padding:0}">
+    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{ padding: 0 }">
       <div class="padding-add">
         <el-form
-            ref="formValidate"
-            :model="formValidate"
-            :label-width="labelWidth"
-            :label-position="labelPosition"
-            @submit.native.prevent
-            inline
+          ref="formValidate"
+          :model="formValidate"
+          :label-width="labelWidth"
+          :label-position="labelPosition"
+          @submit.native.prevent
+          inline
         >
           <el-form-item label="状态：" label-for="status">
-            <el-select v-model="formValidate.status" placeholder="请选择" @change="userSearchs" clearable class="form_content_width">
+            <el-select
+              v-model="formValidate.status"
+              placeholder="请选择"
+              @change="userSearchs"
+              clearable
+              class="form_content_width"
+            >
               <el-option value="1" label="显示"></el-option>
               <el-option value="0" label="不显示"></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="身份昵称：" label-for="role_name">
             <el-input
-                clearable
-                placeholder="请输入身份昵称"
-                v-model="formValidate.role_name"
-                class="form_content_width"
+              clearable
+              placeholder="请输入身份昵称"
+              v-model="formValidate.role_name"
+              class="form_content_width"
             />
           </el-form-item>
           <el-form-item>
@@ -31,8 +37,7 @@
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never" v-loading="spinShow">
-      <el-button v-auth="['setting-system_role-add']" type="primary" @click="add('添加')"
-      >添加身份</el-button>
+      <el-button v-auth="['setting-system_role-add']" type="primary" @click="add('添加')">添加身份</el-button>
       <el-table
         :data="tableList"
         ref="table"
@@ -98,6 +103,7 @@
       :close-on-click-modal="false"
       :show-close="true"
       width="600px"
+      @closed="closed"
     >
       <el-form
         ref="formInline"
@@ -204,6 +210,15 @@ export default {
     this.getList();
   },
   methods: {
+    closed() {
+      this.formInline = {
+        role_name: '',
+        status: 0,
+        checked_menus: [],
+        id: 0,
+      };
+      this.selectIds = [];
+    },
     // 添加
     add(name) {
       this.formInline.id = 0;

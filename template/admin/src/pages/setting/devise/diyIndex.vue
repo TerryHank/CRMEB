@@ -984,7 +984,7 @@ export default {
     top 20px
     display: flex;
     flex-direction: column;
-    z-index: 9;
+    z-index: 1;
     .el-button+.el-button{
       margin-left: 0;
     }

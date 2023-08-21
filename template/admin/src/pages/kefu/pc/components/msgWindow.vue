@@ -163,7 +163,7 @@ export default {
       },
       isScroll: true,
       page: 1,
-      limit: 10,
+      limit: 15,
       tabCur: 1,
       tabList: [
         {

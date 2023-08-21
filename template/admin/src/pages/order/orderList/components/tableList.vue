@@ -90,7 +90,7 @@
           <span>{{ scope.row.pay_type_name }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="支付时间" min-width="100">
+      <el-table-column label="支付时间" min-width="120">
         <template slot-scope="scope">
           <span>{{ scope.row._pay_time }}</span>
         </template>
@@ -348,7 +348,7 @@ export default {
       total: 0, // 总条数
       page: {
         page: 1, // 当前页
-        limit: 10, // 每页显示条数
+        limit: 15, // 每页显示条数
       },
       data: [],
       FromData: null,

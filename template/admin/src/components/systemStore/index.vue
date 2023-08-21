@@ -1,133 +1,136 @@
 <template>
   <div>
-    <el-dialog :visible.sync="isTemplate" :title="formItem.id ? '编辑提货点' : '添加提货点'" @closed="cancel">
-      <div class="article-manager">
-        <el-card :bordered="false" shadow="never" class="ivu-mt" v-loading="spinShow">
-          <el-form
-            ref="formItem"
-            :model="formItem"
-            label-width="120px"
-            label-position="right"
-            :rules="ruleValidate"
-            @submit.native.prevent
-          >
-            <el-row :gutter="24">
-              <el-col :span="24">
-                <el-col v-bind="grid">
-                  <el-form-item label="提货点名称：" prop="name" label-for="name">
-                    <el-input v-model="formItem.name" placeholder="请输入提货点名称" />
-                  </el-form-item>
-                </el-col>
+    <el-dialog
+      :visible.sync="isTemplate"
+      :title="formItem.id ? '编辑提货点' : '添加提货点'"
+      width="600px"
+      @closed="cancel"
+    >
+      <div class="article-manager" v-loading="spinShow">
+        <el-form
+          ref="formItem"
+          :model="formItem"
+          label-width="110px"
+          label-position="right"
+          :rules="ruleValidate"
+          @submit.native.prevent
+        >
+          <el-row :gutter="24">
+            <el-col :span="24">
+              <el-col v-bind="grid">
+                <el-form-item label="提货点名称：" prop="name" label-for="name">
+                  <el-input v-model="formItem.name" placeholder="请输入提货点名称" />
+                </el-form-item>
               </el-col>
-              <el-col :span="24">
-                <el-col v-bind="grid">
-                  <el-form-item label="提货点简介：" label-for="introduction">
-                    <el-input v-model="formItem.introduction" placeholder="请输入提货点简介" />
-                  </el-form-item>
-                </el-col>
+            </el-col>
+            <el-col :span="24">
+              <el-col v-bind="grid">
+                <el-form-item label="提货点简介：" label-for="introduction">
+                  <el-input v-model="formItem.introduction" placeholder="请输入提货点简介" />
+                </el-form-item>
               </el-col>
-              <el-col :span="24">
-                <el-col v-bind="grid">
-                  <el-form-item label="提货点手机号：" label-for="phone" prop="phone">
-                    <el-input v-model="formItem.phone" placeholder="请输入提货点手机号" />
-                  </el-form-item>
-                </el-col>
+            </el-col>
+            <el-col :span="24">
+              <el-col v-bind="grid">
+                <el-form-item label="提货点手机号：" label-for="phone" prop="phone">
+                  <el-input v-model="formItem.phone" placeholder="请输入提货点手机号" />
+                </el-form-item>
               </el-col>
-              <el-col :span="24">
-                <el-col v-bind="grid">
-                  <el-form-item label="提货点地址：" label-for="address" prop="address">
-                    <el-cascader
-                      :options="addresData"
-                      :value="formItem.address"
-                      v-model="formItem.address"
-                      @change="handleChange"
-                      style="width: 100%;"
-                    ></el-cascader>
-                  </el-form-item>
-                </el-col>
+            </el-col>
+            <el-col :span="24">
+              <el-col v-bind="grid">
+                <el-form-item label="提货点地址：" label-for="address" prop="address">
+                  <el-cascader
+                    :options="addresData"
+                    :value="formItem.address"
+                    v-model="formItem.address"
+                    @change="handleChange"
+                    style="width: 100%"
+                  ></el-cascader>
+                </el-form-item>
               </el-col>
-              <el-col :span="24">
-                <el-col v-bind="grid">
-                  <el-form-item label="详细地址：" label-for="detailed_address" prop="detailed_address">
-                    <el-input v-model="formItem.detailed_address" placeholder="请输入详细地址" />
-                  </el-form-item>
-                </el-col>
+            </el-col>
+            <el-col :span="24">
+              <el-col v-bind="grid">
+                <el-form-item label="详细地址：" label-for="detailed_address" prop="detailed_address">
+                  <el-input v-model="formItem.detailed_address" placeholder="请输入详细地址" />
+                </el-form-item>
               </el-col>
-              <!--<el-col :span="24">-->
-              <!--<el-col v-bind="grid">-->
-              <!--<el-form-item label="核销时效：" label-for="valid_time">-->
-              <!--<DatePicker @change="onchangeDate" :value="formItem.valid_time" v-model="formItem.valid_time" format="yyyy/MM/dd" type="daterange" split-panels placeholder="请选择核销时效" ></DatePicker>-->
-              <!--</el-form-item>-->
-              <!--</el-col>-->
-              <!--</el-col>-->
-              <el-col :span="24">
-                <el-col v-bind="grid">
-                  <el-form-item label="提货点营业：" label-for="day_time" prop="day_time">
-                    <el-time-picker
-                      is-range
-                      @change="onchangeTime"
-                      v-model="formItem.day_time"
-                      format="HH:mm:ss"
-                      value-format="HH:mm:ss"
-                      range-separator="-"
-                      start-placeholder="开始时间"
-                      end-placeholder="结束时间"
-                      placeholder="选择时间范围"
-                      style="width: 100%;"
-                    ></el-time-picker>
-                  </el-form-item>
-                </el-col>
+            </el-col>
+            <!--<el-col :span="24">-->
+            <!--<el-col v-bind="grid">-->
+            <!--<el-form-item label="核销时效：" label-for="valid_time">-->
+            <!--<DatePicker @change="onchangeDate" :value="formItem.valid_time" v-model="formItem.valid_time" format="yyyy/MM/dd" type="daterange" split-panels placeholder="请选择核销时效" ></DatePicker>-->
+            <!--</el-form-item>-->
+            <!--</el-col>-->
+            <!--</el-col>-->
+            <el-col :span="24">
+              <el-col v-bind="grid">
+                <el-form-item label="提货点营业：" label-for="day_time" prop="day_time">
+                  <el-time-picker
+                    is-range
+                    @change="onchangeTime"
+                    v-model="formItem.day_time"
+                    format="HH:mm:ss"
+                    value-format="HH:mm:ss"
+                    range-separator="-"
+                    start-placeholder="开始时间"
+                    end-placeholder="结束时间"
+                    placeholder="选择时间范围"
+                    style="width: 100%"
+                  ></el-time-picker>
+                </el-form-item>
               </el-col>
-              <el-col :span="24">
-                <el-col v-bind="grid">
-                  <el-form-item label="提货点logo：" prop="image">
-                    <div class="picBox" @click="modalPicTap('单选', 'logo')">
-                      <div class="pictrue" v-if="formItem.image">
-                        <img v-lazy="formItem.image" />
-                      </div>
-                      <div class="upLoad acea-row row-center-wrapper" v-else>
-                        <i class="el-icon-camera" style="font-size: 24px;"></i>
-                      </div>
+            </el-col>
+            <el-col :span="24">
+              <el-col v-bind="grid">
+                <el-form-item label="提货点logo：" prop="image">
+                  <div class="picBox" @click="modalPicTap('单选', 'logo')">
+                    <div class="pictrue" v-if="formItem.image">
+                      <img v-lazy="formItem.image" />
                     </div>
-                  </el-form-item>
-                </el-col>
-              </el-col>
-              <el-col :span="24">
-                <el-col v-bind="grid">
-                  <el-form-item label="提货点大图：" prop="oblong_image">
-                    <div class="picBox" @click="modalPicTap('单选', 'oblong')">
-                      <div class="pictrue" v-if="formItem.oblong_image">
-                        <img v-lazy="formItem.oblong_image" />
-                      </div>
-                      <div class="upLoad acea-row row-center-wrapper" v-else>
-                        <i class="el-icon-camera" style="font-size: 24px;"></i>
-                      </div>
+                    <div class="upLoad acea-row row-center-wrapper" v-else>
+                      <i class="el-icon-camera" style="font-size: 24px"></i>
                     </div>
-                  </el-form-item>
-                </el-col>
+                  </div>
+                </el-form-item>
               </el-col>
-              <el-col :span="24">
-                <el-col v-bind="grid">
-                  <el-form-item label="经纬度：" label-for="status2" prop="latlng">
-                    <el-tooltip>
-                      <el-input v-model="formItem.latlng" style="width: 100%" placeholder="请查找位置">
-                        <el-button type="primary" slot="append" @click="onSearch">查找位置</el-button>
-                      </el-input>
-                      <div slot="content">请点击查找位置选择位置</div>
-                    </el-tooltip>
-                  </el-form-item>
-                </el-col>
+            </el-col>
+            <el-col :span="24">
+              <el-col v-bind="grid">
+                <el-form-item label="提货点大图：" prop="oblong_image">
+                  <div class="picBox" @click="modalPicTap('单选', 'oblong')">
+                    <div class="pictrue" v-if="formItem.oblong_image">
+                      <img v-lazy="formItem.oblong_image" />
+                    </div>
+                    <div class="upLoad acea-row row-center-wrapper" v-else>
+                      <i class="el-icon-camera" style="font-size: 24px"></i>
+                    </div>
+                  </div>
+                </el-form-item>
               </el-col>
-            </el-row>
-            <!-- <el-row>
+            </el-col>
+            <el-col :span="24">
+              <el-col v-bind="grid">
+                <el-form-item label="经纬度：" label-for="status2" prop="latlng">
+                  <el-tooltip>
+                    <el-input v-model="formItem.latlng" style="width: 100%" placeholder="请查找位置">
+                      <el-button type="primary" slot="append" @click="onSearch">查找位置</el-button>
+                    </el-input>
+                    <div slot="content">请点击查找位置选择位置</div>
+                  </el-tooltip>
+                </el-form-item>
+              </el-col>
+            </el-col>
+          </el-row>
+          <!-- <el-row>
               <div class="btn">
                 <el-button type="primary" long @click="handleSubmit('formItem')">{{
                   formItem.id ? '修改' : '提交'
                 }}</el-button>
               </div>
             </el-row> -->
-          </el-form>
-        </el-card>
+        </el-form>
 
         <el-dialog
           :visible.sync="modalPic"
@@ -260,7 +263,7 @@ export default {
       keyUrl: '',
       grid: {
         xl: 20,
-        lg: 20,
+        lg: 24,
         md: 20,
         sm: 24,
         xs: 24,
@@ -327,7 +330,7 @@ export default {
     },
     clearFrom() {
       this.formItem.introduction = '';
-      this.formItem.day_time = [];
+      this.formItem.day_time = ['', ''];
       this.formItem.oblong_image = '';
       this.formItem.id = 0;
     },

@@ -69,7 +69,7 @@
           <template slot-scope="scope">
           <a @click="edit(scope.row.id)">修改</a>
           <el-divider direction="vertical" v-if="scope.row.id !== 1" />
-          <a @click="del(scope.row, '删除分组', index)" v-if="scope.row.id !== 1">删除</a>
+          <a @click="del(scope.row, '删除模版', index)" v-if="scope.row.id !== 1">删除</a>
           </template>
         </el-table-column>
       </el-table>

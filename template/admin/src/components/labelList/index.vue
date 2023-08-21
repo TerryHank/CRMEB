@@ -128,4 +128,7 @@ export default {
 		overflow-y auto
 		overflow-x hidden
 		max-height 240px
+.label-box{
+  margin-bottom 10px
+}
 </style>

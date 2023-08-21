@@ -134,6 +134,10 @@ export default {
     margin-bottom: 0.25rem;
   }
 }
+.label-box {
+  margin-bottom: 10px;
+}
+
 .priceTitle {
   position: relative;
   text-align: center;

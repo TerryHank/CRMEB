@@ -1,5 +1,5 @@
 <template>
-  <el-dialog :visible.sync="visible" title="添加自评" width="700px" :show-close="true" :close-on-click-modal="false">
+  <el-dialog :visible.sync="visible" title="添加自评" width="700px" :show-close="false" :close-on-click-modal="false">
     <el-form :model="formData" label-width="100px" label-position="right">
       <el-form-item label="商品">
         <div class="upload-box" @click="callGoods">
@@ -185,14 +185,14 @@ export default {
       saveFictitiousReply(data)
         .then((res) => {
           this.$message.success(res.msg);
-          this.$emit('update:visible', false);
+          this.$emit('close', false);
         })
         .catch((res) => {
           this.$message.error(res.msg);
         });
     },
     onCancel() {
-      this.$emit('update:visible', false);
+      this.$emit('close', false);
     },
   },
 };

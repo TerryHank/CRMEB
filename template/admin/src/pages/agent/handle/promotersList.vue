@@ -218,7 +218,7 @@ export default {
   methods: {
     onCancel() {
       this.formValidate = {
-        limit: 7,
+        limit: 15,
         page: 1,
         nickname: '',
         data: '',

@@ -134,7 +134,7 @@ export default {
       },
       list: [],
       page: 1,
-      limit: 10,
+      limit: 15,
       isScroll: true,
       searchTxt: '',
       isOpen: true,

@@ -3,15 +3,15 @@
     <el-row :gutter="24">
       <el-col san="24" class="ivu-mb">
         <el-card :bordered="false" shadow="never" class="dashboard-console-visit">
-          <div slot="title">
+          <div>
             <el-row justify="center" align="middle">
-              <el-col :span="8">
+              <el-col :span="8" class="card-title">
                 <el-avatar
                   icon="el-icon-s-marketing"
                   size="small"
                   style="color: #1890ff; background-color: #e6f7ff"
                 ></el-avatar>
-                <span class="ivu-pl-8">订单</span>
+                <h4 class="ivu-pl-8">订单量趋势</h4>
               </el-col>
               <el-col :span="16" class="ivu-text-right">
                 <el-radio-group v-model="visitDate" type="button" class="ivu-mr-8" @input="handleChangeVisitType">
@@ -23,7 +23,6 @@
               </el-col>
             </el-row>
           </div>
-          <h4>订单量趋势</h4>
           <echarts-from
             ref="visitChart"
             :series="series"
@@ -139,5 +138,9 @@ export default {
 }
 .ivu-pl-8 {
   padding-left: 8px !important;
+}
+.card-title {
+    display: flex;
+  align-items: center;
 }
 </style>

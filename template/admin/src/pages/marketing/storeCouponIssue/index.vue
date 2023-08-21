@@ -217,7 +217,7 @@ export default {
         coupon_title: '',
         receive_type: '',
         page: 1,
-        limit: 10,
+        limit: 15,
       },
       receive_type: '',
       tableList: [],

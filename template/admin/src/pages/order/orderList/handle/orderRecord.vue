@@ -33,7 +33,7 @@ export default {
       recordData: [],
       page: {
         page: 1, // 当前页
-        limit: 10, // 每页显示条数
+        limit: 15, // 每页显示条数
       },
     };
   },

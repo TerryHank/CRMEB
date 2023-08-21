@@ -3,9 +3,13 @@
     <el-row :gutter="24">
       <el-col :xl="16" :lg="12" :md="24" :sm="24" :xs="24" class="ivu-mb dashboard-console-visit">
         <el-card :bordered="false" shadow="never">
-          <div slot="title">
-            <el-avatar icon="el-icon-user-solid" size="small" style="color: #1890ff; background-color: #e6f7ff" ></el-avatar>
-            <span class="ivu-pl-8">用户</span>
+          <div class="card-title">
+            <el-avatar
+              icon="el-icon-user-solid"
+              size="small"
+              style="color: #1890ff; background-color: #e6f7ff"
+            ></el-avatar>
+            <h4 class="ivu-pl-8">用户</h4>
           </div>
           <echarts-from
             ref="userChart"
@@ -18,9 +22,13 @@
       </el-col>
       <el-col :xl="8" :lg="12" :md="24" :sm="24" :xs="24">
         <el-card :bordered="false" shadow="never" class="dashboard-console-visit">
-          <div slot="title">
-            <el-avatar icon="el-icon-s-marketing" size="small" style="color: #1890ff; background-color: #e6f7ff" ></el-avatar>
-            <span class="ivu-pl-8">购买用户统计</span>
+          <div class="card-title">
+            <el-avatar
+              icon="el-icon-s-marketing"
+              size="small"
+              style="color: #1890ff; background-color: #e6f7ff"
+            ></el-avatar>
+            <h4 class="ivu-pl-8">购买用户统计</h4>
           </div>
           <echarts-from ref="visitChart" :infoList="infoList" :echartsTitle="circle"></echarts-from>
         </el-card>
@@ -135,5 +143,9 @@ export default {
   white-space: nowrap;
   width: 84%;
   margin-bottom: -7px;
+}
+.card-title {
+  display: flex;
+  align-items: center;
 }
 </style>

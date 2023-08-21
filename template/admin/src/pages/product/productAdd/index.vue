@@ -3423,7 +3423,7 @@ export default {
 .labelInput {
   border: 1px solid #dcdee2;
   width: 414px;
-  padding: 0 5px;
+  padding: 0 15px;
   border-radius: 5px;
   min-height: 30px;
   cursor: pointer;

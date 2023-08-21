@@ -569,7 +569,7 @@ textarea {
 .labelInput {
   border: 1px solid #dcdee2;
   width: 460px;
-  padding: 0 8px;
+  padding: 0 15px;
   border-radius: 5px;
   min-height: 30px;
   cursor: pointer;

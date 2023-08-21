@@ -147,7 +147,7 @@ export default {
               required: false,
               is_table: true,
               table_name: '',
-              limit: '10',
+              limit: '15',
               primaryKey: 1,
               from_type: '0',
             });

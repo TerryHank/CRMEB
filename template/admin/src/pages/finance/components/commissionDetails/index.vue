@@ -192,7 +192,7 @@ export default {
         keywork: '',
         data: '',
         page: 1,
-        limit: 10,
+        limit: 15,
       };
       this.getList();
     },
@@ -205,7 +205,7 @@ export default {
         keywork: '',
         data: '',
         page: 1,
-        limit: 10,
+        limit: 15,
       };
     },
   },

@@ -3,7 +3,7 @@
     <el-card :bordered="false" shadow="never" class="ivu-mt">
       <div class="auth acea-row row-between-wrapper">
         <div class="acea-row row-middle">
-          <i class="el-icon-s-opportunity iconIos blue" />
+          <i class="iconfont iconshangyeshouquan iconIos blue" />
           <div class="text" v-if="status === 1">
             <div>商业授权</div>
             <div class="code">授权码：{{ authCode }}</div>

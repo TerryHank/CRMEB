@@ -51,7 +51,7 @@
       </template>
     </el-alert>
     <el-card class="mt14" :bordered="false" shadow="never">
-      <el-row class="mb15">
+      <el-row class="mb20">
         <el-col>
           <el-button type="primary" @click="add">添加语句</el-button>
         </el-col>

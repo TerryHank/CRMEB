@@ -18,7 +18,7 @@
       </el-form>
       <el-table
         :data="list"
-        class="mt25"
+        class="mt20"
         no-userFrom-text="暂无数据"
         no-filtered-userFrom-text="暂无筛选结果"
         v-loading="loading"

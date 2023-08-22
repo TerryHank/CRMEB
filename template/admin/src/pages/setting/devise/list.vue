@@ -32,7 +32,7 @@
               <iframe class="iframe-box" :src="iframeUrl" frameborder="0" ref="iframe"></iframe>
               <div class="mask"></div>
             </el-col>
-            <el-col :span='16' v-bind="isDiy ? grid : ''" :class="isDiy ? 'table' : ''">
+            <el-col :span="16" v-bind="isDiy ? grid : ''" :class="isDiy ? 'table' : ''">
               <div class="acea-row row-between-wrapper">
                 <el-row>
                   <el-col v-bind="grid">
@@ -71,11 +71,17 @@
                 </el-table-column>
                 <el-table-column label="模板类型" min-width="130">
                   <template slot-scope="scope">
-                    <el-tag color="primary" size="medium" v-if="scope.row.is_diy" class="mr10"
-                      >{{ scope.row.type_name }}{{ scope.row.id }}</el-tag
+                    <el-tag type="success" size="medium" v-if="scope.row.status == 1">首页</el-tag>
+                    <el-tag
+                      type="info"
+                      size="medium"
+                      v-if="scope.row.is_diy == 1 && scope.row.status == 0"
+                      class="mr10"
+                      >{{ scope.row.type_name }}</el-tag
                     >
-                    <el-tag color="warning" size="medium" v-else>{{ scope.row.type_name }}</el-tag>
-                    <el-tag color="success" size="medium" v-if="scope.row.status == 1">首页</el-tag>
+                    <el-tag type="warning" size="medium" v-if="scope.row.is_diy == 0 && scope.row.status == 0">{{
+                      scope.row.type_name
+                    }}</el-tag>
                   </template>
                 </el-table-column>
                 <el-table-column label="添加时间" min-width="130">
@@ -465,22 +471,26 @@ export default {
 .bnt {
   width: 80px !important;
 }
-.iframe-col{
+
+.iframe-col {
   width: 310px;
   height: 550px;
   margin-right: 30px;
-  position relative
+  position: relative;
 }
+
 .iframe-box {
   width: 100%;
   height: 100%;
   border-radius: 10px;
   border: 1px solid #eee;
 }
-.target-add{
+
+.target-add {
   text-decoration: none;
-  color #fff
+  color: #fff;
 }
+
 .mask {
   position: absolute;
   left: 0;
@@ -524,62 +534,60 @@ export default {
 }
 
 // @media (max-width: 2175px) {
-//   .table {
-//     display: block;
-//     flex: 0 0 76%;
-//     max-width: 76%;
-//   }
+// .table {
+// display: block;
+// flex: 0 0 76%;
+// max-width: 76%;
+// }
 // }
 
 // @media (max-width: 2010px) {
-//   .table {
-//     display: block;
-//     flex: 0 0 75%;
-//     max-width: 75%;
-//   }
+// .table {
+// display: block;
+// flex: 0 0 75%;
+// max-width: 75%;
+// }
 // }
 
 // @media (max-width: 1860px) {
-//   .table {
-//     display: block;
-//     flex: 0 0 70%;
-//     max-width: 70%;
-//   }
+// .table {
+// display: block;
+// flex: 0 0 70%;
+// max-width: 70%;
+// }
 // }
 
 // @media (max-width: 1597px) {
-//   .table {
-//     display: block;
-//     flex: 0 0 65%;
-//     max-width: 65%;
-//   }
+// .table {
+// display: block;
+// flex: 0 0 65%;
+// max-width: 65%;
+// }
 // }
 
 // @media (max-width: 1413px) {
-//   .table {
-//     display: block;
-//     flex: 0 0 60%;
-//     max-width: 60%;
-//   }
+// .table {
+// display: block;
+// flex: 0 0 60%;
+// max-width: 60%;
+// }
 // }
 
 // @media (max-width: 1275px) {
-//   .table {
-//     display: block;
-//     flex: 0 0 55%;
-//     max-width: 55%;
-//   }
+// .table {
+// display: block;
+// flex: 0 0 55%;
+// max-width: 55%;
+// }
 // }
 
 // @media (max-width: 1168px) {
-//   .table {
-//     display: block;
-//     flex: 0 0 48%;
-//     max-width: 48%;
-//   }
+// .table {
+// display: block;
+// flex: 0 0 48%;
+// max-width: 48%;
 // }
-
-
+// }
 .code {
   position: relative;
 }
@@ -599,6 +607,7 @@ export default {
   background: #fff;
   border-right: unset;
 }
+
 .tree_tit {
   height: 50px;
   line-height: 50px;
@@ -608,6 +617,7 @@ export default {
   text-align: center;
   border-bottom: 1px solid #ebeef5;
 }
+
 .picCon {
   width: 280px;
   height: 510px;
@@ -639,14 +649,17 @@ export default {
     margin: 13px auto 0 auto;
   }
 }
-.tree-vis{
-  display flex
+
+.tree-vis {
+  display: flex;
   flex-direction: column;
-  .tab-item{
-    padding 15px 20px
-    cursor pointer
+
+  .tab-item {
+    padding: 15px 20px;
+    cursor: pointer;
   }
-  .active{
+
+  .active {
     background-color: var(--prev-bg-main-color);
     color: var(--prev-color-primary);
     border-right: 2px solid var(--prev-color-primary);

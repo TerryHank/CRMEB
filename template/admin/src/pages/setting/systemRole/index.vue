@@ -57,11 +57,11 @@
             <span>{{ scope.row.role_name }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="权限" min-width="1000">
+        <!-- <el-table-column label="权限" min-width="1000">
           <template slot-scope="scope">
             <span class="line1">{{ scope.row.rules }}</span>
           </template>
-        </el-table-column>
+        </el-table-column> -->
         <el-table-column label="状态" min-width="120">
           <template slot-scope="scope">
             <el-switch

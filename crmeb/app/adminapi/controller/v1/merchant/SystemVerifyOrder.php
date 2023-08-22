@@ -43,7 +43,7 @@ class SystemVerifyOrder extends AuthController
         $where = $this->request->getMore([
             ['data', '', '', 'time'],
             ['real_name', ''],
-            ['store_id', '', '', 'staff_store_id'],
+            ['store_id', ''],
             ['type', ''],
             ['field_key', ''],
         ]);

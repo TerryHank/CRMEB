@@ -33909,6 +33909,20 @@ CREATE TABLE IF NOT EXISTS `eb_system_crud` (
 -- 表的结构 `eb_system_file`
 --
 
+CREATE TABLE `eb_system_crud_data` (
+  `id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` varchar(100) NOT NULL DEFAULT '' COMMENT '名称',
+  `value` text NOT NULL COMMENT '数据内容JSON',
+  `add_time` int(11) NOT NULL COMMENT '添加时间',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='crud数据字典';
+
+-- --------------------------------------------------------
+
+--
+-- 表的结构 `eb_system_file`
+--
+
 CREATE TABLE IF NOT EXISTS `eb_system_file` (
   `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '文件对比ID',
   `cthash` char(32) NOT NULL DEFAULT '' COMMENT '文件内容',

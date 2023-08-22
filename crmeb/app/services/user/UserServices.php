@@ -1312,7 +1312,7 @@ class UserServices extends BaseServices
             case 'integral':
                 /** @var UserBillServices $services */
                 $services = app()->make(UserBillServices::class);
-                return $services->getIntegralList($id, [], 'title,number,balance,mark,add_time,frozen_time');
+                return $services->getIntegralList($id, [], 'title,number,balance,mark,add_time,frozen_time,pm');
             case 'sign':
                 /** @var UserBillServices $services */
                 $services = app()->make(UserBillServices::class);

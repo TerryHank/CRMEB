@@ -1,8 +1,8 @@
 @font-face {
   font-family: "iconfont"; /* Project id 1945396 */
-  src: url('//at.alicdn.com/t/c/font_1945396_b5751epmcfa.woff2?t=1689920529253') format('woff2'),
-  url('//at.alicdn.com/t/c/font_1945396_b5751epmcfa.woff?t=1689920529253') format('woff'),
-  url('//at.alicdn.com/t/c/font_1945396_b5751epmcfa.ttf?t=1689920529253') format('truetype');
+  src: url('iconfont.woff2?t=1692697238822') format('woff2'),
+       url('iconfont.woff?t=1692697238822') format('woff'),
+       url('iconfont.ttf?t=1692697238822') format('truetype');
 }
 
 .iconfont {
@@ -11,6 +11,18 @@
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.iconshangyeshouquan:before {
+  content: "\e71b";
+}
+
+.iconweixinzhifu:before {
+  content: "\e719";
+}
+
+.iconzhifubao:before {
+  content: "\e71a";
 }
 
 .icongongge:before {
@@ -1580,3 +1592,4 @@
 .iconyouhuiquan:before {
   content: "\e639";
 }
+

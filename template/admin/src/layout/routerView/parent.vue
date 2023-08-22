@@ -24,7 +24,6 @@ export default {
       return this.$store.state.themeConfig.themeConfig.animation;
     },
     isTagHistory() {
-      console.log(1111);
       return this.$store.state.themeConfig.themeConfig.isTagsview;
     },
   },

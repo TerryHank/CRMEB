@@ -159,7 +159,6 @@ export default {
     getNotict() {
       jnoticeRequest()
         .then((res) => {
-          console.log('11111');
           this.newsList = res.data || [];
           this.$emit('haveNews', !!this.newsList.length);
         })

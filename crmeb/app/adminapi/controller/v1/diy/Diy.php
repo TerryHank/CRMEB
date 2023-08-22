@@ -324,7 +324,7 @@ class Diy extends AuthController
      * @throws \think\db\exception\DbException
      * @throws \think\db\exception\ModelNotFoundException
      */
-    public function get_groom_list($type, int $num = 6)
+    protected function get_groom_list($type, int $num = 0)
     {
         /** @var StoreProductServices $services */
         $services = app()->make(StoreProductServices::class);

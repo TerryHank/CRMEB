@@ -44,8 +44,6 @@ Route::group('diy', function () {
     Route::get('get_store_status', 'v1.diy.Diy/getStoreStatus')->option(['real_name' => '获取门店自提开启状态']);
     //还原默认数据
     Route::get('recovery/:id', 'v1.diy.Diy/Recovery')->option(['real_name' => '还原Diy默认数据']);
-    //推荐商品数据
-    Route::get('groom_list/:id', 'v1.diy.Diy/get_groom_list')->option(['real_name' => '推荐商品数据']);
     //获取所有二级分类
     Route::get('get_by_category', 'v1.diy.Diy/getByCategory')->option(['real_name' => '获取所有二级分类']);
     //设置默认数据

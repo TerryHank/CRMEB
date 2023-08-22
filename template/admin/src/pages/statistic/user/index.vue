@@ -16,6 +16,7 @@
               <el-option value="routine" label="小程序"></el-option>
               <el-option value="h5" label="H5"></el-option>
               <el-option value="pc" label="PC"></el-option>
+              <el-option value="app" label="APP"></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="选择时间:">

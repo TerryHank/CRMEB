@@ -191,10 +191,7 @@
           <div>
             <div v-bind="grid">
               <div class="title">签到天数设置</div>
-              <el-button
-                type="primary"
-                @click="groupAdd('添加数据')"
-                style="margin-left: 14px; margin-top: 30px"
+              <el-button type="primary" @click="groupAdd('添加数据')" style="margin-left: 14px; margin-top: 30px"
                 >添加数据</el-button
               >
             </div>
@@ -259,10 +256,7 @@
           <div>
             <div v-bind="grid">
               <div class="title">充值金额设置</div>
-              <el-button
-                type="primary"
-                @click="groupAdd('添加数据')"
-                style="margin-left: 14px; margin-top: 30px"
+              <el-button type="primary" @click="groupAdd('添加数据')" style="margin-left: 14px; margin-top: 30px"
                 >添加数据</el-button
               >
             </div>
@@ -336,10 +330,10 @@
                     <div class="img-box" @click="modalPicTap('单选', index)">
                       <img :src="item.slide" alt="" v-if="item.slide" />
                       <div class="upload-box" v-else>
-                        <i class="el-icon-camera" style="font-size: 24px;"></i>
+                        <i class="el-icon-camera" style="font-size: 24px"></i>
                       </div>
                       <div class="delect-btn" @click.stop="bindDelete(item, index)">
-                        <i class="el-icon-circle-close" style="font-size: 24px;" />
+                        <i class="el-icon-circle-close" style="font-size: 24px" />
                       </div>
                     </div>
                     <div class="info"></div>
@@ -353,10 +347,10 @@
                     <div class="img-box" @click="modalPicTap('单选', index)">
                       <img :src="item.img" alt="" v-if="item.img" />
                       <div class="upload-box" v-else>
-                        <i class="el-icon-camera" style="font-size: 24px;"></i>
+                        <i class="el-icon-camera" style="font-size: 24px"></i>
                       </div>
                       <div class="delect-btn" @click.stop="bindDelete(item, index)">
-                        <i class="el-icon-circle-close" style="font-size: 24px;" />
+                        <i class="el-icon-circle-close" style="font-size: 24px" />
                       </div>
                     </div>
                     <div class="info">
@@ -417,8 +411,7 @@
               <div>
                 <el-form :model="formItem" label-width="85px">
                   <el-form-item label="开屏广告:">
-                    <el-switch active-value="1" inactive-value="0" v-model="formItem.status" size="large">
-                    </el-switch>
+                    <el-switch active-value="1" inactive-value="0" v-model="formItem.status" size="large"> </el-switch>
                   </el-form-item>
                   <el-form-item label="广告时间:">
                     <el-input
@@ -439,10 +432,10 @@
                   <div class="img-box" @click="modalPicTap('单选', index)">
                     <img :src="item.img" alt="" v-if="item.img" />
                     <div class="upload-box" v-else>
-                      <i class="el-icon-camera" style="font-size: 24px;"></i>
+                      <i class="el-icon-camera" style="font-size: 24px"></i>
                     </div>
                     <div class="delect-btn" @click.stop="bindDelete(item, index)">
-                      <i class="el-icon-circle-close" style="font-size: 24px;" />
+                      <i class="el-icon-circle-close" style="font-size: 24px" />
                     </div>
                   </div>
                   <div class="info">
@@ -1850,9 +1843,9 @@ export default {
     cursor pointer
   }
   .active{
-    background-color: #e8f4ff;
-    color: #1890ff;
-    border-right: 2px solid #1890ff;
+    background-color: var(--prev-bg-main-color);
+    color: var(--prev-color-primary);
+    border-right: 2px solid var(--prev-color-primary);
   }
 }
 </style>

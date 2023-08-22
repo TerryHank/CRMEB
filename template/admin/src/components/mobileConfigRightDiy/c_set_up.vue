@@ -1,7 +1,7 @@
 <template>
   <div class="setUp">
     <template>
-      <el-tabs v-model="configData.tabVal">
+      <el-tabs v-model="tabVal" @tab-click="onClickTab">
         <el-tab-pane label="内容设置" name="0"></el-tab-pane>
         <el-tab-pane label="样式设置" name="1"></el-tab-pane>
       </el-tabs>
@@ -24,13 +24,17 @@ export default {
     return {
       defaults: {},
       configData: {},
+      tabVal: 0,
     };
   },
   watch: {
     configObj: {
       handler(nVal, oVal) {
-        this.defaults = nVal;
-        this.configData = nVal[this.configNme];
+        this.$nextTick((e) => {
+          this.defaults = nVal;
+          this.configData = nVal[this.configNme];
+          this.tabVal = this.configData.tabVal + '';
+        });
       },
       deep: true,
     },
@@ -38,12 +42,13 @@ export default {
   mounted() {
     this.$nextTick(() => {
       this.defaults = this.configObj;
-      this.configData = this.configObj[this.configNme];
+      // this.configData = this.configObj[this.configNme];
     });
   },
   methods: {
     onClickTab(e) {
-      // this.$emit('getConfig', e);
+      console.log(e.index)
+      this.configData.tabVal = e.index
     },
   },
 };

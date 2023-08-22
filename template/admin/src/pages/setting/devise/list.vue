@@ -647,9 +647,9 @@ export default {
     cursor pointer
   }
   .active{
-    background-color: #e8f4ff;
-    color: #1890ff;
-    border-right: 2px solid #1890ff;
+    background-color: var(--prev-bg-main-color);
+    color: var(--prev-color-primary);
+    border-right: 2px solid var(--prev-color-primary);
   }
 }
 </style>

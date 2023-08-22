@@ -11,6 +11,8 @@
           v-model="configData.activeValue"
           filterable
           @change="sliderChange"
+          :props="{ multiple: true, checkStrictly: true, emitPath: false }"
+          clearable
         ></el-cascader>
       </el-col>
     </div>
@@ -70,5 +72,8 @@ export default {
 .c_row-item {
   margin-top: 20px;
   margin-bottom: 20px;
+  .label{
+    color: #999;
+  }
 }
 </style>

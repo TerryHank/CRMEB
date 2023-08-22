@@ -19,7 +19,12 @@ export default {
     };
   },
   computed: {
+    // 设置主界面切换动画
+    setTransitionName() {
+      return this.$store.state.themeConfig.themeConfig.animation;
+    },
     isTagHistory() {
+      console.log(1111);
       return this.$store.state.themeConfig.themeConfig.isTagsview;
     },
   },
@@ -35,12 +40,7 @@ export default {
       });
     });
   },
-  computed: {
-    // 设置主界面切换动画
-    setTransitionName() {
-      return this.$store.state.themeConfig.themeConfig.animation;
-    },
-  },
+
   methods: {
     // 获取路由缓存列表（name），默认路由全部缓存
     getKeepAliveNames() {

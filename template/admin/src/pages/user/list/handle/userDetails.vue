@@ -205,7 +205,7 @@ export default {
                   },
                   {
                     title: '积分变化',
-                    key: 'number',
+                    slot: 'number',
                     minWidth: 120,
                   },
                   {

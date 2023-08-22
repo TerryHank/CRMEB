@@ -13,10 +13,10 @@
       </div>
       <el-row class="mb20" v-if="currentTab == 1">
         <el-col>
-          <el-button v-auth="['app-wechat-template-sync']" type="success" @click="routineTemplate"
+          <el-button v-auth="['app-wechat-template-sync']" type="primary" @click="routineTemplate"
             >同步小程序订阅消息</el-button
           >
-          <el-button v-auth="['app-wechat-template-sync']" type="success" @click="wechatTemplate"
+          <el-button v-auth="['app-wechat-template-sync']" type="primary" @click="wechatTemplate"
             >同步微信模版消息</el-button
           >
         </el-col>

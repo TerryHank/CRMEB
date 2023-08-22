@@ -3,7 +3,7 @@
     <el-card>
       <div>
         生成的商品默认是没有上架的，请手动上架商品！
-        <a href="http://help.crmeb.net/crmeb-v4/1863579" v-if="copyConfig.copy_type == 2" target="_blank"
+        <a href="https://doc.crmeb.com/single/v5/7785" v-if="copyConfig.copy_type == 2" target="_blank"
           >如何配置密钥</a
         >
         <span v-else

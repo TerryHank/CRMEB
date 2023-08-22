@@ -66,7 +66,7 @@
         </el-table-column>
         <el-table-column label="用户信息" min-width="180">
           <template slot-scope="scope">
-            <span>{{ scope.row.nickname }}</span>
+            <span>{{ scope.row.nickname }} | {{ scope.row.uid }}</span>
           </template>
         </el-table-column>
         <el-table-column label="实际支付" min-width="180">

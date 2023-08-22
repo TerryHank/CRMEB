@@ -28,11 +28,11 @@
       <el-col :span="21">
         <el-card :bordered="false" shadow="never" v-if="cardShow == 0">
           <el-row v-if="cardShow == 0" type="flex">
-            <el-col style="width: 310px; height: 550px; margin-right: 30px" v-if="isDiy">
+            <el-col class="iframe-col" v-if="isDiy">
               <iframe class="iframe-box" :src="iframeUrl" frameborder="0" ref="iframe"></iframe>
-              <!-- <div class="mask"></div> -->
+              <div class="mask"></div>
             </el-col>
-            <el-col :span="isDiy ? 0 : 24" v-bind="isDiy ? grid : ''" :class="isDiy ? 'table' : ''">
+            <el-col :span='16' v-bind="isDiy ? grid : ''" :class="isDiy ? 'table' : ''">
               <div class="acea-row row-between-wrapper">
                 <el-row>
                   <el-col v-bind="grid">
@@ -213,11 +213,6 @@ export default {
   },
   data() {
     return {
-      grid: {
-        sm: 10,
-        md: 12,
-        lg: 19,
-      },
       loading: false,
       theme3: 'light',
       menuList: [
@@ -470,7 +465,12 @@ export default {
 .bnt {
   width: 80px !important;
 }
-
+.iframe-col{
+  width: 310px;
+  height: 550px;
+  margin-right: 30px;
+  position relative
+}
 .iframe-box {
   width: 100%;
   height: 100%;
@@ -523,61 +523,61 @@ export default {
   display: flex;
 }
 
-@media (max-width: 2175px) {
-  .table {
-    display: block;
-    flex: 0 0 76%;
-    max-width: 76%;
-  }
-}
+// @media (max-width: 2175px) {
+//   .table {
+//     display: block;
+//     flex: 0 0 76%;
+//     max-width: 76%;
+//   }
+// }
 
-@media (max-width: 2010px) {
-  .table {
-    display: block;
-    flex: 0 0 75%;
-    max-width: 75%;
-  }
-}
+// @media (max-width: 2010px) {
+//   .table {
+//     display: block;
+//     flex: 0 0 75%;
+//     max-width: 75%;
+//   }
+// }
 
-@media (max-width: 1860px) {
-  .table {
-    display: block;
-    flex: 0 0 70%;
-    max-width: 70%;
-  }
-}
+// @media (max-width: 1860px) {
+//   .table {
+//     display: block;
+//     flex: 0 0 70%;
+//     max-width: 70%;
+//   }
+// }
 
-@media (max-width: 1597px) {
-  .table {
-    display: block;
-    flex: 0 0 65%;
-    max-width: 65%;
-  }
-}
+// @media (max-width: 1597px) {
+//   .table {
+//     display: block;
+//     flex: 0 0 65%;
+//     max-width: 65%;
+//   }
+// }
 
-@media (max-width: 1413px) {
-  .table {
-    display: block;
-    flex: 0 0 60%;
-    max-width: 60%;
-  }
-}
+// @media (max-width: 1413px) {
+//   .table {
+//     display: block;
+//     flex: 0 0 60%;
+//     max-width: 60%;
+//   }
+// }
 
-@media (max-width: 1275px) {
-  .table {
-    display: block;
-    flex: 0 0 55%;
-    max-width: 55%;
-  }
-}
+// @media (max-width: 1275px) {
+//   .table {
+//     display: block;
+//     flex: 0 0 55%;
+//     max-width: 55%;
+//   }
+// }
 
-@media (max-width: 1168px) {
-  .table {
-    display: block;
-    flex: 0 0 48%;
-    max-width: 48%;
-  }
-}
+// @media (max-width: 1168px) {
+//   .table {
+//     display: block;
+//     flex: 0 0 48%;
+//     max-width: 48%;
+//   }
+// }
 
 
 .code {

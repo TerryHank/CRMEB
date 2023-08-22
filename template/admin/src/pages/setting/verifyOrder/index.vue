@@ -73,13 +73,6 @@
             <span>{{ scope.row.nickname }}/{{ scope.row.uid }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="推荐人信息" min-width="120">
-          <template slot-scope="scope">
-            <a href="javascript:void(0);" @click="referenceInfo(scope.row.spread_uid)">{{
-              scope.row.spread_nickname
-            }}</a>
-          </template>
-        </el-table-column>
         <el-table-column label="商品信息" min-width="250">
           <template slot-scope="scope">
             <div class="tab" v-for="(item,i) in scope.row._info" :key="i">

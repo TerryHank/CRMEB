@@ -16,11 +16,11 @@
   --prev-bg-columnsMenuBarColor: #e6e6e6;
   --prev-bg-columnsMenuActiveColor: #ffffff;
   --prev-bg-menu-hover-ba-color: rgba(0, 0, 0, 0.2);
-  --prev-bg-menu-active-color: #409eff;
+  --prev-bg-menu-active-color: #0256ff;
   --prev-bg-main-color: #f8f8f8;
   --prev-bg-color: #f5f7fa;
   --prev-bg-white: #ffffff;
-  --prev-color-primary: #409eff;
+  --prev-color-primary: #0256ff;
   --prev-color-text-white: #ffffff;
   --prev-color-text-black: #000000;
   --prev-color-text-primary: #303133;
@@ -164,7 +164,11 @@ body,
 }
 .h100 {
   height: 100% !important;
-  min-height: calc(100vh - 190px);
+  min-height: calc(100vh - 185px);
+}
+.h101 {
+  height: 100% !important;
+  min-height: calc(100vh - 150px);
 }
 .vh100 {
   height: 100vh !important;

@@ -44,7 +44,7 @@
           <el-table
             :data="labelLists"
             ref="table"
-            class="mt25"
+            class="mt14"
             v-loading="loading"
             highlight-current-row
             no-userFrom-text="暂无数据"
@@ -344,7 +344,7 @@ export default {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding-right: 17px;
+        padding-right: 20px;
         font-size: 13px;
         font-weight: 400;
         color: rgba(0, 0, 0, 0.6);

@@ -66,6 +66,6 @@ export default {
 <style scoped>
 .expand-row {
   margin-bottom: 16px;
-  margin-left: 20px;
+  /* margin-left: 20px; */
 }
 </style>

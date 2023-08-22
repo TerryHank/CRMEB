@@ -629,7 +629,7 @@ export default {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding-right: 17px;
+        padding-right: 20px;
         font-size: 13px;
         font-weight: 400;
         color: rgba(0, 0, 0, 0.6);

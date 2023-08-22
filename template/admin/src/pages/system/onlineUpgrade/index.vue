@@ -570,6 +570,7 @@ export default {
   position: absolute;
   right: 0;
   bottom: 0;
+
 }
 
 .upgrade .header {
@@ -668,9 +669,10 @@ export default {
 
 .upgrade .contentTime .btn {
   position: absolute;
-  top: 0;
+  top: 5px;
   right: 60px;
   z-index: 99;
+  height: max-content;
 }
 
 .upgrade .contentTime .btn1 {

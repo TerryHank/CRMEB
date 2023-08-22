@@ -90,7 +90,7 @@
           <span>{{ scope.row.pay_type_name }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="支付时间" min-width="120">
+      <el-table-column label="支付时间" min-width="150">
         <template slot-scope="scope">
           <span>{{ scope.row._pay_time }}</span>
         </template>

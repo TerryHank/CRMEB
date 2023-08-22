@@ -14,7 +14,7 @@
           <template slot="title">
             <i class="ivu-icon" :class="val.icon ? 'el-icon-' + val.icon : ''"></i>
             <!--            <i :class="['el-icon-' + val.icon, ['defaults', 'classic'].includes(getThemeConfig.layout) && getThemeConfig.isCollapse ? 'center' : 'mr10']"></i>-->
-            <span>{{ $t(val.title) }} </span>
+            <span>{{ $t(val.title) }}</span>
           </template>
           <SubItem :chil="val.children" />
         </el-submenu>
@@ -33,7 +33,7 @@
               <span>{{ $t(val.title) }}</span>
             </template>
             <template slot="title" v-else>
-              <a :href="val.isLink" target="_blank">{{ $t(val.title) }}</a>
+              <a :href="val.isLink" target="_blank">{{ $t(val.title) }}1</a>
             </template>
           </el-menu-item>
         </template>

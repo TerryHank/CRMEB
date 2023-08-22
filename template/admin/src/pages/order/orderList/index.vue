@@ -1,9 +1,6 @@
 <template>
   <div>
-      <productlist-details
-        v-if="currentTab === 'article' || 'project' || 'app'"
-        ref="productlist"
-      ></productlist-details>
+    <productlist-details v-if="currentTab === 'article' || 'project' || 'app'" ref="productlist"></productlist-details>
   </div>
 </template>
 
@@ -79,9 +76,7 @@ export default {
     this.getisDelIdListl('');
     this.getIsDel(1);
   },
-  mounted() {
-
-  },
+  mounted() {},
   methods: {
     ...mapMutations('order', [
       'getOrderStatus',

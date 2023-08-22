@@ -46,7 +46,7 @@ export default {
 
 <style scoped>
 .expand {
-  padding-left: 50px;
+  /* padding-left: 50px; */
 }
 .expand-row {
   margin-bottom: 16px;

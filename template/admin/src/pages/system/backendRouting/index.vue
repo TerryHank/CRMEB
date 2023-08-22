@@ -14,7 +14,7 @@
           <div class="tree">
             <div class="main-btn">
               <el-button class="mb5 mr10" style="flex: 1" type="primary" @click="clickMenu(4)" long>新增分类</el-button>
-              <el-button class="mr10" type="success" @click="syncRoute()">同步</el-button>
+              <el-button class="mb5 mr10" type="success" @click="syncRoute()">同步</el-button>
             </div>
 
             <vue-tree-list

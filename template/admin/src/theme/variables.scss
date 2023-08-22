@@ -251,7 +251,7 @@
   .el-range-editor.is-active:hover,
   .el-select .el-input.is-focus .el-input__inner,
   .el-select .el-input__inner:focus {
-    border-color: var(--prev-color-primary);
+    border: none;
   }
   .el-select-dropdown__item.selected {
     color: var(--prev-color-primary);
@@ -534,25 +534,31 @@
   .el-table th.el-table__cell.is-leaf,
   .el-table--border,
   .el-table--group {
-    border-color: var(--prev-border-color-lighter) !important;
+    border-color: #f5f5f5 !important;
   }
   .el-table th.el-table__cell,
   .el-table tr {
     // background-color: var(--prev-bg-white);
   }
-  .el-table .el-table__header-wrapper th,
-  .el-table .el-table__fixed-header-wrapper th {
+  .el-table tr {
+    min-height: 100px !important;
   }
+
   .el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell,
   .el-table--enable-row-hover .el-table__body tr:hover > td.el-table__cell {
     background-color: var(--prev-bg-color);
   }
-  .el-table--border::after,
-  .el-table--group::after,
-  .el-table::before {
-    background-color: var(--prev-border-color-lighter);
+  .el-table__cell.el-table__expanded-cell {
+    padding-left: 60px;
   }
-
+  .vxe-table--render-default.border--default .vxe-table--header-wrapper {
+    color: var(--prev-color-text-secondary);
+    background-color: var(--prev-color-primary-light-9) !important;
+    border-radius: 4px;
+  }
+  .vxe-table--render-default .vxe-table--border-line {
+    border: none;
+  }
   /* Tag 标签
 ------------------------------- */
   // primary
@@ -693,6 +699,9 @@
     }
     .el-notification__content {
       color: var(--prev-color-text-regular);
+      p {
+        word-break: break-all;
+      }
     }
   }
 
@@ -846,7 +855,7 @@
   }
   .el-card__header {
     padding: 15px 20px;
-    border-bottom-color: var(--prev-border-color-lighter);
+    border-bottom-color: var(--prev-color-primary-light-9);
   }
 
   /* Collapse 折叠面板
@@ -981,4 +990,16 @@
     border-bottom: 1px solid var(--prev-border-color-lighter);
     color: var(--prev-color-text-primary);
   }
+}
+
+/* Alert 警告
+------------------------------- */
+.el-alert--info.is-light {
+  color: #f7ba1e !important;
+  background-color: #fef8e8 !important;
+  // border: 1px solid rgba(144, 147, 153, 0.3) !important;
+}
+.el-alert--info .el-alert__description,
+.el-alert.is-light .el-alert__closebtn {
+  color: #f7ba1e !important;
 }

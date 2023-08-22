@@ -1354,7 +1354,7 @@ export default {
             right: -43px;
             top: 0;
             width: 36px;
-            height: 143px;
+            height: 111px;
             border-radius: 4px;
             background-color: #1890ff;
             cursor: pointer;

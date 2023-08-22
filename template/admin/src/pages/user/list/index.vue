@@ -11,6 +11,30 @@
           inline
         >
           <div class="acea-row row-between-wrapper" v-if="!collapse">
+            <el-form-item label="用户标签：" label-for="label_id">
+              <div class="labelInput acea-row row-between-wrapper" @click="openSelectLabel">
+                <div style="width: 222px">
+                  <div v-if="selectDataLabel.length">
+                    <el-tag :closable="false" v-for="(item, index) in selectDataLabel" :key="index" class="mr10">{{
+                      item.label_name
+                    }}</el-tag>
+                  </div>
+                  <span class="span" v-else>选择用户关联标签</span>
+                </div>
+                <div class="ivu-icon ivu-icon-ios-arrow-down"></div>
+              </div>
+            </el-form-item>
+            <el-form-item label="用户等级：" label-for="level">
+              <el-select v-model="level" placeholder="请选择用户等级" clearable class="form_content_width">
+                <el-option value="all" label="全部">全部</el-option>
+                <el-option
+                  :value="item.id"
+                  v-for="(item, index) in levelList"
+                  :key="index"
+                  :label="item.name"
+                ></el-option>
+              </el-select>
+            </el-form-item>
             <el-form-item label="用户搜索：" label-for="nickname">
               <el-input v-model="userFrom.nickname" placeholder="请输入用户" clearable class="form_content_width">
                 <el-select v-model="field_key" slot="prepend" style="width: 100px">
@@ -226,7 +250,6 @@
               <i class="el-icon-female" v-show="scope.row.sex === '女'" style="color: #ed4014; font-size: 15px"></i>
               <div v-text="scope.row.nickname" class="ml10"></div>
             </div>
-            <div v-if="scope.row.is_del == 1" style="color: red">用户已注销</div>
           </template>
         </el-table-column>
         <el-table-column label="付费会员" min-width="90">

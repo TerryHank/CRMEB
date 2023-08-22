@@ -1,5 +1,5 @@
 <template>
-  <div class="h100">
+  <div :class="isTagHistory ? 'h100' : 'h101'">
     <transition :name="setTransitionName" mode="out-in">
       <keep-alive :include="keepAliveNameList">
         <router-view :key="refreshRouterViewKey" />
@@ -18,7 +18,11 @@ export default {
       keepAliveNameNewList: [],
     };
   },
-  computed: {},
+  computed: {
+    isTagHistory() {
+      return this.$store.state.themeConfig.themeConfig.isTagsview;
+    },
+  },
   created() {
     this.keepAliveNameList = this.getKeepAliveNames();
     this.bus.$on('onTagsViewRefreshRouterView', (path) => {

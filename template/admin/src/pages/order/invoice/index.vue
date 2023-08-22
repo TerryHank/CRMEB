@@ -239,7 +239,7 @@
         </div>
       </el-form>
     </el-dialog>
-    <el-dialog v-model="orderShow" title="订单详情" class="order_box" width="700px">
+    <el-dialog :visible.sync="orderShow" title="订单详情" class="order_box" width="700px">
       <orderDetall :orderId="orderId" @detall="detall" v-if="orderShow"></orderDetall>
     </el-dialog>
   </div>

@@ -85,20 +85,23 @@
 /* Alert 警告
 ------------------------------- */
 .el-alert--warning.is-light {
-  border: 1px solid rgba(230, 162, 60, 0.3) !important;
+  // border: 1px solid rgba(230, 162, 60, 0.3) !important;
 }
 .el-alert--success.is-light {
-  border: 1px solid rgba(103, 194, 58, 0.3) !important;
+  // border: 1px solid rgba(103, 194, 58, 0.3) !important;
 }
 .el-alert--info.is-light {
-  border: 1px solid rgba(144, 147, 153, 0.3) !important;
+  color: #f7ba1e;
+  background-color: #fef8e8;
+  // border: 1px solid rgba(144, 147, 153, 0.3) !important;
 }
 .el-alert--error.is-light {
-  border: 1px solid rgba(245, 108, 108, 0.3) !important;
+  // border: 1px solid rgba(245, 108, 108, 0.3) !important;
 }
 
 /* Table 表格
 ------------------------------- */
+
 .el-table-column--selection {
   .el-checkbox {
     margin-right: unset !important;
@@ -116,7 +119,14 @@
 .el-picker-panel .el-scrollbar__wrap {
   overflow-x: scroll !important;
 }
-
+.el-table--enable-row-transition .el-table__body td.el-table__cell .cell {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+}
+.vxe-table--body-wrapper .vxe-cell{
+  min-height: 24px;
+}
 /* NavMenu 导航菜单
 ------------------------------- */
 // 默认样式修改
@@ -321,8 +331,9 @@
   -webkit-transform: translate(-50%);
   transform: translate(-50%);
 }
-
-.vxe-table--render-default.border--default .vxe-table--header-wrapper {
-  color: var(--prev-color-text-secondary);
-  background-color: var(--prev-table-header-bag) !important;
+.el-notification__content {
+  color: var(--prev-color-text-regular);
+  p {
+    word-break: break-all;
+  }
 }

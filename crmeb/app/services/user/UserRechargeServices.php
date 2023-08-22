@@ -158,14 +158,14 @@ class UserRechargeServices extends BaseServices
                 'name' => '支付宝充值金额',
                 'field' => '元',
                 'count' => $data['sumAlipayPrice'],
-                'className' => 'iconshouyintai-zhifubao',
+                'className' => 'iconzhifujine',
                 'col' => 6,
             ],
             [
                 'name' => '微信充值金额',
                 'field' => '元',
                 'count' => $data['sumWeixinPrice'],
-                'className' => 'iconshouyintai-weixin',
+                'className' => 'iconzhifujine',
                 'col' => 6,
             ],
         ];

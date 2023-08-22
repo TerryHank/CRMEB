@@ -184,7 +184,7 @@
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never" class="ivu-mt mt16" :body-style="{ padding: '0 20px 20px' }">
-      <el-tabs v-model="userFrom.user_type" @tab-click="onClickTab" class="mb10">
+      <el-tabs v-model="userFrom.user_type" @tab-click="onClickTab">
         <el-tab-pane :label="item.name" :name="item.type" v-for="(item, index) in headeNum" :key="index" />
       </el-tabs>
       <el-row :gutter="24" justify="space-between">
@@ -346,7 +346,7 @@
               <img v-lazy="formInline.image" />
             </div>
             <div class="upLoad acea-row row-center-wrapper" v-else>
-              <i class="el-icon-camera" style="font-size: 24px"></i>
+              <i class="el-icon-user"></i>
             </div>
           </div>
         </el-form-item>

@@ -41,8 +41,8 @@
           ><el-button type="primary" class="mr14">添加商品</el-button></router-link
         >
         <el-button v-auth="['product-crawl-save']" type="success" class="mr14" @click="onCopy">商品采集</el-button>
-        <el-dropdown class="bnt mr15" @command="batchSelect">
-          <el-button type="primary">批量修改<i class="el-icon-arrow-down el-icon--right"></i> </el-button>
+        <el-dropdown class="bnt mr14" @command="batchSelect">
+          <el-button>批量修改<i class="el-icon-arrow-down el-icon--right"></i></el-button>
           <el-dropdown-menu slot="dropdown">
             <el-dropdown-item :command="1">商品分类</el-dropdown-item>
             <el-dropdown-item :command="2">物流设置</el-dropdown-item>
@@ -54,7 +54,6 @@
         </el-dropdown>
         <el-button
           v-auth="['product-product-product_show']"
-          type="info"
           @click="onDismount"
           v-show="artFrom.type === '1'"
           >批量下架</el-button

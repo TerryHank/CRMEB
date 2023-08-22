@@ -4,13 +4,13 @@
       <el-form-item label="商品">
         <div class="upload-box" @click="callGoods">
           <img v-if="goods.id" :src="goods.image" class="image" />
-          <i v-else class="el-icon-camera" style="font-size: 24px"></i>
+          <i v-else class="el-icon-upload2"></i>
         </div>
       </el-form-item>
       <el-form-item v-if="goods.id" label="商品规格">
         <div class="upload-box" @click="callAttr">
           <img v-if="attr.image" :src="attr.image" class="image" />
-          <i v-else class="el-icon-plus" />
+          <i v-else class="el-icon-plus"/>
         </div>
         <div>{{ attr.suk }}</div>
       </el-form-item>
@@ -18,7 +18,7 @@
         <div class="upload-box" @click="callPicture('单选')">
           <img v-if="avatar.att_dir" :src="avatar.att_dir" class="image" />
           <i v-if="avatar.att_dir" class="el-icon-error btn" @click.stop="removeUser"></i>
-          <i v-else class="el-icon-camera" style="font-size: 24px" />
+          <i v-else class="el-icon-user"/>
         </div>
       </el-form-item>
       <el-form-item label="用户名称">
@@ -28,10 +28,10 @@
         <el-input v-model="formData.comment" type="textarea" placeholder="请输入评价文字" class="w414"></el-input>
       </el-form-item>
       <el-form-item label="商品分数">
-        <el-rate v-model="product_score" />
+        <el-rate v-model="product_score"/>
       </el-form-item>
       <el-form-item label="服务分数">
-        <el-rate v-model="service_score" />
+        <el-rate v-model="service_score"/>
       </el-form-item>
       <el-form-item label="评价图片">
         <div class="df-aic">
@@ -40,7 +40,7 @@
             <i class="el-icon-error btn" @click.stop="removePicture(item.att_id)"></i>
           </div>
           <div v-if="picture.length < 8" class="upload-box" @click="callPicture('多选')">
-            <i class="el-icon-camera" style="font-size: 24px"></i>
+            <i class="el-icon-upload2"></i>
           </div>
         </div>
       </el-form-item>
@@ -49,7 +49,6 @@
           clearable
           v-model="add_time"
           type="datetime"
-          value-format="yyyy/MM/dd"
           range-separator="-"
           start-placeholder="开始日期"
           end-placeholder="结束日期"

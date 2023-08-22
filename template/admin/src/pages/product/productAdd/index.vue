@@ -192,7 +192,7 @@
           </el-col>
           <!-- 多规格添加-->
           <el-col :span="24" v-if="formValidate.spec_type === 1" class="noForm">
-            <el-col :span="24">
+
               <el-form-item label="选择规格：" prop="">
                 <div class="acea-row row-middle">
                   <el-select v-model="formValidate.selectRule" class="content_width mr14">
@@ -207,8 +207,7 @@
                   <el-button @click="addRule">添加规格模板</el-button>
                 </div>
               </el-form-item>
-            </el-col>
-            <el-col :span="24">
+
               <el-form-item v-if="attrs.length !== 0">
                 <draggable
                   class="dragArea list-group"
@@ -257,13 +256,12 @@
                                     </div>
                                 </div> -->
               </el-form-item>
-            </el-col>
-            <el-col :span="24" v-if="createBnt">
-              <el-form-item>
-                <el-button type="primary" @click="addBtn" class="mr15">添加新规格</el-button>
+            <!-- <el-col :span="24" v-if="createBnt"> -->
+              <el-form-item v-if="createBnt">
+                <el-button type="primary" @click="addBtn">添加新规格</el-button>
                 <el-button type="success" @click="generate(1)">立即生成</el-button>
               </el-form-item>
-            </el-col>
+            <!-- </el-col> -->
             <el-col :span="24" v-if="showIput">
               <el-col :xl="6" :lg="9" :md="10" :sm="24" :xs="24">
                 <el-form-item label="规格：">

@@ -21,7 +21,7 @@
           <el-form-item>
             <div class="acea-row row-middle">
               <span class="mr5">{{ item.value }}</span>
-              <i class="el-icon-close" style="font-size: 14px;" @click="handleRemove(index)"></i>
+              <i class="el-icon-close" style="font-size: 14px" @click="handleRemove(index)"></i>
             </div>
             <div class="rulesBox">
               <el-tag
@@ -61,9 +61,10 @@
           </el-col>
         </el-col>
       </el-row>
-      <el-button type="primary" @click="addBtn" v-if="!isBtn" class="ml95">添加新规格</el-button>
+      <el-button type="primary" @click="addBtn" v-if="!isBtn" class="add">添加新规格</el-button>
     </el-form>
     <span slot="footer" class="dialog-footer">
+      <el-button @click="onClose">取消</el-button>
       <el-button type="primary" :loading="modal_loading" @click="handleSubmit('formDynamic')">确定</el-button>
     </span>
   </el-dialog>
@@ -109,6 +110,11 @@ export default {
     onCancel() {
       this.ids = 0;
       this.clear();
+    },
+    onClose() {
+      this.ids = 0;
+      this.clear();
+      this.modal = false;
     },
     // 添加按钮
     addBtn() {
@@ -229,5 +235,9 @@ export default {
   >>> .ivu-form-item {
     margin-bottom: 0px !important;
   }
+}
+
+.add {
+  margin-left: 122px;
 }
 </style>

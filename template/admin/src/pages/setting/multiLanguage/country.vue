@@ -35,7 +35,7 @@
       <el-table
         ref="table"
         :data="tabList"
-        class="ivu-mt mt25"
+        class="ivu-mt mt20"
         :loading="loading"
         empty-text="暂无数据"
       >

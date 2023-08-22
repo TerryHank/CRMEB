@@ -126,7 +126,7 @@
             <span> {{ scope.row.status_name.status_name }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="下单时间" min-width="80">
+        <el-table-column label="下单时间" min-width="150">
           <template slot-scope="scope">
             <span>{{ scope.row.add_time }}</span>
           </template>

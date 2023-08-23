@@ -85,6 +85,21 @@ class ProgramTemplate extends AbstractAPI
     }
 
     /**
+     * Set miniprogram.
+     * @param $data
+     * @return $this
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/22
+     */
+    public function setMiniprogram($data)
+    {
+        $this->message['miniprogram'] = $data;
+
+        return $this;
+    }
+
+    /**
      * Set industry.
      *
      * @param int $industryOne

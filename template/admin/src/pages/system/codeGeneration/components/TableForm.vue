@@ -11,7 +11,7 @@
         <p>4、添加字段id、create_time、update_time、delete_time为不可用字段</p>
       </template>
     </el-alert>
-    <div class="df">
+    <div class="df mb14">
       <el-button class="mr20" type="primary" @click="addRow">添加一行</el-button>
       <el-checkbox class="mr10" v-model="isCreate" @change="addCreate">添加与修改时间</el-checkbox>
       <el-checkbox class="mr10" v-model="isDelete" @change="addDelete">伪删除</el-checkbox>

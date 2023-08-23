@@ -30,7 +30,7 @@
                   $t(v.title) && $t(v.title).length >= 4
                     ? $t(v.title).substr(0, setColumnsAsidelayout === 'columns-vertical' ? 4 : 3)
                     : $t(v.title)
-                }}1
+                }}
               </div>
             </a>
           </div>
@@ -136,8 +136,8 @@ export default {
     setSendChildren(path) {
       let currentData = {};
       this.columnsAsideList.map((v, k) => {
+        v['k'] = k;
         if (v.path === path) {
-          v['k'] = k;
           currentData['item'] = [{ ...v }];
           //   currentData['children'] = [{ ...v }];
           if (v.children) currentData['children'] = v.children;

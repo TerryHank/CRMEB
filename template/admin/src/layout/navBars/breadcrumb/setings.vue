@@ -307,7 +307,7 @@ export default {
           themeSelect['--prev-bg-menuBar'] = '#282c34';
           themeSelect['--prev-border-color-lighter'] = '#282c34';
         } else {
-          themeSelect['--prev-border-color-lighter'] = '#282c34';
+          themeSelect['--prev-border-color-lighter'] = '#ebeef5';
 
           themeSelect['--prev-bg-topBar'] = '#fff';
           themeSelect['--prev-bg-topBarColor'] = '#515a6e';

@@ -96,9 +96,9 @@
                 {{ formValidate.name }}
               </div>
               <div>
-                <el-button type="info" class="submission mr20" @click="debugging()">调试</el-button>
-                <el-button v-if="formValidate.id" type="primary" class="submission mr20" @click="isEdit = !isEdit">{{
-                  isEdit ? '返回' : '编辑'
+                <el-button type="info" class="submission" @click="debugging()">调试</el-button>
+                <el-button v-if="formValidate.id" type="primary" class="submission" @click="isEdit = !isEdit">{{
+                  isEdit ? '取消' : '编辑'
                 }}</el-button>
                 <el-button v-if="isEdit" type="primary" class="submission" @click="handleSubmit('formValidate')"
                   >保存</el-button
@@ -1185,7 +1185,7 @@ export default {
   .main-btn {
     display:flex;
     position: sticky;
-    padding: 0px 15px 0 15px;
+    padding: 0px 10px 0 15px;
     width: 100%;
     background: #fff;
     top: 0px;

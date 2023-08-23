@@ -13,27 +13,18 @@
         <el-submenu :index="val.path" v-if="val.is_show && val.children && val.children.length > 0" :key="val.path">
           <template slot="title">
             <i class="ivu-icon" :class="val.icon ? 'el-icon-' + val.icon : ''"></i>
-            <!--            <i :class="['el-icon-' + val.icon, ['defaults', 'classic'].includes(getThemeConfig.layout) && getThemeConfig.isCollapse ? 'center' : 'mr10']"></i>-->
             <span>{{ $t(val.title) }}</span>
           </template>
           <SubItem :chil="val.children" />
         </el-submenu>
         <template v-else-if="val.is_show">
           <el-menu-item :index="val.path" :key="val.path">
-            <!--            <i :class="['el-icon-' + val.icon, ['defaults', 'classic'].includes(getThemeConfig.layout) && getThemeConfig.isCollapse ? 'center' : 'mr10']"></i>-->
-            <!--            <Icon-->
-            <!--              :class="-->
-            <!--                ['defaults', 'classic'].includes(getThemeConfig.layout) && getThemeConfig.isCollapse ? 'center' : 'mr10'-->
-            <!--              "-->
-            <!--              :type="val.icon ? val.icon : ''"-->
-            <!--            />-->
             <i class="ivu-icon" :class="val.icon ? 'el-icon-' + val.icon : ''"></i>
-
             <template slot="title" v-if="!val.isLink || (val.isLink && val.isIframe)">
               <span>{{ $t(val.title) }}</span>
             </template>
             <template slot="title" v-else>
-              <a :href="val.isLink" target="_blank">{{ $t(val.title) }}1</a>
+              <a :href="val.isLink" target="_blank">{{ $t(val.title) }}</a>
             </template>
           </el-menu-item>
         </template>

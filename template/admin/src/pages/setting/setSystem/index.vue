@@ -257,4 +257,8 @@ export default {
 body /deep/ .el-dialog .el-dialog__header {
   border: none !important;
 }
+/deep/.el-form-item--small .el-form-item__label {
+  line-height: 14px;
+  margin-top: 10px;
+}
 </style>

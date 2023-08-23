@@ -5,7 +5,7 @@
         <el-row>
           <el-col v-bind="grid">
             <div class="button acea-row row-middle">
-              <el-button class="mr20" type="primary" @click="add(0)">添加省份</el-button>
+              <el-button type="primary" @click="add(0)">添加省份</el-button>
               <el-button type="primary" @click="cleanCache">清除缓存</el-button>
             </div>
           </el-col>

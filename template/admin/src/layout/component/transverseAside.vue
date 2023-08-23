@@ -29,7 +29,7 @@
                   $t(v.title) && $t(v.title).length >= 4
                     ? $t(v.title).substr(0, setColumnsAsidelayout === 'columns-vertical' ? 4 : 3)
                     : $t(v.title)
-                }}1
+                }}
               </div>
             </a>
           </div>
@@ -149,11 +149,11 @@ export default {
     },
     // 传送当前子级数据到菜单中
     setSendChildren(path) {
-      const currentPathSplit = path.split('/');
+      // const currentPathSplit = path.split('/');
       let currentData = {};
       this.columnsAsideList.map((v, k) => {
+        v['k'] = k;
         if (v.path === path) {
-          v['k'] = k;
           currentData['item'] = [{ ...v }];
           //   currentData['children'] = [{ ...v }];
           if (v.children) currentData['children'] = v.children;
@@ -178,7 +178,7 @@ export default {
       // const routeFirst = `/${this.routeSplit[0]}`;
       const currentSplitRoute = this.columnsAsideList.find((v) => v.path === path);
       if (!currentSplitRoute) {
-        // this.onColumnsAsideDown(0);
+        this.onColumnsAsideDown(0);
         return false;
       }
       // 延迟拿值，防止取不到

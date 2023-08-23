@@ -385,7 +385,7 @@ class SystemStorageServices extends BaseServices
                 break;
             case 5:// cos 京东云
                 $upload = UploadService::init($type);
-                $res = $upload->listbuckets();
+                $res = $upload->listbuckets(sys_config('jd_storageRegion'));
                 $list = $res['Buckets'];
                 $location = explode('.', $res['@metadata']['effectiveUri'])[1] ?? 'cn-north-1';
                 $config = $this->getStorageConfig($type);

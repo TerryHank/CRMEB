@@ -280,10 +280,10 @@
                 </el-form-item>
               </el-col>
               <el-col :xl="6" :lg="5" :md="10" :sm="24" :xs="24">
-                <el-form-item>
-                  <el-button type="primary" class="mr15" @click="createAttrName">确定</el-button>
+                <div class="df-n-warp">
+                  <el-button type="primary" @click="createAttrName">确定</el-button>
                   <el-button @click="offAttrName">取消</el-button>
-                </el-form-item>
+                </div>
               </el-col>
             </el-col>
             <!-- 多规格设置-->

@@ -151,7 +151,6 @@ export default {
     tagsViewmoveToCurrentTag() {
       this.$nextTick(() => {
         const tagsRefs = this.$refs.tagsRefs;
-        console.log(tagsRefs, 'tagsRefs');
         if (!tagsRefs) return;
         if (tagsRefs.length <= 0) return false;
         // 当前 li 元素

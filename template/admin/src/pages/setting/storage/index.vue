@@ -219,7 +219,7 @@
                           <img :src="formValidate.watermark_image" />
                         </div>
                         <div class="upLoad acea-row row-center-wrapper" v-else>
-                          <i class="el-icon-camera" style="font-size: 24px;"></i>
+                          <i class="el-icon-camera" style="font-size: 24px"></i>
                         </div>
                       </div>
                     </el-form-item>
@@ -239,12 +239,13 @@
                     </el-form-item>
                   </div>
                   <div class="flex">
-                    <el-form-item class="contentIput" label="水印横坐标偏移量：" width="200" prop="name">
+                    <el-form-item class="contentIput" label="水印横坐标偏移量：" width="250" prop="name">
                       <el-input
                         class="topIput"
                         type="number"
                         v-model="formValidate.watermark_x"
                         placeholder="请输入水印横坐标偏移量"
+                        style="width: 240px"
                       >
                         <span slot="append">px</span>
                       </el-input>
@@ -255,6 +256,7 @@
                         type="number"
                         v-model="formValidate.watermark_y"
                         placeholder="请输入水印纵坐标偏移量"
+                        style="width: 240px"
                       >
                         <span slot="append">px</span>
                       </el-input>
@@ -652,24 +654,24 @@ export default {
       return new Promise((resolve) => {
         this.$msgbox({
           title: '切换状态',
-          message:'您确认要切换使用状态吗',
+          message: '您确认要切换使用状态吗',
           showCancelButton: true,
           cancelButtonText: '取消',
           confirmButtonText: '确定',
           iconClass: 'el-icon-warning',
-          confirmButtonClass: 'btn-custom-cancel'
-        }).then(() => {
-          storageStatusApi(row.id)
-            .then((res) => {
-              this.$message.success(res.msg);
-              this.getlist();
-            })
-            .catch((err) => {
-              this.$message.error(err.msg);
-            });
-        }).catch(() => {
-
+          confirmButtonClass: 'btn-custom-cancel',
         })
+          .then(() => {
+            storageStatusApi(row.id)
+              .then((res) => {
+                this.$message.success(res.msg);
+                this.getlist();
+              })
+              .catch((err) => {
+                this.$message.error(err.msg);
+              });
+          })
+          .catch(() => {});
       });
     },
     getlist() {

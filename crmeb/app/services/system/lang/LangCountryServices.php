@@ -38,7 +38,7 @@ class LangCountryServices extends BaseServices
             if (isset($langTypeList[$item['type_id']])) {
                 $item['link_lang'] = $langTypeList[$item['type_id']]['language_name'] . '(' . $langTypeList[$item['type_id']]['file_name'] . ')';
             } else {
-                $item['link_lang'] = '';
+                $item['link_lang'] = '暂无';
             }
         }
         $count = $this->dao->count($where);

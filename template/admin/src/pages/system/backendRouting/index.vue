@@ -1185,7 +1185,7 @@ export default {
   .main-btn {
     display:flex;
     position: sticky;
-    padding: 15px 15px 0 15px;
+    padding: 0px 15px 0 15px;
     width: 100%;
     background: #fff;
     top: 0px;

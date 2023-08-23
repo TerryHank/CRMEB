@@ -2,6 +2,10 @@
   <div>
     <el-row class="ivu-mt box-wrapper">
       <el-col v-bind="grid1" class="left-wrapper">
+        <div class="tree_tit" @click="addSort">
+          <i class="el-icon-circle-plus"></i>
+          添加分类
+        </div>
         <div class="tree">
           <el-tree
             :data="labelSort"

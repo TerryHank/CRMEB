@@ -1,15 +1,7 @@
 <template>
   <div>
-    <div class="i-layout-page-header header_top">
-      <div class="i-layout-page-header fl_header">
-        <router-link :to="{ path: $routeProStr + '/setting/pages/devise' }"
-          ><el-button size="small" type="text">返回</el-button></router-link
-        >
-        <el-divider direction="vertical"></el-divider>
-        <span class="ivu-page-header-title mr20" style="padding: 0">页面设计</span>
-      </div>
-    </div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt">
+    <pages-header ref="pageHeader" title="页面设计" :backUrl="$routeProStr + '/setting/pages/devise'"></pages-header>
+    <el-card :bordered="false" shadow="never" class="ivu-mt mt15">
       <div class="flex-wrapper">
         <!-- :src="iframeUrl" -->
         <iframe class="iframe-box" :src="iframeUrl" frameborder="0" ref="iframe"></iframe>

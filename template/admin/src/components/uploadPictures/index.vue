@@ -15,9 +15,13 @@
                 :current-node-key="treeId"
               >
                 <span class="custom-tree-node" slot-scope="{ data }">
+                  <!-- <span class="file-name">
+                    <i class="icon el-icon-folder-remove"></i>
+                    {{ data.title }}</span
+                  > -->
                   <span class="file-name">
                     <img class="icon" src="@/assets/images/file.jpg" />
-                    {{ data.title }}</span
+                    {{ data.name }}</span
                   >
                   <span>
                     <el-dropdown @command="(command) => clickMenu(data, command)">
@@ -858,6 +862,48 @@ export default {
     overflow-y: scroll;
     padding: 0px 0 10px 0;
     box-sizing: border-box;
+
+    .tree {
+      min-height: 374px;
+      max-height: 600px;
+      /deep/ .file-name {
+        display: flex;
+        align-items: center;
+        .icon {
+          width: 12px;
+          height: 12px;
+          margin-right: 8px;
+        }
+      }
+      /deep/ .el-tree-node {
+        margin-right: 16px;
+      }
+      /deep/ .el-tree-node__children .el-tree-node {
+        margin-right: 0;
+      }
+      /deep/ .el-tree-node__content {
+        width: 100%;
+        height: 36px;
+      }
+      /deep/ .custom-tree-node {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-right: 20px;
+        font-size: 13px;
+        font-weight: 400;
+        color: rgba(0, 0, 0, 0.6);
+        line-height: 13px;
+      }
+      /deep/ .is-current {
+        background: #f1f9ff !important;
+        color: #1890ff !important;
+      }
+      /deep/ .is-current .custom-tree-node {
+        color: #1890ff !important;
+      }
+    }
   }
 
   .scollhide::-webkit-scrollbar {

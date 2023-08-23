@@ -2,6 +2,10 @@
   <div>
     <el-row class="ivu-mt box-wrapper" ref="warpper">
       <el-col :span="4" class="left-wrapper">
+        <div class="tree_tit" @click="addSort">
+          <i class="el-icon-circle-plus"></i>
+          添加分组
+        </div>
         <div class="tree">
           <el-tree
             :data="labelSort"
@@ -22,8 +26,8 @@
                   <i class="el-icon-more el-icon--right"></i>
                   <template slot="dropdown">
                     <el-dropdown-menu>
-                      <el-dropdown-item command="1">编辑分类</el-dropdown-item>
-                      <el-dropdown-item v-if="data.id" command="2">删除分类</el-dropdown-item>
+                      <el-dropdown-item command="1">编辑分组</el-dropdown-item>
+                      <el-dropdown-item v-if="data.id" command="2">删除分组</el-dropdown-item>
                     </el-dropdown-menu>
                   </template>
                 </el-dropdown>

@@ -2,7 +2,10 @@
   <div>
     <el-row class="ivu-mt box-wrapper">
       <el-col v-bind="grid1" class="left-wrapper">
-        <div class="tree_tit">标签分类</div>
+        <div class="tree_tit" @click="addSort">
+          <i class="el-icon-circle-plus"></i>
+          添加分类
+        </div>
         <div class="tree">
           <el-tree
             :data="labelSort"
@@ -309,14 +312,4 @@ export default {
     min-width: 121px;
   }
 }
-.tree_tit {
-  height: 50px;
-  line-height: 50px;
-  font-size: 15px;
-  color: #333;
-  font-weight: 500;
-  text-align: center;
-  border-bottom: 1px solid #ebeef5;
-}
-
 </style>

@@ -372,44 +372,5 @@ export default {
     img
         width 100%
         height 100%
-.tree {
-      min-height: 374px;
-      /deep/ .file-name {
-        display: flex;
-        align-items: center;
-        .icon {
-          width: 12px;
-          height: 12px;
-          margin-right: 8px;
-        }
-      }
-      /deep/ .el-tree-node {
-        // margin-right: 16px;
-      }
-      /deep/ .el-tree-node__children .el-tree-node {
-        margin-right: 0;
-      }
-      /deep/ .el-tree-node__content {
-        width: 100%;
-        height: 36px;
-      }
-      /deep/ .custom-tree-node {
-        flex: 1;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding-right: 20px;
-        font-size: 13px;
-        font-weight: 400;
-        color: rgba(0, 0, 0, 0.6);
-        line-height: 13px;
-      }
-      /deep/ .is-current {
-        background: #f1f9ff !important;
-        color: #1890ff !important;
-      }
-      /deep/ .is-current .custom-tree-node {
-        color: #1890ff !important;
-      }
-    }
+
 </style>

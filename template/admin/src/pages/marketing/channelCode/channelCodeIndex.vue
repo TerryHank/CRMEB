@@ -14,7 +14,7 @@
           >
             <span class="custom-tree-node" slot-scope="{ data }">
               <span class="file-name">
-                <i class="icon el-icon-folder-remove"></i>
+                <img class="icon" src="@/assets/images/file.jpg" />
                 {{ data.cate_name }}</span
               >
               <span v-if="data.id">
@@ -34,7 +34,7 @@
       </el-col>
       <el-col :span="20" ref="rightBox">
         <el-card :bordered="false" shadow="never">
-          <el-row class="mb20">
+          <el-row class="mb14">
             <el-col :span="20">
               <el-button v-auth="['marketing-channel_code-create']" type="primary" @click="add">新建二维码</el-button>
               <el-button v-auth="['marketing-channel_code-create']" type="success" @click="addSort">添加分组</el-button>
@@ -592,44 +592,4 @@ export default {
     min-width: 121px;
   }
 }
-.tree {
-      min-height: 374px;
-      /deep/ .file-name {
-        display: flex;
-        align-items: center;
-        .icon {
-          width: 12px;
-          height: 12px;
-          margin-right: 8px;
-        }
-      }
-      /deep/ .el-tree-node {
-        // margin-right: 16px;
-      }
-      /deep/ .el-tree-node__children .el-tree-node {
-        margin-right: 0;
-      }
-      /deep/ .el-tree-node__content {
-        width: 100%;
-        height: 36px;
-      }
-      /deep/ .custom-tree-node {
-        flex: 1;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding-right: 20px;
-        font-size: 13px;
-        font-weight: 400;
-        color: rgba(0, 0, 0, 0.6);
-        line-height: 13px;
-      }
-      /deep/ .is-current {
-        background: #f1f9ff !important;
-        color: #1890ff !important;
-      }
-      /deep/ .is-current .custom-tree-node {
-        color: #1890ff !important;
-      }
-    }
 </style>

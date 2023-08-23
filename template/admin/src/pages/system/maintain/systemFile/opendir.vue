@@ -25,7 +25,7 @@
       >
         <el-table-column label="文件/文件夹名" min-width="150">
           <template slot-scope="scope">
-            <div @click="currentChange(scope.row)">
+            <div class="file-name" @click="currentChange(scope.row)">
               <i v-if="scope.row.isDir" class="el-icon-folder mr5" />
               <i v-else class="el-icon-document mr5" />
               <span>{{ scope.row.filename }}</span>
@@ -73,7 +73,7 @@
           @click="winChanges"
           class="diy-header-icon"
           :class="className ? 'el-icon-cpu' : 'el-icon-full-screen'"
-          style="font-size: 20px;"
+          style="font-size: 20px"
         />
       </p>
       <div style="height: 100%">
@@ -954,6 +954,9 @@ export default {
     // height: 32px;
   }
 }
+.file-name{
+  cursor pointer
+}
 .backs {
   cursor: pointer;
   display: inline-block;
@@ -965,7 +968,7 @@ export default {
     height: 100%;
     background: #fff;
     border-right: 1px solid #cfcfcf;
-    padding: 2px 8px 0 10px;
+    padding: 6px 8px 0 10px;
     font-size: 16px;
     font-weight: bold;
   }

@@ -2,7 +2,7 @@
   <el-card :bordered="false" shadow="never" class="ivu-mt" v-loading="spinShow">
     <div class="acea-row row-between-wrapper mb20">
       <div class="header-title">
-        商品概况
+        <h4>商品概况</h4>
         <el-tooltip width="500" placement="right-start">
           <i class="el-icon-question ml10"></i>
           <div slot="content">
@@ -32,18 +32,18 @@
       </div>
       <div class="acea-row">
         <el-date-picker
-            clearable
-            v-model="timeVal"
-            type="daterange"
-            :editable="false"
-            @change="onchangeTime"
-            format="yyyy/MM/dd"
-            value-format="yyyy/MM/dd"
-            start-placeholder="开始日期"
-            end-placeholder="结束日期"
-            :picker-options="pickerOptions"
-            style="width: 250px"
-            class="mr20"
+          clearable
+          v-model="timeVal"
+          type="daterange"
+          :editable="false"
+          @change="onchangeTime"
+          format="yyyy/MM/dd"
+          value-format="yyyy/MM/dd"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
+          :picker-options="pickerOptions"
+          style="width: 250px"
+          class="mr20"
         ></el-date-picker>
         <el-button type="primary" @click="onSeach">查询</el-button>
         <el-button type="primary" @click="excel">导出</el-button>
@@ -67,8 +67,8 @@
                 >{{ item.list.percent }}%</i
               >
               <i
-                  :style="{'color':Number(item.list.percent) >= 0 ? '#F5222D' : '#39C15B'}"
-                  :class="[Number(item.list.percent) >= 0 ? 'el-icon-caret-top' : 'el-icon-caret-bottom']"
+                :style="{ color: Number(item.list.percent) >= 0 ? '#F5222D' : '#39C15B' }"
+                :class="[Number(item.list.percent) >= 0 ? 'el-icon-caret-top' : 'el-icon-caret-bottom']"
               />
             </span>
           </div>

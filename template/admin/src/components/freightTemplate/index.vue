@@ -3,7 +3,7 @@
     <el-dialog
       :visible.sync="isTemplate"
       title="运费模版"
-      width="70%"
+      width="1000px"
       if="isTemplate"
       @on-cancel="cancel"
       @closed="close"

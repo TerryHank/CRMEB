@@ -7,10 +7,14 @@
     <div class="content-box">
       <template v-if="newsList.length > 0">
         <div class="content-box-item" v-for="(v, k) in newsList" :key="k" @click="jumpUrl(v.url)">
-          <div>{{ v.type | msgType }}</div>
-          <div class="content-box-msg">
-            {{ v.title }}
+          <img class="icon" :src="icon(v.type)" alt="" />
+          <div class="content-box-right">
+            <div class="content-box-type">{{ v.type | msgType }}</div>
+            <div class="content-box-msg">
+              {{ v.title }}
+            </div>
           </div>
+
           <!-- <div class="content-box-time">{{ v.time }}</div> -->
         </div>
       </template>
@@ -167,27 +171,39 @@ export default {
     jumpUrl(url) {
       this.$router.push({ path: url });
     },
+    icon(type) {
+      return require(`@/assets/images/news-${type}.png`);
+    },
   },
 };
 </script>
 
 <style scoped lang="scss">
-.layout-navbars-breadcrumb-user-news {
-  width: 230px;
 
+.layout-navbars-breadcrumb-user-news {
+  width: 320px;
+  padding: 8px 14px 14px;
   .head-box {
     display: flex;
-    border-bottom: 1px solid var(--prev-border-color-lighter);
+    // border-bottom: 1px solid var(--prev-border-color-lighter);
     box-sizing: border-box;
     color: var(--prev-color-text-primary);
     justify-content: space-between;
-    height: 35px;
+    // height: 35px;
     align-items: center;
+    .head-box-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: #333333;
+      line-height: 13px;
+    }
     .head-box-btn {
       color: var(--prev-color-primary);
       font-size: 13px;
       cursor: pointer;
       opacity: 0.8;
+      font-weight: 400;
+      line-height: 13px;
       &:hover {
         opacity: 1;
       }
@@ -196,27 +212,45 @@ export default {
   .content-box {
     font-size: 13px;
     .content-box-item {
-      padding-top: 12px;
+      padding-top: 24px;
       cursor: pointer;
+      display: flex;
+      align-items: center;
       &:last-of-type {
-        padding-bottom: 12px;
+        // padding-bottom: 12px;
+      }
+      .icon {
+        width: 26px;
+        height: 26px;
+        margin-right: 10px;
+      }
+      .content-box-right {
+      }
+      .content-box-type {
+        font-size: 13px;
+        font-weight: 500;
+        color: #333333;
+        line-height: 13px;
       }
       .content-box-msg {
-        color: var(--prev-color-text-secondary);
-        margin-top: 5px;
+        margin-top: 6px;
         margin-bottom: 5px;
+        font-size: 13px;
+        font-weight: 400;
+        color: #666666;
+        line-height: 13px;
       }
       .content-box-time {
         color: var(--prev-color-text-secondary);
       }
     }
     .content-box-empty {
-      width: 230px;
-      height: 260px;
+      width: 320px;
+      height: 200px;
       display: flex;
+      align-items: center;
+      justify-content: center;
       .content-box-empty-margin {
-        margin: auto;
-        text-align: center;
         i {
           font-size: 60px;
         }

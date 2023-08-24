@@ -68,61 +68,96 @@ export default {
 </script>
 
 <style lang="stylus" scoped>
-.goods_detail
-    .goods_detail_wrapper{
-        z-index 20
-        position fixed
-        left 50%
-        top 50%
-        transform translate(-50%,-50%)
-        width 375px
-        background #F0F2F5
+.goods_detail {
+  .goods_detail_wrapper {
+    background: url('../../../../assets/images/phonebg.png') no-repeat center top !important;
+    background-size: 375px 640px !important;
+    padding: 50px 20px;
+    z-index: 20;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 375px;
+    background: #F0F2F5;
+  }
+
+  .title-box {
+    width: 335px;
+    height: 46px;
+    line-height: 46px;
+    background: #fff;
+    text-align: center;
+    color: #333;
+    font-size: 16px;
+  }
+
+  .swiper-box {
+    // height: 375px;
+
+    .demo-carousel {
+      width: 333px;
+      // height: 375px;
+
+      img {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
     }
-    .title-box{
-        height:46px
-        line-height 46px
-        background #fff
-        text-align center
-        color #333
-        font-size 16px
+  }
+
+  .goods_info {
+    width: 332px;
+    padding: 15px;
+    background: #fff;
+
+    .number-wrapper {
+      display: flex;
+      align-items: center;
+
+      .price {
+        color: #FF3838;
+        font-size: 25px;
+
+        span {
+          font-size: 15px;
+        }
+      }
+
+      .old-price {
+        font-size: 15px;
+        margin-left: 10px;
+        color: #333333;
+      }
     }
-    .swiper-box
-        height 375px
-        .demo-carousel
-            width 375px
-            height 375px
-            img
-                width 100%
-                height 100%
-                display block
-    .goods_info
-        padding 15px
-        background #fff
-        .number-wrapper
-            display flex
-            align-items center
-            .price
-                color #FF3838
-                font-size 25px
-                span
-                    font-size 15px
-            .old-price
-                font-size 15px
-                margin-left 10px
-                color #333333
-        .name
-            font-size 16px
-            color #333
-        .msg
-            display flex
-            align-items center
-            justify-content space-between
-            margin-top 10px
-            .item
-                color #999999
-                font-size 14px
-    .con-box
-        margin-top 10px
-        padding-bottom 20px
-        background: #f0f2f5;
+
+    .name {
+      font-size: 16px;
+      color: #333;
+    }
+
+    .msg {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+
+      .item {
+        color: #999999;
+        font-size: 14px;
+      }
+    }
+  }
+
+  .con-box {
+    margin-top: 10px;
+    padding-bottom: 20px;
+    background: #f0f2f5;
+    width: 335px;
+   .content /deep/ video{
+      width 100% !important
+    }
+  }
+}
 </style>

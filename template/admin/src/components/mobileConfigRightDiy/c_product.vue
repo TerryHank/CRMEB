@@ -138,7 +138,7 @@ export default {
     },
     sliderChange(index) {
       this.configData.tabCur = index;
-      this.$emit('getConfig', { name: 'product', indexs: index });
+      // this.$emit('getConfig', { name: 'product', indexs: index });
     },
     activeBtn(index) {
       this.configData.tabCur = index;

@@ -3,7 +3,7 @@
     <el-row>
       <el-col v-if="statisticsData" class="br" v-bind="grid">
         <div>
-          <div class="title mb15">今日订单金额</div>
+          <h4 class="title mb15">今日订单金额</h4>
           <div class="price">
             ￥<i>{{ statisticsData.left.series[0].money }}</i>
           </div>

@@ -4,30 +4,30 @@
       <div class="acea-row row-middle">
         <span class="label_text">时间选择：</span>
         <el-date-picker
-            clearable
-            v-model="timeVal"
-            type="daterange"
-            :editable="false"
-            @change="onchangeTime"
-            format="yyyy/MM/dd"
-            value-format="yyyy/MM/dd"
-            start-placeholder="开始日期"
-            end-placeholder="结束日期"
-            :picker-options="pickerOptions"
-            style="width: 250px"
-            class="mr20"
+          clearable
+          v-model="timeVal"
+          type="daterange"
+          :editable="false"
+          @change="onchangeTime"
+          format="yyyy/MM/dd"
+          value-format="yyyy/MM/dd"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
+          :picker-options="pickerOptions"
+          style="width: 250px"
+          class="mr20"
         ></el-date-picker>
       </div>
     </el-card>
     <cards-data :cardLists="cardLists" v-if="cardLists.length >= 0"></cards-data>
     <el-card class="ivu-mb-16" :bordered="false" shadow="never">
-      <h3>营业趋势</h3>
+      <h4 class="header-title">营业趋势</h4>
       <echarts-new :option-data="optionData" :styles="style" height="100%" width="100%" v-if="optionData"></echarts-new>
     </el-card>
     <div class="code-row-bg">
       <el-card :bordered="false" shadow="never" class="ivu-mt">
         <div class="acea-row row-between-wrapper">
-          <h3 class="header-title">订单来源分析</h3>
+          <h4 class="header-title">订单来源分析</h4>
           <div class="change-style" @click="echartLeft = !echartLeft">切换样式</div>
         </div>
         <div class="ech-box">
@@ -67,7 +67,7 @@
       </el-card>
       <el-card :bordered="false" shadow="never" class="ivu-mt">
         <div class="acea-row row-between-wrapper">
-          <h3 class="header-title">订单类型分析</h3>
+          <h4 class="header-title">订单类型分析</h4>
           <div class="change-style" @click="echartRight = !echartRight">切换样式</div>
         </div>
         <div class="ech-box">
@@ -115,7 +115,7 @@ import echartsNew from '@/components/echartsNew/index';
 import { getBasic, getTrend, getChannel, getType } from '@/api/statistic';
 import { formatDate } from '@/utils/validate';
 import echartsFrom from '@/components/echarts/index';
-import timeOptions from "@/libs/timeOptions";
+import timeOptions from '@/libs/timeOptions';
 
 export default {
   name: 'index',
@@ -167,7 +167,7 @@ export default {
     };
   },
   created() {
-    console.log(this.$timeOptions)
+    console.log(this.$timeOptions);
     // this.getTrend();
     const end = new Date();
     const start = new Date();

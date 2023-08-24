@@ -21,8 +21,8 @@
                   > -->
                   <span class="file-name">
                     <img class="icon" src="@/assets/images/file.jpg" />
-                    {{ data.name }}</span
-                  >
+                    <span class="name line1">{{ data.name }}</span>
+                  </span>
                   <span>
                     <el-dropdown @command="(command) => clickMenu(data, command)">
                       <i class="el-icon-more el-icon--right"></i>
@@ -525,7 +525,7 @@ export default {
     // 分类列表树
     getList(type) {
       let data = {
-        title: '全部图片',
+        name: '全部图片',
         id: '',
         pid: 0,
       };
@@ -865,10 +865,13 @@ export default {
 
     .tree {
       min-height: 374px;
-      max-height: 600px;
+      max-height: 550px;
       /deep/ .file-name {
         display: flex;
         align-items: center;
+        .name {
+          max-width: 7em;
+        }
         .icon {
           width: 12px;
           height: 12px;
@@ -962,6 +965,9 @@ export default {
   overflow-x: hidden;
   overflow-y: auto;
   min-height: 463px;
+}
+.conter .pictrueList.is-modal {
+  max-height: 470px;
 }
 .right-col {
   // flex: 1;

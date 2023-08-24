@@ -2,7 +2,7 @@
   <el-card :bordered="false" shadow="never" class="ivu-mt-16" v-loading="spinShow">
     <div class="acea-row row-between-wrapper">
       <div class="header-title mb20">
-        用户概况
+        <h4>用户概况</h4>
         <el-tooltip placement="right-start">
           <i class="el-icon-question ml10"></i>
           <div slot="content">
@@ -43,8 +43,8 @@
                   >{{ item.list.percent }}%</i
                 >
                 <i
-                    :style="{'color':Number(item.list.percent) >= 0 ? '#F5222D' : '#39C15B'}"
-                    :class="[Number(item.list.percent) >= 0 ? 'el-icon-caret-top' : 'el-icon-caret-bottom']"
+                  :style="{ color: Number(item.list.percent) >= 0 ? '#F5222D' : '#39C15B' }"
+                  :class="[Number(item.list.percent) >= 0 ? 'el-icon-caret-top' : 'el-icon-caret-bottom']"
                 />
               </span>
             </div>

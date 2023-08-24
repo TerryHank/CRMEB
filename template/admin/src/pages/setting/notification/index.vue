@@ -11,7 +11,7 @@
           />
         </el-tabs>
       </div>
-      <el-row class="mb20" v-if="currentTab == 1">
+      <el-row class="mb14" v-if="currentTab == 1">
         <el-col>
           <el-button v-auth="['app-wechat-template-sync']" type="primary" @click="routineTemplate"
             >同步小程序订阅消息</el-button
@@ -23,14 +23,14 @@
       </el-row>
       <el-alert v-if="currentTab == 1" closable>
         <template slot="title">
-          1、公众号：登录微信公众号后台，选择模版消息，将模版消息的所在行业修改副行业为《其他/其他》<br />
-          2、小程序：登录微信小程序后台，基本设置，服务类目增加《生活服务> 百货/超市/便利店》
+          公众号：登录微信公众号后台，基本设置，服务类目增加《生活服务> 百货/超市/便利店》<br />
+          小程序：登录微信小程序后台，基本设置，服务类目增加《生活服务> 百货/超市/便利店》
         </template>
       </el-alert>
       <el-table
         :data="levelLists"
         ref="table"
-        class="mt25"
+        class="mt14"
         v-loading="loading"
         highlight-current-row
         no-userFrom-text="暂无数据"

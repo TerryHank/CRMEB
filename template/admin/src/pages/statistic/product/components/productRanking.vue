@@ -1,7 +1,7 @@
 <template>
   <el-card :bordered="false" shadow="never" class="ivu-mt-16">
     <div class="acea-row row-between-wrapper mb20">
-      <div class="header-title">商品排行</div>
+      <h4 class="header-title">商品排行</h4>
       <div class="acea-row">
         <el-select v-model="formValidate.sort" style="width: 200px" class="mr20" @change="changeMenu">
           <el-option v-for="item in list" :value="item.val" :key="item.val" :label="item.name"></el-option>
@@ -17,13 +17,17 @@
           range-separator="-"
           start-placeholder="开始日期"
           end-placeholder="结束日期"
-
           class="mr20"
         ></el-date-picker>
         <el-button type="primary" class="mr20" @click="getList">查询</el-button>
       </div>
     </div>
     <el-table ref="selection" :data="tabList" v-loading="loading" empty-text="暂无数据" highlight-current-row>
+        <el-table-column label="ID" min-width="80">
+        <template slot-scope="scope">
+          <span>{{ scope.row.product_id }}</span>
+        </template>
+      </el-table-column>
       <el-table-column label="商品图片" min-width="90">
         <template slot-scope="scope">
           <div class="tabBox_img" v-viewer>
@@ -36,47 +40,47 @@
           <span>{{ scope.row.store_name }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="浏览量" min-width="130">
+      <el-table-column label="浏览量" min-width="90">
         <template slot-scope="scope">
           <span>{{ scope.row.visit }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="访客数" min-width="130">
+      <el-table-column label="访客数" min-width="90">
         <template slot-scope="scope">
           <span>{{ scope.row.user }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="加购件数" min-width="130">
+      <el-table-column label="加购件数" min-width="90">
         <template slot-scope="scope">
           <span>{{ scope.row.cart }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="下单件数" min-width="130">
+      <el-table-column label="下单件数" min-width="90">
         <template slot-scope="scope">
           <span>{{ scope.row.orders }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="支付件数" min-width="130">
+      <el-table-column label="支付件数" min-width="90">
         <template slot-scope="scope">
           <span>{{ scope.row.pay }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="支付金额" min-width="130">
+      <el-table-column label="支付金额" min-width="110">
         <template slot-scope="scope">
           <span>{{ scope.row.price }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="毛利率(%)" min-width="130">
+      <!-- <el-table-column label="毛利率(%)" min-width="130">
         <template slot-scope="scope">
           <span v-text="$tools.accMul(scope.row.profit, 100).toFixed(2) + '%'"></span>
         </template>
-      </el-table-column>
-      <el-table-column label="收藏数" min-width="130">
+      </el-table-column> -->
+      <el-table-column label="收藏数" min-width="90">
         <template slot-scope="scope">
           <span>{{ scope.row.collect }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="访客-支付转化率(%)" min-width="130">
+      <el-table-column label="访客-支付转化率(%)" min-width="140">
         <template slot-scope="scope">
           <span>{{ $tools.accMul(scope.row.changes, 100) + '%' }}</span>
         </template>
@@ -143,10 +147,10 @@ export default {
           val: 'price',
           name: '支付金额',
         },
-        {
-          val: 'profit',
-          name: '毛利率',
-        },
+        // {
+        //   val: 'profit',
+        //   name: '毛利率',
+        // },
         {
           val: 'collect',
           name: '收藏数',

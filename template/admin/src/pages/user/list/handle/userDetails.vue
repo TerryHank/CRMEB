@@ -19,51 +19,59 @@
       </div>
       <el-row justify="space-between" class="mt14">
         <el-col :span="24">
-          <el-tabs v-model="activeName" @tab-click="changeTab">
-            <el-tab-pane :name="item.val" v-for="(item, index) in list" :key="index" :label="item.label"></el-tab-pane>
+          <el-tabs type="border-card" v-model="activeName" @tab-click="changeTab">
+            <el-tab-pane :name="item.val" v-for="(item, index) in list" :key="index" :label="item.label">
+              <template v-if="activeName === 'user'">
+                <userEditForm
+                  ref="editForm"
+                  :userId="userId"
+                  @success="getDetails(userId)"
+                  v-if="isEdit"
+                ></userEditForm>
+                <user-info :ps-info="psInfo" v-else></user-info>
+              </template>
+              <template v-else>
+                <el-table
+                  class="mt20"
+                  :data="userLists"
+                  max-height="400"
+                  ref="table"
+                  v-loading="loading"
+                  no-userFrom-text="暂无数据"
+                  no-filtered-userFrom-text="暂无筛选结果"
+                >
+                  <el-table-column :label="item.title" min-width="120" v-for="(item, index) in columns" :key="index">
+                    <template slot-scope="scope">
+                      <template v-if="item.key">
+                        <div>
+                          <span>{{ scope.row[item.key] }}</span>
+                        </div>
+                      </template>
+                      <template v-else-if="item.slot === 'number'">
+                        <div :class="scope.row.pm ? 'plusColor' : 'reduceColor'">
+                          {{ scope.row.pm ? '+' + scope.row.number : '-' + scope.row.number }}
+                        </div>
+                      </template>
+                    </template>
+                  </el-table-column>
+                </el-table>
+                <div class="acea-row row-right page">
+                  <pagination
+                    v-if="total"
+                    :total="total"
+                    :page.sync="userFrom.page"
+                    :limit.sync="userFrom.limit"
+                    @pagination="changeType"
+                  />
+                </div>
+              </template>
+            </el-tab-pane>
           </el-tabs>
         </el-col>
 
-        <el-col :span="24">
-          <template v-if="activeName === 'user'">
-            <userEditForm ref="editForm" :userId="userId" @success="getDetails(userId)" v-if="isEdit"></userEditForm>
-            <user-info :ps-info="psInfo" v-else></user-info>
-          </template>
-          <template v-else>
-            <el-table
-              :data="userLists"
-              max-height="400"
-              ref="table"
-              v-loading="loading"
-              no-userFrom-text="暂无数据"
-              no-filtered-userFrom-text="暂无筛选结果"
-            >
-              <el-table-column :label="item.title" min-width="120" v-for="(item, index) in columns" :key="index">
-                <template slot-scope="scope">
-                  <template v-if="item.key">
-                    <div>
-                      <span>{{ scope.row[item.key] }}</span>
-                    </div>
-                  </template>
-                  <template v-else-if="item.slot === 'number'">
-                    <div :class="scope.row.pm ? 'plusColor' : 'reduceColor'">
-                      {{ scope.row.pm ? '+' + scope.row.number : '-' + scope.row.number }}
-                    </div>
-                  </template>
-                </template>
-              </el-table-column>
-            </el-table>
-            <div class="acea-row row-right page">
-              <pagination
-                v-if="total"
-                :total="total"
-                :page.sync="userFrom.page"
-                :limit.sync="userFrom.limit"
-                @pagination="changeType"
-              />
-            </div>
-          </template>
-        </el-col>
+        <!-- <el-col :span="24">
+          
+        </el-col> -->
       </el-row>
     </el-drawer>
   </div>
@@ -352,8 +360,46 @@ export default {
     height: 100%;
   }
 }
+/deep/.el-drawer__body {
+  padding: 20px 0;
+}
+/deep/.el-tabs--border-card > .el-tabs__content {
+  padding: 0 35px;
+}
+/deep/.el-tabs--border-card > .el-tabs__header,
+/deep/.el-tabs--border-card > .el-tabs__header .el-tabs__item:active {
+  border: none;
+  height: 40px;
+}
+/deep/.el-tabs--border-card > .el-tabs__header .el-tabs__item.is-active {
+  border: none;
+  border-top: 2px solid var(--prev-color-primary);
+  font-size: 13px;
+  font-weight: 500;
+  color: #303133;
+  line-height: 16px;
+}
+/deep/.el-tabs--border-card > .el-tabs__header .el-tabs__item {
+  border: none;
+}
+/deep/.el-tabs--border-card > .el-tabs__header .el-tabs__item {
+  margin-top: 0;
+  transition: none;
+  height: 40px !important;
+  line-height: 40px !important;
+  width: 92px !important;
+  font-size: 13px;
+  font-weight: 400;
+  color: #303133;
+  line-height: 16px;
+}
+/deep/.el-tabs--border-card {
+  border: none;
+  box-shadow: none;
+}
 .head {
   position: relative;
+  padding: 0 35px;
   .edit-btn {
     position: absolute;
     right: 10px;

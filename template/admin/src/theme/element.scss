@@ -120,6 +120,10 @@
 
 /* 下拉选择器/时间选择器滚动条
 ------------------------------- */
+.el-table__body tr.current-row > td.el-table__cell,
+.vxe-table--render-default .vxe-body--row.row--current {
+  background-color: var(--prev-color-primary-light-9) !important;
+}
 .el-select-dropdown .el-scrollbar__wrap,
 .el-picker-panel .el-scrollbar__wrap {
   overflow-x: scroll !important;

@@ -92,7 +92,12 @@
               style="width: 60%"
               @change="expressTempChange"
             >
-              <el-option v-for="(item, i) in expressTemp" :value="item.temp_id" :key="i">{{ item.title }}</el-option>
+              <el-option
+                v-for="(item, i) in expressTemp"
+                :value="item.temp_id"
+                :key="i"
+                :label="item.title"
+              ></el-option>
             </el-select>
             <Button v-if="formItem.express_temp_id" type="text" @click="preview">预览</Button>
           </el-form-item>
@@ -648,11 +653,7 @@ export default {
       if (this.temp === undefined) {
         this.temp = {};
       }
-      console.log(this.temp);
     },
-    // inited (viewer) {
-    //     this.$viewer = viewer;
-    // },
     preview() {
       this.$refs.viewer.$viewer.show();
       // this.$viewer.show();

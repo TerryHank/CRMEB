@@ -5,7 +5,7 @@
       :visible.sync="getThemeConfig.isDrawer"
       direction="rtl"
       destroy-on-close
-      size="300px"
+      size="320px"
       @close="onDrawerClose"
     >
       <el-scrollbar class="layout-breadcrumb-seting-bar">
@@ -533,14 +533,18 @@ body .v-modal {
 .mr5 {
   margin-right: 5px;
 }
+/deep/ .el-drawer__header {
+  margin-bottom: 0;
+}
 /deep/ .el-radio-button--mini .el-radio-button__inner {
   padding: 7px 8px;
 }
 .layout-breadcrumb-seting-bar {
-  height: calc(100vh - 50px);
+  // height: calc(100vh - 50px);
   padding: 0 15px;
   ::v-deep .el-scrollbar__view {
-    overflow-x: auto !important;
+    // overflow-x: auto !important;
+    overflow-x: hidden;
   }
   .layout-breadcrumb-seting-bar-flex {
     display: flex;

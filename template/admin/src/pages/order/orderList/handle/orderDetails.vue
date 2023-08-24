@@ -42,7 +42,7 @@
             </li>
           </ul>
         </div>
-        <el-tabs v-model="activeName" @tab-click="tabClick">
+        <el-tabs type="border-card" v-model="activeName" @tab-click="tabClick">
           <el-tab-pane label="订单信息" name="detail">
             <div class="section">
               <div class="title">用户信息</div>
@@ -152,7 +152,7 @@
             </div>
           </el-tab-pane>
           <el-tab-pane label="商品信息" name="goods">
-            <el-table :data="orderDatalist.orderInfo.cartInfo">
+            <el-table class="mt20" :data="orderDatalist.orderInfo.cartInfo">
               <el-table-column label="商品信息" min-width="300">
                 <template slot-scope="scope">
                   <div class="tab">
@@ -205,7 +205,7 @@
             </el-table>
           </el-tab-pane>
           <el-tab-pane label="订单记录" name="orderList">
-            <el-table :data="recordData" v-loading="loading" empty-text="暂无数据" highlight-current-row>
+            <el-table class="mt20" :data="recordData" v-loading="loading" empty-text="暂无数据" highlight-current-row>
               <el-table-column label="订单ID" min-width="100">
                 <template slot-scope="scope">
                   <span>{{ scope.row.oid }}</span>
@@ -338,7 +338,8 @@ export default {
   line-height: 40px !important;
 }
 .head {
-  padding: 30px 0px 25px;
+  padding: 0 35px 24px;
+
   .full {
     display: flex;
     align-items: center;
@@ -417,7 +418,7 @@ export default {
   border-bottom: 1px dashed #eeeeee;
   .title {
     padding-left: 10px;
-    border-left: 3px solid #1890ff;
+    border-left: 3px solid var(--prev-color-primary);
     font-size: 15px;
     line-height: 15px;
     color: #303133;
@@ -473,5 +474,42 @@ export default {
 }
 .gary {
   color: #aaa;
+}
+/deep/.el-drawer__body {
+  padding: 20px 0;
+}
+/deep/.el-tabs--border-card > .el-tabs__content {
+  padding: 0 35px;
+}
+/deep/.el-tabs--border-card > .el-tabs__header,
+/deep/.el-tabs--border-card > .el-tabs__header .el-tabs__item:active {
+  border: none;
+  height: 40px;
+}
+/deep/.el-tabs--border-card > .el-tabs__header .el-tabs__item.is-active {
+  border: none;
+  border-top: 2px solid var(--prev-color-primary);
+  font-size: 13px;
+  font-weight: 500;
+  color: #303133;
+  line-height: 16px;
+}
+/deep/.el-tabs--border-card > .el-tabs__header .el-tabs__item {
+  border: none;
+}
+/deep/.el-tabs--border-card > .el-tabs__header .el-tabs__item {
+  margin-top: 0;
+  transition: none;
+  height: 40px !important;
+  line-height: 40px !important;
+  width: 92px !important;
+  font-size: 13px;
+  font-weight: 400;
+  color: #303133;
+  line-height: 16px;
+}
+/deep/.el-tabs--border-card {
+  border: none;
+  box-shadow: none;
 }
 </style>

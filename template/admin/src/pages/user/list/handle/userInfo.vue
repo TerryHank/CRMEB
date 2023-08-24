@@ -149,7 +149,7 @@ export default {
 
     &-hd {
       padding-left: 10px;
-      border-left: 3px solid #1890ff;
+      border-left: 3px solid var(--prev-color-primary);
       font-weight: 500;
       font-size: 14px;
       line-height: 16px;

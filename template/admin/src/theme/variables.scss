@@ -569,6 +569,9 @@
     font-weight: 500;
     color: #303133;
   }
+  .el-table .el-table__header-wrapper {
+    border-radius: 4px;
+  }
   /* Tag 标签
 ------------------------------- */
   // primary
@@ -1000,6 +1003,12 @@
     border-bottom: 1px solid var(--prev-border-color-lighter);
     color: var(--prev-color-text-primary);
   }
+}
+.el-drawer__header > :first-child {
+  font-size: 14px;
+  font-weight: 500;
+  color: #303133;
+  line-height: 14px;
 }
 
 /* Alert 警告

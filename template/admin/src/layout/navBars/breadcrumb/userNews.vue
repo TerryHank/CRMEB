@@ -234,7 +234,6 @@ export default {
       }
       .content-box-msg {
         margin-top: 6px;
-        margin-bottom: 5px;
         font-size: 13px;
         font-weight: 400;
         color: #666666;
@@ -245,13 +244,14 @@ export default {
       }
     }
     .content-box-empty {
-      width: 320px;
+      width: 292px;
       height: 200px;
       display: flex;
       align-items: center;
       justify-content: center;
       .content-box-empty-margin {
         i {
+          color: var(--prev-color-primary);
           font-size: 60px;
         }
       }

@@ -13,7 +13,7 @@
         </div>
         <div class="edit-btn">
           <el-button v-if="!isEdit" type="primary" @click="edit">编辑</el-button>
-          <el-button v-if="isEdit" class="mr20" @click="edit">取消</el-button>
+          <el-button v-if="isEdit" @click="edit">取消</el-button>
           <el-button v-if="isEdit" type="primary" @click="editSave">保存</el-button>
         </div>
       </div>

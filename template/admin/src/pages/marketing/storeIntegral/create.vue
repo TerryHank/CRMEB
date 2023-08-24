@@ -159,7 +159,7 @@
                     :data="specsData"
                     border
                     :row-key="getRowKeys"
-                    class="mt25"
+                    class="mt14"
                     highlight-current-row
                     @selection-change="changeCheckbox"
                   >

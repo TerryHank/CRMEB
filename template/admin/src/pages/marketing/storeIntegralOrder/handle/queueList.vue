@@ -54,7 +54,7 @@
           </el-col>
         </el-row>
       </el-form>
-      <el-table class="mt25" height="530" :data="data1" v-loading="loading">
+      <el-table class="mt14" height="530" :data="data1" v-loading="loading">
         <el-table-column label="ID" width="80">
           <template slot-scope="scope">
             <span>{{ scope.row.id }}</span>
@@ -116,7 +116,7 @@
       </div>
     </el-card>
     <el-dialog :visible.sync="modal1" width="900px">
-      <el-table height="500" class="mt25" :data="data2" v-loading="loading2">
+      <el-table height="500" class="mt14" :data="data2" v-loading="loading2">
         <el-table-column
           :label="item.title"
           :min-width="item.minWidth || 100"

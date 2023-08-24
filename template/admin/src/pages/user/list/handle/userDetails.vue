@@ -17,7 +17,7 @@
           <el-button v-if="isEdit" type="primary" @click="editSave">保存</el-button>
         </div>
       </div>
-      <el-row justify="space-between" class="mt25">
+      <el-row justify="space-between" class="mt14">
         <el-col :span="24">
           <el-tabs v-model="activeName" @tab-click="changeTab">
             <el-tab-pane :name="item.val" v-for="(item, index) in list" :key="index" :label="item.label"></el-tab-pane>

@@ -21,7 +21,7 @@
         :data="tabList"
         v-loading="loading"
         empty-text="暂无数据"
-        class="mt20"
+        class="mt14"
       >
         <el-table-column label="文件/文件夹名" min-width="150">
           <template slot-scope="scope">

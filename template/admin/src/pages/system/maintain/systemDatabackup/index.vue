@@ -3,66 +3,66 @@
     <el-card :bordered="false" :body-style="{ padding: '0 20px 20px' }">
       <el-tabs>
         <el-tab-pane label="数据库列表">
-<!--          <el-card :bordered="false" shadow="never" class="tableBox">-->
-            <div class="mb10">
-              <!--              <span class="ivu-pl-8 mr10">数据库表列表</span>-->
-              <el-button type="primary" class="mr10" @click="getBackup">备份</el-button>
-              <el-button type="primary" class="mr10" @click="getOptimize">优化表</el-button>
-              <el-button type="primary" class="mr10" @click="getRepair">修复表</el-button>
-              <el-button type="primary" class="mr10" @click="exportData(1)">导出文件</el-button>
-            </div>
-            <el-table
-              ref="selection"
-              :data="tabList2"
-              v-loading="loading"
-              empty-text="暂无数据"
-              @select="onSelectTab"
-              @select-all="onSelectTab"
-              class="mt16"
-            >
-              <el-table-column type="selection" width="55"> </el-table-column>
-              <el-table-column label="表名称" min-width="100">
-                <template slot-scope="scope">
-                  <span>{{ scope.row.name }}</span>
-                </template>
-              </el-table-column>
-              <el-table-column label="备注" min-width="100">
-                <template slot-scope="scope">
-                  <div class="mark">
-                    <div v-if="scope.row.is_edit" class="table-mark" @click="isEditMark(scope.row)">
-                      {{ scope.row.comment }}
-                    </div>
-                    <el-input ref="mark" v-else v-model="scope.row.comment" @blur="isEditBlur(scope.row, 0)"></el-input>
+          <!--          <el-card :bordered="false" shadow="never" class="tableBox">-->
+          <div class="mb10">
+            <!--              <span class="ivu-pl-8 mr10">数据库表列表</span>-->
+            <el-button type="primary" class="mr10" @click="getBackup">备份</el-button>
+            <el-button type="primary" class="mr10" @click="getOptimize">优化表</el-button>
+            <el-button type="primary" class="mr10" @click="getRepair">修复表</el-button>
+            <el-button type="primary" class="mr10" @click="exportData(1)">导出文件</el-button>
+          </div>
+          <el-table
+            ref="selection"
+            :data="tabList2"
+            v-loading="loading"
+            empty-text="暂无数据"
+            @select="onSelectTab"
+            @select-all="onSelectTab"
+            class="mt14"
+          >
+            <el-table-column type="selection" width="55"> </el-table-column>
+            <el-table-column label="表名称" min-width="100">
+              <template slot-scope="scope">
+                <span>{{ scope.row.name }}</span>
+              </template>
+            </el-table-column>
+            <el-table-column label="备注" min-width="100">
+              <template slot-scope="scope">
+                <div class="mark">
+                  <div v-if="scope.row.is_edit" class="table-mark" @click="isEditMark(scope.row)">
+                    {{ scope.row.comment }}
                   </div>
-                </template>
-              </el-table-column>
-              <el-table-column label="类型" min-width="100">
-                <template slot-scope="scope">
-                  <span>{{ scope.row.engine }}</span>
-                </template>
-              </el-table-column>
-              <el-table-column label="大小" min-width="100">
-                <template slot-scope="scope">
-                  <span>{{ scope.row.data_length }}</span>
-                </template>
-              </el-table-column>
-              <el-table-column label="更新时间" min-width="100">
-                <template slot-scope="scope">
-                  <span>{{ scope.row.update_time }}</span>
-                </template>
-              </el-table-column>
-              <el-table-column label="行数" min-width="100">
-                <template slot-scope="scope">
-                  <span>{{ scope.row.rows }}</span>
-                </template>
-              </el-table-column>
-              <el-table-column label="操作" fixed="right" width="70">
-                <template slot-scope="scope">
-                  <a @click="Info(scope.row)">详情</a>
-                </template>
-              </el-table-column>
-            </el-table>
-<!--          </el-card>-->
+                  <el-input ref="mark" v-else v-model="scope.row.comment" @blur="isEditBlur(scope.row, 0)"></el-input>
+                </div>
+              </template>
+            </el-table-column>
+            <el-table-column label="类型" min-width="100">
+              <template slot-scope="scope">
+                <span>{{ scope.row.engine }}</span>
+              </template>
+            </el-table-column>
+            <el-table-column label="大小" min-width="100">
+              <template slot-scope="scope">
+                <span>{{ scope.row.data_length }}</span>
+              </template>
+            </el-table-column>
+            <el-table-column label="更新时间" min-width="100">
+              <template slot-scope="scope">
+                <span>{{ scope.row.update_time }}</span>
+              </template>
+            </el-table-column>
+            <el-table-column label="行数" min-width="100">
+              <template slot-scope="scope">
+                <span>{{ scope.row.rows }}</span>
+              </template>
+            </el-table-column>
+            <el-table-column label="操作" fixed="right" width="70">
+              <template slot-scope="scope">
+                <a @click="Info(scope.row)">详情</a>
+              </template>
+            </el-table-column>
+          </el-table>
+          <!--          </el-card>-->
           <!-- 详情模态框-->
           <el-drawer
             :visible.sync="modals"
@@ -122,51 +122,49 @@
           </el-drawer>
         </el-tab-pane>
         <el-tab-pane label="备份列表">
-          <el-card :bordered="false" shadow="never" class="">
-            <el-table
-              ref="selection"
-              :data="tabList"
-              :loading="loading3"
-              empty-text="暂无数据"
-              highlight-current-row
-              size="small"
-            >
-              <el-table-column label="备份名称" min-width="200">
-                <template slot-scope="scope">
-                  <span>{{ scope.row.filename }}</span>
-                </template>
-              </el-table-column>
-              <el-table-column label="part" min-width="100">
-                <template slot-scope="scope">
-                  <span>{{ scope.row.part }}</span>
-                </template>
-              </el-table-column>
-              <el-table-column label="大小" min-width="100">
-                <template slot-scope="scope">
-                  <span>{{ scope.row.size }}</span>
-                </template>
-              </el-table-column>
-              <el-table-column label="compress" min-width="100">
-                <template slot-scope="scope">
-                  <span>{{ scope.row.compress }}</span>
-                </template>
-              </el-table-column>
-              <el-table-column label="时间" min-width="100">
-                <template slot-scope="scope">
-                  <span>{{ scope.row.backtime }}</span>
-                </template>
-              </el-table-column>
-              <el-table-column label="操作" fixed="right" width="140">
-                <template slot-scope="scope">
-                  <a @click="ImportFile(scope.row)">导入</a>
-                  <el-divider direction="vertical"></el-divider>
-                  <a @click="del(scope.row, '删除该备份', scope.$index)">删除</a>
-                  <el-divider direction="vertical"></el-divider>
-                  <a @click="download(scope.row)">下载</a>
-                </template>
-              </el-table-column>
-            </el-table>
-          </el-card>
+          <el-table
+            ref="selection"
+            :data="tabList"
+            :loading="loading3"
+            empty-text="暂无数据"
+            highlight-current-row
+            size="small"
+          >
+            <el-table-column label="备份名称" min-width="200">
+              <template slot-scope="scope">
+                <span>{{ scope.row.filename }}</span>
+              </template>
+            </el-table-column>
+            <el-table-column label="part" min-width="100">
+              <template slot-scope="scope">
+                <span>{{ scope.row.part }}</span>
+              </template>
+            </el-table-column>
+            <el-table-column label="大小" min-width="100">
+              <template slot-scope="scope">
+                <span>{{ scope.row.size }}</span>
+              </template>
+            </el-table-column>
+            <el-table-column label="compress" min-width="100">
+              <template slot-scope="scope">
+                <span>{{ scope.row.compress }}</span>
+              </template>
+            </el-table-column>
+            <el-table-column label="时间" min-width="100">
+              <template slot-scope="scope">
+                <span>{{ scope.row.backtime }}</span>
+              </template>
+            </el-table-column>
+            <el-table-column label="操作" fixed="right" width="140">
+              <template slot-scope="scope">
+                <a @click="ImportFile(scope.row)">导入</a>
+                <el-divider direction="vertical"></el-divider>
+                <a @click="del(scope.row, '删除该备份', scope.$index)">删除</a>
+                <el-divider direction="vertical"></el-divider>
+                <a @click="download(scope.row)">下载</a>
+              </template>
+            </el-table-column>
+          </el-table>
         </el-tab-pane>
       </el-tabs>
     </el-card>

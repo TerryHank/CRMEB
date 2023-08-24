@@ -4,7 +4,7 @@
       <el-table
         :data="couponList"
         ref="table"
-        class="mt25"
+        class="mt20"
         v-loading="loading"
         highlight-current-row
         :row-key="getRowKey"

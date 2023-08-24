@@ -36,7 +36,7 @@
       >添加管理员</el-button>
       <el-table
         :data="list"
-        class="mt16"
+        class="mt14"
         no-userFrom-text="暂无数据"
         no-filtered-userFrom-text="暂无筛选结果"
         v-loading="loading"

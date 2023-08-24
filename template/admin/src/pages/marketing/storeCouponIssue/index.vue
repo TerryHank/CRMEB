@@ -45,7 +45,7 @@
       <el-table
         :data="tableList"
         ref="table"
-        class="mt16"
+        class="mt14"
         :loading="loading"
         highlight-current-row
         no-userFrom-text="暂无数据"

@@ -30,7 +30,7 @@
           highlight-current-row
           no-userFrom-text="暂无数据"
           no-filtered-userFrom-text="暂无筛选结果"
-          class="mt25"
+          class="mt14"
         >
           <el-table-column label="手机号" width="100">
             <template slot-scope="scope">
@@ -82,7 +82,7 @@
           highlight-current-row
           no-userFrom-text="暂无数据"
           no-filtered-userFrom-text="暂无筛选结果"
-          class="mt25"
+          class="mt14"
         >
           <el-table-column
             :label="item.title"

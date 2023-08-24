@@ -21,7 +21,7 @@
       <el-button type="primary" @click="addBatch">添加批次</el-button>
       <el-button @click="getMemberScan">卡密使用页面二维码</el-button>
       <el-table
-        class="mt16"
+        class="mt14"
         :data="tbody"
         v-loading="loading"
         highlight-current-row

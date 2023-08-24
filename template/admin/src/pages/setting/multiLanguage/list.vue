@@ -9,7 +9,7 @@
       <el-table
         :data="list"
         ref="table"
-        class="mt20"
+        class="mt14"
         v-loading="loading"
         highlight-current-row
         no-userFrom-text="暂无数据"

@@ -3,7 +3,7 @@
     <el-card :bordered="false" shadow="never" class="ivu-mt">
       <el-button type="primary" @click="addType">添加类型</el-button>
       <el-table
-        class="mt25"
+        class="mt14"
         :data="tbody"
         v-loading="loading"
         highlight-current-row

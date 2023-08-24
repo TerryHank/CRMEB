@@ -65,7 +65,7 @@
         highlight-current-row
         no-userFrom-text="暂无数据"
         no-filtered-userFrom-text="暂无筛选结果"
-        class="mt16"
+        class="mt14"
       >
         <el-table-column label="ID" min-width="50">
           <template slot-scope="scope">

@@ -37,7 +37,7 @@
       <el-table
         :data="levelLists"
         ref="table"
-        class="mt16"
+        class="mt14"
         :loading="loading"
         no-userFrom-text="暂无数据"
         no-filtered-userFrom-text="暂无筛选结果"

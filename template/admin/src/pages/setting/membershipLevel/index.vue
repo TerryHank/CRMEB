@@ -156,7 +156,7 @@
             <el-table
               :data="taskTabList"
               ref="table"
-              class="mt25"
+              class="mt14"
               v-loading="taskLoading"
               highlight-current-row
               no-userFrom-text="暂无数据"

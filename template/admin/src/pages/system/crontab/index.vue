@@ -8,7 +8,7 @@
         2、使用接口触发定时任务，建议每分钟调用一次，接口地址 https://您的域名/api/crontab/run
       </template>
     </el-alert>
-    <el-button type="primary" @click="addTask" class="mt16">添加定时任务</el-button>
+    <el-button type="primary" @click="addTask" class="mt14">添加定时任务</el-button>
     <el-table :data="tableData" :loading="loading" class="ivu-mt">
       <el-table-column label="标题" min-width="150">
         <template slot-scope="scope">

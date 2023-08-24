@@ -35,7 +35,7 @@
       <el-table
         :data="levelLists"
         ref="table"
-        class="mt25"
+        class="mt14"
         :loading="loading"
         highlight-current-row
         no-userFrom-text="暂无数据"

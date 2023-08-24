@@ -32,7 +32,7 @@
       <el-button v-auth="['product-save-cate']" type="primary" class="bnt" @click="addClass"
       >添加分类</el-button>
       <vxe-table
-        class="mt25"
+        class="mt14"
         highlight-hover-row
         :loading="loading"
         header-row-class-name="false"

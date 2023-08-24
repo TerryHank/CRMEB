@@ -71,7 +71,7 @@
       <el-table
         ref="table"
         :data="tableList"
-        class="ivu-mt mt25"
+        class="ivu-mt mt14"
         v-loading="loading"
         @on-sort-change="sortMethod"
         empty-text="暂无数据"

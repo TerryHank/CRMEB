@@ -66,7 +66,7 @@
       <el-table
         ref="table"
         :data="tableList"
-        class="ivu-mt mt16"
+        class="ivu-mt mt14"
         v-loading="loading"
         highlight-current-row
         :row-key="getRowKey"

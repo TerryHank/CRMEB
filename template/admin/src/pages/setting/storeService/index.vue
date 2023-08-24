@@ -118,7 +118,7 @@
           :loading="loading5"
           highlight-current-row
           no-userFrom-text="暂无数据"
-          class="mt20"
+          class="mt14"
           no-filtered-userFrom-text="暂无筛选结果"
           :data="tableList5"
         >

@@ -47,7 +47,7 @@
       <el-table
         ref="selection"
         :data="tableList"
-        class="mt16"
+        class="mt14"
         v-loading="loading"
         empty-text="暂无数据"
         highlight-current-row

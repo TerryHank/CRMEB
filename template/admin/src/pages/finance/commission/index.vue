@@ -48,7 +48,7 @@
         :loading="loading"
         empty-text="暂无数据"
         @on-sort-change="sortChanged"
-        class="mt16"
+        class="mt14"
       >
         <el-table-column label="用户信息" min-width="100">
           <template slot-scope="scope">

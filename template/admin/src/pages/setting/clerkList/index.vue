@@ -29,7 +29,7 @@
       <el-table
         :data="storeLists"
         ref="table"
-        class="mt25"
+        class="mt14"
         v-loading="loading"
         highlight-current-row
         no-userFrom-text="暂无数据"

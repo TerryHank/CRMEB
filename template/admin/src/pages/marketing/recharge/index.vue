@@ -54,7 +54,7 @@
             <el-table
               :data="sginList.list"
               ref="table"
-              class="mt25"
+              class="mt14"
               :loading="loading"
               highlight-current-row
               no-userFrom-text="暂无数据"

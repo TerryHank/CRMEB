@@ -24,7 +24,7 @@
       empty-text="暂无数据"
       @select="handleSelectRow"
       @select-all="handleSelectAll"
-      class="orderData mt16"
+      class="orderData mt14"
     >
       <el-table-column type="expand">
         <template slot-scope="scope">

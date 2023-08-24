@@ -36,7 +36,7 @@
         <el-table
           :data="tabList"
           ref="table"
-          class="mt25"
+          class="mt14"
           v-loading="loading"
           no-userFrom-text="暂无数据"
           no-filtered-userFrom-text="暂无筛选结果"

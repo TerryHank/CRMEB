@@ -35,7 +35,7 @@
           <el-table
             :data="userLists"
             ref="table"
-            class="mt25"
+            class="mt14"
             v-loading="loading"
             highlight-current-row
             no-formValidate-text="暂无数据"
@@ -121,7 +121,7 @@
       <el-table
         :data="clerkLists"
         ref="table"
-        class="mt25"
+        class="mt20"
         v-loading="loading"
         highlight-current-row
         no-formValidate-text="暂无数据"

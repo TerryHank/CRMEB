@@ -507,6 +507,9 @@ if (!function_exists('image_to_base64')) {
         $avatar = str_replace('https', 'http', $avatar);
         try {
             $url = parse_url($avatar);
+            if ($url['scheme'] . '://' . $url['host'] == sys_config('site_url')) {
+                return "data:image/jpeg;base64," . base64_encode(file_get_contents(public_path() . substr($url['path'], 1)));
+            }
             $url = $url['host'];
             $header = [
                 'User-Agent: Mozilla/5.0 (Windows NT 6.1; Win64; x64; rv:45.0) Gecko/20100101 Firefox/45.0',

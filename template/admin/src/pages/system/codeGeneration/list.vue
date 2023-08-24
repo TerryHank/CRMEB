@@ -6,7 +6,7 @@
       <el-table
         :data="tabList"
         ref="table"
-        class="mt25"
+        class="mt20"
         v-loading="loading"
         highlight-current-row
         no-userFrom-text="暂无数据"

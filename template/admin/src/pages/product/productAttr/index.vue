@@ -1,22 +1,22 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{ padding: 0 }">
       <div class="padding-add">
         <el-form
-            ref="artFrom"
-            :model="artFrom"
-            label-width="80px"
-            label-position="right"
-            class="tabform"
-            @submit.native.prevent
-            inline
+          ref="artFrom"
+          :model="artFrom"
+          label-width="80px"
+          label-position="right"
+          class="tabform"
+          @submit.native.prevent
+          inline
         >
           <el-form-item label="规格搜索：">
             <el-input
-                clearable
-                v-model="artFrom.rule_name"
-                placeholder="请输入规格名称"
-                class="form_content_width"
+              clearable
+              v-model="artFrom.rule_name"
+              placeholder="请输入规格名称"
+              class="form_content_width"
             ></el-input>
           </el-form-item>
           <el-form-item>
@@ -26,9 +26,7 @@
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
-      <el-button v-auth="['product-rule-save']" type="primary" @click="addAttr"
-      >添加商品规格</el-button
-      >
+      <el-button v-auth="['product-rule-save']" type="primary" @click="addAttr">添加商品规格</el-button>
       <el-button v-auth="['product-product-rule-delete']" @click="del(null, '批量删除规格')">批量删除</el-button>
       <el-table
         ref="table"
@@ -70,7 +68,7 @@
           <template slot-scope="scope">
             <a @click="edit(scope.row)">编辑</a>
             <el-divider direction="vertical"></el-divider>
-            <a @click="del(scope.row, '删除规格',scope.$index)">删除</a>
+            <a @click="del(scope.row, '删除规格', scope.$index)">删除</a>
           </template>
         </el-table-column>
       </el-table>
@@ -105,7 +103,7 @@ export default {
       },
       tableList: [],
       total: 0,
-      selectedIds: [], //选中合并项的id
+      selectedIds: new Set(), //选中合并项的id
       ids: [],
       multipleSelection: [],
     };

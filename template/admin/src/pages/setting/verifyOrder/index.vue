@@ -21,7 +21,7 @@
           </el-form-item>
           <el-form-item label="筛选条件：">
             <el-input enter-button placeholder="请输入搜索内容" v-model="formValidate.real_name"  class="form_content_width">
-              <el-select v-model="field_key" slot="prepend" style="width: 80px">
+              <el-select v-model="field_key" slot="prepend" style="width: 100px">
                 <el-option value="all" label="全部"></el-option>
                 <el-option value="order_id" label="订单号"></el-option>
                 <el-option value="uid" label="UID"></el-option>

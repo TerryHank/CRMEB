@@ -130,7 +130,77 @@
                 </li>
                 <li class="item">
                   <div>物流单号：</div>
-                  <div class="value">{{ orderDatalist.orderInfo.delivery_id }}</div>
+                  <div class="value">
+                    {{ orderDatalist.orderInfo.delivery_id }}
+                    <a @click="openLogistics">物流查询</a>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="section" v-if="orderDatalist.orderInfo.invoice">
+              <div class="title">发票信息</div>
+              <ul class="list">
+                <li class="item">
+                  <div>发票抬头：</div>
+                  <div class="value">
+                    {{ orderDatalist.orderInfo.invoice.name }}
+                  </div>
+                </li>
+                <li
+                  class="item"
+                  v-if="orderDatalist.orderInfo.invoice.header_type === 2 && orderDatalist.orderInfo.invoice.type === 1"
+                >
+                  <div>企业税号：</div>
+                  <div class="value">{{ orderDatalist.orderInfo.invoice.duty_number }}</div>
+                </li>
+                <li
+                  class="item"
+                  v-if="orderDatalist.orderInfo.invoice.header_type === 2 && orderDatalist.orderInfo.invoice.type === 1"
+                >
+                  <div>发票类型：</div>
+                  <div class="value">电子普通发票</div>
+                </li>
+                <li
+                  class="item"
+                  v-if="orderDatalist.orderInfo.invoice.header_type === 2 && orderDatalist.orderInfo.invoice.type === 1"
+                >
+                  <div>发票抬头类型：</div>
+                  <div class="value">企业</div>
+                </li>
+                <li
+                  class="item"
+                  v-if="orderDatalist.orderInfo.invoice.header_type === 1 && orderDatalist.orderInfo.invoice.type === 1"
+                >
+                  <div>真实姓名：</div>
+                  <div class="value">{{ orderDatalist.orderInfo.invoice.name || '' }}</div>
+                </li>
+                <li
+                  class="item"
+                  v-if="orderDatalist.orderInfo.invoice.header_type === 1 && orderDatalist.orderInfo.invoice.type === 1"
+                >
+                  <div>联系电话：</div>
+                  <div class="value">{{ orderDatalist.orderInfo.invoice.drawer_phone || '' }}</div>
+                </li>
+                <li
+                  class="item"
+                  v-if="orderDatalist.orderInfo.invoice.header_type === 2 && orderDatalist.orderInfo.invoice.type === 1"
+                >
+                  <div>联系电话：</div>
+                  <div class="value">{{ orderDatalist.orderInfo.invoice.user_phone || '' }}</div>
+                </li>
+                <li
+                  class="item"
+                  v-if="orderDatalist.orderInfo.invoice.header_type === 2 && orderDatalist.orderInfo.invoice.type === 1"
+                >
+                  <div>联系邮箱：</div>
+                  <div class="value">{{ orderDatalist.orderInfo.invoice.email || '' }}</div>
+                </li>
+                <li
+                  class="item"
+                  v-if="orderDatalist.orderInfo.invoice.header_type === 2 && orderDatalist.orderInfo.invoice.type === 1"
+                >
+                  <div>开票状态：</div>
+                  <div class="value">{{ orderDatalist.orderInfo.invoice.is_invoice ? '已开票' : '未开票' }}</div>
                 </li>
               </ul>
             </div>
@@ -226,6 +296,27 @@
         </el-tabs>
       </div>
     </el-drawer>
+    <el-drawer :visible.sync="modal2" scrollable title="物流查询" width="350px" class="order_box2">
+      <div class="logistics acea-row row-top">
+        <div class="logistics_img">
+          <img src="../../../../assets/images/expressi.jpg" />
+        </div>
+        <div class="logistics_cent">
+          <span>物流公司：{{ orderDatalist.orderInfo.delivery_name }}</span>
+          <span>物流单号：{{ orderDatalist.orderInfo.delivery_id }}</span>
+        </div>
+      </div>
+      <div class="acea-row row-column-around trees-coadd">
+        <div class="scollhide">
+          <el-timeline>
+            <el-timeline-item v-for="(item, i) in result" :key="i">
+              <p class="time" v-text="item.time"></p>
+              <p class="content" v-text="item.status"></p>
+            </el-timeline-item>
+          </el-timeline>
+        </div>
+      </div>
+    </el-drawer>
   </div>
 </template>
 <script>
@@ -290,13 +381,13 @@ export default {
   methods: {
     openLogistics() {
       this.getOrderData();
-      this.modal2 = true;
     },
     // 获取订单物流信息
     getOrderData() {
       getExpress(this.orderId)
         .then(async (res) => {
           this.result = res.data.result;
+          this.modal2 = true;
         })
         .catch((res) => {
           this.$message.error(res.msg);
@@ -511,5 +602,52 @@ export default {
 /deep/.el-tabs--border-card {
   border: none;
   box-shadow: none;
+}
+
+.logistics {
+  align-items: center;
+  padding: 10px 20px;
+
+  .logistics_img {
+    width: 45px;
+    height: 45px;
+    margin-right: 12px;
+
+    img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .logistics_cent {
+    span {
+      display: block;
+      font-size: 12px;
+    }
+  }
+}
+.trees-coadd {
+  width: 100%;
+  height: 400px;
+  border-radius: 4px;
+  overflow: hidden;
+
+  .scollhide {
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    margin-left: 18px;
+    padding: 10px 0 10px 0;
+    box-sizing: border-box;
+
+    .content {
+      font-size: 12px;
+    }
+
+    .time {
+      font-size: 12px;
+      color: #2d8cf0;
+    }
+  }
 }
 </style>

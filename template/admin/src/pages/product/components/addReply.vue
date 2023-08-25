@@ -1,5 +1,11 @@
 <template>
-  <el-dialog :visible.sync="visible" title="添加自评" width="700px" :show-close="false" :close-on-click-modal="false">
+  <el-dialog
+    :visible.sync="visibleModal"
+    title="添加自评"
+    width="700px"
+    :close-on-click-modal="false"
+    @close="onCancel"
+  >
     <el-form :model="formData" label-width="100px" label-position="right">
       <el-form-item label="商品">
         <div class="upload-box" @click="callGoods">
@@ -10,7 +16,7 @@
       <el-form-item v-if="goods.id" label="商品规格">
         <div class="upload-box" @click="callAttr">
           <img v-if="attr.image" :src="attr.image" class="image" />
-          <i v-else class="el-icon-plus"/>
+          <i v-else class="el-icon-plus" />
         </div>
         <div>{{ attr.suk }}</div>
       </el-form-item>
@@ -18,7 +24,7 @@
         <div class="upload-box" @click="callPicture('单选')">
           <img v-if="avatar.att_dir" :src="avatar.att_dir" class="image" />
           <i v-if="avatar.att_dir" class="el-icon-error btn" @click.stop="removeUser"></i>
-          <i v-else class="el-icon-user"/>
+          <i v-else class="el-icon-user" />
         </div>
       </el-form-item>
       <el-form-item label="用户名称">
@@ -28,10 +34,10 @@
         <el-input v-model="formData.comment" type="textarea" placeholder="请输入评价文字" class="w414"></el-input>
       </el-form-item>
       <el-form-item label="商品分数">
-        <el-rate v-model="product_score"/>
+        <el-rate v-model="product_score" />
       </el-form-item>
       <el-form-item label="服务分数">
-        <el-rate v-model="service_score"/>
+        <el-rate v-model="service_score" />
       </el-form-item>
       <el-form-item label="评价图片">
         <div class="df-aic">
@@ -108,6 +114,7 @@ export default {
       service_score: 5,
       pics: [],
       add_time: '',
+      visibleModal: false,
     };
   },
   watch: {
@@ -117,6 +124,7 @@ export default {
       });
     },
     visible(value) {
+      this.visibleModal = value;
       if (!value) {
         this.formData.nickname = '';
         this.formData.comment = '';

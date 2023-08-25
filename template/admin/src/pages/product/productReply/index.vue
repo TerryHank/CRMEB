@@ -147,11 +147,7 @@
       </div>
     </el-dialog>
     <addReply
-      @close="
-        (e) => {
-          replyModal = e;
-        }
-      "
+      @close="close"
       :visible="replyModal"
       :goods="goodsData"
       :attr="attrData"
@@ -386,6 +382,9 @@ export default {
         this.formValidate.order = a.order;
       }
       this.getList();
+    },
+    close(e) {
+      this.replyModal = e;
     },
     // 选择时间
     selectChange(tab) {

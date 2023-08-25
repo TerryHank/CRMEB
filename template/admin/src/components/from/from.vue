@@ -14,11 +14,16 @@
       <form-create
         :option="config"
         :rule="Array.from(FromData.rules)"
+        v-model="fapi"
         @submit="onSubmit"
         class="formBox"
         ref="fc"
         handleIcon="false"
       ></form-create>
+      <span slot="footer" class="dialog-footer">
+        <el-button @click="modals=false">取 消</el-button>
+        <el-button type="primary" @click="formSubmit">确 定</el-button>
+      </span>
     </el-dialog>
   </div>
 </template>
@@ -50,7 +55,13 @@ export default {
       modals: false,
       type: 0,
       loading: false,
+      fapi:null,
       config: {
+        form: {
+          labelWidth: '100px',
+        },
+        resetBtn: false,
+        submitBtn: false,
         global: {
           upload: {
             props: {
@@ -70,6 +81,9 @@ export default {
   methods: {
     couponsType() {
       this.$parent.addType(this.type);
+    },
+    formSubmit(){
+      this.fapi.submit();
     },
     // 提交表单 group
     onSubmit(formData) {

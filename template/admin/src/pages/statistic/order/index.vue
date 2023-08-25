@@ -21,13 +21,13 @@
     </el-card>
     <cards-data :cardLists="cardLists" v-if="cardLists.length >= 0"></cards-data>
     <el-card class="ivu-mb-16" :bordered="false" shadow="never">
-      <h4 class="header-title">营业趋势</h4>
+      <h4 class="statics-header-title">营业趋势</h4>
       <echarts-new :option-data="optionData" :styles="style" height="100%" width="100%" v-if="optionData"></echarts-new>
     </el-card>
     <div class="code-row-bg">
       <el-card :bordered="false" shadow="never" class="ivu-mt">
         <div class="acea-row row-between-wrapper">
-          <h4 class="header-title">订单来源分析</h4>
+          <h4 class="statics-header-title">订单来源分析</h4>
           <div class="change-style" @click="echartLeft = !echartLeft">切换样式</div>
         </div>
         <div class="ech-box">
@@ -67,7 +67,7 @@
       </el-card>
       <el-card :bordered="false" shadow="never" class="ivu-mt">
         <div class="acea-row row-between-wrapper">
-          <h4 class="header-title">订单类型分析</h4>
+          <h4 class="statics-header-title">订单类型分析</h4>
           <div class="change-style" @click="echartRight = !echartRight">切换样式</div>
         </div>
         <div class="ech-box">

@@ -1,7 +1,7 @@
 <template>
   <el-card :bordered="false" shadow="never" class="ivu-mt-16" v-loading="spinShow">
     <div class="acea-row row-between-wrapper">
-      <div class="header-title mb20">
+      <div class="statics-header-title mb20">
         公众号用户概括
         <el-tooltip effect="light" word-wrap width="500" trigger="hover" placement="right-start">
           <i class="el-icon-info"></i>

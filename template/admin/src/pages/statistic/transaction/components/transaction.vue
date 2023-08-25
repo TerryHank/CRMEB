@@ -1,7 +1,7 @@
 <template>
   <el-card :bordered="false" shadow="never" class="ivu-mt-16" v-loading="spinShow">
     <div class="acea-row row-between-wrapper mb20">
-      <div class="header-title">
+      <div class="statics-header-title">
         <h4>交易概况</h4>
         <el-tooltip placement="right-start">
           <i class="el-icon-question ml10"></i>

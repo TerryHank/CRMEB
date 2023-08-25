@@ -3,7 +3,7 @@
     <el-col :xs="24" :sm="24" :md="24" :lg="18">
       <el-card :bordered="false" shadow="never" class="ivu-mt-16">
         <div class="acea-row row-between-wrapper">
-          <h4 class="header-title mb20">用户地域分布</h4>
+          <h4 class="statics-header-title mb20">用户地域分布</h4>
         </div>
         <el-row>
           <el-col :xs="24" :sm="24" :md="24" :lg="10">
@@ -32,7 +32,7 @@
     <el-col :xs="24" :sm="24" :md="24" :lg="6">
       <el-card :bordered="false" shadow="never" class="ivu-mt-16">
         <div class="acea-row row-between-wrapper">
-          <h4 class="header-title mb20">用户性别比例</h4>
+          <h4 class="statics-header-title mb20">用户性别比例</h4>
         </div>
         <echarts-new
           :option-data="optionData"

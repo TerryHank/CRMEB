@@ -27,7 +27,7 @@
     <div class="code-row-bg">
       <el-card :bordered="false" shadow="never" class="ivu-mt mt10 mr10">
         <div class="acea-row row-between-wrapper">
-          <h4 class="header-title">积分来源分析</h4>
+          <h4 class="statics-header-title">积分来源分析</h4>
           <div class="change-style" @click="echartLeft = !echartLeft">切换样式</div>
         </div>
         <div class="ech-box">
@@ -67,7 +67,7 @@
       </el-card>
       <el-card :bordered="false" shadow="never" class="ivu-mt mt10">
         <div class="acea-row row-between-wrapper">
-          <h4 class="header-title">积分消耗</h4>
+          <h4 class="statics-header-title">积分消耗</h4>
           <div class="change-style" @click="echartRight = !echartRight">切换样式</div>
         </div>
         <div class="ech-box">

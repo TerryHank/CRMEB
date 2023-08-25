@@ -27,7 +27,7 @@
     <div class="code-row-bg">
       <el-card :bordered="false" shadow="never" class="ivu-mt">
         <div class="acea-row row-between-wrapper">
-          <h3 class="header-title">余额来源分析</h3>
+          <h3 class="statics-header-title">余额来源分析</h3>
           <div class="change-style" @click="echartLeft = !echartLeft">切换样式</div>
         </div>
         <div class="ech-box">
@@ -67,7 +67,7 @@
       </el-card>
       <el-card :bordered="false" shadow="never" class="ivu-mt ml10">
         <div class="acea-row row-between-wrapper">
-          <h3 class="header-title">余额消耗</h3>
+          <h3 class="statics-header-title">余额消耗</h3>
           <div class="change-style" @click="echartRight = !echartRight">切换样式</div>
         </div>
         <div class="ech-box">

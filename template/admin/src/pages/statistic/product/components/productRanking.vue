@@ -1,7 +1,7 @@
 <template>
   <el-card :bordered="false" shadow="never" class="ivu-mt-16">
     <div class="acea-row row-between-wrapper mb20">
-      <h4 class="header-title">商品排行</h4>
+      <h4 class="statics-header-title">商品排行</h4>
       <div class="acea-row">
         <el-select v-model="formValidate.sort" style="width: 200px" class="mr20" @change="changeMenu">
           <el-option v-for="item in list" :value="item.val" :key="item.val" :label="item.name"></el-option>

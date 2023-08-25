@@ -6,7 +6,7 @@
       :close-on-click-modal="false"
       @closed="visible"
     >
-      <el-form ref="formValidate" :model="formValidate" label-width="110px" @submit.native.prevent>
+      <el-form ref="formValidate" :model="formValidate" label-width="80px" @submit.native.prevent>
         <el-row :gutter="24">
           <el-col v-bind="grid">
             <el-form-item :label="!authType ? '接口名称：' : '按钮名称：'" prop="menu_name">
@@ -130,11 +130,11 @@ export default {
       searchRule: '',
       iconVal: '',
       grid: {
-        xl: 22,
-        lg: 22,
-        md: 22,
-        sm: 22,
-        xs: 22,
+        xl: 24,
+        lg: 24,
+        md: 24,
+        sm: 24,
+        xs: 24,
       },
       modals: false,
       modal12: false,

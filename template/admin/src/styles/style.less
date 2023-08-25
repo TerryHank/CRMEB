@@ -1,8 +1,4 @@
 @charset "UTF-8";
-.ivu-select .ivu-select-dropdown,
-.ivu-date-picker .ivu-select-dropdown {
-  /* top: 33px!important; */
-}
 .vxe-tree-cell,
 .vxe-cell {
   font-size: 12px;
@@ -525,7 +521,9 @@ body {
   padding: 7px 32px 0 32px;
 }
 .header-title {
-  padding: 0px 20px 10px 0;
+  padding: 10px 20px;
+  // border-bottom: 1px solid #f2f2f2;
+  margin-bottom: 10px;
   border-radius: 5px;
   display: -webkit-box;
   display: -ms-flexbox;
@@ -536,8 +534,21 @@ body {
   -webkit-box-pack: justify;
   -ms-flex-pack: justify;
   justify-content: space-between;
+  font-size: 14px;
+  color: #303133;
+}
+.statics-header-title {
   font-size: 16px;
-  color: rgba(0, 0, 0, 0.85);
+  color: #303133;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
 }
 .ivu-page-header-title {
   display: inline-block;

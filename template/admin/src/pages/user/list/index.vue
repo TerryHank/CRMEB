@@ -248,8 +248,9 @@
             <div class="acea-row">
               <i class="el-icon-male" v-show="scope.row.sex === '男'" style="color: #2db7f5; font-size: 15px"></i>
               <i class="el-icon-female" v-show="scope.row.sex === '女'" style="color: #ed4014; font-size: 15px"></i>
-              <div v-text="scope.row.nickname" class="ml10"></div>
+              <div v-text="scope.row.nickname" class=""></div>
             </div>
+            <div v-if="scope.row.is_del == 1" style="color: red">用户已注销</div>
           </template>
         </el-table-column>
         <el-table-column label="付费会员" min-width="90">
@@ -303,7 +304,7 @@
               </el-dropdown>
             </template>
             <template v-else>
-              <div v-if="scope.row.is_del == 1" style="color: red">已注销</div>
+              <a @click="userDetail(scope.row)">详情</a>
             </template>
           </template>
         </el-table-column>

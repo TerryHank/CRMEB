@@ -129,8 +129,8 @@
   overflow-x: scroll !important;
 }
 .el-table--enable-row-transition .el-table__body td.el-table__cell .cell {
-  display: flex;
-  align-items: center;
+  // display: flex;
+  // align-items: center;
   min-height: 34px;
 }
 .vxe-table--body-wrapper .vxe-cell {
@@ -358,4 +358,17 @@ input::-webkit-inner-spin-button {
 }
 input::-webkit-outer-spin-button {
   -webkit-appearance: none !important;
+}
+
+// primary
+.el-button--primary {
+  color: var(--prev-color-text-white) !important;
+  background: var(--prev-color-primary) !important;
+  border-color: var(--prev-color-primary) !important;
+  &:hover,
+  &:focus {
+    color: var(--prev-color-text-white);
+    background: var(--prev-color-primary-light-3) !important;
+    border-color: var(--prev-color-primary-light-3) !important;
+  }
 }

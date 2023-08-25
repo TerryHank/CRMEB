@@ -141,7 +141,7 @@ export default {
 };
 </script>
 
-<style lang="stylus" scoped>
+<style lang="scss" scoped>
 .label-wrapper {
   .list {
     display: flex;
@@ -150,7 +150,7 @@ export default {
     .label-item {
       margin: 10px 8px 10px 0;
       padding: 3px 8px;
-      background: #EEEEEE;
+      background: #eeeeee;
       color: #333333;
       border-radius: 2px;
       cursor: pointer;
@@ -158,7 +158,7 @@ export default {
 
       &.on {
         color: #fff;
-        background: #1890FF;
+        background: var(--prev-color-primary);
       }
     }
   }
@@ -173,8 +173,8 @@ export default {
     }
   }
 }
-.label-box{
-  margin-bottom 10px
+.label-box {
+  margin-bottom: 10px;
 }
 .btn {
   width: 60px;

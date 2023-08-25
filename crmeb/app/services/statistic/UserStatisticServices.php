@@ -36,7 +36,7 @@ class UserStatisticServices extends BaseServices
     public function getBasic($where)
     {
         $time = explode('-', $where['time']);
-        if (count($time) != 2) throw new AdminException(100100);
+        if (count($time) != 2) throw new AdminException('请选择时间');
         /** @var UserVisitServices $userVisit */
         $userVisit = app()->make(UserVisitServices::class);
         /** @var UserServices $user */

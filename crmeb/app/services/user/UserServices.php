@@ -1683,7 +1683,7 @@ class UserServices extends BaseServices
                 $check = true;
             }
         } elseif (sys_config('brokerage_bindind') == 2) {
-            if ($userInfo['add_time'] == $userInfo['last_time']) {
+            if ($userInfo['add_time'] == $userInfo['last_time'] && $userInfo['spread_uid'] == 0) {
                 $check = true;
             }
         }

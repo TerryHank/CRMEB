@@ -3,7 +3,9 @@
     <el-col v-bind="grid" class="ivu-mb" v-auth="['admin-user-user-index']">
       <el-card shadow="never">
         <router-link :to="{ path: $routeProStr + '/user/list' }">
-          <i class="iconfont iconleijiyonghu" style="color:#69c0ff;"></i>
+          <div class="icon">
+            <i class="iconfont iconleijiyonghu" style="color: #0256ff"></i>
+          </div>
           <p>用户管理</p>
         </router-link>
       </el-card>
@@ -11,7 +13,9 @@
     <el-col v-bind="grid" class="ivu-mb" v-auth="['setting-system-config']">
       <el-card shadow="never">
         <router-link :to="{ path: $routeProStr + '/setting/system_config' }">
-          <i class="iconfont iconshezhi" style="color:#95de64;"></i>
+          <div class="icon">
+            <i class="iconfont iconshezhi" style="color: #9fdb1d"></i>
+          </div>
           <p>系统设置</p>
         </router-link>
       </el-card>
@@ -19,7 +23,9 @@
     <el-col v-bind="grid" class="ivu-mb" v-auth="['admin-store-storeProuduct-index']">
       <el-card shadow="never">
         <router-link :to="{ path: $routeProStr + '/product/product_list' }">
-          <i class="iconfont iconshangpinxinxi" style="color:#ff9c6e;"></i>
+          <div class="icon">
+            <i class="iconfont iconshangpinxinxi" style="color: #0fc6c2"></i>
+          </div>
           <p>商品</p>
         </router-link>
       </el-card>
@@ -27,7 +33,9 @@
     <el-col v-bind="grid" class="ivu-mb" v-auth="['admin-order-storeOrder-index']">
       <el-card shadow="never">
         <router-link :to="{ path: $routeProStr + '/order/list' }">
-          <i class="iconfont iconxiadanjianshu" style="color:#b37feb;"></i>
+          <div class="icon">
+            <i class="iconfont iconxiadanjianshu" style="color: #b37feb"></i>
+          </div>
           <p>订单管理</p>
         </router-link>
       </el-card>
@@ -35,7 +43,9 @@
     <el-col v-bind="grid" class="ivu-mb" v-auth="['setting-sms']">
       <el-card shadow="never">
         <router-link :to="{ path: $routeProStr + '/setting/sms/sms_config/index' }">
-          <i class="iconfont icons-kefu" style="color:#ffd666;"></i>
+          <div class="icon">
+            <i class="iconfont icons-kefu" style="color: #f7ba1e"></i>
+          </div>
           <p>短信配置</p>
         </router-link>
       </el-card>
@@ -43,7 +53,9 @@
     <el-col v-bind="grid" class="ivu-mb" v-auth="['cms-article-index']">
       <el-card shadow="never">
         <router-link :to="{ path: $routeProStr + '/cms/article/index' }">
-          <i class="iconfont iconwenzhangliebiao1" style="color:#5cdbd3;"></i>
+          <div class="icon">
+            <i class="iconfont iconwenzhangliebiao1" style="color: #7da2ff"></i>
+          </div>
           <p>文章管理</p>
         </router-link>
       </el-card>
@@ -51,7 +63,9 @@
     <el-col v-bind="grid" class="ivu-mb" v-auth="['agent-agent-manage']">
       <el-card shadow="never">
         <router-link :to="{ path: $routeProStr + '/agent/agent_manage/index' }">
-          <i class="iconfont iconkanjia1" style="color:#ff85c0;"></i>
+          <div class="icon">
+            <i class="iconfont iconkanjia1" style="color: #ff7d00"></i>
+          </div>
           <p>分销管理</p>
         </router-link>
       </el-card>
@@ -59,7 +73,9 @@
     <el-col v-bind="grid" class="ivu-mb" v-auth="['marketing-store_coupon-index']">
       <el-card shadow="never">
         <router-link :to="{ path: $routeProStr + '/marketing/store_coupon_issue/index' }">
-          <i class="iconfont iconyouhuiquan1" style="color:#ffc069;"></i>
+          <div class="icon">
+            <i class="iconfont iconyouhuiquan1" style="color: #0fc6c2"></i>
+          </div>
           <p>优惠券</p>
         </router-link>
       </el-card>
@@ -82,21 +98,42 @@ export default {
 };
 </script>
 <style lang="less">
+.el-tag {
+  color: var(--prev-color-primary) !important;
+  background-color: #fff !important;
+  border-color: var(--prev-color-primary-light-6) !important;
+}
 .dashboard-console-grid {
   text-align: center;
   .ivu-card-body {
     padding: 0;
   }
+  .icon {
+    width: 48px;
+    height: 48px;
+    background-color: #f6f6f6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
   i {
-    font-size: 32px;
+    font-size: 24px;
   }
   a {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
     color: inherit;
     padding: 16px;
   }
   p {
     margin-top: 8px;
+    font-size: 14px;
+    font-weight: 400;
+    color: #333333;
+    line-height: 22px;
   }
 }
 </style>

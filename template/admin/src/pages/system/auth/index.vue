@@ -59,8 +59,8 @@
       <span class="prompt">建议尺寸：宽290px*高100px</span>
     </el-card>
 
-    <el-dialog :visible.sync="isTemplate" title="商业授权" width="447px" @closed="cancel">
-      <iframe width="100%" height="580" :src="iframeUrl" frameborder="0"></iframe>
+    <el-dialog :visible.sync="isTemplate" title="商业授权" width="480px" @closed="cancel">
+      <iframe width="100%" height="780" :src="iframeUrl" frameborder="0"></iframe>
     </el-dialog>
     <el-dialog :visible.sync="modalPic" width="1024px" title="上传授权图片" :close-on-click-modal="false">
       <uploadPictures
@@ -166,7 +166,6 @@ export default {
     getCrmebCopyRight() {
       getCrmebCopyRight().then((res) => {
         this.getAuth();
-        return this.$message.success(res.msg);
       });
     },
     //保存版权信息
@@ -263,7 +262,7 @@ export default {
   destroyed() {},
 };
 </script>
-<style scoped lang="stylus">
+<style scoped lang="scss">
 .auth {
   padding: 9px 16px 9px 10px;
 }
@@ -290,16 +289,16 @@ export default {
   font-size: 14px;
   font-family: PingFangSC-Semibold, PingFang SC;
   font-weight: 600;
-  color: #F5222D;
+  color: #f5222d;
   line-height: 18px;
 }
 
 .auth .blue {
-  color: #1890FF !important;
+  color: #1890ff !important;
 }
 
 .auth .red {
-  color: #ED4014 !important;
+  color: #ed4014 !important;
 }
 
 .authorized {
@@ -312,7 +311,7 @@ export default {
     height: 60px;
     background: rgba(0, 0, 0, 0.02);
     border-radius: 4px;
-    border: 1px solid #DDDDDD;
+    border: 1px solid #dddddd;
   }
 }
 
@@ -383,7 +382,8 @@ export default {
   font-size: 12px;
 }
 
-.ivu-input-group-prepend, .ivu-input-group-append {
+.ivu-input-group-prepend,
+.ivu-input-group-append {
   background-color: #fff;
 }
 
@@ -397,7 +397,7 @@ export default {
   justify-content: center;
   width: 180px;
   height: 180px;
-  border: 1px solid #E5E5E6;
+  border: 1px solid #e5e5e6;
 }
 
 .qrcode_desc {
@@ -425,8 +425,12 @@ export default {
 }
 
 .active_tab {
-  border-bottom: 2px solid #1495ED;
-  color: #1495ED;
+  border-bottom: 2px solid #1495ed;
+  color: #1495ed;
   font-weight: 600;
+}
+iframe {
+  height: 370px;
+  overflow: hidden;
 }
 </style>

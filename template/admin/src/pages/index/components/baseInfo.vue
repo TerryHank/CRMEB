@@ -4,7 +4,7 @@
       <el-card shadow="never" :padding="12">
         <p slot="header">
           <span v-text="item.title"></span>
-          <el-tag style="float: right;" type="success">{{ item.date }}</el-tag>
+          <el-tag style="float: right" type="success">{{ item.date }}</el-tag>
         </p>
         <div>
           <div class="number">{{ item.today }}</div>
@@ -14,14 +14,17 @@
               日环比 {{ Number(item.today_ratio) }}%
               <i
                 class="iconColor"
-                :class="[Number(item.today_ratio) >= 0 ? ' ' : 'on',Number(item.today_ratio) >= 0 ? 'el-icon-caret-top' : 'el-icon-caret-bottom\n']"
+                :class="[
+                  Number(item.today_ratio) >= 0 ? ' ' : 'on',
+                  Number(item.today_ratio) >= 0 ? 'el-icon-caret-top' : 'el-icon-caret-bottom\n',
+                ]"
               />
             </span>
           </div>
-          <el-divider style="margin: 8px 0" />
-          <div>
+          <el-divider />
+          <div class="total">
             <el-row>
-              <el-col :span="12" v-text="item.total_name"></el-col>
+              <el-col :span="12">{{ item.total_name }}</el-col>
               <el-col :span="12" class="ivu-text-right">{{ item.total }}</el-col>
             </el-row>
           </div>
@@ -68,18 +71,21 @@ export default {
   },
 };
 </script>
-<style lang="stylus">
+<style lang="scss" scoped>
 .number {
-  font-size: 30px;
   margin-bottom: 10px;
+  font-size: 32px;
+  font-weight: 400;
+  color: #333333;
+  line-height: 40px;
 }
 
 .iconColor {
-  color: #ed4014;
+  color: #F53F3F;
 }
 
 .iconColor.on {
-  color: #19be6b;
+  color: #0FC6C2;
 }
 
 .ivu-mr {
@@ -89,5 +95,18 @@ export default {
 
 .ivu-text-right {
   text-align: right;
+}
+/deep/.el-card__header {
+  border-bottom: none !important;
+  padding-bottom: 0;
+}
+.el-divider--horizontal {
+  margin: 0 0 12px 0;
+}
+.total {
+  font-size: 14px;
+  font-weight: 400;
+  color: #999999;
+  line-height: 22px;
 }
 </style>

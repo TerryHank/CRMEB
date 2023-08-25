@@ -11,7 +11,7 @@
                   size="small"
                   style="color: #1890ff; background-color: #e6f7ff"
                 ></el-avatar>
-                <h4 class="ivu-pl-8">订单量趋势</h4>
+                <h4 class="ivu-pl-8">订单</h4>
               </el-col>
               <el-col :span="16" class="ivu-text-right">
                 <el-radio-group v-model="visitDate" type="button" class="ivu-mr-8" @input="handleChangeVisitType">

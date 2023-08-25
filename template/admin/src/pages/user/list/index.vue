@@ -146,7 +146,6 @@
                 end-placeholder="结束日期"
                 :picker-options="pickerOptions"
                 style="width: 250px"
-                class="mr20"
               ></el-date-picker>
             </el-form-item>
             <el-form-item label="地区：" label-for="country">
@@ -230,7 +229,7 @@
             <expandRow :row="scope.row"></expandRow>
           </template>
         </el-table-column>
-        <el-table-column type="selection" width="55"> </el-table-column>
+        <el-table-column type="selection" :selectable="isSel" width="55"> </el-table-column>
         <el-table-column label="用户ID" min-width="80">
           <template slot-scope="scope">
             <span>{{ scope.row.uid }}</span>
@@ -640,6 +639,10 @@ export default {
           this.$message.error(res.msg);
         });
     },
+    isSel(row) {
+      console.log(row);
+      return !!!row.is_del;
+    },
     // 分组列表
     groupLists() {
       this.loading = true;
@@ -896,6 +899,7 @@ export default {
         .then(async (res) => {
           let data = res.data;
           this.userLists = data.list;
+
           this.total = data.count;
           this.loading = false;
           this.$nextTick(() => {

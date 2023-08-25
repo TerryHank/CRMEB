@@ -2,7 +2,7 @@
   <div>
     <div class="message">
       <el-card :bordered="false" shadow="never" :body-style="{ padding: '0 20px 20px' }">
-        <div class="mb20">
+        <div class="">
           <el-tabs v-model="currentTab" @tab-click="changeTab">
             <el-tab-pane
               :label="item.label"
@@ -12,43 +12,46 @@
             />
           </el-tabs>
         </div>
-        <h3>使用说明</h3>
-        <template v-if="currentTab == 1">
-          <p>上传图片时会生成缩略图</p>
-          <p>未设置按照系统默认生成，系统默认：大图800*800，中图300*300，小图150*150</p>
-          <p>水印只在上传图片时生成，原图，大中小缩略图上都按照比例存在。</p>
-          <p>若上传图片时未开启水印，则该图在开启水印之后依旧无水印效果。</p>
-        </template>
-        <template v-else>
-          <p v-if="currentTab == 2">
-            七牛云开通方法：<a href="https://doc.crmeb.com/single/v5/7792" target="_blank">点击查看</a>
-          </p>
-          <p v-if="currentTab == 3">
-            阿里云oss开通方法：<a href="https://doc.crmeb.com/single/v5/7790" target="_blank">点击查看</a>
-          </p>
-          <p v-if="currentTab == 4">
-            腾讯云cos开通方法：<a href="https://doc.crmeb.com/single/v5/7791" target="_blank">点击查看</a>
-          </p>
-          <p v-if="currentTab == 5">
-            京东云cos开通方法：<a href="https://doc.crmeb.com/single/v5/8522" target="_blank">点击查看</a>
-          </p>
-          <p v-if="currentTab == 6">
-            华为云cos开通方法：<a href="https://doc.crmeb.com/single/v5/8523" target="_blank">点击查看</a>
-          </p>
-          <p v-if="currentTab == 7">
-            天翼云cos开通方法：<a href="https://doc.crmeb.com/single/v5/8524" target="_blank">点击查看</a>
-          </p>
-          <p>第一步： 添加【存储空间】（空间名称不能重复）</p>
-          <p>第二步： 开启【使用状态】</p>
-          <template v-if="currentTab == 2">
-            <p>第三步（必选）： 选择云存储空间列表上的修改【空间域名操作】</p>
-            <p>第四步（必选）： 选择云存储空间列表上的修改【CNAME配置】，打开后复制记录值到对应的平台解析</p>
+        <el-alert closable v-if="currentTab == 1">
+          <template slot="title">
+            <p>上传图片时会生成缩略图</p>
+            <p>未设置按照系统默认生成，系统默认：大图800*800，中图300*300，小图150*150</p>
+            <p>水印只在上传图片时生成，原图，大中小缩略图上都按照比例存在。</p>
+            <p>若上传图片时未开启水印，则该图在开启水印之后依旧无水印效果。</p>
           </template>
-          <template v-else>
-            <p>第三步（可选）： 选择云存储空间列表上的修改【空间域名操作】</p>
-            <p>第四步（可选）： 选择云存储空间列表上的修改【CNAME配置】，打开后复制记录值到对应的平台解析</p>
+        </el-alert>
+        <el-alert closable v-else>
+          <template slot="title">
+            <p v-if="currentTab == 2">
+              七牛云开通方法：<a href="https://doc.crmeb.com/single/v5/7792" target="_blank">点击查看</a>
+            </p>
+            <p v-if="currentTab == 3">
+              阿里云oss开通方法：<a href="https://doc.crmeb.com/single/v5/7790" target="_blank">点击查看</a>
+            </p>
+            <p v-if="currentTab == 4">
+              腾讯云cos开通方法：<a href="https://doc.crmeb.com/single/v5/7791" target="_blank">点击查看</a>
+            </p>
+            <p v-if="currentTab == 5">
+              京东云cos开通方法：<a href="https://doc.crmeb.com/single/v5/8522" target="_blank">点击查看</a>
+            </p>
+            <p v-if="currentTab == 6">
+              华为云cos开通方法：<a href="https://doc.crmeb.com/single/v5/8523" target="_blank">点击查看</a>
+            </p>
+            <p v-if="currentTab == 7">
+              天翼云cos开通方法：<a href="https://doc.crmeb.com/single/v5/8524" target="_blank">点击查看</a>
+            </p>
+            <p>第一步： 添加【存储空间】（空间名称不能重复）</p>
+            <p>第二步： 开启【使用状态】</p>
+            <template v-if="currentTab == 2">
+              <p>第三步（必选）： 选择云存储空间列表上的修改【空间域名操作】</p>
+              <p>第四步（必选）： 选择云存储空间列表上的修改【CNAME配置】，打开后复制记录值到对应的平台解析</p>
+            </template>
+            <template v-else>
+              <p>第三步（可选）： 选择云存储空间列表上的修改【空间域名操作】</p>
+              <p>第四步（可选）： 选择云存储空间列表上的修改【CNAME配置】，打开后复制记录值到对应的平台解析</p>
+            </template>
           </template>
-        </template>
+        </el-alert>
       </el-card>
     </div>
     <div class="pt10" v-if="currentTab == 1">
@@ -172,8 +175,8 @@
               </div>
             </div>
             <divider />
-            <div class="content">
-              <el-form-item label="是否开启水印：">
+            <div class="content mt20">
+              <el-form-item label="是否开启水印：" label-width="120px">
                 <el-switch
                   :active-value="1"
                   :inactive-value="0"
@@ -185,7 +188,7 @@
                 </el-switch>
               </el-form-item>
               <div v-if="formValidate.image_watermark_status == 1">
-                <el-form-item label="水印类型：">
+                <el-form-item label="水印类型：" label-width="120px">
                   <el-radio-group v-model="formValidate.watermark_type">
                     <el-radio :label="1">图片</el-radio>
                     <el-radio :label="2">文字</el-radio>
@@ -193,7 +196,7 @@
                 </el-form-item>
                 <div v-if="formValidate.watermark_type == 1">
                   <div class="flex">
-                    <el-form-item class="contentIput" label="水印透明度：" prop="name">
+                    <el-form-item class="contentIput" label="水印透明度：" prop="name" label-width="120px">
                       <el-input
                         class="topIput"
                         type="number"
@@ -202,7 +205,7 @@
                       >
                       </el-input>
                     </el-form-item>
-                    <el-form-item class="contentIput" label="水印倾斜度：" prop="mail">
+                    <el-form-item class="contentIput" label="水印倾斜度：" prop="mail" label-width="120px">
                       <el-input
                         class="topIput"
                         type="number"
@@ -213,7 +216,7 @@
                     </el-form-item>
                   </div>
                   <div class="flex">
-                    <el-form-item class="contentIput" label="水印图片：" prop="name">
+                    <el-form-item class="contentIput" label="水印图片：" prop="name" label-width="120px">
                       <div class="picBox" @click="modalPicTap('单选')">
                         <div class="pictrue" v-if="formValidate.watermark_image">
                           <img :src="formValidate.watermark_image" />
@@ -223,7 +226,7 @@
                         </div>
                       </div>
                     </el-form-item>
-                    <el-form-item class="contentIput" label="水印位置：" prop="mail">
+                    <el-form-item class="contentIput" label="水印位置：" prop="mail" label-width="120px">
                       <div class="conents">
                         <div class="positionBox">
                           <div
@@ -239,7 +242,7 @@
                     </el-form-item>
                   </div>
                   <div class="flex">
-                    <el-form-item class="contentIput" label="水印横坐标偏移量：" width="250" prop="name">
+                    <el-form-item class="contentIput" label="水印横坐标偏移量："  label-width="120px" prop="name">
                       <el-input
                         class="topIput"
                         type="number"
@@ -250,7 +253,7 @@
                         <span slot="append">px</span>
                       </el-input>
                     </el-form-item>
-                    <el-form-item class="contentIput" label="水印纵坐标偏移量：" prop="mail">
+                    <el-form-item class="contentIput" label="水印纵坐标偏移量：" label-width="120px" prop="mail">
                       <el-input
                         class="topIput"
                         type="number"
@@ -266,11 +269,11 @@
                 <!-- 水印类型为文字 -->
                 <div v-else>
                   <div class="flex">
-                    <el-form-item class="contentIput" label="水印文字：" prop="name">
+                    <el-form-item class="contentIput" label="水印文字：" label-width="120px" prop="name">
                       <el-input class="topIput" v-model="formValidate.watermark_text" placeholder="请输入水印文字">
                       </el-input>
                     </el-form-item>
-                    <el-form-item class="contentIput" label="水印文字大小：">
+                    <el-form-item class="contentIput" label="水印文字大小：" label-width="120px">
                       <el-input
                         class="topIput"
                         type="number"
@@ -281,10 +284,10 @@
                     </el-form-item>
                   </div>
                   <div class="flex">
-                    <el-form-item class="contentIput" label="水印字体颜色：" prop="name">
+                    <el-form-item class="contentIput" label="水印字体颜色：" prop="name" label-width="120px">
                       <el-color-picker v-model="formValidate.watermark_text_color"></el-color-picker>
                     </el-form-item>
-                    <el-form-item class="contentIput" label="水印位置：" prop="mail">
+                    <el-form-item class="contentIput" label="水印位置：" prop="mail" label-width="120px">
                       <div class="conents">
                         <div class="positionBox">
                           <div
@@ -300,7 +303,7 @@
                     </el-form-item>
                   </div>
                   <div class="flex">
-                    <el-form-item class="contentIput" label="水印字体旋转角度：">
+                    <el-form-item class="contentIput" label="水印字体旋转角度：" label-width="120px">
                       <el-input
                         class="topIput"
                         type="number"
@@ -309,7 +312,7 @@
                       >
                       </el-input>
                     </el-form-item>
-                    <el-form-item class="contentIput" label="水印横坐标偏移量：">
+                    <el-form-item class="contentIput" label="水印横坐标偏移量：" label-width="120px">
                       <el-input
                         class="topIput"
                         type="number"
@@ -320,7 +323,7 @@
                       </el-input>
                     </el-form-item>
                   </div>
-                  <el-form-item class="contentIput" label="水印横坐纵偏移量：" prop="mail">
+                  <el-form-item class="contentIput" label="水印横坐纵偏移量：" prop="mail" label-width="120px">
                     <el-input
                       class="topIput"
                       type="number"

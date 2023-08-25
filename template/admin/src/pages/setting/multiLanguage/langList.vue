@@ -1,44 +1,38 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{padding:0}">
+    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{ padding: 0 }">
       <div class="padding-add">
-        <el-form
-            :model="formValidate"
-            :label-width="labelWidth"
-            label-position="right"
-            @submit.native.prevent
-            inline
-        >
+        <el-form :model="formValidate" :label-width="labelWidth" label-position="right" @submit.native.prevent inline>
           <el-form-item label="语言分类：">
             <el-select v-model="formValidate.is_admin" clearable @change="selChange" class="form_content_width">
               <el-option
-                  v-for="(item, index) in langType.isAdmin"
-                  :key="index"
-                  :label="item.title"
-                  :value="item.value"
+                v-for="(item, index) in langType.isAdmin"
+                :key="index"
+                :label="item.title"
+                :value="item.value"
               ></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="语言类型：">
             <el-select v-model="formValidate.type_id" clearable @change="selChange" class="form_content_width">
               <el-option
-                  v-for="(item, index) in langType.langType"
-                  :key="index"
-                  :label="item.title"
-                  :value="item.value"
+                v-for="(item, index) in langType.langType"
+                :key="index"
+                :label="item.title"
+                :value="item.value"
               ></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="搜索：">
             <el-input
-                clearable
-                placeholder="请输入语言备注"
-                v-model="formValidate.remarks"
-                class="form_content_width"
+              clearable
+              placeholder="请输入语言备注"
+              v-model="formValidate.remarks"
+              class="form_content_width"
             />
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" class="userSearch" @click="selChange">搜索</el-button >
+            <el-button type="primary" class="userSearch" @click="selChange">搜索</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -51,7 +45,7 @@
       </template>
     </el-alert>
     <el-card class="mt14" :bordered="false" shadow="never">
-      <el-row class="mb20">
+      <el-row class="mb14">
         <el-col>
           <el-button type="primary" @click="add">添加语句</el-button>
         </el-col>
@@ -116,13 +110,14 @@
             placeholder="请输入需要添加翻译的语句"
             style="width: 330px"
             search
-            enter-button="翻译"
             @on-search="translate"
-          ></el-input>
+          >
+            <el-button type="primary" slot="append" @click="translate">翻译</el-button>
+          </el-input>
         </el-form-item>
         <el-form-item prop="remark" class="mb20">
-          <el-table ref="langTable" :loading="traTabLoading" :data="langFormData.list" empty-text="暂无数据">
-            <el-table-column label="语言类型" width="120">
+          <el-table ref="langTable" v-loading="traTabLoading" :data="langFormData.list" empty-text="暂无数据">
+            <el-table-column label="语言类型" width="140">
               <template slot-scope="scope">
                 <span> {{ scope.row.language_name }}</span>
               </template>
@@ -136,8 +131,8 @@
         </el-form-item>
       </el-form>
       <span slot="footer" class="dialog-footer">
-        <el-button @click="addlangModal = false">取 消</el-button>
-        <el-button type="primary" @click="ok">翻 译</el-button>
+        <el-button @click="addlangModal = false">取消</el-button>
+        <el-button type="primary" @click="ok">确定</el-button>
       </span>
     </el-dialog>
   </div>

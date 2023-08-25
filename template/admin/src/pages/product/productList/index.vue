@@ -52,10 +52,7 @@
             <el-dropdown-item :command="6">活动推荐</el-dropdown-item>
           </el-dropdown-menu>
         </el-dropdown>
-        <el-button
-          v-auth="['product-product-product_show']"
-          @click="onDismount"
-          v-show="artFrom.type === '1'"
+        <el-button v-auth="['product-product-product_show']" @click="onDismount" v-show="artFrom.type === '1'"
           >批量下架</el-button
         >
         <el-button v-auth="['product-product-product_show']" @click="onShelves" v-show="artFrom.type === '2'"
@@ -784,11 +781,11 @@ export default {
   },
 };
 </script>
-<style scoped lang="stylus">
- /deep/ .el-tabs__item {
-   height: 54px !important;
-   line-height: 54px !important;
- }
+<style scoped lang="scss">
+/deep/ .el-tabs__item {
+  height: 54px !important;
+  line-height: 54px !important;
+}
 /deep/.ivu-modal-mask {
   z-index: 999 !important;
 }
@@ -879,19 +876,18 @@ export default {
 }
 .el-dropdown-link {
   cursor: pointer;
-  color: #409eff;
+  color: var(--prev-color-primary);
   font-size: 12px;
-
 }
 .el-icon-arrow-down {
   font-size: 12px;
 }
-.el-dropdown-menu__item{
-  a{
-    color:#606266;
+.el-dropdown-menu__item {
+  a {
+    color: #606266;
   }
 }
-  .label_width{
-    width:400px;
-  }
+.label_width {
+  width: 400px;
+}
 </style>

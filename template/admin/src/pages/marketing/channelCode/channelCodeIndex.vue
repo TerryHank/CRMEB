@@ -41,7 +41,7 @@
           <el-row class="mb14">
             <el-col :span="20">
               <el-button v-auth="['marketing-channel_code-create']" type="primary" @click="add">新建二维码</el-button>
-              <el-button v-auth="['marketing-channel_code-create']" type="success" @click="addSort">添加分组</el-button>
+              <!-- <el-button v-auth="['marketing-channel_code-create']" type="success" @click="addSort">添加分组</el-button> -->
             </el-col>
             <el-col :span="4">
               <el-input

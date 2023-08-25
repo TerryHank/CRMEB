@@ -128,10 +128,10 @@
 .el-picker-panel .el-scrollbar__wrap {
   overflow-x: scroll !important;
 }
-.el-table--enable-row-transition .el-table__body td.el-table__cell .cell {
+.el-table--enable-row-transition .el-table__body td {
   // display: flex;
   // align-items: center;
-  min-height: 34px;
+  height: 50px;
 }
 .vxe-table--body-wrapper .vxe-cell {
   min-height: 24px;
@@ -327,7 +327,7 @@
 }
 .el-dropdown-link {
   cursor: pointer;
-  color: #2d8cf0;
+  color: var(--prev-color-primary);
 }
 .el-icon-arrow-down {
   font-size: 12px;

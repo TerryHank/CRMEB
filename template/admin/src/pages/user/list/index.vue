@@ -1095,11 +1095,11 @@ export default {
 };
 </script>
 
-<style scoped lang="stylus">
- /deep/ .el-tabs__item {
-   height: 54px !important;
-   line-height: 54px !important;
- }
+<style scoped lang="scss">
+/deep/ .el-tabs__item {
+  height: 54px !important;
+  line-height: 54px !important;
+}
 .picBox {
   display: inline-block;
   cursor: pointer;
@@ -1111,6 +1111,8 @@ export default {
     border: 1px dotted rgba(0, 0, 0, 0.1);
     border-radius: 4px;
     background: rgba(0, 0, 0, 0.02);
+    font-size: 24px;
+    font-weight: 500;
   }
 
   .pictrue {
@@ -1137,7 +1139,7 @@ export default {
 }
 
 .userI {
-  color: #1890FF;
+  color: #1890ff;
   font-style: normal;
 }
 
@@ -1178,7 +1180,7 @@ img {
 }
 
 .listbox {
-  >>>.ivu-divider-horizontal {
+  >>> .ivu-divider-horizontal {
     margin: 0 !important;
   }
 }

@@ -13,7 +13,7 @@
         <div class="ivu-mt mr20 card-tree">
           <div class="tree">
             <div class="main-btn">
-              <el-button class="mb5 mr10" style="flex: 1" type="primary" @click="clickMenu(4)" long>新增分类</el-button>
+              <el-button class="mb5" style="flex: 1" type="primary" @click="clickMenu(4)" long>新增分类</el-button>
               <el-button class="mb5 mr10" type="success" @click="syncRoute()">同步</el-button>
             </div>
 
@@ -1185,12 +1185,13 @@ export default {
   .main-btn {
     display:flex;
     position: sticky;
-    padding: 0px 10px 0 15px;
+    padding: 0px 5px 0 15px;
     width: 100%;
     background: #fff;
     top: 0px;
     background-color: rgba(255, 255, 255, 0.6);
     backdrop-filter: blur(4px);
+    z-index: 99;
   }
   .card-tree{
     width: 290px;

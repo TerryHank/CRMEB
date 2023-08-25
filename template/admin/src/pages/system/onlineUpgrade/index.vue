@@ -41,7 +41,7 @@
               </el-timeline>
           </div>
         </div>
-        <div  v-if="currentTab == 2" v-infinite-scroll="handleReachBottom" height="550">
+        <div  v-if="currentTab == 2"  height="550">
           <div class="contentTime" >
               <div class="acea-row row-top off" @mouseenter="quearyEvear(item.id,index)" v-for="(item,index) in upgradeLogList" :key="index" :class="{active:index==dynamic}">
                   <div class="time">
@@ -263,6 +263,11 @@ export default {
           if(this.upgradeLogList.length < this.count){
             this.page++
           }
+          if(this.count === this.upgradeLogList.length) {
+        this.$message.warning('暂无更多升级记录')
+      } else {
+        this.getUpgradeLogList();
+      }
         })
         .catch((res) => {
           this.$message.error(res.msg);
@@ -543,7 +548,7 @@ export default {
 };
 </script>
 
-<style lang="stylus" scoped>
+<style lang="scss" scoped>
 .active {
   padding: 6px 0;
   // background-color: #eee !important;
@@ -828,7 +833,7 @@ export default {
 }
 /deep/ .ivu-modal-content{
   border-radius: 14px 14px 0 0;
-  overflow hidden
+  overflow: hidden;
 }
 .footer {
   display: flex;
@@ -879,8 +884,8 @@ export default {
 .footer2 {
   display: flex;
   flex-wrap: wrap;
-  justify-content center
-  align-items: center
+  justify-content: center;
+  align-items: center;
   flex-direction: column;
 
   .confirm, .back {

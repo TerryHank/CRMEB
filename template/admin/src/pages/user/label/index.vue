@@ -41,7 +41,7 @@
           <el-row>
             <el-col>
               <el-button v-auth="['admin-user-label_add']" type="primary" @click="add">添加标签</el-button>
-              <el-button v-auth="['admin-user-label_add']" type="success" @click="addSort">添加分类</el-button>
+              <!-- <el-button v-auth="['admin-user-label_add']" type="success" @click="addSort">添加分类</el-button> -->
             </el-col>
           </el-row>
           <el-table

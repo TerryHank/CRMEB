@@ -560,7 +560,7 @@ export default {
     .is-active {
       @extend .tags-style-five-svg;
       background: var(--prev-color-primary-light-9) !important;
-      color: var(--prev-tag-active-color) !important;
+      color: var(--prev-color-primary) !important;
       z-index: 1;
     }
   }

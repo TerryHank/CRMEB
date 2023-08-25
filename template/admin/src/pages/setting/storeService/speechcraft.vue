@@ -21,7 +21,7 @@
                 <img class="icon" src="@/assets/images/file.jpg" />
                 {{ data.name }}</span
               >
-              <span v-show="data.id !== ''">
+              <span v-show="data.id !== '' && data.id !== 0">
                 <el-dropdown @command="(command) => clickMenu(data, command)">
                   <i class="el-icon-more el-icon--right"></i>
                   <template slot="dropdown">
@@ -41,7 +41,7 @@
           <el-row class="mb14">
             <el-col :span="24">
               <el-button v-auth="['setting-store_service-add']" type="primary" @click="add">添加话术</el-button>
-              <el-button v-auth="['setting-store_service-add']" type="success" @click="addSort">添加分类</el-button>
+              <!-- <el-button v-auth="['setting-store_service-add']" type="success" @click="addSort">添加分类</el-button> -->
             </el-col>
           </el-row>
           <el-table

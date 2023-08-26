@@ -388,6 +388,7 @@ class SystemConfig extends AuthController
             $config_tab = [];
         } else {
             $config_tab = $services->getConfigTab($pid);
+            if (empty($config_tab)) $config_tab[] = $services->get($pid, ['id', 'id as value', 'title as label', 'pid', 'icon', 'type']);
         }
         return app('json')->success(compact('config_tab'));
     }

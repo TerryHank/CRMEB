@@ -8,7 +8,7 @@
     <el-card :bordered="false" shadow="never" class="mt16">
       <el-row class="mt30 acea-row row-middle row-center" v-loading="spinShow">
         <el-col :span="20">
-          <steps :stepList="step" :isActive="current"></steps>
+          <steps :stepList="stepList" :isActive="current"></steps>
         </el-col>
         <el-col :span="23">
           <el-form
@@ -236,8 +236,8 @@
                   type="primary"
                   class="submission"
                   @click="next('formValidate')"
-                  v-text="current === 2 ? '提交' : '下一步'"
-                ></el-button>
+                  >{{ current === 2 ? '提交' : '下一步' }}</el-button
+                >
               </el-form-item>
             </el-col>
           </el-form>
@@ -315,7 +315,7 @@ export default {
         UEDITOR_HOME_URL: '/UEditor/',
         serverUrl: '',
       },
-      step: ['选择积分商品', '填写基础信息', '修改商品详情'],
+      stepList: ['选择积分商品', '填写基础信息', '修改商品详情'],
       modals: false,
       modal_loading: false,
       images: [],

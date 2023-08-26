@@ -14,7 +14,7 @@
     <el-card :bordered="false" shadow="never" class="ivu-mt">
       <el-row class="mt30 acea-row row-middle row-center">
         <el-col :span="20">
-          <steps :stepList="step" :isActive="current"></steps>
+          <steps :stepList="stepList" :isActive="current"></steps>
         </el-col>
         <el-col :span="23">
           <el-form
@@ -254,8 +254,8 @@
                 :disabled="submitOpen && current === 2"
                 class="submission"
                 @click="next('formValidate')"
-                v-text="current === 2 ? '提交' : '下一步'"
-              ></el-button>
+                >{{ current === 2 ? '提交' : '下一步' }}</el-button
+              >
             </el-form-item>
           </el-form>
         </el-col>
@@ -302,7 +302,7 @@ export default {
   },
   data() {
     return {
-      step: ['选择预售商品', '填写基础信息', '修改商品详情'],
+      stepList: ['选择预售商品', '填写基础信息', '修改商品详情'],
       submitOpen: false,
       spinShow: false,
       isChoice: '',

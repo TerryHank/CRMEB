@@ -8,7 +8,7 @@
     <el-card :bordered="false" shadow="never" class="mt16">
       <el-row class="mt30 acea-row row-middle row-center">
         <el-col :span="20">
-          <steps :stepList="step" :isActive="current"></steps>
+          <steps :stepList="stepList" :isActive="current"></steps>
         </el-col>
         <el-col :span="23" v-loading="spinShow">
           <el-form
@@ -444,6 +444,7 @@ export default {
     uploadPictures,
     WangEditor,
     freightTemplate,
+    steps,
   },
   data() {
     return {
@@ -480,7 +481,7 @@ export default {
         sm: 8,
         xs: 8,
       },
-      step: ['选择拼团商品', '填写基础信息', '修改商品详情'],
+      stepList: ['选择拼团商品', '填写基础信息', '修改商品详情'],
       myConfig: {
         autoHeightEnabled: false, // 编辑器不自动被内容撑高
         initialFrameHeight: 500, // 初始容器高度

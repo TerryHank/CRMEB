@@ -8,7 +8,7 @@
     <el-card :bordered="false" shadow="never" class="mt16">
       <el-row class="mt30 acea-row row-middle row-center">
         <el-col :span="20">
-          <steps :stepList="step" :isActive="current"></steps>
+          <steps :stepList="stepList" :isActive="current"></steps>
         </el-col>
         <el-col :span="23">
           <el-form
@@ -390,7 +390,7 @@ export default {
   },
   data() {
     return {
-      step: ['选择秒杀商品', '填写基础信息', '修改商品详情'],
+      stepList: ['选择秒杀商品', '填写基础信息', '修改商品详情'],
       submitOpen: false,
       spinShow: false,
       isChoice: '',

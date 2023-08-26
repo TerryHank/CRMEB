@@ -8,7 +8,7 @@
     <el-card :bordered="false" shadow="never" class="mt16">
       <el-row class="mt30 acea-row row-middle row-center">
         <el-col :span="20">
-          <steps :stepList="step" :isActive="current"></steps>
+          <steps :stepList="stepList" :isActive="current"></steps>
         </el-col>
         <el-col :span="23" v-loading="spinShow">
           <el-form
@@ -406,7 +406,7 @@ export default {
         UEDITOR_HOME_URL: '/UEditor/',
         serverUrl: '',
       },
-      step: ['选择砍价商品', '填写基础信息', '修改商品详情', '修改商品规则'],
+      stepList: ['选择砍价商品', '填写基础信息', '修改商品详情', '修改商品规则'],
       isChoice: '',
       current: 0,
       modalPic: false,

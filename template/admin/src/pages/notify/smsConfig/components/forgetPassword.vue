@@ -1,7 +1,7 @@
 <template>
   <el-row justify="center" align="middle">
     <el-col :span="20" style="margin-top: 70px" class="mb50">
-      <steps :stepList="step" :isActive="current"></steps>
+      <steps :stepList="stepList" :isActive="current"></steps>
     </el-col>
     <el-col :span="24">
       <div class="index_from page-account-container">
@@ -164,7 +164,7 @@ export default {
         password: [{ validator: validatePass, trigger: 'blur' }],
         checkPass: [{ validator: validatePass2, trigger: 'blur' }],
       },
-      step: ['验证账号信息', '修改账户密码', '登录'],
+      stepList: ['验证账号信息', '修改账户密码', '登录'],
     };
   },
   methods: {

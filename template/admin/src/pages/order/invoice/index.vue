@@ -1,39 +1,34 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{padding:0}">
+    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{ padding: 0 }">
       <div class="padding-add">
         <el-form
-            ref="orderData"
-            :model="orderData"
-            label-width="80px"
-            label-position="right"
-            inline
-            @submit.native.prevent
+          ref="orderData"
+          :model="orderData"
+          label-width="80px"
+          label-position="right"
+          inline
+          @submit.native.prevent
         >
           <el-form-item label="创建时间：">
             <el-date-picker
-                clearable
-                v-model="timeVal"
-                type="daterange"
-                :editable="false"
-                @change="onchangeTime"
-                format="yyyy/MM/dd"
-                value-format="yyyy/MM/dd"
-                start-placeholder="开始日期"
-                end-placeholder="结束日期"
-                :picker-options="pickerOptions"
-                style="width: 250px"
-                class="mr20"
+              clearable
+              v-model="timeVal"
+              type="daterange"
+              :editable="false"
+              @change="onchangeTime"
+              format="yyyy/MM/dd"
+              value-format="yyyy/MM/dd"
+              start-placeholder="开始日期"
+              end-placeholder="结束日期"
+              :picker-options="pickerOptions"
+              style="width: 250px"
+              class="mr20"
             ></el-date-picker>
           </el-form-item>
           <el-form-item label="搜索：" prop="real_name" label-for="real_name">
-            <el-input
-                clearable
-                v-model="orderData.real_name"
-                placeholder="请输入"
-                class="form_content_width"
-            >
-              <el-select v-model="orderData.field_key" slot="prepend" style="width: 80px">
+            <el-input clearable v-model="orderData.real_name" placeholder="请输入" class="form_content_width">
+              <el-select v-model="orderData.field_key" slot="prepend" style="width: 100px">
                 <el-option value="all" label="全部"></el-option>
                 <el-option value="order_id" label="订单号"></el-option>
                 <el-option value="uid" label="UID"></el-option>
@@ -124,7 +119,7 @@
       </div>
     </el-card>
     <el-dialog :visible.sync="invoiceShow" title="发票详情" class="order_box" width="700px" @closed="cancel">
-      <el-form ref="formInline" :model="formInline" label-width="100px" @submit.native.prevent>
+      <el-form ref="formInline" :model="formInline" label-width="80px" @submit.native.prevent>
         <div v-if="invoiceDetails.header_type === 1 && invoiceDetails.type === 1">
           <div class="list">
             <div class="title">发票信息</div>
@@ -378,7 +373,7 @@ export default {
     onchangeTime(e) {
       this.orderData.page = 1;
       this.timeVal = e || [];
-      this.orderData.data = this.timeVal[0] ? this.timeVal ? this.timeVal.join('-') : '' : '';
+      this.orderData.data = this.timeVal[0] ? (this.timeVal ? this.timeVal.join('-') : '') : '';
       this.getList();
       this.getTabs();
     },

@@ -124,10 +124,10 @@ export default {
 };
 </script>
 
-<style lang="stylus" scoped>
+<style lang="scss" scoped>
 .order_detail {
   .msg-box {
-    border-bottom: 1px solid #E8EAED;
+    border-bottom: 1px solid #e8eaed;
 
     .box-title {
       padding-top: 20px;
@@ -145,9 +145,12 @@ export default {
         .item {
           flex: 1;
           margin-bottom: 15px;
-
+          color: #606266;
+          font-size: 13px;
           span {
-            color: #333;
+            font-size: 13px;
+            font-weight: 400;
+            color: #909399;
           }
         }
       }

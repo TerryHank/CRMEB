@@ -20,7 +20,7 @@
                     {{ data.title }}</span
                   > -->
                   <span class="file-name">
-                    <img class="icon" src="@/assets/images/file.jpg" />
+                    <img v-if="!data.pid" class="icon" src="@/assets/images/file.jpg" />
                     <span class="name line1">{{ data.name }}</span>
                   </span>
                   <span>
@@ -732,7 +732,7 @@ export default {
       let it = item.real_name.split('.');
       let it1 = it[1] == undefined ? [] : it[1];
       let len = it[0].length + it1.length;
-      item.editName = len < 10 ? item.real_name : item.real_name.substr(0, 2) + '...' + item.real_name.substr(-5, 5);
+      item.editName = len < 10 ? item.real_name : item.real_name.substr(0, 4) + '...' + item.real_name.substr(-5, 5);
     },
     // 修改图片文字上传
     bindTxt(item) {

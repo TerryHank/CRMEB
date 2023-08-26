@@ -1,20 +1,20 @@
 <template>
   <div class="table_box">
     <el-form
-        ref="orderData"
-        :model="orderData"
-        :label-width="labelWidth"
-        :label-position="labelPosition"
-        @submit.native.prevent
-        inline
+      ref="orderData"
+      :model="orderData"
+      :label-width="labelWidth"
+      :label-position="labelPosition"
+      @submit.native.prevent
+      inline
     >
       <el-form-item label="订单状态：">
         <el-select
-            placeholder="请选择"
-            clearable
-            v-model="orderData.is_show"
-            @change="selectChange2"
-            class="form_content_width"
+          placeholder="请选择"
+          clearable
+          v-model="orderData.is_show"
+          @change="selectChange2"
+          class="form_content_width"
         >
           <el-option value="" label="全部"></el-option>
           <el-option value="1" label="未发货"></el-option>
@@ -24,28 +24,23 @@
       </el-form-item>
       <el-form-item label="创建时间：">
         <el-date-picker
-            clearable
-            v-model="timeVal"
-            type="daterange"
-            :editable="false"
-            @change="onchangeTime"
-            format="yyyy/MM/dd"
-            value-format="yyyy/MM/dd"
-            start-placeholder="开始日期"
-            end-placeholder="结束日期"
-            :picker-options="pickerOptions"
-            style="width: 250px"
-            class="mr20"
+          clearable
+          v-model="timeVal"
+          type="daterange"
+          :editable="false"
+          @change="onchangeTime"
+          format="yyyy/MM/dd"
+          value-format="yyyy/MM/dd"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
+          :picker-options="pickerOptions"
+          style="width: 250px"
+          class="mr20"
         ></el-date-picker>
       </el-form-item>
       <el-form-item label="搜索：" prop="real_name" label-for="real_name">
-        <el-input
-            clearable
-            v-model="orderData.real_name"
-            placeholder="请输入"
-            class="form_content_width"
-        >
-          <el-select v-model="orderData.field_key" slot="prepend" style="width: 80px">
+        <el-input clearable v-model="orderData.real_name" placeholder="请输入" class="form_content_width">
+          <el-select v-model="orderData.field_key" slot="prepend" style="width: 100px">
             <el-option value="all" label="全部"></el-option>
             <el-option value="order_id" label="订单号"></el-option>
             <el-option value="uid" label="UID"></el-option>
@@ -176,10 +171,10 @@ export default {
     ...mapMutations('integralOrder', ['getOrderStatus', 'getOrderType', 'getOrderTime', 'getOrderNum', 'getfieldKey']),
     integralGetOrdes(searchData) {
       integralGetOrdes(searchData)
-          .then((res) => {
-            this.$set(this, 'orderChartType', res.data);
-          })
-          .catch((err) => {});
+        .then((res) => {
+          this.$set(this, 'orderChartType', res.data);
+        })
+        .catch((err) => {});
     },
     getPath() {
       this.orderData.status = this.$route.query.status.toString();
@@ -237,7 +232,7 @@ export default {
     // 具体日期
     onchangeTime(e) {
       this.timeVal = e || [];
-      this.orderData.data = this.timeVal[0] ? this.timeVal ? this.timeVal.join('-') : '' : '';
+      this.orderData.data = this.timeVal[0] ? (this.timeVal ? this.timeVal.join('-') : '') : '';
       this.$store.dispatch('integralOrder/getOrderTabs', {
         data: this.orderData.data,
       });
@@ -299,13 +294,13 @@ export default {
             ids: idss,
           };
           this.$modalSure(delfromData)
-              .then((res) => {
-                this.$message.success(res.msg);
-                this.tabList();
-              })
-              .catch((res) => {
-                this.$message.error(res.msg);
-              });
+            .then((res) => {
+              this.$message.success(res.msg);
+              this.tabList();
+            })
+            .catch((res) => {
+              this.$message.error(res.msg);
+            });
         } else {
           this.$message.error('您选择的的订单存在用户未删除的订单，无法删除用户未删除的订单！');
         }
@@ -374,14 +369,14 @@ export default {
       handBatchDelivery({
         file: this.file,
       })
-          .then((res) => {
-            this.$message.success(res.msg);
-            this.fileList = [];
-          })
-          .catch((err) => {
-            this.$message.error(err.msg);
-            this.fileList = [];
-          });
+        .then((res) => {
+          this.$message.success(res.msg);
+          this.fileList = [];
+        })
+        .catch((err) => {
+          this.$message.error(err.msg);
+          this.fileList = [];
+        });
     },
     // 手动批量发货-取消
     manualModalCancel() {
@@ -415,12 +410,12 @@ export default {
     // 下载物流公司对照表
     getExpressList() {
       exportExpressList()
-          .then((res) => {
-            window.open(res.data[0]);
-          })
-          .catch((err) => {
-            this.$message.error(err.msg);
-          });
+        .then((res) => {
+          window.open(res.data[0]);
+        })
+        .catch((err) => {
+          this.$message.error(err.msg);
+        });
     },
   },
 };

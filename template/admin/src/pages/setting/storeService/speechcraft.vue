@@ -18,7 +18,7 @@
           >
             <span class="custom-tree-node" slot-scope="{ data }">
               <span class="file-name">
-                <img class="icon" src="@/assets/images/file.jpg" />
+                <img v-if="!data.pid" class="icon" src="@/assets/images/file.jpg" />
                 {{ data.name }}</span
               >
               <span v-show="data.id !== '' && data.id !== 0">

@@ -56,16 +56,20 @@
         </el-table-column>
         <el-table-column label="长度" min-width="130">
           <template slot-scope="scope">
-            <el-input  v-if="scope.row.field_type !== 'enum'" v-model="scope.row.limit" :disabled="disabledInput(scope.$index)"></el-input>
+            <el-input
+              v-if="scope.row.field_type !== 'enum'"
+              v-model="scope.row.limit"
+              :disabled="disabledInput(scope.$index)"
+            ></el-input>
             <el-select
-                v-else
-                v-model="scope.row.limit"
-                multiple
-                filterable
-                allow-create
-                clearable
-                default-first-option
-                placeholder="请添加"
+              v-else
+              v-model="scope.row.limit"
+              multiple
+              filterable
+              allow-create
+              clearable
+              default-first-option
+              placeholder="请添加"
             />
           </template>
         </el-table-column>
@@ -76,7 +80,13 @@
               v-model="scope.row.default"
               :disabled="disabledInput(scope.$index) || scope.row.default_type !== '1'"
             >
-              <el-select clearable v-model="scope.row.default_type" slot="prepend" placeholder="请选择">
+              <el-select
+                clearable
+                v-model="scope.row.default_type"
+                slot="prepend"
+                placeholder="请选择"
+                style="width: 100px"
+              >
                 <el-option
                   :label="item.label"
                   :value="item.value"
@@ -85,7 +95,7 @@
                 ></el-option>
               </el-select>
             </el-input>
-              <!-- <el-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value"> </el-option> -->
+            <!-- <el-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value"> </el-option> -->
           </template>
         </el-table-column>
         <el-table-column label="字段描述" min-width="130">
@@ -131,7 +141,7 @@
         </el-table-column>
         <el-table-column label="表单类型" min-width="130">
           <template slot-scope="scope">
-            <el-select clearable  v-model="scope.row.from_type" :disabled="disabledInput(scope.$index)">
+            <el-select clearable v-model="scope.row.from_type" :disabled="disabledInput(scope.$index)">
               <el-option
                 v-for="item in fromTypeList"
                 :value="item.value"
@@ -144,7 +154,7 @@
         <el-table-column label="数据字典" min-width="130">
           <template slot-scope="scope">
             <div class="table-options" v-if="['select', 'radio', 'checkbox'].includes(scope.row.from_type)">
-              <el-select clearable  v-model="scope.row.dictionary_id">
+              <el-select clearable v-model="scope.row.dictionary_id">
                 <el-option
                   v-for="item in dictionaryList"
                   :value="item.id"
@@ -170,24 +180,30 @@
         </el-table-column>
       </el-table>
     </div>
-    <el-dialog :visible.sync="optionsModal" title="字典配置" @close="beforeChange" :close-on-click-modal="false" width="600px">
+    <el-dialog
+      :visible.sync="optionsModal"
+      title="字典配置"
+      @close="beforeChange"
+      :close-on-click-modal="false"
+      width="600px"
+    >
       <div class="options-list">
         <el-form ref="form" :inline="true" label-width="80px">
-        <div class="mb10">
-          <el-form-item label="字典名称">
-            <el-input class="mr10" v-model="dictionaryName" placeholder="字典名称" style="width: 310px" />
-          </el-form-item>
-        </div>
-        <div class="item" v-for="(item, index) in optionsList" :key="index">
-          <el-form-item label="数据名称">
-            <el-input class="mr10" v-model="item.label" placeholder="label" style="width: 150px" />
-          </el-form-item>
-          <el-form-item label="数据值">
-            <el-input class="mr10" v-model="item.value" placeholder="value" style="width: 150px" />
-          </el-form-item>
-          <i v-if="index == optionsList.length - 1" class="el-icon-edit-outline add" @click="addOneOptions" />
-          <i v-if="index > 0" class="el-icon-remove-outline add" @click="delOneOptions(index)" />
-        </div>
+          <div class="mb10">
+            <el-form-item label="字典名称">
+              <el-input class="mr10" v-model="dictionaryName" placeholder="字典名称" style="width: 310px" />
+            </el-form-item>
+          </div>
+          <div class="item" v-for="(item, index) in optionsList" :key="index">
+            <el-form-item label="数据名称">
+              <el-input class="mr10" v-model="item.label" placeholder="label" style="width: 150px" />
+            </el-form-item>
+            <el-form-item label="数据值">
+              <el-input class="mr10" v-model="item.value" placeholder="value" style="width: 150px" />
+            </el-form-item>
+            <i v-if="index == optionsList.length - 1" class="el-icon-edit-outline add" @click="addOneOptions" />
+            <i v-if="index > 0" class="el-icon-remove-outline add" @click="delOneOptions(index)" />
+          </div>
         </el-form>
       </div>
       <span slot="footer" class="dialog-footer">
@@ -246,7 +262,7 @@ export default {
         checkStrictly: true,
         lazyLoad(node, resolve) {
           const { value } = node;
-          if(value){
+          if (value) {
             crudAssociationTableName(value).then((res) => {
               resolve(res.data);
             });
@@ -265,7 +281,7 @@ export default {
     });
   },
   methods: {
-    beforeChange(){
+    beforeChange() {
       this.getCrudDataDictionary();
     },
     setSort() {

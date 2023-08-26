@@ -40,22 +40,6 @@
             <span>{{ scope.row.sort }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="是否开启" min-width="90">
-          <template slot-scope="scope">
-            <el-switch
-              class="defineSwitch"
-              :active-value="1"
-              :inactive-value="0"
-              v-model="scope.row.is_del"
-              :value="scope.row.is_del"
-              @change="onchangeIsShow(row)"
-              size="large"
-              active-text="启用"
-              inactive-text="禁用"
-            >
-            </el-switch>
-          </template>
-        </el-table-column>
         <el-table-column label="操作" fixed="right" width="170">
           <template slot-scope="scope">
             <a href="javascript:" @click="editType(scope.row)">编辑</a>

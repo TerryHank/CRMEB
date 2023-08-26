@@ -418,7 +418,7 @@ export default {
   font-size: 16px;
 }
 .main{
-    min-height: 500px
+    min-height: 410px
 }
 .pictrue {
   width: 60px !important;

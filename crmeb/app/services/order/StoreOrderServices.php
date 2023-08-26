@@ -799,12 +799,14 @@ HTML;
                     'change_time' => time(),
                     'change_message' => '修改商品总价为：' . $data['total_price'] . ' 实际支付金额' . $data['pay_price']
                 ]);
-            $res = $res && $services->save([
-                    'oid' => $id,
-                    'change_type' => 'order_edit',
-                    'change_time' => time(),
-                    'change_message' => '修改订单赠送积分为：' . $data['gain_integral']
-                ]);
+            if (isset($data['gain_integral'])) {
+                $res = $res && $services->save([
+                        'oid' => $id,
+                        'change_type' => 'order_edit',
+                        'change_time' => time(),
+                        'change_message' => '修改订单赠送积分为：' . $data['gain_integral']
+                    ]);
+            }
             if ($res) {
                 $order = $this->dao->getOne(['id' => $id, 'is_del' => 0]);
                 //改价短信提醒

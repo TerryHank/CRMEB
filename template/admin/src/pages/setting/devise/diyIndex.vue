@@ -958,8 +958,7 @@ export default {
 };
 </script>
 
-<style scoped lang="stylus">
-
+<style scoped lang="scss">
 .ysize {
   background-size: 100%;
 }
@@ -977,21 +976,21 @@ export default {
 }
 
 .wrapper-con {
-  position relative
-  .acticons{
-    position absolute
-    right: 20px
-    top 20px
+  position: relative;
+  .acticons {
+    position: absolute;
+    right: 20px;
+    top: 20px;
     display: flex;
     flex-direction: column;
     z-index: 1;
-    .el-button+.el-button{
+    .el-button + .el-button {
       margin-left: 0;
     }
   }
   /* min-width 700px; */
 }
-.main .content-wrapper{
+.main .content-wrapper {
   padding: 0 !important;
 }
 .defaultData {
@@ -1041,7 +1040,8 @@ export default {
   display: none;
 }
 
-.left:hover::-webkit-scrollbar-thumb, .right-box:hover::-webkit-scrollbar-thumb {
+.left:hover::-webkit-scrollbar-thumb,
+.right-box:hover::-webkit-scrollbar-thumb {
   display: block;
 }
 
@@ -1063,8 +1063,8 @@ export default {
   height: 40px;
   text-align: center;
   line-height: 40px;
-  border: 1px dashed #1890ff;
-  color: #1890ff;
+  border: 1px dashed var(--prev-color-primary);
+  color: var(--prev-color-primary);
   background-color: #edf4fb;
 }
 
@@ -1143,16 +1143,16 @@ export default {
 
     .link-item {
       padding: 10px;
-      border-bottom: 1px solid #F5F5F5;
+      border-bottom: 1px solid #f5f5f5;
       font-size: 12px;
       color: #323232;
 
       .name {
         font-size: 14px;
-        color: #1890FF;
+        color: var(--prev-color-primary);
       }
-      .copy_btn{
-        cursor pointer;
+      .copy_btn {
+        cursor: pointer;
       }
 
       .link-txt {
@@ -1162,7 +1162,7 @@ export default {
 
       .params {
         margin-top: 5px;
-        color: #1CBE6B;
+        color: #1cbe6b;
         word-break: break-all;
 
         .txt {
@@ -1248,7 +1248,8 @@ export default {
         padding: 10px 0;
       }
 
-      &:hover, &.on {
+      &:hover,
+      &.on {
         /* cursor: move; */
         .delete-box {
           /* display: block; */
@@ -1305,7 +1306,8 @@ export default {
         }
       }
 
-      &:hover, &.on {
+      &:hover,
+      &.on {
         /* cursor: move; */
         .delete-box {
           /* display: block; */
@@ -1356,13 +1358,13 @@ export default {
             width: 36px;
             height: 111px;
             border-radius: 4px;
-            background-color: #1890ff;
+            background-color: var(--prev-color-primary);
             cursor: pointer;
             color: #fff;
             font-weight: bold;
             text-align: center;
             padding: 4px 0;
-            .el-tooltip{
+            .el-tooltip {
               background-color: inherit;
               color: inherit;
             }
@@ -1459,9 +1461,8 @@ export default {
 
 /deep/ .ivu-card-body {
   width: 100%;
-  padding:0;
+  padding: 0;
   height: calc(100vh - 73px);
-
 }
 
 .rbtn {

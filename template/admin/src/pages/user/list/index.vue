@@ -1144,7 +1144,7 @@ export default {
 }
 
 .userI {
-  color: #1890ff;
+  color: var(--prev-color-primary);
   font-style: normal;
 }
 

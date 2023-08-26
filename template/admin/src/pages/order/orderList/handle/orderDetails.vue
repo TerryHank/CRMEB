@@ -439,7 +439,7 @@ export default {
       height: 60px;
     }
     .iconfont {
-      color: #1890ff;
+      color: var(--prev-color-primary);
       &.sale-after {
         color: #90add5;
       }
@@ -491,7 +491,7 @@ export default {
       }
 
       .value3 {
-        color: #1890ff;
+        color: var(--prev-color-primary);
       }
 
       .value4 {

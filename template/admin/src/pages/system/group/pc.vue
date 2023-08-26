@@ -446,7 +446,7 @@ export default {
   },
 };
 </script>
-<style type="text/css">
+<style>
 .box3_sile::-webkit-scrollbar {
   display: none;
 }
@@ -459,7 +459,7 @@ export default {
   width: 92px;
 }
 </style>
-<style scoped lang="stylus">
+<style scoped lang="scss">
 /deep/ .ivu-menu-vertical .ivu-menu-item-group-title {
   display: none;
 }
@@ -479,14 +479,14 @@ export default {
   width: 100%;
   margin: 0 auto;
   text-align: center;
-  background-color: #FFF;
+  background-color: #fff;
   bottom: 0;
   padding: 16px;
   border-top: 3px solid #f5f7f9;
 }
 
 .imgBoxs {
-  background-color: #CCCCCC;
+  background-color: #cccccc;
   line-height: 80px;
   text-align: center;
 }
@@ -524,8 +524,8 @@ export default {
   width: 100%;
 
   .save {
-    background-color: #1890FF;
-    color: #FFFFFF;
+    background-color: var(--prev-color-primary);
+    color: #ffffff;
     width: 71px;
     height: 30px;
     margin: 0 auto;
@@ -555,7 +555,7 @@ export default {
       }
 
       .goodsTitle .title {
-        border-bottom: 2px solid #1890ff;
+        border-bottom: 2px solid var(--prev-color-primary);
         // padding: 0 8px 12px 5px;
         color: #000;
         font-size: 14px;
@@ -569,7 +569,7 @@ export default {
 
       .add {
         font-size: 12px;
-        color: #1890ff;
+        color: var(--prev-color-primary);
         padding: 0 12px;
         cursor: pointer;
       }
@@ -624,8 +624,8 @@ export default {
   margin-left: 20px;
   width: 430px;
   height: 280px;
-  background: #FFFFFF;
-  border: 1px solid #EEEEEE;
+  background: #ffffff;
+  border: 1px solid #eeeeee;
   border-radius: 16px;
   position: relative;
 
@@ -711,7 +711,7 @@ export default {
         width: 30px;
         height: 80px;
         cursor: move;
-        color: #D8D8D8;
+        color: #d8d8d8;
       }
 
       .img-box {
@@ -765,7 +765,7 @@ export default {
 }
 
 .iconfont {
-  color: #DDDDDD;
+  color: #dddddd;
   font-size: 28px;
 }
 
@@ -816,19 +816,19 @@ export default {
     width: 100%;
     height: 24px;
     border-radius: 0px 0px 6px 6px;
-    color: #FFFFFF;
+    color: #ffffff;
     text-align: center;
     line-height: 24px;
   }
 }
 
 .item {
-  border: 1px dashed #CCC;
+  border: 1px dashed #ccc;
   padding: 15px 15px 10px 0px;
 }
 
 .title {
-  border-left: 2px solid #1890FF;
+  border-left: 2px solid var(--prev-color-primary);
   padding-left: 10px;
   font-weight: bold;
   margin-bottom: 10px;

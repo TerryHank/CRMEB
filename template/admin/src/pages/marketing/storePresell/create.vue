@@ -243,10 +243,9 @@
             </el-row>
             <el-form-item>
               <el-button
-                class="submission mr15"
+                class="submission"
                 @click="step"
-                v-show="current !== 0"
-                :disabled="$route.params.id && current === 1"
+                :disabled="($route.params.id && current === 1) || current === 0"
                 >上一步
               </el-button>
               <el-button

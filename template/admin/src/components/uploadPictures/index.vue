@@ -901,10 +901,10 @@ export default {
       }
       /deep/ .is-current {
         background: #f1f9ff !important;
-        color: #1890ff !important;
+        color: var(--prev-color-primary) !important;
       }
       /deep/ .is-current .custom-tree-node {
-        color: #1890ff !important;
+        color: var(--prev-color-primary) !important;
       }
     }
   }
@@ -1037,7 +1037,7 @@ export default {
   height: 16px;
 }
 .operate {
-  color: #1890ff;
+  color: var(--prev-color-primary);
   font-size: 12px;
   white-space: nowrap;
 }

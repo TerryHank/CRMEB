@@ -1,9 +1,10 @@
 <template>
   <div class="article-manager">
     <pages-header
-        ref="pageHeader"
-        :title="$route.params.id ? '编辑文章' : '添加文章'"
-        :backUrl="$routeProStr + '/cms/article/index'"></pages-header>
+      ref="pageHeader"
+      :title="$route.params.id ? '编辑文章' : '添加文章'"
+      :backUrl="$routeProStr + '/cms/article/index'"
+    ></pages-header>
     <el-card :bordered="false" shadow="never" class="mt16">
       <el-form
         class="form"
@@ -19,7 +20,7 @@
         </div>
         <div class="grid_box">
           <el-form-item label="标题：" prop="title" label-for="title">
-            <el-input v-model="formValidate.title" placeholder="请输入" class="content_width"/>
+            <el-input v-model="formValidate.title" placeholder="请输入" class="content_width" />
           </el-form-item>
           <el-form-item label="作者：" prop="author" label-for="author">
             <el-input v-model="formValidate.author" placeholder="请输入" class="content_width" />
@@ -27,16 +28,16 @@
           <el-form-item label="文章分类：" label-for="cid" prop="cid">
             <el-select v-model="formValidate.cid" class="content_width">
               <el-option
-                  v-for="item in treeData"
-                  :value="item.id"
-                  :disabled="item.disabled"
-                  :key="item.id"
-                  :label="item.html + item.title"
+                v-for="item in treeData"
+                :value="item.id"
+                :disabled="item.disabled"
+                :key="item.id"
+                :label="item.html + item.title"
               ></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="文章简介：" prop="synopsis" label-for="synopsis">
-            <el-input v-model="formValidate.synopsis" type="textarea" placeholder="请输入" class="content_width"  />
+            <el-input v-model="formValidate.synopsis" type="textarea" placeholder="请输入" class="content_width" />
           </el-form-item>
           <el-form-item label="图文封面：" prop="image_input">
             <div class="picBox" @click="modalPicTap('单选')">
@@ -44,7 +45,7 @@
                 <img :src="formValidate.image_input" />
               </div>
               <div class="upLoad acea-row row-center-wrapper" v-else>
-                <i class="el-icon-camera" style="font-size: 24px;"></i>
+                <i class="el-icon-camera" style="font-size: 24px"></i>
               </div>
             </div>
             <div class="tip">建议尺寸：500 x 312 px</div>
@@ -296,14 +297,14 @@ export default {
 };
 </script>
 <style scoped>
-.grid_box{
+.grid_box {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   grid-template-rows: auto;
   grid-gap: 0;
 }
-.content_width{
-  width: 414px
+.content_width {
+  width: 414px;
 }
 /deep/.ivu-form-item-content {
   line-height: unset !important;
@@ -323,7 +324,7 @@ export default {
 }
 
 .form .goodsTitle .title {
-  border-bottom: 2px solid #1890ff;
+  border-bottom: 2px solid var(--prev-color-primary);
   padding: 0 8px 12px 5px;
   color: #000;
   font-size: 14px;
@@ -337,7 +338,7 @@ export default {
 
 .form .add {
   font-size: 12px;
-  color: #1890ff;
+  color: var(--prev-color-primary);
   padding: 0 12px;
   cursor: pointer;
 }

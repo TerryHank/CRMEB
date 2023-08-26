@@ -102,9 +102,14 @@
                 <div class="labelInput acea-row row-between-wrapper" @click="openLabel">
                   <div style="width: 90%">
                     <div v-if="dataLabel.length">
-                      <el-tag closable v-for="(item, index) in dataLabel" :key="index" @close="closeLabel(item)" class="mr10">{{
-                        item.label_name
-                      }}</el-tag>
+                      <el-tag
+                        closable
+                        v-for="(item, index) in dataLabel"
+                        :key="index"
+                        @close="closeLabel(item)"
+                        class="mr10"
+                        >{{ item.label_name }}</el-tag
+                      >
                     </div>
                     <span class="span" v-else>选择用户关联标签</span>
                   </div>
@@ -411,7 +416,7 @@ export default {
         display: inline-block;
         font-size: 13px;
         font-weight: 400;
-        color: #1890ff;
+        color: var(--prev-color-primary);
         margin-left: 14px;
         cursor: pointer;
         margin-left: 10px;

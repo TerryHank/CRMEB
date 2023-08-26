@@ -624,7 +624,7 @@ export default {
 };
 </script>
 
-<style scoped lang="stylus">
+<style scoped lang="scss">
 /deep/ .ivu-menu-vertical .ivu-menu-item-group-title {
   display: none;
 }
@@ -651,7 +651,7 @@ export default {
   width: 100%;
   margin: 0 auto;
   text-align: center;
-  background-color: #FFF;
+  background-color: #fff;
   bottom: 0;
   padding: 16px;
   border-top: 3px solid #f5f7f9;
@@ -667,7 +667,7 @@ export default {
   }
 
   .goodsTitle .title {
-    border-bottom: 2px solid #1890ff;
+    border-bottom: 2px solid var(--prev-color-primary);
     padding: 0 8px 12px 5px;
     color: #000;
     font-size: 14px;
@@ -681,7 +681,7 @@ export default {
 
   .add {
     font-size: 12px;
-    color: #1890ff;
+    color: var(--prev-color-primary);
     padding: 0 12px;
     cursor: pointer;
   }
@@ -721,7 +721,7 @@ export default {
   height: 550px;
   border-radius: 10px;
   background: rgba(0, 0, 0, 0);
-  border: 1px solid #EEEEEE;
+  border: 1px solid #eeeeee;
   opacity: 1;
   position: relative;
 
@@ -773,7 +773,7 @@ export default {
 
       .ok {
         background-color: #f33316;
-        color: #FFFFFF;
+        color: #ffffff;
       }
     }
 
@@ -826,7 +826,7 @@ export default {
     width: 30px;
     height: 80px;
     cursor: move;
-    color: #D8D8D8;
+    color: #d8d8d8;
   }
 
   .img-box {
@@ -896,8 +896,8 @@ export default {
   margin-left: 20px;
   width: 430px;
   height: 280px;
-  background: #FFFFFF;
-  border: 1px solid #EEEEEE;
+  background: #ffffff;
+  border: 1px solid #eeeeee;
   border-radius: 13px;
   position: relative;
 
@@ -989,7 +989,7 @@ export default {
   padding: 0 0 13px 0;
   font-weight: bold;
   font-size: 15px;
-  border-left: 2px solid #1890FF;
+  border-left: 2px solid var(--prev-color-primary);
   height: 23px;
   padding-left: 10px;
 }
@@ -1015,8 +1015,8 @@ export default {
   width: 100%;
 
   .save {
-    background-color: #1890FF;
-    color: #FFFFFF;
+    background-color: var(--prev-color-primary);
+    color: #ffffff;
     width: 71px;
     height: 30px;
     margin: 0 auto;
@@ -1031,8 +1031,8 @@ export default {
   position: relative;
   width: 310px;
   // height: 550px;
-  background: #FFFFFF;
-  border: 1px solid #EEEEEE;
+  background: #ffffff;
+  border: 1px solid #eeeeee;
   opacity: 1;
   border-radius: 10px;
 }
@@ -1078,7 +1078,7 @@ export default {
   border-radius: 10px;
   // margin: 30px 15px 0px 15px
   background: rgba(0, 0, 0, 0);
-  border: 1px solid #EEEEEE;
+  border: 1px solid #eeeeee;
   opacity: 1;
 
   img {
@@ -1163,7 +1163,7 @@ export default {
         width: 30px;
         height: 80px;
         cursor: move;
-        color: #D8D8D8;
+        color: #d8d8d8;
       }
 
       .img-box {
@@ -1226,7 +1226,7 @@ export default {
 }
 
 .iconfont {
-  color: #DDDDDD;
+  color: #dddddd;
   font-size: 28px;
 }
 
@@ -1243,7 +1243,7 @@ export default {
   height: 550px;
   border-radius: 10px;
   background: rgba(0, 0, 0, 0);
-  border: 1px solid #EEEEEE;
+  border: 1px solid #eeeeee;
   opacity: 1;
   overflow: auto;
 
@@ -1254,7 +1254,7 @@ export default {
 
     .box1 {
       text-align: center;
-      color: #FFFFFF;
+      color: #ffffff;
       padding-bottom: 15px;
 
       .font1 {
@@ -1272,7 +1272,7 @@ export default {
     }
 
     .moneyBox_content {
-      background-color: #FFFFFF;
+      background-color: #ffffff;
       height: 317px;
       border-radius: 4px;
 
@@ -1319,7 +1319,7 @@ export default {
           height: 55px;
           border-radius: 9px;
           background-color: var(--color-theme);
-          color: #FFFFFF;
+          color: #ffffff;
           text-align: center;
           padding-top: 3px;
           margin-right: 3px;
@@ -1362,7 +1362,7 @@ export default {
         line-height: 40px;
         text-align: center;
         background-color: var(--color-theme);
-        color: #FFFFFF;
+        color: #ffffff;
       }
     }
   }

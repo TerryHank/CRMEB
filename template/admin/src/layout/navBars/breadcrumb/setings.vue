@@ -8,7 +8,7 @@
       size="320px"
       @close="onDrawerClose"
     >
-      <el-scrollbar class="layout-breadcrumb-seting-bar">
+      <el-scrollbar class="layout-breadcrumb-seting-bar el-main">
         <!-- 布局切换 -->
         <el-divider :content-position="contentPosotion">{{ $t('message.layout.sixTitle') }}</el-divider>
         <div class="layout-drawer-content-flex">

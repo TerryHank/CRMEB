@@ -251,7 +251,7 @@ export default {
 
 .page-account-top-tit {
   font-size: 21px;
-  color: #1890ff;
+  color: var(--prev-color-primary);
 }
 
 .dashboard-workplace {

@@ -586,12 +586,12 @@ export default {
 }
 
 .upgrade .header .v {
-  color: #1890FF;
+  color: var(--prev-color-primary);
   margin-left: 10px;
 }
 
 .upgrade .header .num {
-  color: #1890FF;
+  color: var(--prev-color-primary);
   font-size: 24px;
 }
 

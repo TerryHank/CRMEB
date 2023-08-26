@@ -37,8 +37,9 @@ export default {
   mounted() {},
   methods: {
     lineWidth() {
+      let i = this.stepList.length;
       let width;
-      switch (this.stepList.length) {
+      switch (i) {
         case 3:
           width = 'wd160';
         case 4:

@@ -351,7 +351,7 @@ export default {
 
 <style scoped lang="less">
 .one {
-  background: #1890ff;
+  background: var(--prev-color-primary);
 }
 .two {
   background: #00c050;
@@ -404,7 +404,7 @@ export default {
 }
 
 .lan {
-  background: #1890ff;
+  background: var(--prev-color-primary);
 }
 
 .iconshangpinliulanliang {

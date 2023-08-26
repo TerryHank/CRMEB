@@ -680,47 +680,47 @@ export default {
     onDumpOpen() {
       this.$msgbox({
         title: '开通物流查询吗',
-        message:'确定要开通物流查询吗？',
+        message: '确定要开通物流查询吗？',
         showCancelButton: true,
         cancelButtonText: '取消',
         confirmButtonText: '确定',
         iconClass: 'el-icon-warning',
-        confirmButtonClass: 'btn-custom-cancel'
-      }).then(() => {
-        serveOpen().then((res) => {
-          this.getRecordList();
-          this.isLogistics = true;
-          this.$message.info(res.msg);
-          this.$emit('openService', 'query');
-        });
-      }).catch(() => {
-
+        confirmButtonClass: 'btn-custom-cancel',
       })
+        .then(() => {
+          serveOpen().then((res) => {
+            this.getRecordList();
+            this.isLogistics = true;
+            this.$message.info(res.msg);
+            this.$emit('openService', 'query');
+          });
+        })
+        .catch(() => {});
     },
     // 开通其他
     openOther() {
       this.$msgbox({
         title: '开通商品采集吗',
-        message:'确定要开通商品采集吗？',
+        message: '确定要开通商品采集吗？',
         showCancelButton: true,
         cancelButtonText: '取消',
         confirmButtonText: '确定',
         iconClass: 'el-icon-warning',
-        confirmButtonClass: 'btn-custom-cancel'
-      }).then(() => {
-        setTimeout(() => {
-          serveOpnOtherApi({ type: 1 })
-            .then(async (res) => {
-              this.getRecordList();
-              this.$emit('openService', 'copy');
-            })
-            .catch((res) => {
-              this.$message.error(res.msg);
-            });
-        }, 300);
-      }).catch(() => {
-
+        confirmButtonClass: 'btn-custom-cancel',
       })
+        .then(() => {
+          setTimeout(() => {
+            serveOpnOtherApi({ type: 1 })
+              .then(async (res) => {
+                this.getRecordList();
+                this.$emit('openService', 'copy');
+              })
+              .catch((res) => {
+                this.$message.error(res.msg);
+              });
+          }, 300);
+        })
+        .catch(() => {});
     },
     // 开通电子面单
     openDump() {
@@ -794,7 +794,7 @@ export default {
 .tempImg {
   cursor: pointer;
   margin-left: 11px;
-  color: #1890ff;
+  color: var(--prev-color-primary);
 }
 .tabBox_img {
   opacity: 0;
@@ -835,7 +835,7 @@ export default {
 }
 .page-account-top-tit {
   font-size: 21px;
-  color: #1890ff;
+  color: var(--prev-color-primary);
 }
 .wuTu {
   width: 295px;
@@ -856,7 +856,7 @@ export default {
   }
   cursor: pointer;
   margin-left: 11px;
-  color: #1890ff;
+  color: var(--prev-color-primary);
 }
 .tabBox_img {
   opacity: 0;
@@ -897,7 +897,7 @@ export default {
 }
 .page-account-top-tit {
   font-size: 21px;
-  color: #1890ff;
+  color: var(--prev-color-primary);
 }
 .wuTu {
   width: 295px;
@@ -919,7 +919,7 @@ export default {
 
   cursor: pointer;
   margin-left: 11px;
-  color: #1890ff;
+  color: var(--prev-color-primary);
 }
 .tabBox_img {
   opacity: 0;
@@ -960,7 +960,7 @@ export default {
 }
 .page-account-top-tit {
   font-size: 21px;
-  color: #1890ff;
+  color: var(--prev-color-primary);
 }
 .wuTu {
   width: 295px;

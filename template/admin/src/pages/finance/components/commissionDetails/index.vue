@@ -9,7 +9,11 @@
       inline
     >
       <el-form-item label="订单搜索：" label-for="status1">
-        <el-input v-model="formValidate.keywords" placeholder="请输入交易单号/交易人" class="form_content_width"></el-input>
+        <el-input
+          v-model="formValidate.keywords"
+          placeholder="请输入交易单号/交易人"
+          class="form_content_width"
+        ></el-input>
       </el-form-item>
       <el-form-item>
         <el-button type="primary" @click="searchs">搜索</el-button>
@@ -222,7 +226,7 @@ export default {
 .search {
   width: 86px;
   height: 32px;
-  background: #1890ff;
+  background: var(--prev-color-primary);
   border-radius: 4px;
   text-align: center;
   line-height: 32px;

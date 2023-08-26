@@ -294,7 +294,7 @@ export default {
 }
 
 .auth .blue {
-  color: #1890ff !important;
+  color: var(--prev-color-primary) !important;
 }
 
 .auth .red {

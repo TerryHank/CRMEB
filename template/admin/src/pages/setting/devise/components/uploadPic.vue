@@ -45,11 +45,7 @@
     </div>
     <template v-if="listData">
       <div class="add-btn" v-if="(type != 1 && type != 2) || (type == 2 && listData.length < 5)">
-        <el-button
-          type="primary"
-          ghost
-          style="width: 100px; height: 30px; background: #1890ff; color: #fff; font-size: 13px"
-          @click="addBox"
+        <el-button type="primary" ghost style="width: 100px; color: #fff; font-size: 13px" @click="addBox"
           >添加板块</el-button
         >
       </div>

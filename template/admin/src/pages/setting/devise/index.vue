@@ -19,8 +19,8 @@
             <div v-for="(item, index) in leftMenu" :key="index">
               <div class="tips" @click="item.isOpen = !item.isOpen">
                 {{ item.title }}
-                <i class="el-icon-arrow-right" style="font-size: 16px;" v-if="!item.isOpen" />
-                <i type="ios-el-icon-arrow-down" style="font-size: 16px;" v-else />
+                <i class="el-icon-arrow-right" style="font-size: 16px" v-if="!item.isOpen" />
+                <i type="ios-el-icon-arrow-down" style="font-size: 16px" v-else />
               </div>
               <draggable
                 class="dragArea list-group"
@@ -769,20 +769,20 @@ export default {
       } else {
         this.$msgbox({
           title: '提示',
-          message:'重置会恢复到上次保存的数据，确定不保存当前操作吗？',
+          message: '重置会恢复到上次保存的数据，确定不保存当前操作吗？',
           showCancelButton: true,
           cancelButtonText: '取消',
           confirmButtonText: '确定',
           iconClass: 'el-icon-warning',
-          confirmButtonClass: 'btn-custom-cancel'
-        }).then(() => {
-          this.mConfig = [];
-          this.rConfig = [];
-          this.activeIndex = -99;
-          this.getDefaultConfig();
-        }).catch(() => {
-
+          confirmButtonClass: 'btn-custom-cancel',
         })
+          .then(() => {
+            this.mConfig = [];
+            this.rConfig = [];
+            this.activeIndex = -99;
+            this.getDefaultConfig();
+          })
+          .catch(() => {});
       }
     },
   },
@@ -811,7 +811,7 @@ export default {
 };
 </script>
 
-<style scoped lang="stylus">
+<style scoped lang="scss">
 .ysize {
   background-size: 100%;
 }
@@ -879,7 +879,8 @@ export default {
   display: none;
 }
 
-.left:hover::-webkit-scrollbar-thumb, .right-box:hover::-webkit-scrollbar-thumb {
+.left:hover::-webkit-scrollbar-thumb,
+.right-box:hover::-webkit-scrollbar-thumb {
   display: block;
 }
 
@@ -901,8 +902,8 @@ export default {
   height: 40px;
   text-align: center;
   line-height: 40px;
-  border: 1px dashed #1890ff;
-  color: #1890ff;
+  border: 1px dashed var(--prev-color-primary);
+  color: var(--prev-color-primary);
   background-color: #edf4fb;
 }
 
@@ -921,7 +922,7 @@ export default {
 
 .iconfont-diy {
   font-size: 24px;
-  color: #1890ff;
+  color: var(--prev-color-primary);
 }
 
 .diy-wrapper {
@@ -953,9 +954,9 @@ export default {
         height: 45px;
 
         &.on {
-          color: #1890FF;
+          color: var(--prev-color-primary);
           font-size: 14px;
-          border-bottom: 1px solid #1890FF;
+          border-bottom: 1px solid var(--prev-color-primary);
         }
       }
     }
@@ -981,13 +982,13 @@ export default {
 
     .link-item {
       padding: 10px;
-      border-bottom: 1px solid #F5F5F5;
+      border-bottom: 1px solid #f5f5f5;
       font-size: 12px;
       color: #323232;
 
       .name {
         font-size: 14px;
-        color: #1890FF;
+        color: var(--prev-color-primary);
       }
 
       .link-txt {
@@ -997,7 +998,7 @@ export default {
 
       .params {
         margin-top: 5px;
-        color: #1CBE6B;
+        color: #1cbe6b;
         word-break: break-all;
 
         .txt {
@@ -1077,11 +1078,12 @@ export default {
         top: 0;
         width: 383px;
         height: 100%;
-        border: 2px dashed #1890ff;
+        border: 2px dashed var(--prev-color-primary);
         padding: 10px 0;
       }
 
-      &:hover, &.on {
+      &:hover,
+      &.on {
         /* cursor: move; */
         .delete-box {
           /* display: block; */
@@ -1093,7 +1095,7 @@ export default {
 
         .delete-box {
           display: block;
-          border: 2px solid #1890ff;
+          border: 2px solid var(--prev-color-primary);
           box-shadow: 0 0 10px 0 rgba(24, 144, 255, 0.3);
         }
       }
@@ -1117,7 +1119,7 @@ export default {
         top: 0;
         width: 383px;
         height: 100%;
-        border: 2px dashed #1890ff;
+        border: 2px dashed var(--prev-color-primary);
         padding: 10px 0;
 
         span {
@@ -1138,7 +1140,8 @@ export default {
         }
       }
 
-      &:hover, &.on {
+      &:hover,
+      &.on {
         /* cursor: move; */
         .delete-box {
           /* display: block; */
@@ -1150,7 +1153,7 @@ export default {
 
         .delete-box {
           display: block;
-          border: 2px solid #1890ff;
+          border: 2px solid var(--prev-color-primary);
           box-shadow: 0 0 10px 0 rgba(24, 144, 255, 0.3);
         }
       }
@@ -1179,7 +1182,7 @@ export default {
           top: 0;
           width: 383px;
           height: 100%;
-          border: 2px dashed #1890ff;
+          border: 2px dashed var(--prev-color-primary);
 
           /* padding: 10px 0; */
           .handleType {
@@ -1189,7 +1192,7 @@ export default {
             width: 36px;
             height: 143px;
             border-radius: 4px;
-            background-color: #1890ff;
+            background-color: var(--prev-color-primary);
             cursor: pointer;
             color: #fff;
             font-weight: bold;
@@ -1211,7 +1214,7 @@ export default {
 
           .delete-box {
             display: block;
-            border: 2px solid #1890ff;
+            border: 2px solid var(--prev-color-primary);
             box-shadow: 0 0 10px 0 rgba(24, 144, 255, 0.3);
           }
         }

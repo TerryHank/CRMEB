@@ -92,7 +92,7 @@ export default {
   height: 80px;
 }
 .box-container .list .blue {
-  color: #1890ff;
+  color: var(--prev-color-primary);
 }
 .box-container .list.image {
   margin-bottom: 40px;

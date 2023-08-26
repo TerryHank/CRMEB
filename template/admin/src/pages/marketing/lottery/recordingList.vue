@@ -36,7 +36,6 @@
               end-placeholder="结束日期"
               :picker-options="pickerOptions"
               style="width: 250px"
-              class="mr20"
             ></el-date-picker>
           </el-form-item>
           <el-form-item label="奖品类型：">

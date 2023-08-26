@@ -1,23 +1,35 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{ padding: 0 }">
       <div class="padding-add">
         <el-form
-            ref="tableFrom"
-            :model="tableFrom"
-            :label-width="labelWidth"
-            :label-position="labelPosition"
-            @submit.native.prevent
-            inline
+          ref="tableFrom"
+          :model="tableFrom"
+          :label-width="labelWidth"
+          :label-position="labelPosition"
+          @submit.native.prevent
+          inline
         >
           <el-form-item label="是否有效：" label-for="status">
-            <el-select v-model="tableFrom.status" placeholder="请选择" clearable @change="userSearchs" class="form_content_width">
+            <el-select
+              v-model="tableFrom.status"
+              placeholder="请选择"
+              clearable
+              @change="userSearchs"
+              class="form_content_width"
+            >
               <el-option value="1" label="正常"></el-option>
               <el-option value="0" label="未开启"></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="发放方式：" label-for="status">
-            <el-select v-model="receive_type" placeholder="请选择" clearable @change="userSearchs" class="form_content_width">
+            <el-select
+              v-model="receive_type"
+              placeholder="请选择"
+              clearable
+              @change="userSearchs"
+              class="form_content_width"
+            >
               <el-option value="all" label="全部"></el-option>
               <el-option value="1" label="手动领取"></el-option>
               <el-option value="2" label="新用户自动发放"></el-option>
@@ -26,11 +38,7 @@
             </el-select>
           </el-form-item>
           <el-form-item label="优惠券名称：" label-for="coupon_title">
-            <el-input
-                v-model="tableFrom.coupon_title"
-                placeholder="请输入优惠券名称"
-                class="form_content_width"
-            />
+            <el-input v-model="tableFrom.coupon_title" placeholder="请输入优惠券名称" class="form_content_width" />
           </el-form-item>
           <el-form-item>
             <el-button type="primary" @click="userSearchs">查询</el-button>
@@ -40,7 +48,7 @@
     </el-card>
     <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
       <el-button v-auth="['admin-marketing-store_coupon-add']" type="primary" icon="md-add" @click="add"
-      >添加优惠券</el-button
+        >添加优惠券</el-button
       >
       <el-table
         :data="tableList"
@@ -295,6 +303,7 @@ export default {
         .then((res) => {
           this.$message.success(res.msg);
           this.tableList.splice(num, 1);
+          this.total--;
         })
         .catch((res) => {
           this.$message.error(res.msg);

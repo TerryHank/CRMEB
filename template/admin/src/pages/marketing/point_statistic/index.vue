@@ -73,7 +73,7 @@
         <div class="ech-box">
           <echarts-from v-if="echartRight" ref="visitChart" :infoList="infoList2" echartsTitle="circle"></echarts-from>
           <el-table
-            v-show="!echartLeft"
+            v-show="!echartRight"
             ref="selection"
             :data="tabList"
             :loading="loading"

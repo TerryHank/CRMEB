@@ -11,7 +11,7 @@
           <el-col :span="12">联系电话：{{ orderDatalist.orderInfo.user_phone }}</el-col>
           <el-col :span="12">收货地址：{{ orderDatalist.orderInfo.user_address }}</el-col>
         </el-row>
-        <el-divider direction="vertical" style="margin: 20px 0 !important" />
+        <el-divider></el-divider>
         <div class="ivu-description-list-title">订单信息</div>
         <el-row class="mb10">
           <el-col :span="12">订单ID：{{ orderDatalist.orderInfo.order_id }}</el-col>
@@ -37,18 +37,18 @@
           >
         </el-row>
         <div v-if="orderDatalist.orderInfo.delivery_type === 'express'">
-          <el-divider direction="vertical" style="margin: 20px 0 !important" />
+          <el-divider></el-divider>
           <div class="ivu-description-list-title">物流信息</div>
           <el-row class="mb10">
             <el-col :span="12">快递公司：{{ orderDatalist.orderInfo.delivery_name }}</el-col>
             <el-col :span="12"
               >快递单号：{{ orderDatalist.orderInfo.delivery_id }}
-              <el-button type="info" size="small" @click="openLogistics">物流查询</el-button></el-col
+              <a type="info" size="small" @click="openLogistics">物流查询</a></el-col
             >
           </el-row>
         </div>
         <div v-if="orderDatalist.orderInfo.delivery_type === 'send'">
-          <el-divider direction="vertical" style="margin: 20px 0 !important" />
+          <el-divider></el-divider>
           <div class="ivu-description-list-title">配送信息</div>
           <el-row class="mb10">
             <el-col :span="12">送货人姓名：{{ orderDatalist.orderInfo.delivery_name }}</el-col>
@@ -56,7 +56,7 @@
           </el-row>
         </div>
         <div v-if="orderDatalist.orderInfo.mark">
-          <el-divider direction="vertical" style="margin: 20px 0 !important" v-if="orderDatalist.orderInfo.mark" />
+          <el-divider></el-divider>
           <div class="ivu-description-list-title" v-if="orderDatalist.orderInfo.mark">备注信息</div>
           <el-row class="mb10">
             <el-col :span="12" class="fontColor2">{{ orderDatalist.orderInfo.mark }}</el-col>

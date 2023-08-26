@@ -63,7 +63,7 @@
                 <el-dropdown-item command="11" v-show="scope.row.status >= 1 && scope.row.express_dump"
                   >电子面单打印</el-dropdown-item
                 >
-                <el-dropdown-item command="10" v-show="scope.row.status >= 1">小票打印</el-dropdown-item>
+                <!-- <el-dropdown-item command="10" v-show="scope.row.status >= 1">小票打印</el-dropdown-item> -->
                 <!-- <el-dropdown-item name="10" v-show="scope.row._status >= 2">订单打印</el-dropdown-item> -->
                 <el-dropdown-item command="4" v-show="scope.row.status !== 4">订单备注</el-dropdown-item>
                 <el-dropdown-item command="8" v-show="scope.row.status === 2">已收货</el-dropdown-item>

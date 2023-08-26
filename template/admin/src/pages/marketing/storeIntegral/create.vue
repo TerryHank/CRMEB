@@ -194,7 +194,7 @@
                             :controls="false"
                             v-model="scope.row.price"
                             :min="0"
-                            :precision="2"
+                            :precision="0"
                             class="priceBox"
                             :active-change="false"
                           ></el-input-number>

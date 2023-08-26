@@ -1,18 +1,14 @@
 <template>
   <div>
     <pages-header
-        ref="pageHeader"
-        :title="$route.params.id ? '编辑砍价商品' : '添加砍价商品'"
-        :backUrl="$routeProStr + '/marketing/store_bargain/index'"></pages-header>
+      ref="pageHeader"
+      :title="$route.params.id ? '编辑砍价商品' : '添加砍价商品'"
+      :backUrl="$routeProStr + '/marketing/store_bargain/index'"
+    ></pages-header>
     <el-card :bordered="false" shadow="never" class="mt16">
       <el-row class="mt30 acea-row row-middle row-center">
         <el-col :span="20">
-          <el-steps :active="current">
-            <el-step title="选择砍价商品"></el-step>
-            <el-step title="填写基础信息"></el-step>
-            <el-step title="修改商品详情"></el-step>
-            <el-step title="修改商品规则"></el-step>
-          </el-steps>
+          <steps :stepList="step" :isActive="current"></steps>
         </el-col>
         <el-col :span="23" v-loading="spinShow">
           <el-form
@@ -98,7 +94,7 @@
                 <el-form-item label="活动时间：" prop="section_time">
                   <div>
                     <el-date-picker
-                        clearable
+                      clearable
                       :editable="false"
                       type="datetimerange"
                       format="yyyy-MM-dd HH:mm"
@@ -255,11 +251,7 @@
                   <el-table :data="specsData" border>
                     <el-table-column width="50">
                       <template slot-scope="scope">
-                        <el-radio
-                          type="index"
-                          v-model="templateRadio"
-                          :label="scope.$index"
-                          @input="getTemplateRow"
+                        <el-radio type="index" v-model="templateRadio" :label="scope.$index" @input="getTemplateRow"
                           >&nbsp;</el-radio
                         >
                       </template>
@@ -355,8 +347,8 @@
                 :disabled="submitOpen && current === 3"
                 class="submission"
                 @click="next('formValidate')"
-                v-text="current === 3 ? '提交' : '下一步'"
-              ></el-button>
+                >{{ current === 3 ? '提交' : '下一步' }}</el-button
+              >
             </el-form-item>
           </el-form>
         </el-col>
@@ -391,6 +383,7 @@ import { bargainInfoApi, bargainCreatApi, productAttrsApi } from '@/api/marketin
 import { productGetTemplateApi } from '@/api/product';
 import freightTemplate from '@/components/freightTemplate/index';
 import WangEditor from '@/components/wangEditor/index.vue';
+import steps from '@/components/steps/index';
 
 export default {
   name: 'storeBargainCreate',
@@ -399,6 +392,7 @@ export default {
     uploadPictures,
     freightTemplate,
     WangEditor,
+    steps,
   },
   data() {
     return {
@@ -412,6 +406,7 @@ export default {
         UEDITOR_HOME_URL: '/UEditor/',
         serverUrl: '',
       },
+      step: ['选择砍价商品', '填写基础信息', '修改商品详情', '修改商品规则'],
       isChoice: '',
       current: 0,
       modalPic: false,
@@ -631,7 +626,7 @@ export default {
           // that.columns.unshift(radio);
           that.specsData = data.attrs;
           that.formValidate.items = data.items;
-          that.$set(that.formValidate,'attrs',[that.specsData[0]]);
+          that.$set(that.formValidate, 'attrs', [that.specsData[0]]);
         })
         .catch((res) => {
           that.$message.error(res.msg);
@@ -639,7 +634,7 @@ export default {
     },
     getTemplateRow(index) {
       this.currentid = index;
-      this.$set(this.formValidate,'attrs',[this.specsData[index]]);
+      this.$set(this.formValidate, 'attrs', [this.specsData[index]]);
     },
     // 获取运费模板；
     productGetTemplate() {

@@ -57,7 +57,7 @@ export default {
       name: `${pre}storeCombinationStatistics`,
       meta: {
         title: '拼团统计',
-        activeMenu: routePre + '/marketing/store_combination/combina_list',
+        activeMenu: routePre + '/marketing/store_combination/index',
       },
       component: () => import('@/pages/marketing/storeCombination/statistics'),
     },
@@ -180,7 +180,7 @@ export default {
       name: `${pre}storeSeckillStatistics`,
       meta: {
         title: '秒杀统计',
-        activeMenu: routePre + '/marketing/store_seckill/statistics',
+        activeMenu: routePre + '/marketing/store_seckill/index',
       },
       component: () => import('@/pages/marketing/storeSeckill/statistics'),
     },

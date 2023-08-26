@@ -1,9 +1,10 @@
 <template>
   <div>
     <pages-header
-        ref="pageHeader"
-        :title="$route.meta.title"
-        :backUrl="$routeProStr + '/marketing/store_bargain/index'"></pages-header>
+      ref="pageHeader"
+      :title="$route.meta.title"
+      :backUrl="$routeProStr + '/marketing/store_bargain/index'"
+    ></pages-header>
     <cards-data :cardLists="cardLists" v-if="cardLists.length" class="ivu-mt-16"></cards-data>
     <el-card :bordered="false" shadow="never" class="ivu-mt">
       <el-form
@@ -15,7 +16,13 @@
         inline
       >
         <el-form-item label="订单状态：" label-for="status">
-          <el-select v-model="pagination.status" placeholder="请选择订单状态" clearable @change="searchList" class="form_content_width">
+          <el-select
+            v-model="pagination.status"
+            placeholder="请选择订单状态"
+            clearable
+            @change="searchList"
+            class="form_content_width"
+          >
             <el-option value="0" label="未支付"></el-option>
             <el-option value="1" label="待发货"></el-option>
             <el-option value="2" label="待收货"></el-option>
@@ -25,9 +32,9 @@
         </el-form-item>
         <el-form-item label="搜索：" label-for="title">
           <el-input
-              v-model="pagination.real_name"
-              :placeholder="type == 1 ? '请输入用户姓名|订单号|UID' : '请输入用户UID'"
-              class="form_content_width"
+            v-model="pagination.real_name"
+            :placeholder="type == 1 ? '请输入用户姓名|订单号|UID' : '请输入用户UID'"
+            class="form_content_width"
           />
         </el-form-item>
         <el-form-item>
@@ -48,7 +55,7 @@
         <el-table-column
           :label="item.title"
           :min-width="item.minWidth"
-          v-for="(item, index) in type ? thead2 : thead"
+          v-for="(item, index) in type == 1 ? thead2 : thead"
           :key="index"
         >
           <template slot-scope="scope">
@@ -311,8 +318,8 @@ export default {
       }
     },
     // 标签切换
-    onClickTab() {
-      // this.type = this.currentTab;
+    onClickTab(e) {
+      this.type = e.index;
       this.getList(this.id);
     },
     // 搜索

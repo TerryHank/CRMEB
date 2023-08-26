@@ -1,11 +1,7 @@
 <template>
-  <el-row  justify="center" align="middle">
+  <el-row justify="center" align="middle">
     <el-col :span="20" style="margin-top: 70px" class="mb50">
-      <el-steps :active="current">
-        <el-step title="验证账号信息"></el-step>
-        <el-step title="修改账户密码"></el-step>
-        <el-step title="登录"></el-step>
-      </el-steps>
+      <steps :stepList="step" :isActive="current"></steps>
     </el-col>
     <el-col :span="24">
       <div class="index_from page-account-container">
@@ -55,10 +51,20 @@
           </template>
           <template v-if="current === 2">
             <el-form-item prop="phone" class="maxInpt">
-              <el-input type="text" v-model="formInline.phone" prefix="ios-contact-outline" placeholder="请输入手机号" />
+              <el-input
+                type="text"
+                v-model="formInline.phone"
+                prefix="ios-contact-outline"
+                placeholder="请输入手机号"
+              />
             </el-form-item>
             <el-form-item prop="password" class="maxInpt">
-              <el-input type="password" v-model="formInline.password" prefix="ios-lock-outline" placeholder="请输入密码" />
+              <el-input
+                type="password"
+                v-model="formInline.password"
+                prefix="ios-lock-outline"
+                placeholder="请输入密码"
+              />
             </el-form-item>
           </template>
           <el-form-item class="maxInpt">
@@ -99,8 +105,12 @@
 
 <script>
 import { captchaApi, configApi, serveModifyApi, checkCaptchaApi } from '@/api/setting';
+
+import steps from '@/components/steps/index';
+
 export default {
   name: 'forgetPassword',
+  components: { steps },
   data() {
     const validatePhone = (rule, value, callback) => {
       if (!value) {
@@ -154,6 +164,7 @@ export default {
         password: [{ validator: validatePass, trigger: 'blur' }],
         checkPass: [{ validator: validatePass2, trigger: 'blur' }],
       },
+      step: ['验证账号信息', '修改账户密码', '登录'],
     };
   },
   methods: {

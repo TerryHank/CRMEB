@@ -14,11 +14,7 @@
     <el-card :bordered="false" shadow="never" class="ivu-mt">
       <el-row class="mt30 acea-row row-middle row-center">
         <el-col :span="20">
-          <el-steps :active="current">
-            <el-step title="选择预售商品"></el-step>
-            <el-step title="填写基础信息"></el-step>
-            <el-step title="修改商品详情"></el-step>
-          </el-steps>
+          <steps :stepList="step" :isActive="current"></steps>
         </el-col>
         <el-col :span="23">
           <el-form
@@ -37,7 +33,7 @@
                   <img v-lazy="formValidate.image" />
                 </div>
                 <div class="upLoad acea-row row-center-wrapper" v-else>
-                  <i class="el-icon-camera" style="font-size: 24px;"></i>
+                  <i class="el-icon-camera" style="font-size: 24px"></i>
                 </div>
               </div>
             </el-form-item>
@@ -49,7 +45,7 @@
                       <img v-lazy="formValidate.image" />
                     </div>
                     <div class="upLoad acea-row row-center-wrapper" v-else>
-                      <i class="el-icon-camera" style="font-size: 24px;"></i>
+                      <i class="el-icon-camera" style="font-size: 24px"></i>
                     </div>
                   </div>
                 </el-form-item>
@@ -80,7 +76,7 @@
                       class="upLoad acea-row row-center-wrapper"
                       @click="modalPicTap('duo')"
                     >
-                      <i class="el-icon-camera" style="font-size: 24px;"></i>
+                      <i class="el-icon-camera" style="font-size: 24px"></i>
                     </div>
                   </div>
                 </el-form-item>
@@ -109,7 +105,7 @@
                 <el-form-item label="预售活动时间：" prop="section_time">
                   <div class="acea-row row-middle">
                     <el-date-picker
-                        clearable
+                      clearable
                       :editable="false"
                       type="datetimerange"
                       format="yyyy-MM-dd HH:mm"
@@ -225,7 +221,7 @@
                             <img v-lazy="scope.row.pic" />
                           </div>
                           <div class="upLoad pictrueTab acea-row row-center-wrapper" v-else>
-                            <i class="el-icon-camera" style="font-size: 24px;"></i>
+                            <i class="el-icon-camera" style="font-size: 24px"></i>
                           </div>
                         </template>
                       </template>
@@ -293,6 +289,7 @@ import uploadPictures from '@/components/uploadPictures';
 import freightTemplate from '@/components/freightTemplate/index';
 import { presellInfoApi, presellCreatApi, productAttrsApi } from '@/api/marketing';
 import { productGetTemplateApi } from '@/api/product';
+import steps from '@/components/steps/index';
 
 export default {
   name: 'storePersellCreate',
@@ -301,9 +298,11 @@ export default {
     uploadPictures,
     WangEditor,
     freightTemplate,
+    steps,
   },
   data() {
     return {
+      step: ['选择预售商品', '填写基础信息', '修改商品详情'],
       submitOpen: false,
       spinShow: false,
       isChoice: '',

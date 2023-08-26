@@ -7,9 +7,7 @@
     ></pages-header>
     <div class="message">
       <el-card :bordered="false" shadow="never" class="">
-        <el-steps :active="currentTab">
-          <el-step :title="item.label" v-for="(item, index) in headerList" :key="index"></el-step>
-        </el-steps>
+        <steps :stepList="headerList" :isActive="currentTab"></steps>
       </el-card>
     </div>
     <div class="pt10 tab-1" v-show="currentTab == '0'">
@@ -55,18 +53,15 @@ import { formatFlatteningRoutes } from '@/libs/system';
 import { crudFilePath } from '@/api/systemCodeGeneration';
 import { crudDet } from '@/api/systemCodeGeneration';
 import { setStatus } from '@api/diy';
+import steps from '@/components/steps/index';
 
 export default {
   name: 'system_code_generation',
-  components: { FoundationForm, StorageLoc, TableForm },
+  components: { FoundationForm, StorageLoc, TableForm, steps },
   data() {
     return {
       currentTab: 0,
-      headerList: [
-        { label: '基础信息', value: 'foundation' },
-        { label: '字段配置', value: 'table' },
-        { label: '存放位置', value: 'storage' },
-      ],
+      headerList: ['基础信息', '字段配置', '存放位置'],
       formItem: {
         foundation: {
           pid: '',

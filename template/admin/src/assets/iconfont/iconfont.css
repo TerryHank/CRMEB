@@ -1,8 +1,8 @@
 @font-face {
   font-family: "iconfont"; /* Project id 1945396 */
-  src: url('iconfont.woff2?t=1692697238822') format('woff2'),
-       url('iconfont.woff?t=1692697238822') format('woff'),
-       url('iconfont.ttf?t=1692697238822') format('truetype');
+  src: url('iconfont.woff2?t=1693014472607') format('woff2'),
+       url('iconfont.woff?t=1693014472607') format('woff'),
+       url('iconfont.ttf?t=1693014472607') format('truetype');
 }
 
 .iconfont {
@@ -11,6 +11,38 @@
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.iconxitongshezhi:before {
+  content: "\e71e";
+}
+
+.iconyonghuguanli:before {
+  content: "\e71f";
+}
+
+.iconshangpin:before {
+  content: "\e720";
+}
+
+.iconfenxiaoguanli:before {
+  content: "\e721";
+}
+
+.iconyouhuiquan4:before {
+  content: "\e722";
+}
+
+.iconwenzhangguanli:before {
+  content: "\e723";
+}
+
+.icondingdanguanli:before {
+  content: "\e71c";
+}
+
+.iconduanxinpeizhi:before {
+  content: "\e71d";
 }
 
 .iconshangyeshouquan:before {

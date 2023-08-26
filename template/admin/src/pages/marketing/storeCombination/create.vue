@@ -1,17 +1,14 @@
 <template>
   <div>
     <pages-header
-        ref="pageHeader"
-        :title="$route.params.id ? '编辑拼团商品' : '添加拼团商品'"
-        :backUrl="$routeProStr + '/marketing/store_combination/index'"></pages-header>
+      ref="pageHeader"
+      :title="$route.params.id ? '编辑拼团商品' : '添加拼团商品'"
+      :backUrl="$routeProStr + '/marketing/store_combination/index'"
+    ></pages-header>
     <el-card :bordered="false" shadow="never" class="mt16">
       <el-row class="mt30 acea-row row-middle row-center">
         <el-col :span="20">
-          <el-steps :active="current">
-            <el-step title="选择拼团商品"></el-step>
-            <el-step title="填写基础信息"></el-step>
-            <el-step title="修改商品详情"></el-step>
-          </el-steps>
+          <steps :stepList="step" :isActive="current"></steps>
         </el-col>
         <el-col :span="23" v-loading="spinShow">
           <el-form
@@ -76,7 +73,12 @@
               <el-col :span="24">
                 <el-col v-bind="grid">
                   <el-form-item label="拼团名称：" prop="title" label-for="title">
-                    <el-input elearable placeholder="请输入拼团名称" v-model="formValidate.title" class="content_width" />
+                    <el-input
+                      elearable
+                      placeholder="请输入拼团名称"
+                      v-model="formValidate.title"
+                      class="content_width"
+                    />
                   </el-form-item>
                 </el-col>
               </el-col>
@@ -97,7 +99,7 @@
                 <el-form-item label="拼团时间：" prop="section_time">
                   <div>
                     <el-date-picker
-                        clearable
+                      clearable
                       :editable="false"
                       type="datetimerange"
                       format="yyyy-MM-dd HH:mm"
@@ -253,12 +255,7 @@
               </el-col>
               <el-col :span="24">
                 <el-form-item label="单位：" prop="unit_name" label-for="unit_name">
-                  <el-input
-                      clearable
-                    placeholder="请输入单位"
-                    v-model="formValidate.unit_name"
-                    class="content_width"
-                  />
+                  <el-input clearable placeholder="请输入单位" v-model="formValidate.unit_name" class="content_width" />
                 </el-form-item>
               </el-col>
               <el-col :span="24">
@@ -321,7 +318,13 @@
               </el-col>
               <el-col :span="24">
                 <el-form-item label="规格选择：">
-                  <el-table ref="multipleTable" :data="specsData" :row-key="getRowKeys" border @selection-change="changeCheckbox">
+                  <el-table
+                    ref="multipleTable"
+                    :data="specsData"
+                    :row-key="getRowKeys"
+                    border
+                    @selection-change="changeCheckbox"
+                  >
                     <el-table-column type="selection" :reserve-selection="true" width="55"> </el-table-column>
                     <el-table-column
                       :label="item.title"
@@ -397,8 +400,8 @@
                 :disabled="submitOpen && current === 2"
                 class="submission"
                 @click="next('formValidate')"
-                v-text="current === 2 ? '提交' : '下一步'"
-              ></el-button>
+                >{{ current === 2 ? '提交' : '下一步' }}</el-button
+              >
             </el-form-item>
           </el-form>
         </el-col>
@@ -432,6 +435,8 @@ import uploadPictures from '@/components/uploadPictures';
 import { combinationInfoApi, combinationCreatApi, productAttrsApi } from '@/api/marketing';
 import { productGetTemplateApi } from '@/api/product';
 import freightTemplate from '@/components/freightTemplate/index';
+import steps from '@/components/steps/index';
+
 export default {
   name: 'storeCombinationCreate',
   components: {
@@ -475,6 +480,7 @@ export default {
         sm: 8,
         xs: 8,
       },
+      step: ['选择拼团商品', '填写基础信息', '修改商品详情'],
       myConfig: {
         autoHeightEnabled: false, // 编辑器不自动被内容撑高
         initialFrameHeight: 500, // 初始容器高度
@@ -780,8 +786,8 @@ export default {
             }
           }
           that.formValidate.attrs = attr;
-          attr.forEach(row => {
-            that.$refs.multipleTable.toggleRowSelection(row, true)
+          attr.forEach((row) => {
+            that.$refs.multipleTable.toggleRowSelection(row, true);
           });
           this.spinShow = false;
         })
@@ -790,7 +796,7 @@ export default {
           this.$message.error(res.msg);
         });
     },
-    getRowKeys(row){
+    getRowKeys(row) {
       return row.id;
     },
     // 下一步

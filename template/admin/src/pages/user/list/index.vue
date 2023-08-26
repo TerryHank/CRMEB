@@ -10,7 +10,7 @@
           @submit.native.prevent
           inline
         >
-          <div class="acea-row row-between-wrapper" v-if="!collapse">
+          <div class="acea-row" v-if="!collapse">
             <el-form-item label="用户标签：" label-for="label_id">
               <div class="labelInput acea-row row-between-wrapper" @click="openSelectLabel">
                 <div style="width: 222px">
@@ -167,6 +167,7 @@
                 v-model="address"
                 @change="handleChange"
                 clearable
+                style="width: 250px"
               ></el-cascader>
             </el-form-item>
 

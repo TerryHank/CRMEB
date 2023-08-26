@@ -19,7 +19,7 @@
       </el-table-column>
       <el-table-column label="用户信息" min-width="100">
         <template slot-scope="scope">
-          <a @click="showUserInfo(scope.row)">{{ scope.row.nickname }}/{{ scope.row.uid }}</a>
+          {{ scope.row.nickname }}/{{ scope.row.uid }}
         </template>
       </el-table-column>
       <el-table-column label="商品信息" min-width="330">

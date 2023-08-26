@@ -256,6 +256,7 @@
     border: 1px solid var(--prev-border-color-base);
   }
   .el-input-group__prepend .el-select .el-input--suffix .el-input__inner::placeholder,
+  .el-cascader .el-input .el-icon-arrow-down,
   .el-select .el-input .el-select__caret {
     color: #606266;
   }

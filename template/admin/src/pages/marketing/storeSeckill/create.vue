@@ -1,17 +1,14 @@
 <template>
   <div v-loading="spinShow">
     <pages-header
-        ref="pageHeader"
-        :title="$route.params.id ? '编辑秒杀商品' : '添加秒杀商品'"
-        :backUrl="$routeProStr + '/marketing/store_seckill/index'"></pages-header>
+      ref="pageHeader"
+      :title="$route.params.id ? '编辑秒杀商品' : '添加秒杀商品'"
+      :backUrl="$routeProStr + '/marketing/store_seckill/index'"
+    ></pages-header>
     <el-card :bordered="false" shadow="never" class="mt16">
       <el-row class="mt30 acea-row row-middle row-center">
         <el-col :span="20">
-          <el-steps :active="current">
-            <el-step title="选择秒杀商品"></el-step>
-            <el-step title="填写基础信息"></el-step>
-            <el-step title="修改商品详情"></el-step>
-          </el-steps>
+          <steps :stepList="step" :isActive="current"></steps>
         </el-col>
         <el-col :span="23">
           <el-form
@@ -30,7 +27,7 @@
                   <img v-lazy="formValidate.image" />
                 </div>
                 <div class="upLoad acea-row row-center-wrapper" v-else>
-                  <i class="el-icon-camera" style="font-size: 24px;"></i>
+                  <i class="el-icon-camera" style="font-size: 24px"></i>
                 </div>
               </div>
             </el-form-item>
@@ -68,7 +65,7 @@
                       class="upLoad acea-row row-center-wrapper"
                       @click="modalPicTap('duo')"
                     >
-                      <i class="el-icon-camera" style="font-size: 24px;"></i>
+                      <i class="el-icon-camera" style="font-size: 24px"></i>
                     </div>
                   </div>
                 </el-form-item>
@@ -76,7 +73,12 @@
               <el-col :span="24">
                 <el-col v-bind="grid">
                   <el-form-item label="商品标题：" prop="title" label-for="title">
-                    <el-input clearable placeholder="请输入商品标题" v-model="formValidate.title" class="content_width" />
+                    <el-input
+                      clearable
+                      placeholder="请输入商品标题"
+                      v-model="formValidate.title"
+                      class="content_width"
+                    />
                   </el-form-item>
                 </el-col>
               </el-col>
@@ -97,7 +99,7 @@
                 <el-form-item label="活动时间：" prop="section_time">
                   <div>
                     <el-date-picker
-                        clearable
+                      clearable
                       :editable="false"
                       type="daterange"
                       format="yyyy-MM-dd"
@@ -256,7 +258,13 @@
               </el-col>
               <el-col :span="24">
                 <el-form-item label="规格选择：">
-                  <el-table ref="multipleTable" :row-key="getRowKeys" :data="specsData" border @selection-change="changeCheckbox">
+                  <el-table
+                    ref="multipleTable"
+                    :row-key="getRowKeys"
+                    :data="specsData"
+                    border
+                    @selection-change="changeCheckbox"
+                  >
                     <el-table-column type="selection" :reserve-selection="true" width="55"> </el-table-column>
                     <el-table-column
                       :label="item.title"
@@ -279,7 +287,7 @@
                               <img v-lazy="scope.row.pic" />
                             </div>
                             <div class="upLoad pictrueTab acea-row row-center-wrapper" v-else>
-                              <i class="el-icon-camera" style="font-size: 24px;"></i>
+                              <i class="el-icon-camera" style="font-size: 24px"></i>
                             </div>
                           </div>
                         </template>
@@ -333,8 +341,8 @@
                   type="primary"
                   class="submission"
                   @click="next('formValidate')"
-                  v-text="current === 2 ? '提交' : '下一步'"
-                ></el-button>
+                  >{{ current === 2 ? '提交' : '下一步' }}</el-button
+                >
               </el-form-item>
             </el-col>
           </el-form>
@@ -369,6 +377,7 @@ import uploadPictures from '@/components/uploadPictures';
 import { seckillInfoApi, seckillAddApi, seckillTimeListApi, productAttrsApi } from '@/api/marketing';
 import { productGetTemplateApi } from '@/api/product';
 import freightTemplate from '@/components/freightTemplate/index';
+import steps from '@/components/steps/index';
 
 export default {
   name: 'storeSeckillCreate',
@@ -377,9 +386,11 @@ export default {
     uploadPictures,
     WangEditor,
     freightTemplate,
+    steps,
   },
   data() {
     return {
+      step: ['选择秒杀商品', '填写基础信息', '修改商品详情'],
       submitOpen: false,
       spinShow: false,
       isChoice: '',
@@ -707,8 +718,8 @@ export default {
             }
           }
           that.formValidate.attrs = attr;
-          attr.forEach(row => {
-            that.$refs.multipleTable.toggleRowSelection(row, true)
+          attr.forEach((row) => {
+            that.$refs.multipleTable.toggleRowSelection(row, true);
           });
           this.spinShow = false;
         })
@@ -717,7 +728,7 @@ export default {
           this.$message.error(res.msg);
         });
     },
-    getRowKeys(row){
+    getRowKeys(row) {
       return row.id;
     },
     changePrice(e, index) {

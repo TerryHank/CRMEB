@@ -1,9 +1,10 @@
 <template>
   <div>
     <pages-header
-        ref="pageHeader"
-        :title="$route.meta.title"
-        :backUrl="$routeProStr + '/marketing/store_seckill/index'"></pages-header>
+      ref="pageHeader"
+      :title="$route.meta.title"
+      :backUrl="$routeProStr + '/marketing/store_seckill/index'"
+    ></pages-header>
     <cards-data :cardLists="cardLists" v-if="cardLists.length >= 0" class="ivu-mt-16"></cards-data>
     <el-card :bordered="false" shadow="never" class="ivu-mt">
       <el-form
@@ -13,21 +14,27 @@
         label-position="right"
         @submit.native.prevent
         inline
-      ><el-form-item label="订单状态：" label-for="status">
-        <el-select v-model="pagination.status" clearable placeholder="请选择订单状态" @change="changeStatus" class="form_content_width">
-          <el-option value="0" label="未支付"></el-option>
-          <el-option value="1" label="待发货"></el-option>
-          <el-option value="2" label="待收货"></el-option>
-          <el-option value="3" label="待评价"></el-option>
-          <el-option value="4" label="交易完成"></el-option>
-        </el-select>
-      </el-form-item>
+        ><el-form-item label="订单状态：" label-for="status">
+          <el-select
+            v-model="pagination.status"
+            clearable
+            placeholder="请选择订单状态"
+            @change="changeStatus"
+            class="form_content_width"
+          >
+            <el-option value="0" label="未支付"></el-option>
+            <el-option value="1" label="待发货"></el-option>
+            <el-option value="2" label="待收货"></el-option>
+            <el-option value="3" label="待评价"></el-option>
+            <el-option value="4" label="交易完成"></el-option>
+          </el-select>
+        </el-form-item>
         <el-form-item label="搜索：" label-for="title">
           <el-input
-              clearable
-              v-model="pagination.real_name"
-              placeholder="请输入用户姓名|手机号|UID"
-              class="form_content_width"
+            clearable
+            v-model="pagination.real_name"
+            placeholder="请输入用户姓名|手机号|UID"
+            class="form_content_width"
           />
         </el-form-item>
         <el-form-item>
@@ -48,7 +55,7 @@
         <el-table-column
           :label="item.title"
           :min-width="item.minWidth || 100"
-          v-for="(item, index) in type ? thead2 : thead"
+          v-for="(item, index) in type == 1 ? thead2 : thead"
           :key="index"
         >
           <template slot-scope="scope">
@@ -229,8 +236,8 @@ export default {
       }
     },
     // 标签切换
-    onClickTab() {
-      this.type = this.currentTab;
+    onClickTab(e) {
+      this.type = e.index;
       this.getList();
     },
     // 搜索

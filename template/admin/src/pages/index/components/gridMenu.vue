@@ -4,7 +4,7 @@
       <el-card shadow="never">
         <router-link :to="{ path: $routeProStr + '/user/list' }">
           <div class="icon">
-            <i class="iconfont iconleijiyonghu" style="color: #0256ff"></i>
+            <i class="iconfont iconyonghuguanli" style="color: #0256ff"></i>
           </div>
           <p>用户管理</p>
         </router-link>
@@ -14,7 +14,7 @@
       <el-card shadow="never">
         <router-link :to="{ path: $routeProStr + '/setting/system_config' }">
           <div class="icon">
-            <i class="iconfont iconshezhi" style="color: #9fdb1d"></i>
+            <i class="iconfont iconxitongshezhi" style="color: #9fdb1d"></i>
           </div>
           <p>系统设置</p>
         </router-link>
@@ -24,7 +24,7 @@
       <el-card shadow="never">
         <router-link :to="{ path: $routeProStr + '/product/product_list' }">
           <div class="icon">
-            <i class="iconfont iconshangpinxinxi" style="color: #0fc6c2"></i>
+            <i class="iconfont iconshangpin" style="color: #0fc6c2"></i>
           </div>
           <p>商品</p>
         </router-link>
@@ -34,7 +34,7 @@
       <el-card shadow="never">
         <router-link :to="{ path: $routeProStr + '/order/list' }">
           <div class="icon">
-            <i class="iconfont iconxiadanjianshu" style="color: #b37feb"></i>
+            <i class="iconfont icondingdanguanli" style="color: #b37feb"></i>
           </div>
           <p>订单管理</p>
         </router-link>
@@ -44,7 +44,7 @@
       <el-card shadow="never">
         <router-link :to="{ path: $routeProStr + '/setting/sms/sms_config/index' }">
           <div class="icon">
-            <i class="iconfont icons-kefu" style="color: #f7ba1e"></i>
+            <i class="iconfont iconduanxinpeizhi" style="color: #f7ba1e"></i>
           </div>
           <p>短信配置</p>
         </router-link>
@@ -54,7 +54,7 @@
       <el-card shadow="never">
         <router-link :to="{ path: $routeProStr + '/cms/article/index' }">
           <div class="icon">
-            <i class="iconfont iconwenzhangliebiao1" style="color: #7da2ff"></i>
+            <i class="iconfont iconwenzhangguanli" style="color: #7da2ff"></i>
           </div>
           <p>文章管理</p>
         </router-link>
@@ -64,7 +64,7 @@
       <el-card shadow="never">
         <router-link :to="{ path: $routeProStr + '/agent/agent_manage/index' }">
           <div class="icon">
-            <i class="iconfont iconkanjia1" style="color: #ff7d00"></i>
+            <i class="iconfont iconfenxiaoguanli" style="color: #ff7d00"></i>
           </div>
           <p>分销管理</p>
         </router-link>
@@ -74,7 +74,7 @@
       <el-card shadow="never">
         <router-link :to="{ path: $routeProStr + '/marketing/store_coupon_issue/index' }">
           <div class="icon">
-            <i class="iconfont iconyouhuiquan1" style="color: #0fc6c2"></i>
+            <i class="iconfont iconyouhuiquan4" style="color: #0fc6c2"></i>
           </div>
           <p>优惠券</p>
         </router-link>

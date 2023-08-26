@@ -1,15 +1,16 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{padding:0}">
+    <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{ padding: 0 }">
       <div class="padding-add">
-        <el-form :model="gradeFrom" inline :label-width="labelWidth" :label-position="labelPosition" @submit.native.prevent>
+        <el-form
+          :model="gradeFrom"
+          inline
+          :label-width="labelWidth"
+          :label-position="labelPosition"
+          @submit.native.prevent
+        >
           <el-form-item label="批次名称：" label-for="title">
-            <el-input
-                clearable
-                v-model="gradeFrom.title"
-                placeholder="请输入批次名称"
-                class="form_content_width"
-            />
+            <el-input clearable v-model="gradeFrom.title" placeholder="请输入批次名称" class="form_content_width" />
           </el-form-item>
           <el-form-item>
             <el-button type="primary" @click="userSearchs">查询</el-button>
@@ -110,6 +111,9 @@
         <el-form-item label="批次名称：">
           <el-input placeholder="请输入批次名称" element-id="unit_name" v-model="formValidate.title" class="w414" />
         </el-form-item>
+        <el-form-item label="备注：" v-if="formValidate.id">
+          <el-input type="textarea" placeholder="请输入备注" v-model="formValidate.remark" class="w414" />
+        </el-form-item>
         <template v-if="!formValidate.id">
           <el-form-item label="制卡数量：">
             <el-input-number
@@ -142,7 +146,7 @@
             </el-radio-group>
           </el-form-item>
           <el-form-item label="备注：">
-            <el-input type="textarea" placeholder="请输入备注"  v-model="formValidate.remark" class="w414" />
+            <el-input type="textarea" placeholder="请输入备注" v-model="formValidate.remark" class="w414" />
           </el-form-item>
         </template>
       </el-form>
@@ -152,8 +156,8 @@
       </div>
     </el-dialog>
     <el-dialog :visible.sync="cardModal" title="卡列表" width="900px">
-      <cardList v-if="cardModal" :id="id"></cardList> </el-dialog
-    >=
+      <cardList v-if="cardModal" :id="id"></cardList>
+    </el-dialog>
     <el-dialog :visible.sync="modal3" title="二维码">
       <div v-if="qrcode" class="acea-row row-around">
         <div v-if="qrcode && qrcode.wechat_img" class="acea-row row-column-around row-between-wrapper">
@@ -311,6 +315,7 @@ export default {
         memberBatchSetValue(this.formValidate.id, {
           field: 'title',
           value: this.formValidate.id,
+          remark: this.formValidate.remark,
         })
           .then((res) => {
             this.modal = false;
@@ -349,8 +354,8 @@ export default {
 </script>
 
 <style lang="less" scoped>
-.el-input-number--small{
-  width:100%;
+.el-input-number--small {
+  width: 100%;
 }
 .QRpic {
   width: 180px;
@@ -361,7 +366,7 @@ export default {
     height: 100%;
   }
 }
-.w414{
-  width:414px;
+.w414 {
+  width: 414px;
 }
 </style>

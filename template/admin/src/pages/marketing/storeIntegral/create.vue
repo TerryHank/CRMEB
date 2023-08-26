@@ -1,17 +1,14 @@
 <template>
   <div>
     <pages-header
-        ref="pageHeader"
-        :title="$route.params.id ? '编辑积分商品' : '添加积分商品'"
-        :backUrl="$routeProStr + '/marketing/store_integral/index'"></pages-header>
+      ref="pageHeader"
+      :title="$route.params.id ? '编辑积分商品' : '添加积分商品'"
+      :backUrl="$routeProStr + '/marketing/store_integral/index'"
+    ></pages-header>
     <el-card :bordered="false" shadow="never" class="mt16">
       <el-row class="mt30 acea-row row-middle row-center" v-loading="spinShow">
         <el-col :span="20">
-          <el-steps :active="current">
-            <el-step title="选择积分商品"></el-step>
-            <el-step title="填写基础信息"></el-step>
-            <el-step title="修改商品详情"></el-step>
-          </el-steps>
+          <steps :stepList="step" :isActive="current"></steps>
         </el-col>
         <el-col :span="23">
           <el-form
@@ -155,7 +152,7 @@
               <el-col :span="24">
                 <el-form-item label="规格选择：">
                   <el-table
-                      ref="multipleTable"
+                    ref="multipleTable"
                     :data="specsData"
                     border
                     :row-key="getRowKeys"
@@ -185,7 +182,7 @@
                               <img v-lazy="scope.row.pic" />
                             </div>
                             <div class="upLoad pictrueTab acea-row row-center-wrapper" v-else>
-                              <i class="el-icon-camera" style="font-size: 24px;"></i>
+                              <i class="el-icon-camera" style="font-size: 24px"></i>
                             </div>
                           </div>
                         </template>
@@ -229,10 +226,9 @@
             <el-col :span="24">
               <el-form-item>
                 <el-button
-                  class="submission mr15"
+                  class="submission"
                   @click="step"
-                  v-show="current !== 0"
-                  :disabled="$route.params.id && current === 1"
+                  :disabled="($route.params.id && current === 1) || current === 0"
                   >上一步
                 </el-button>
                 <el-button
@@ -272,10 +268,11 @@ import goodsList from '@/components/goodsList/index';
 import WangEditor from '@/components/wangEditor/index.vue';
 import uploadPictures from '@/components/uploadPictures';
 import { integralAddApi, productAttrsApi, integralInfoApi } from '@/api/marketing';
+import steps from '@/components/steps/index';
 
 export default {
   name: 'storeIntegralCreate',
-  components: { goodsList, uploadPictures, WangEditor },
+  components: { goodsList, uploadPictures, WangEditor, steps },
   data() {
     return {
       submitOpen: false,
@@ -318,6 +315,7 @@ export default {
         UEDITOR_HOME_URL: '/UEditor/',
         serverUrl: '',
       },
+      step: ['选择积分商品', '填写基础信息', '修改商品详情'],
       modals: false,
       modal_loading: false,
       images: [],
@@ -538,8 +536,8 @@ export default {
             }
           }
           that.formValidate.attrs = attr;
-          attr.forEach(row => {
-            that.$refs.multipleTable.toggleRowSelection(row, true)
+          attr.forEach((row) => {
+            that.$refs.multipleTable.toggleRowSelection(row, true);
           });
           this.spinShow = false;
         })
@@ -548,7 +546,7 @@ export default {
           this.$message.error(res.msg);
         });
     },
-    getRowKeys(row){
+    getRowKeys(row) {
       return row.id;
     },
     // 下一步

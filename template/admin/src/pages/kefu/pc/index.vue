@@ -146,7 +146,7 @@
         </div>
       </div>
       <!-- 用户标签 -->
-      <el-dialog :visible.sync="isMsg" class="none-radius isMsgbox" width="600px">
+      <el-dialog :visible.sync="isMsg" class="none-radius isMsgbox" width="720px">
         <msgWindow v-if="isMsg" @close="msgClose" @activeTxt="activeTxt"></msgWindow>
       </el-dialog>
       <!-- 商品弹窗 -->
@@ -156,7 +156,7 @@
       </div>
       <!-- 订单详情 -->
       <div v-if="isOrder">
-        <el-dialog :visible.sync="isOrder" title="订单信息" width="700px" class="none-radius">
+        <el-dialog :visible.sync="isOrder" title="订单信息" width="720px" class="none-radius">
           <orderDetail :orderId="orderId"></orderDetail>
         </el-dialog>
       </div>

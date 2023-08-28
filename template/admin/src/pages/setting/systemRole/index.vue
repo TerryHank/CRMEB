@@ -102,7 +102,7 @@
       :title="`${modelTit}身份`"
       :close-on-click-modal="false"
       :show-close="true"
-      width="600px"
+      width="540px"
       @closed="closed"
     >
       <el-form

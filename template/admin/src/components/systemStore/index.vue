@@ -3,7 +3,7 @@
     <el-dialog
       :visible.sync="isTemplate"
       :title="formItem.id ? '编辑提货点' : '添加提货点'"
-      width="600px"
+      width="720px"
       @closed="cancel"
     >
       <div class="article-manager" v-loading="spinShow">
@@ -153,6 +153,7 @@
           title="请选择地址"
           :close-on-click-modal="false"
           :z-index="1"
+          width="720px"
           class="mapBox"
         >
           <iframe id="mapPage" width="100%" height="600px" frameborder="0" v-bind:src="keyUrl"></iframe>

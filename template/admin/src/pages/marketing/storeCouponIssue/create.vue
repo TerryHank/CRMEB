@@ -178,7 +178,7 @@
         </el-form-item>
       </el-form>
     </el-card>
-    <el-dialog :visible.sync="modals" title="商品列表" class="paymentFooter" width="900px">
+    <el-dialog :visible.sync="modals" title="商品列表" class="paymentFooter" width="1000px">
       <goods-list ref="goodslist" v-if="modals" :ischeckbox="true" @getProductId="getProductId"></goods-list>
     </el-dialog>
   </div>

@@ -396,7 +396,7 @@
       <uploadPictures :isChoice="isChoice" @getPic="getPic" v-if="modalPic"></uploadPictures>
     </el-dialog>
     <!-- 上传图片-->
-    <el-dialog :visible.sync="addGoodsModel" width="700px" :title="title" :close-on-click-modal="false">
+    <el-dialog :visible.sync="addGoodsModel" width="720px" :title="title" :close-on-click-modal="false">
       <addGoods v-if="addGoodsModel" @addGoodsData="addGoodsData" :editData="editData"></addGoods>
     </el-dialog>
     <!-- 用户标签 -->
@@ -405,7 +405,7 @@
       scrollable
       title="请选择用户标签"
       :closable="false"
-      width="500px"
+      width="540px"
       :footer-hide="true"
       :mask-closable="false"
     >

@@ -267,7 +267,7 @@
         </div>
       </div>
     </el-card>
-    <el-dialog :visible.sync="modals" title="短信账户签名修改" class="order_box" @closed="cancel('formInline')">
+    <el-dialog :visible.sync="modals" title="短信账户签名修改" width="540px" class="order_box" @closed="cancel('formInline')">
       <el-form ref="formInline" :model="formInline" :rules="ruleInline" label-width="100px" @submit.native.prevent>
         <el-form-item>
           <el-input

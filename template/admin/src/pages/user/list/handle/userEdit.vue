@@ -143,7 +143,7 @@
       title="请选择用户标签"
       :modal="false"
       :show-close="true"
-      width="500px"
+      width="540px"
     >
       <userLabel
         v-if="labelShow"

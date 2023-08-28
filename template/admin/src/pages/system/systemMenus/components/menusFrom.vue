@@ -97,7 +97,7 @@
         <el-button type="primary" @click="handleSubmit('formValidate')">提 交</el-button>
       </span>
     </el-dialog>
-    <el-dialog :visible.sync="modal12" width="700px" title="图标选择">
+    <el-dialog :visible.sync="modal12" width="720px" title="图标选择">
       <el-input
         v-model="iconVal"
         placeholder="输入关键词搜索,注意全是英文"

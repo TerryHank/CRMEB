@@ -23,7 +23,7 @@
       </el-row>
     </el-card>
     <!-- 更换域名-->
-    <el-dialog :visible.sync="modals" class="tableBox" title="更换域名" width="700px" :close-on-click-modal="false">
+    <el-dialog :visible.sync="modals" class="tableBox" title="更换域名" width="540px" :close-on-click-modal="false">
       <div class="acea-row row-column">
         <span>请输入需要替换的域名，格式为：http://域名。</span>
         <span>替换规则：会使用当前[设置]里面的[网站域名]去替换成当前您输入的域名。</span>

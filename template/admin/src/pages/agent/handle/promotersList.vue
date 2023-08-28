@@ -4,7 +4,7 @@
       :visible.sync="modals"
       :title="listTitle === 'man' ? '统计推广人列表' : '推广订单'"
       :close-on-click-modal="false"
-      width="900px"
+      width="1000px"
       @closed="onCancel"
     >
       <div class="table_box">

@@ -1,5 +1,5 @@
 <template>
-  <el-dialog :visible.sync="modals" title="等级任务" :close-on-click-modal="false" width="950px" @closed="handleReset">
+  <el-dialog :visible.sync="modals" title="等级任务" :close-on-click-modal="false" width="1000px" @closed="handleReset">
     <el-form
       ref="levelFrom"
       :model="levelFrom"

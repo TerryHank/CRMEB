@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-dialog :visible.sync="modals" title="选择链接" :close-on-click-modal="false" width="860">
+    <el-dialog :visible.sync="modals" title="选择链接" :close-on-click-modal="false" width="860px">
       <div class="table_box">
         <div class="left_box">
           <el-tree

@@ -95,7 +95,7 @@
       :title="type == 0 ? '添加账号' : '编辑账号'"
       :close-on-click-modal="false"
       :show-close="true"
-      width="700px"
+      width="720px"
     >
       <el-form
         ref="modalsdate"
@@ -152,7 +152,7 @@
       :visible.sync="settingModals"
       scrollable
       title="设置推送"
-      width="900px"
+      width="1000px"
       :close-on-click-modal="false"
       :show-close="true"
     >

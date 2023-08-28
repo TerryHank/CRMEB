@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-dialog :visible.sync="isTemplate" title="推荐人信息" width="45%" @closed="cancel">
+    <el-dialog :visible.sync="isTemplate" title="推荐人信息" width="720px" @closed="cancel">
       <div class="Modals" v-loading="spinShow">
         <div class="header acea-row row-middle">
           <div class="pictrue"><img :src="spread.avatar" /></div>

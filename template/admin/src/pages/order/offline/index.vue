@@ -95,7 +95,7 @@
         />
       </div>
     </el-card>
-    <el-dialog :visible.sync="modal" title="收款码">
+    <el-dialog :visible.sync="modal" title="收款码" width="540px">
       <div v-viewer class="acea-row row-around code">
         <div class="acea-row row-column-around row-between-wrapper">
           <div class="QRpic">

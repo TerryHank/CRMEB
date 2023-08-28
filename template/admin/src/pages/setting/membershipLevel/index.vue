@@ -1,28 +1,28 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{padding:0}">
+    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{ padding: 0 }">
       <div class="padding-add">
         <el-form
-            ref="formValidate"
-            :model="formValidate"
-            :label-width="labelWidth"
-            :label-position="labelPosition"
-            @submit.native.prevent
-            inline
+          ref="formValidate"
+          :model="formValidate"
+          :label-width="labelWidth"
+          :label-position="labelPosition"
+          @submit.native.prevent
+          inline
         >
           <el-form-item label="是否显示：">
             <el-select v-model="formValidate.status" clearable @change="search" class="form_content_width">
-               <el-option value="" label="全部"></el-option>
+              <el-option value="" label="全部"></el-option>
               <el-option :value="1" label="显示"></el-option>
               <el-option :value="0" label="不显示"></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="等级名称：">
             <el-input
-                clearable
-                placeholder="请输入等级名称"
-                v-model="formValidate.keyword"
-                class="form_content_width"
+              clearable
+              placeholder="请输入等级名称"
+              v-model="formValidate.keyword"
+              class="form_content_width"
             />
           </el-form-item>
           <el-form-item>
@@ -127,13 +127,8 @@
       </div>
     </el-card>
     <div class="task-modal">
-      <el-dialog :visible.sync="modal2" title="添加任务" width="900px">
-        <el-form
-            :model="taskData"
-            :label-width="labelWidth"
-            :label-position="labelPosition"
-            inline
-        >
+      <el-dialog :visible.sync="modal2" title="添加任务" width="1000px">
+        <el-form :model="taskData" :label-width="labelWidth" :label-position="labelPosition" inline>
           <el-form-item label="是否显示：">
             <el-select v-model="taskData.status" class="form_content_width" clearable>
               <!-- <el-option :value="''">全部</el-option> -->

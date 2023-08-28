@@ -244,18 +244,18 @@
       ></delivery>
     </el-dialog>
     <!-- 订单备注 -->
-    <el-dialog v-model="isRemarks" title="请修改内容" width="520px" :show-close="true" class="none-radius">
+    <el-dialog v-model="isRemarks" title="请修改内容" width="470px" :show-close="true" class="none-radius">
       <remarks :remarkId="remarkId" v-if="isRemarks" @close="deliveryClose" @remarkSuccess="remarkSuccess"></remarks>
     </el-dialog>
     <!-- 用户标签 -->
-    <el-dialog v-model="isUserLabel" width="320px" class="label-box" :show-close="true">
+    <el-dialog v-model="isUserLabel" width="470px" class="label-box" :show-close="true">
       <p class="label-head" slot="header">
         <span>选择用户标签</span>
       </p>
       <userLabel v-if="isUserLabel" @close="deliveryClose" :uid="uid" @editLabel="editLabel"></userLabel>
     </el-dialog>
     <!-- 用户标签 -->
-    <el-dialog v-model="isUserGroup" width="320px" class="label-box" :show-close="true">
+    <el-dialog v-model="isUserGroup" width="470px" class="label-box" :show-close="true">
       <p class="label-head" slot="header">
         <span>选择分组</span>
       </p>

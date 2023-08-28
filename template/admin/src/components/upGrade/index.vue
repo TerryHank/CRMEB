@@ -3,8 +3,7 @@
     <!-- 修复升级 -->
     <el-dialog
       :visible.sync="upgrade"
-      width="390"
-      height="96"
+      width="390px"
       :closable="false"
       class-name="vertical-center-modal"
       :mask-closable="false"

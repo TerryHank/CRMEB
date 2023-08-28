@@ -168,7 +168,7 @@
         </el-tab-pane>
       </el-tabs>
     </el-card>
-    <el-dialog :visible.sync="markModal" title="修改备注" @closed="cancel">
+    <el-dialog :visible.sync="markModal" width="470px" title="修改备注" @closed="cancel">
       <el-input v-model="mark"></el-input>
       <span slot="footer" class="dialog-footer">
         <el-button @click="cancel">取 消</el-button>

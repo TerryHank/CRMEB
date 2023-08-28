@@ -111,7 +111,7 @@
     <el-dialog :visible.sync="modalPic" :modal="false" width="1024px" title="上传图片" :close-on-click-modal="false">
       <uploadPictures :isChoice="isChoice" @getPic="getPic" v-if="modalPic"></uploadPictures>
     </el-dialog>
-    <el-dialog :visible.sync="modals" :modal="false" title="商品列表" class="paymentFooter" width="900px">
+    <el-dialog :visible.sync="modals" :modal="false" title="商品列表" class="paymentFooter" width="1000px">
       <goods-list ref="goodslist" @getProductId="getProductId"></goods-list>
     </el-dialog>
     <coupon-list ref="couponTemplates" :luckDraw="true" @getCouponId="getCouponId"></coupon-list>

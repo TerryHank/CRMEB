@@ -3,7 +3,7 @@
     <el-dialog
       :visible.sync="modal"
       :title="formValidate.id ? '编辑定时任务' : '添加定时任务'"
-      width="900px"
+      width="1000px"
       @closed="initData"
     >
       <el-form ref="formValidate" :model="formValidate" label-width="97px" label-colon>

@@ -1325,7 +1325,7 @@
       </el-dialog>
       <el-dialog
         :visible.sync="addVirtualModel"
-        width="700px"
+        width="720px"
         title="添加卡密"
         :show-close="true"
         :close-on-click-modal="false"
@@ -1404,11 +1404,11 @@
       class="Box"
       title="复制淘宝、天猫、京东、苏宁、1688"
       :close-on-click-modal="false"
-      width="900px"
+      width="720px"
     >
       <tao-bao ref="taobaos" v-if="modals" @on-close="onClose"></tao-bao>
     </el-dialog>
-    <el-dialog :visible.sync="goods_modals" title="商品列表" footerHide class="paymentFooter" scrollable width="900px">
+    <el-dialog :visible.sync="goods_modals" title="商品列表" footerHide class="paymentFooter" scrollable width="1000px">
       <goods-list v-if="goods_modals" ref="goodslist" :ischeckbox="true" @getProductId="getProductId"></goods-list>
     </el-dialog>
     <!-- 用户标签 -->
@@ -1416,7 +1416,7 @@
       :visible.sync="labelShow"
       title="请选择用户标签"
       :show-close="true"
-      width="500px"
+      width="540px"
       :close-on-click-modal="false"
     >
       <userLabel ref="userLabel" @activeData="activeData" @close="labelClose"></userLabel>

@@ -115,7 +115,7 @@
         />
       </div>
     </el-card>
-    <el-dialog :visible.sync="modal1" width="900px">
+    <el-dialog :visible.sync="modal1" width="1000px">
       <el-table height="500" class="mt14" :data="data2" v-loading="loading2">
         <el-table-column
           :label="item.title"

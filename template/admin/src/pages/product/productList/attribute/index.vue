@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-dialog :visible.sync="val" title="商品属性" width="70%" @closed="cancel">
+    <el-dialog :visible.sync="val" title="商品属性" width="1000px" @closed="cancel">
       <div class="Modals">
         <el-form class="form" ref="form" label-width="70px" label-position="right">
           <el-row :gutter="24">

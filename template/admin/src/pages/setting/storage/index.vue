@@ -427,7 +427,7 @@
         </div>
       </el-card>
     </div>
-    <el-dialog :visible.sync="configuModal" title="CNAME配置">
+    <el-dialog :visible.sync="configuModal" title="CNAME配置" width="470px">
       <div>
         <div class="confignv"><span class="configtit">主机记录：</span>{{ configData.domain }}</div>
         <div class="confignv"><span class="configtit">记录类型：</span>CNAME</div>

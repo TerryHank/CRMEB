@@ -124,7 +124,7 @@
       </div>
     </el-card>
     <!--详情-->
-    <el-dialog :visible.sync="modals" title="商品详情" class="paymentFooter" scrollable width="700px">
+    <el-dialog :visible.sync="modals" title="商品详情" class="paymentFooter" scrollable width="720px">
       <goodsFrom ref="goodsDetail" :FormData="FormData" />
     </el-dialog>
   </div>

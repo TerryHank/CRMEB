@@ -118,7 +118,7 @@
         />
       </div>
     </el-card>
-    <el-dialog :visible.sync="invoiceShow" title="发票详情" class="order_box" width="700px" @closed="cancel">
+    <el-dialog :visible.sync="invoiceShow" title="发票详情" class="order_box" width="720px" @closed="cancel">
       <el-form ref="formInline" :model="formInline" label-width="80px" @submit.native.prevent>
         <div v-if="invoiceDetails.header_type === 1 && invoiceDetails.type === 1">
           <div class="list">
@@ -234,7 +234,7 @@
         </div>
       </el-form>
     </el-dialog>
-    <el-dialog :visible.sync="orderShow" title="订单详情" class="order_box" width="700px">
+    <el-dialog :visible.sync="orderShow" title="订单详情" class="order_box" width="720px">
       <orderDetall :orderId="orderId" @detall="detall" v-if="orderShow"></orderDetall>
     </el-dialog>
   </div>

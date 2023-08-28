@@ -78,7 +78,7 @@
         </div>
       </div>
     </el-card>
-    <el-dialog :visible.sync="modals" title="商品列表" class="paymentFooter" width="900px">
+    <el-dialog :visible.sync="modals" title="商品列表" class="paymentFooter" width="1000px">
       <goods-list
         ref="goodslist"
         :selectIds="selectIds"

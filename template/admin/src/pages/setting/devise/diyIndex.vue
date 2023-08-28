@@ -223,7 +223,7 @@
         </div>
       </div>
     </el-dialog>
-    <el-dialog :visible.sync="nameModal" title="设置模版名称" :show-close="true">
+    <el-dialog :visible.sync="nameModal" width="470px" title="设置模版名称" :show-close="true">
       <el-input v-model="saveName" placeholder="请输入模版名称"></el-input>
       <span slot="footer" class="dialog-footer">
         <el-button @click="nameModal = false">取 消</el-button>

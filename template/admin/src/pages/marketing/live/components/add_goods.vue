@@ -18,7 +18,7 @@
       </div>
     </div>
     <el-button type="primary" style="width: 100%" @click="bindSub">提交</el-button>
-    <el-dialog :visible.sync="modals" title="商品列表" class="paymentFooter" width="900px">
+    <el-dialog :visible.sync="modals" title="商品列表" class="paymentFooter" width="1000px">
       <goods-list
         ref="goodslist"
         @getProductId="getProductId"

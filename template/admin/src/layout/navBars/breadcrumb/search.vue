@@ -2,7 +2,7 @@
   <div class="layout-search-dialog">
     <el-dialog
       :visible.sync="isShowSearch"
-      width="300px"
+      width="540px"
       destroy-on-close
       :modal="false"
       fullscreen

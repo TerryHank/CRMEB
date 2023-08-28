@@ -151,7 +151,7 @@
     <!-- 推广人列表-->
     <promoters-list ref="promotersLists"></promoters-list>
     <!-- 推广二维码-->
-    <el-dialog :visible.sync="modals" title="推广二维码" :close-on-click-modal="false" width="600">
+    <el-dialog :visible.sync="modals" title="推广二维码" :close-on-click-modal="false" width="540px">
       <div class="acea-row row-around" v-loading="spinShow">
         <div class="acea-row row-column-around row-between-wrapper">
           <div class="QRpic" v-if="code_src"><img v-lazy="code_src" /></div>
@@ -186,7 +186,7 @@
         <el-button type="primary" @click="putSend('formInline')">提交</el-button>
       </span>
     </el-dialog>
-    <el-dialog :visible.sync="customerShow" title="请选择商城用户" :show-close="true" width="980px">
+    <el-dialog :visible.sync="customerShow" title="请选择商城用户" :show-close="true" width="1000px">
       <customerInfo v-if="customerShow" @imageObject="imageObject"></customerInfo>
     </el-dialog>
   </div>

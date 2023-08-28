@@ -155,10 +155,10 @@
         <el-button type="primary" @click="onSubmit()">提交</el-button>
       </div>
     </el-dialog>
-    <el-dialog :visible.sync="cardModal" title="卡列表" width="900px">
+    <el-dialog :visible.sync="cardModal" title="卡列表" width="1000px">
       <cardList v-if="cardModal" :id="id"></cardList>
     </el-dialog>
-    <el-dialog :visible.sync="modal3" title="二维码">
+    <el-dialog :visible.sync="modal3" title="二维码" width="540px">
       <div v-if="qrcode" class="acea-row row-around">
         <div v-if="qrcode && qrcode.wechat_img" class="acea-row row-column-around row-between-wrapper">
           <div v-viewer class="QRpic">

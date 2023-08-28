@@ -94,7 +94,7 @@
         </div>
       </div>
     </el-card>
-    <el-dialog :visible.sync="modals" title="账单详情" width="900">
+    <el-dialog :visible.sync="modals" title="账单详情" width="1000px">
       <commission-details v-if="modals" ref="commission" :ids="ids" :time="formValidate.time"></commission-details>
     </el-dialog>
   </div>

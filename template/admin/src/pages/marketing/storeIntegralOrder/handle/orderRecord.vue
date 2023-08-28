@@ -1,5 +1,5 @@
 <template>
-  <el-dialog :visible.sync="modals" scrollable title="订单记录" width="700px" class="order_box">
+  <el-dialog :visible.sync="modals" scrollable title="订单记录" width="720px" class="order_box">
     <el-card :bordered="false" shadow="never">
       <el-table
         :columns="columns"

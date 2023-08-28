@@ -94,7 +94,7 @@
         />
       </div>
     </el-card>
-    <el-dialog :visible.sync="addlangModal" width="700px" title="添加需要翻译的语句" @closed="modalChange">
+    <el-dialog :visible.sync="addlangModal" width="720px" title="添加需要翻译的语句" @closed="modalChange">
       <el-form ref="langFormData" :model="langFormData" :rules="ruleValidate">
         <el-form-item label="应用端：" class="mb20" label-width="120px">
           <el-radio-group type="button" v-model="langFormData.is_admin" class="mr15">

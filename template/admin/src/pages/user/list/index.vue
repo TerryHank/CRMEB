@@ -361,7 +361,7 @@
         <el-button type="primary" @click="putSend('formInline')">提交</el-button>
       </div>
     </el-dialog>
-    <el-dialog :visible.sync="customerShow" title="请选择商城用户" :show-close="true" width="900px">
+    <el-dialog :visible.sync="customerShow" title="请选择商城用户" :show-close="true" width="1000px">
       <customerInfo v-if="customerShow" @imageObject="imageObject"></customerInfo>
     </el-dialog>
     <el-dialog :visible.sync="labelShow" title="请选择用户标签" width="540px" :show-close="true">
@@ -374,7 +374,7 @@
         @onceGetList="onceGetList"
       ></userLabel>
     </el-dialog>
-    <el-drawer :visible.sync="modals" :wrapperClosable="false" size="700" title="用户信息填写">
+    <el-drawer :visible.sync="modals" :wrapperClosable="false" size="720" title="用户信息填写">
       <userEdit ref="userEdit" v-if="modals" :userData="userData"></userEdit>
       <div class="acea-row row-center">
         <el-button @click="modals = false">取消</el-button>
@@ -385,7 +385,7 @@
     <el-dialog
       :visible.sync="selectLabelShow"
       title="请选择用户标签"
-      width="500px"
+      width="540px"
       :show-close="true"
       :close-on-click-modal="false"
     >

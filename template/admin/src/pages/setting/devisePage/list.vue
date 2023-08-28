@@ -67,7 +67,7 @@
     <el-dialog
       :visible.sync="isTemplate"
       title="开发移动端链接"
-      width="500px"
+      width="470px"
       :show-close="true"
       :close-on-click-modal="false"
     >

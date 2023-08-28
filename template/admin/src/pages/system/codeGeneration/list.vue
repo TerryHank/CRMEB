@@ -127,7 +127,7 @@
       title="终端"
       :show-close="true"
       :close-on-click-modal="false"
-      width="60%"
+      width="720px"
       @close="editModalChange"
     >
       <el-alert type="warning" title="当前终端未运行于安装服务下，部分命令可能无法执行."></el-alert>
@@ -135,7 +135,7 @@
         <div v-for="(item, index) in codeBuildList" :key="index">{{ item }}</div>
       </div>
     </el-dialog>
-    <el-dialog :visible.sync="pwdModal" title="文件管理密码" :show-close="true" :close-on-click-modal="false">
+    <el-dialog :visible.sync="pwdModal" width="470px" title="文件管理密码" :show-close="true" :close-on-click-modal="false">
       <el-input v-model="pwd" type="password" placeholder="请输入文件管理密码"></el-input>
       <span slot="footer" class="dialog-footer">
         <el-button @click="pwdModal = false">取 消</el-button>

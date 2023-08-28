@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-dialog :visible.sync="isTemplate" title="优惠券列表" append-to-body width="60%">
+    <el-dialog :visible.sync="isTemplate" title="优惠券列表" append-to-body width="1000px">
       <el-table
         :data="couponList"
         ref="table"

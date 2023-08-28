@@ -59,6 +59,7 @@
 .el-dialog__body {
   overflow-y: auto;
   overflow-x: hidden;
+  max-height: 720px;
   padding: 20px 24px 20px 24px !important;
 }
 

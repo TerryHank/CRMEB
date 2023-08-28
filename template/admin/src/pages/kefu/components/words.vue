@@ -56,7 +56,7 @@
     <!-- 添加分组  -->
     <el-dialog
       :visible.sync="cateData.isCate"
-      width="300px"
+      width="470px"
       :show-close="true"
       custom-class="vertical-center-modal"
       class="words-box"
@@ -76,7 +76,7 @@
     <!-- 添加话术  -->
     <el-dialog
       :visible.sync="msgData.isCateMeg"
-      width="300px"
+      width="470px"
       :show-close="true"
       custom-class="vertical-center-modal"
       class="words-box"
@@ -147,7 +147,7 @@
     <!-- 编辑分组列表 -->
     <el-dialog
       :visible.sync="editList.status"
-      width="300px"
+      width="470px"
       :show-close="true"
       custom-class="vertical-center-modal"
       class="words-box cate-list"

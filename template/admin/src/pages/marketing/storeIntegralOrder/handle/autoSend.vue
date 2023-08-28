@@ -1,5 +1,5 @@
 <template>
-  <el-dialog :visible.sync="modals"  title="订单发送货" class="order_box" :show-close="true">
+  <el-dialog :visible.sync="modals" width="720px" title="订单发送货" class="order_box" :show-close="true">
     <el-form ref="formItem" :model="formItem" label-width="100px" @submit.native.prevent>
       <el-form-item label="选择类型：">
         <el-radio-group v-model="formItem.type" @input="changeRadio">

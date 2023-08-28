@@ -75,7 +75,7 @@
     </el-card>
 
     <!--聊天记录-->
-    <el-dialog :visible.sync="modals3" title="聊天记录" width="700px">
+    <el-dialog :visible.sync="modals3" title="聊天记录" width="720px">
       <div v-if="isChat" class="modelBox">
         <el-table
           :loading="loading3"

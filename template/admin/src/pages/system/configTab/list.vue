@@ -104,7 +104,7 @@
       title="添加配置字段"
       :close-on-click-modal="false"
       :show-close="true"
-      width="700px"
+      width="720px"
     >
       <el-tabs v-model="typeFrom.type" @tab-click="onhangeTab" class="tabsName">
         <el-tab-pane label="文本框 " name="0"></el-tab-pane>

@@ -177,7 +177,7 @@
       class="Box"
       title="复制淘宝、天猫、京东、苏宁、1688"
       :close-on-click-modal="false"
-      width="1200px"
+      width="720px"
     >
       <tao-bao ref="taobaos" v-if="modals" @on-close="onClose"></tao-bao>
     </el-dialog>
@@ -313,7 +313,7 @@
     <el-dialog
       :visible.sync="labelShow"
       title="请选择用户标签"
-      width="500px"
+      width="540px"
       :show-close="true"
       :close-on-click-modal="false"
     >

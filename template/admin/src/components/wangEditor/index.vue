@@ -11,7 +11,7 @@
     <el-dialog :visible.sync="modalPic" width="1024px" title="上传图片" :close-on-click-modal="false">
       <uploadPictures v-if="modalPic" :isChoice="isChoice" @getPic="getPic" @getPicD="getPicD"></uploadPictures>
     </el-dialog>
-    <el-dialog :visible.sync="modalVideo" width="800px" title="上传视频" :close-on-click-modal="false">
+    <el-dialog :visible.sync="modalVideo" width="720px" title="上传视频" :close-on-click-modal="false">
       <uploadVideo v-if="modalVideo" @getVideo="getvideo"></uploadVideo>
     </el-dialog>
   </div>

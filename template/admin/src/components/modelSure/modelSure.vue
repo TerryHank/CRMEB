@@ -1,5 +1,5 @@
 <template>
-  <el-dialog :visible.sync="modals" class="paymentFooter" width="400" :destroy-on-close="true">
+  <el-dialog :visible.sync="modals" class="paymentFooter" width="470px" :destroy-on-close="true">
     <p slot="header" style="color: #f60">
       <i class="el-icon-warning"></i>
       <span>{{ `${delfromData.title}` }}</span>

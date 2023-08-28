@@ -1,7 +1,7 @@
 <template>
   <div>
     <el-dialog :visible.sync="modals"
-      width="500px"
+      width="540px"
       :title="titleFrom"
       :close-on-click-modal="false"
       @closed="visible"
@@ -56,7 +56,7 @@
         <el-button type="primary" @click="handleSubmit('formValidate')" :disabled="valids">提 交</el-button>
       </span>
     </el-dialog>
-    <el-dialog :visible.sync="modal12" width="700px" title="图标选择">
+    <el-dialog :visible.sync="modal12" width="720px" title="图标选择">
       <el-input
         v-model="iconVal"
         placeholder="输入关键词搜索,注意全是英文"

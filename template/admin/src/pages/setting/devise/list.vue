@@ -152,7 +152,7 @@
         <users v-else ref="users" @parentFun="getChildData"></users>
       </el-col>
     </el-row>
-    <el-dialog :visible.sync="isTemplate" title="开发移动端链接" :z-index="1" width="500" @closed="cancel">
+    <el-dialog :visible.sync="isTemplate" title="开发移动端链接" :z-index="1" width="540px" @closed="cancel">
       <div class="article-manager">
         <el-card :bordered="false" shadow="never" class="ivu-mt">
           <el-form

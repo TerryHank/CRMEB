@@ -3,7 +3,7 @@
     :visible.sync="modals"
     title="选择商品"
     :close-on-click-modal="false"
-    width="950"
+    width="1000px"
     @closed="handleReset"
   >
     <el-form

@@ -20,7 +20,7 @@
       :title="titles"
       class="paymentFooter"
       :class="type ? '' : 'middleTop'"
-      width="900"
+      width="900px"
     >
       <sort-list ref="goodslist" @getProductDiy="getProductDiy" v-if="modals && type == 1"></sort-list>
       <goods-list

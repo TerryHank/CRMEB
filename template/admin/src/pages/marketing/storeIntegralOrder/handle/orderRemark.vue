@@ -1,5 +1,5 @@
 <template>
-  <el-dialog :visible.sync="modals" title="请修改内容" class="order_box" :show-close="true">
+  <el-dialog :visible.sync="modals" title="请修改内容" width="470px" class="order_box" :show-close="true">
     <el-form ref="formValidate" :model="formValidate" :rules="ruleValidate" label-width="85px" @submit.native.prevent>
       <el-form-item label="备注：" prop="remark">
         <el-input

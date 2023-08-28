@@ -378,7 +378,7 @@
         </div> -->
       </el-card>
     </div>
-    <el-dialog :visible.sync="nameModal" title="分组名称" @on-ok="asyncOK">
+    <el-dialog :visible.sync="nameModal" width="470px" title="分组名称" @on-ok="asyncOK">
       <label>分组名称：</label>
       <el-input v-model="value" placeholder="请输入分组名称" style="width: 85%" />
       <span slot="footer" class="dialog-footer">
@@ -386,7 +386,7 @@
         <el-button type="primary" @click="asyncOK">确 定</el-button>
       </span>
     </el-dialog>
-    <el-dialog :visible.sync="debuggingModal" :title="formValidate.name" width="70%">
+    <el-dialog :visible.sync="debuggingModal" :title="formValidate.name" width="1000px">
       <debugging
         v-if="debuggingModal"
         :formValidate="formValidate"

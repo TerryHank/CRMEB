@@ -134,11 +134,11 @@
       </div>
     </el-card>
     <!--详情-->
-    <el-dialog :visible.sync="modals" title="直播间详情" class="paymentFooter" width="700px">
+    <el-dialog :visible.sync="modals" title="直播间详情" class="paymentFooter" width="720px">
       <details-from ref="studioDetail" />
     </el-dialog>
     <!-- 添加商品 -->
-    <el-dialog :visible.sync="isShowBox" title="添加商品" class="paymentFooter" width="700px">
+    <el-dialog :visible.sync="isShowBox" title="添加商品" class="paymentFooter" width="720px">
       <!--            <addGoods :datas="activeItem" @getData="getData" ref="liveAdd"></addGoods>-->
       <goods-list
         ref="goodslist"

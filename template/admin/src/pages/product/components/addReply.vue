@@ -2,7 +2,7 @@
   <el-dialog
     :visible.sync="visibleModal"
     title="添加自评"
-    width="700px"
+    width="720px"
     :close-on-click-modal="false"
     @close="onCancel"
   >

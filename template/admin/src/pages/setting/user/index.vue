@@ -34,7 +34,7 @@
         </el-form-item>
       </el-form>
     </el-card>
-    <el-dialog :visible.sync="avatarMoadl" title="头像上传" width="700px">
+    <el-dialog :visible.sync="avatarMoadl" title="头像上传" width="720px">
       <CropperImg v-if="avatarMoadl" @uploadImgSuccess="uploadImgSuccess"></CropperImg>
     </el-dialog>
   </div>

@@ -1,6 +1,6 @@
 <template>
   <div style="width: 100%">
-    <el-dialog :visible.sync="modals" title="用户详情" :close-on-click-modal="false" width="700px">
+    <el-dialog :visible.sync="modals" title="用户详情" :close-on-click-modal="false" width="720px">
       <div class="" v-loading="spinShow">
         <div class="dashboard-workplace-header-tip">
           <div class="dashboard-workplace-header-tip-desc">

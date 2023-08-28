@@ -151,7 +151,7 @@
       </div>
     </el-card>
     <!-- 领取记录 -->
-    <el-dialog :visible.sync="modals2" title="领取记录" :close-on-click-modal="false" width="700">
+    <el-dialog :visible.sync="modals2" title="领取记录" :close-on-click-modal="false" width="720px">
       <el-table
         :data="receiveList"
         ref="table"

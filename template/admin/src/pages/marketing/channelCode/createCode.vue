@@ -127,7 +127,7 @@
         >立即提交</el-button
       >
     </el-card>
-    <el-dialog :visible.sync="customerShow" title="请选择商城用户" :show-close="true" width="800px">
+    <el-dialog :visible.sync="customerShow" title="请选择商城用户" :show-close="true" width="720px">
       <customerInfo v-if="customerShow" @imageObject="imageObject"></customerInfo>
     </el-dialog>
     <!--图文消息 -->
@@ -146,7 +146,7 @@
       scrollable
       title="请选择用户标签"
       :closable="false"
-      width="500px"
+      width="540px"
       :footer-hide="true"
       :mask-closable="false"
     >

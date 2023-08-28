@@ -561,7 +561,7 @@
         </el-card>
       </div>
     </div>
-    <el-dialog :visible.sync="nameModal" title="分组名称">
+    <el-dialog :visible.sync="nameModal" width="470px" title="分组名称">
       <label>分组名称：</label>
       <el-input v-model="value" placeholder="请输入分组名称" style="width: 85%" />
       <span slot="footer" class="dialog-footer">

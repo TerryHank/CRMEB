@@ -109,7 +109,7 @@
       </div>
     </el-card>
     <!--关联-->
-    <el-dialog :visible.sync="modals" title="商品列表" class="paymentFooter" width="900px" @closed="cancel">
+    <el-dialog :visible.sync="modals" title="商品列表" class="paymentFooter" width="1000px" @closed="cancel">
       <goods-list ref="goodslist" @getProductId="getProductId" v-if="modals"></goods-list>
     </el-dialog>
   </div>

@@ -71,7 +71,7 @@
     </el-card>
     <!-- 免责声明 -->
     <el-dialog :visible.sync="declaration"
-      width="340px"
+      width="470px"
       custom-clas="vertical-center-modal"
       :show-close="true"
       :close-on-click-modal="false"
@@ -88,7 +88,7 @@
       </span>
     </el-dialog>
     <!-- 升级 -->
-    <el-dialog v-model="updateModal" width="340px"  custom-clas="vertical-center-modal" :show-close="true"
+    <el-dialog v-model="updateModal" width="470px"  custom-clas="vertical-center-modal" :show-close="true"
       :close-on-click-modal="false">
         <p slot="header" class="header-modal2">
           <span >升级至v{{forceVersion}}</span>

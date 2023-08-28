@@ -1,6 +1,6 @@
 <template>
   <div v-if="orderDatalist">
-    <el-dialog :visible.sync="modals" title="订单信息" width="700px" class="order_box">
+    <el-dialog :visible.sync="modals" title="订单信息" width="720px" class="order_box">
       <el-card :bordered="false" shadow="never" class="i-table-no-border">
         <div class="ivu-description-list-title">收货信息</div>
         <el-row class="mb10">
@@ -64,7 +64,7 @@
         </div>
       </el-card>
     </el-dialog>
-    <el-dialog :visible.sync="modal2" title="物流查询" width="350px" class="order_box2">
+    <el-dialog :visible.sync="modal2" title="物流查询" width="470px" class="order_box2">
       <div class="logistics acea-row row-top">
         <div class="logistics_img"><img src="../../../../assets/images/expressi.jpg" /></div>
         <div class="logistics_cent">

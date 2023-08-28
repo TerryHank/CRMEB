@@ -136,7 +136,6 @@
 			editUserModal
 		},
 		onLoad(options) {
-			console.log(uni.getStorageSync('BASIC_CONFIG'), "1111")
 			if (uni.getUserProfile) {
 				this.canUseGetUserProfile = true
 			}

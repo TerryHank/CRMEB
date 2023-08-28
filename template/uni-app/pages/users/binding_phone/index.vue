@@ -102,7 +102,6 @@
 			}
 		},
 		onLoad(options) {
-			console.log(uni.getStorageSync('BASIC_CONFIG'), "2222")
 			if (options.authKey) {
 				this.authKey = options.authKey
 			}

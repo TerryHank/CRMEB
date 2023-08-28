@@ -187,7 +187,8 @@
                       :precision="0"
                       v-model="formValidate.factor_num"
                       class="content_width"
-                    />
+                    >
+                    </el-input-number>
                     <div class="ml10 grey" v-if="formValidate.factor !== 1">次</div>
                   </div>
                 </el-form-item>
@@ -308,10 +309,16 @@
                 :prop="formValidate.factor != 3 && formValidate.factor != 4 ? 'is_all_record' : ''"
                 label-for="is_all_record"
               >
-                <el-radio-group element-id="is_all_record" v-model="formValidate.is_all_record">
-                  <el-radio :label="0">关闭</el-radio>
-                  <el-radio :label="1" class="radio">开启</el-radio>
-                </el-radio-group>
+                <el-switch
+                  class="defineSwitch"
+                  :active-value="1"
+                  :inactive-value="0"
+                  v-model="formValidate.is_all_record"
+                  size="large"
+                  active-text="开启"
+                  inactive-text="关闭"
+                >
+                </el-switch>
               </el-form-item>
               <el-form-item
                 v-if="formValidate.factor != 3 && formValidate.factor != 4"
@@ -319,10 +326,16 @@
                 :prop="formValidate.factor != 3 && formValidate.factor != 4 ? 'is_personal_record' : ''"
                 label-for="is_personal_record"
               >
-                <el-radio-group element-id="is_personal_record" v-model="formValidate.is_personal_record">
-                  <el-radio :label="0">关闭</el-radio>
-                  <el-radio :label="1" class="radio">开启</el-radio>
-                </el-radio-group>
+                <el-switch
+                  class="defineSwitch"
+                  :active-value="1"
+                  :inactive-value="0"
+                  v-model="formValidate.is_personal_record"
+                  size="large"
+                  active-text="开启"
+                  inactive-text="关闭"
+                >
+                </el-switch>
               </el-form-item>
               <el-form-item
                 v-if="formValidate.factor != 3 && formValidate.factor != 4"
@@ -330,10 +343,16 @@
                 prop="is_content"
                 label-for="is_content"
               >
-                <el-radio-group element-id="is_content" v-model="formValidate.is_content">
-                  <el-radio :label="0">关闭</el-radio>
-                  <el-radio :label="1" class="radio">开启</el-radio>
-                </el-radio-group>
+                <el-switch
+                  class="defineSwitch"
+                  :active-value="1"
+                  :inactive-value="0"
+                  v-model="formValidate.is_content"
+                  size="large"
+                  active-text="开启"
+                  inactive-text="关闭"
+                >
+                </el-switch>
               </el-form-item>
               <el-form-item
                 label=""
@@ -349,10 +368,16 @@
                 ></WangEditor>
               </el-form-item>
               <el-form-item label="活动状态：" prop="status" label-for="status">
-                <el-radio-group element-id="status" v-model="formValidate.status">
-                  <el-radio :label="0">关闭</el-radio>
-                  <el-radio :label="1" class="radio">开启</el-radio>
-                </el-radio-group>
+                <el-switch
+                  class="defineSwitch"
+                  :active-value="1"
+                  :inactive-value="0"
+                  v-model="formValidate.status"
+                  size="large"
+                  active-text="开启"
+                  inactive-text="关闭"
+                >
+                </el-switch>
               </el-form-item>
             </div>
             <el-form-item>

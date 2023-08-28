@@ -240,10 +240,16 @@
               </el-col>
               <el-col :span="24">
                 <el-form-item label="活动状态：" props="status" label-for="status">
-                  <el-radio-group element-id="status" v-model="formValidate.status">
-                    <el-radio :label="1" class="radio">开启</el-radio>
-                    <el-radio :label="0">关闭</el-radio>
-                  </el-radio-group>
+                  <el-switch
+                    class="defineSwitch"
+                    :active-value="1"
+                    :inactive-value="0"
+                    v-model="formValidate.status"
+                    size="large"
+                    active-text="开启"
+                    inactive-text="关闭"
+                  >
+                  </el-switch>
                 </el-form-item>
               </el-col>
               <el-col :span="24">

@@ -25,6 +25,9 @@
 .el-button {
   font-weight: 400 !important;
 }
+.el-button.is-loading {
+  display: flex;
+}
 .el-button + .el-button {
   margin-left: 14px !important;
 }

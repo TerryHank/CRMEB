@@ -45,7 +45,7 @@
                 <img :src="formValidate.image_input" />
               </div>
               <div class="upLoad acea-row row-center-wrapper" v-else>
-                <i class="el-icon-camera" style="font-size: 24px"></i>
+                <i class="el-icon-plus" style="font-size: 24px"></i>
               </div>
             </div>
             <div class="tip">建议尺寸：500 x 312 px</div>

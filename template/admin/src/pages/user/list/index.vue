@@ -10,42 +10,44 @@
           @submit.native.prevent
           inline
         >
-          <div class="acea-row" v-if="!collapse">
-            <el-form-item label="用户标签：" label-for="label_id">
-              <div class="labelInput acea-row row-between-wrapper" @click="openSelectLabel">
-                <div style="width: 222px">
-                  <div v-if="selectDataLabel.length">
-                    <el-tag :closable="false" v-for="(item, index) in selectDataLabel" :key="index" class="mr10">{{
-                      item.label_name
-                    }}</el-tag>
+          <div class="acea-row search-form" v-if="!collapse">
+            <div>
+              <el-form-item label="用户标签：" label-for="label_id">
+                <div class="labelInput acea-row row-between-wrapper" @click="openSelectLabel">
+                  <div style="width: 222px">
+                    <div v-if="selectDataLabel.length">
+                      <el-tag :closable="false" v-for="(item, index) in selectDataLabel" :key="index" class="mr10">{{
+                        item.label_name
+                      }}</el-tag>
+                    </div>
+                    <span class="span" v-else>选择用户关联标签</span>
                   </div>
-                  <span class="span" v-else>选择用户关联标签</span>
+                  <div class="ivu-icon ivu-icon-ios-arrow-down"></div>
                 </div>
-                <div class="ivu-icon ivu-icon-ios-arrow-down"></div>
-              </div>
-            </el-form-item>
-            <el-form-item label="用户等级：" label-for="level">
-              <el-select v-model="level" placeholder="请选择用户等级" clearable class="form_content_width">
-                <el-option value="all" label="全部">全部</el-option>
-                <el-option
-                  :value="item.id"
-                  v-for="(item, index) in levelList"
-                  :key="index"
-                  :label="item.name"
-                ></el-option>
-              </el-select>
-            </el-form-item>
-            <el-form-item label="用户搜索：" label-for="nickname">
-              <el-input v-model="userFrom.nickname" placeholder="请输入用户" clearable class="form_content_width">
-                <el-select v-model="field_key" slot="prepend" style="width: 100px">
-                  <el-option value="all" label="全部"></el-option>
-                  <el-option value="uid" label="UID"></el-option>
-                  <el-option value="phone" label="手机号"></el-option>
-                  <el-option value="nickname" label="用户昵称"></el-option>
+              </el-form-item>
+              <el-form-item label="用户等级：" label-for="level">
+                <el-select v-model="level" placeholder="请选择用户等级" clearable class="form_content_width">
+                  <el-option value="all" label="全部">全部</el-option>
+                  <el-option
+                    :value="item.id"
+                    v-for="(item, index) in levelList"
+                    :key="index"
+                    :label="item.name"
+                  ></el-option>
                 </el-select>
-              </el-input>
-            </el-form-item>
-            <el-form-item>
+              </el-form-item>
+              <el-form-item label="用户搜索：" label-for="nickname">
+                <el-input v-model="userFrom.nickname" placeholder="请输入用户" clearable class="form_content_width">
+                  <el-select v-model="field_key" slot="prepend" style="width: 100px">
+                    <el-option value="all" label="全部"></el-option>
+                    <el-option value="uid" label="UID"></el-option>
+                    <el-option value="phone" label="手机号"></el-option>
+                    <el-option value="nickname" label="用户昵称"></el-option>
+                  </el-select>
+                </el-input>
+              </el-form-item>
+            </div>
+            <el-form-item class="search-form-sub">
               <el-button type="primary" @click="userSearchs">搜索</el-button>
               <el-button class="ResetSearch" @click="reset('userFrom')">重置</el-button>
               <a class="ivu-ml-8 font12 ml10" @click="collapse = !collapse">
@@ -54,124 +56,126 @@
               </a>
             </el-form-item>
           </div>
-          <div v-if="collapse">
-            <el-form-item label="用户搜索：" label-for="nickname">
-              <el-input v-model="userFrom.nickname" placeholder="请输入用户" clearable class="form_content_width">
-                <el-select v-model="field_key" slot="prepend" style="width: 100px">
-                  <el-option value="all" label="全部"></el-option>
-                  <el-option value="uid" label="UID"></el-option>
-                  <el-option value="phone" label="手机号"></el-option>
-                  <el-option value="nickname" label="用户昵称"></el-option>
-                </el-select>
-              </el-input>
-            </el-form-item>
-            <el-form-item label="用户标签：" label-for="label_id">
-              <div class="labelInput acea-row row-between-wrapper" @click="openSelectLabel">
-                <div style="width: 222px">
-                  <div v-if="selectDataLabel.length">
-                    <el-tag :closable="false" v-for="(item, index) in selectDataLabel" :key="index" class="mr10">{{
-                      item.label_name
-                    }}</el-tag>
+          <div v-if="collapse" class="acea-row search-form">
+            <div class="search-form-box">
+              <el-form-item label="用户搜索：" label-for="nickname">
+                <el-input v-model="userFrom.nickname" placeholder="请输入用户" clearable class="form_content_width">
+                  <el-select v-model="field_key" slot="prepend" style="width: 100px">
+                    <el-option value="all" label="全部"></el-option>
+                    <el-option value="uid" label="UID"></el-option>
+                    <el-option value="phone" label="手机号"></el-option>
+                    <el-option value="nickname" label="用户昵称"></el-option>
+                  </el-select>
+                </el-input>
+              </el-form-item>
+              <el-form-item label="用户标签：" label-for="label_id">
+                <div class="labelInput acea-row row-between-wrapper" @click="openSelectLabel">
+                  <div style="width: 222px">
+                    <div v-if="selectDataLabel.length">
+                      <el-tag :closable="false" v-for="(item, index) in selectDataLabel" :key="index" class="mr10">{{
+                        item.label_name
+                      }}</el-tag>
+                    </div>
+                    <span class="span" v-else>选择用户关联标签</span>
                   </div>
-                  <span class="span" v-else>选择用户关联标签</span>
+                  <div class="ivu-icon ivu-icon-ios-arrow-down"></div>
                 </div>
-                <div class="ivu-icon ivu-icon-ios-arrow-down"></div>
-              </div>
-            </el-form-item>
-            <el-form-item label="下单次数：">
-              <el-select v-model="pay_count" placeholder="请选择下单次数" clearable class="form_content_width">
-                <el-option value="all" label="全部"></el-option>
-                <el-option value="-1" label="0次"></el-option>
-                <el-option value="0" label="1次以上"></el-option>
-                <el-option value="1" label="2次以上"></el-option>
-                <el-option value="2" label="3次以上"></el-option>
-                <el-option value="3" label="4次以上"></el-option>
-                <el-option value="4" label="5次以上"></el-option>
-              </el-select>
-            </el-form-item>
-            <el-form-item label="用户分组：">
-              <el-select v-model="group_id" placeholder="请选择用户分组" clearable class="form_content_width">
-                <el-option value="all" label="全部"></el-option>
-                <el-option
-                  :value="item.id"
-                  v-for="(item, index) in groupList"
-                  :key="index"
-                  :label="item.group_name"
-                ></el-option>
-              </el-select>
-            </el-form-item>
-            <el-form-item label="用户等级：" label-for="level">
-              <el-select v-model="level" placeholder="请选择用户等级" clearable class="form_content_width">
-                <el-option value="all" label="全部">全部</el-option>
-                <el-option
-                  :value="item.id"
-                  v-for="(item, index) in levelList"
-                  :key="index"
-                  :label="item.name"
-                ></el-option>
-              </el-select>
-            </el-form-item>
-            <el-form-item label="身份：">
-              <el-select v-model="userFrom.is_promoter" placeholder="请选择" clearable class="form_content_width">
-                <el-option value="" label="全部"></el-option>
-                <el-option value="1" label="推广员"></el-option>
-                <el-option value="0" label="普通用户"></el-option>
-              </el-select>
-            </el-form-item>
-            <el-form-item label="付费会员：" label-for="isMember">
-              <el-select v-model="userFrom.isMember" placeholder="请选择" clearable class="form_content_width">
-                <el-option value="" label="全部"></el-option>
-                <el-option value="1" label="是"></el-option>
-                <el-option value="0" label="否"></el-option>
-              </el-select>
-            </el-form-item>
-            <el-form-item label="访问情况：" label-for="user_time_type">
-              <el-select v-model="user_time_type" placeholder="请选择访问情况" clearable class="form_content_width">
-                <el-option value="" label="全部"></el-option>
-                <el-option value="visitno" label="时间段未访问"></el-option>
-                <el-option value="visit" label="时间段访问过"></el-option>
-                <el-option value="add_time" label="首次访问"></el-option>
-              </el-select>
-            </el-form-item>
-            <el-form-item label="访问时间：" label-for="user_time" v-if="user_time_type">
-              <el-date-picker
-                clearable
-                v-model="timeVal"
-                type="daterange"
-                :editable="false"
-                @change="onchangeTime"
-                format="yyyy/MM/dd"
-                value-format="yyyy/MM/dd"
-                start-placeholder="开始日期"
-                end-placeholder="结束日期"
-                :picker-options="pickerOptions"
-                style="width: 250px"
-              ></el-date-picker>
-            </el-form-item>
-            <el-form-item label="地区：" label-for="country">
-              <el-select
-                v-model="userFrom.country"
-                placeholder="请选择国家"
-                clearable
-                @change="changeCountry"
-                class="form_content_width"
-              >
-                <el-option value="domestic" label="中国"></el-option>
-                <el-option value="abroad" label="外国"></el-option>
-              </el-select>
-            </el-form-item>
-            <el-form-item label="省份：" v-if="userFrom.country === 'domestic'">
-              <el-cascader
-                :options="addresData"
-                :value="address"
-                v-model="address"
-                @change="handleChange"
-                clearable
-                style="width: 250px"
-              ></el-cascader>
-            </el-form-item>
+              </el-form-item>
+              <el-form-item label="下单次数：">
+                <el-select v-model="pay_count" placeholder="请选择下单次数" clearable class="form_content_width">
+                  <el-option value="all" label="全部"></el-option>
+                  <el-option value="-1" label="0次"></el-option>
+                  <el-option value="0" label="1次以上"></el-option>
+                  <el-option value="1" label="2次以上"></el-option>
+                  <el-option value="2" label="3次以上"></el-option>
+                  <el-option value="3" label="4次以上"></el-option>
+                  <el-option value="4" label="5次以上"></el-option>
+                </el-select>
+              </el-form-item>
+              <el-form-item label="用户分组：">
+                <el-select v-model="group_id" placeholder="请选择用户分组" clearable class="form_content_width">
+                  <el-option value="all" label="全部"></el-option>
+                  <el-option
+                    :value="item.id"
+                    v-for="(item, index) in groupList"
+                    :key="index"
+                    :label="item.group_name"
+                  ></el-option>
+                </el-select>
+              </el-form-item>
+              <el-form-item label="用户等级：" label-for="level">
+                <el-select v-model="level" placeholder="请选择用户等级" clearable class="form_content_width">
+                  <el-option value="all" label="全部">全部</el-option>
+                  <el-option
+                    :value="item.id"
+                    v-for="(item, index) in levelList"
+                    :key="index"
+                    :label="item.name"
+                  ></el-option>
+                </el-select>
+              </el-form-item>
+              <el-form-item label="身份：">
+                <el-select v-model="userFrom.is_promoter" placeholder="请选择" clearable class="form_content_width">
+                  <el-option value="" label="全部"></el-option>
+                  <el-option value="1" label="推广员"></el-option>
+                  <el-option value="0" label="普通用户"></el-option>
+                </el-select>
+              </el-form-item>
+              <el-form-item label="付费会员：" label-for="isMember">
+                <el-select v-model="userFrom.isMember" placeholder="请选择" clearable class="form_content_width">
+                  <el-option value="" label="全部"></el-option>
+                  <el-option value="1" label="是"></el-option>
+                  <el-option value="0" label="否"></el-option>
+                </el-select>
+              </el-form-item>
+              <el-form-item label="访问情况：" label-for="user_time_type">
+                <el-select v-model="user_time_type" placeholder="请选择访问情况" clearable class="form_content_width">
+                  <el-option value="" label="全部"></el-option>
+                  <el-option value="visitno" label="时间段未访问"></el-option>
+                  <el-option value="visit" label="时间段访问过"></el-option>
+                  <el-option value="add_time" label="首次访问"></el-option>
+                </el-select>
+              </el-form-item>
+              <el-form-item label="访问时间：" label-for="user_time" v-if="user_time_type">
+                <el-date-picker
+                  clearable
+                  v-model="timeVal"
+                  type="daterange"
+                  :editable="false"
+                  @change="onchangeTime"
+                  format="yyyy/MM/dd"
+                  value-format="yyyy/MM/dd"
+                  start-placeholder="开始日期"
+                  end-placeholder="结束日期"
+                  :picker-options="pickerOptions"
+                  style="width: 250px"
+                ></el-date-picker>
+              </el-form-item>
+              <el-form-item label="地区：" label-for="country">
+                <el-select
+                  v-model="userFrom.country"
+                  placeholder="请选择国家"
+                  clearable
+                  @change="changeCountry"
+                  class="form_content_width"
+                >
+                  <el-option value="domestic" label="中国"></el-option>
+                  <el-option value="abroad" label="外国"></el-option>
+                </el-select>
+              </el-form-item>
+              <el-form-item label="省份：" v-if="userFrom.country === 'domestic'">
+                <el-cascader
+                  :options="addresData"
+                  :value="address"
+                  v-model="address"
+                  @change="handleChange"
+                  clearable
+                  style="width: 250px"
+                ></el-cascader>
+              </el-form-item>
+            </div>
 
-            <el-form-item>
+            <el-form-item class="search-form-sub">
               <el-button type="primary" label="default" @click="userSearchs">搜索</el-button>
               <el-button class="ResetSearch" @click="reset('userFrom')">重置</el-button>
               <a class="ivu-ml-8 font12 ml10" @click="collapse = !collapse">
@@ -1217,5 +1221,17 @@ img {
   padding: 10px 16px;
   text-align: right;
   background: #fff;
+}
+.search-form {
+  display: flex;
+  justify-content: space-between;
+  .search-form-box{
+    display: flex;
+    flex-wrap: wrap;
+    flex: 1;
+  }
+}
+.search-form-sub {
+  display: flex;
 }
 </style>

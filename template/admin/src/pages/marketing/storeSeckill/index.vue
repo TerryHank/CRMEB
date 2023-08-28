@@ -112,7 +112,7 @@
               :value="scope.row.status"
               @change="onchangeIsShow(scope.row)"
               size="large"
-              active-text="打开"
+              active-text="开启"
               inactive-text="关闭"
             >
             </el-switch>

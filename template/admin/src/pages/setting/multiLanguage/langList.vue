@@ -98,9 +98,9 @@
       <el-form ref="langFormData" :model="langFormData" :rules="ruleValidate">
         <el-form-item label="应用端：" class="mb20" label-width="120px">
           <el-radio-group type="button" v-model="langFormData.is_admin" class="mr15">
-            <el-radio-button :label="item.value" v-for="(item, index) in langType.isAdmin" :key="index">{{
+            <el-radio :label="item.value" v-for="(item, index) in langType.isAdmin" :key="index">{{
               item.title
-            }}</el-radio-button>
+            }}</el-radio>
           </el-radio-group>
         </el-form-item>
         <el-input v-model="langFormData.edit" v-show="false"></el-input>

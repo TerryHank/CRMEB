@@ -279,10 +279,16 @@
               <el-col :span="24">
                 <el-form-item label="拼团是否参与分销：" props="is_commission" label-for="is_commission">
                   <div>
-                    <el-radio-group element-id="is_commission" v-model="formValidate.is_commission">
-                      <el-radio :label="1" class="radio">开启</el-radio>
-                      <el-radio :label="0">关闭</el-radio>
-                    </el-radio-group>
+                    <el-switch
+                      class="defineSwitch"
+                      :active-value="1"
+                      :inactive-value="0"
+                      v-model="formValidate.is_commission"
+                      size="large"
+                      active-text="开启"
+                      inactive-text="关闭"
+                    >
+                    </el-switch>
                     <div class="grey">拼团商品是否参与商城分销返佣</div>
                   </div>
                 </el-form-item>
@@ -302,18 +308,30 @@
               </el-col>
               <el-col :span="24">
                 <el-form-item label="热门推荐：" props="is_hot" label-for="is_hot">
-                  <el-radio-group element-id="is_hot" v-model="formValidate.is_host">
-                    <el-radio :label="1" class="radio">开启</el-radio>
-                    <el-radio :label="0">关闭</el-radio>
-                  </el-radio-group>
+                  <el-switch
+                    class="defineSwitch"
+                    :active-value="1"
+                    :inactive-value="0"
+                    v-model="formValidate.is_host"
+                    size="large"
+                    active-text="开启"
+                    inactive-text="关闭"
+                  >
+                  </el-switch>
                 </el-form-item>
               </el-col>
               <el-col :span="24">
                 <el-form-item label="活动状态：" props="is_show" label-for="is_show">
-                  <el-radio-group element-id="status" v-model="formValidate.is_show">
-                    <el-radio :label="1" class="radio">开启</el-radio>
-                    <el-radio :label="0">关闭</el-radio>
-                  </el-radio-group>
+                  <el-switch
+                    class="defineSwitch"
+                    :active-value="1"
+                    :inactive-value="0"
+                    v-model="formValidate.is_show"
+                    size="large"
+                    active-text="开启"
+                    inactive-text="关闭"
+                  >
+                  </el-switch>
                 </el-form-item>
               </el-col>
               <el-col :span="24">

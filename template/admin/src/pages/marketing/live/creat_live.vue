@@ -1,9 +1,10 @@
 <template>
   <div>
     <pages-header
-        ref="pageHeader"
-        :title="$route.meta.title"
-        :backUrl="$routeProStr + '/marketing/live/live_room'"></pages-header>
+      ref="pageHeader"
+      :title="$route.meta.title"
+      :backUrl="$routeProStr + '/marketing/live/live_room'"
+    ></pages-header>
     <el-card :bordered="false" shadow="never" class="mt16">
       <el-form
         ref="formValidate"
@@ -59,7 +60,7 @@
                 <div @click="modalPicTap(0)" class="box">
                   <img :src="formValidate.cover_img" alt="" v-if="formValidate.cover_img" />
                   <div class="upload-box acea-row row-center-wrapper" v-else>
-                    <i class="el-icon-camera" style="font-size: 24px;"></i>
+                    <i class="el-icon-camera" style="font-size: 24px"></i>
                   </div>
                 </div>
                 <div class="desc">尺寸：1080*1920px</div>
@@ -72,7 +73,7 @@
                 <div @click="modalPicTap(1)" class="box">
                   <img :src="formValidate.share_img" alt="" v-if="formValidate.share_img" />
                   <div class="upload-box acea-row row-center-wrapper" v-else>
-                    <i class="el-icon-camera" style="font-size: 24px;"></i>
+                    <i class="el-icon-camera" style="font-size: 24px"></i>
                   </div>
                 </div>
                 <div class="desc">尺寸：800*640px<</div>
@@ -86,17 +87,13 @@
           <!--</el-col>-->
           <el-col :span="24">
             <el-form-item label="联系电话：">
-              <el-input
-                placeholder="请输入主播联系电话"
-                v-model="formValidate.phone"
-                class="content_width"
-              />
+              <el-input placeholder="请输入主播联系电话" v-model="formValidate.phone" class="content_width" />
             </el-form-item>
           </el-col>
           <el-col :span="24">
             <el-form-item label="直播时间：" prop="name">
               <el-date-picker
-                  clearable
+                clearable
                 type="datetimerange"
                 format="yyyy-MM-dd HH:mm"
                 placeholder="请选择直播时间"
@@ -112,12 +109,7 @@
           </el-col>
           <el-col :span="24">
             <el-form-item label="排序：">
-              <el-input
-                type="number"
-                placeholder="0"
-                v-model="formValidate.sort"
-                class="content_width"
-              />
+              <el-input type="number" placeholder="0" v-model="formValidate.sort" class="content_width" />
             </el-form-item>
           </el-col>
           <!-- <el-col :span="24">
@@ -140,29 +132,44 @@
           </el-col>
           <el-col :span="24">
             <el-form-item label="直播间点赞：">
-              <el-radio-group v-model="formValidate.close_like">
-                <el-radio :label="item.label" v-for="(item, index) in close_like" :key="index">
-                  <span>{{ item.value }}</span>
-                </el-radio>
-              </el-radio-group>
+              <el-switch
+                class="defineSwitch"
+                :active-value="1"
+                :inactive-value="0"
+                v-model="formValidate.close_like"
+                size="large"
+                active-text="开启"
+                inactive-text="关闭"
+              >
+              </el-switch>
             </el-form-item>
           </el-col>
           <el-col :span="24">
             <el-form-item label="直播卖货：">
-              <el-radio-group v-model="formValidate.close_goods">
-                <el-radio :label="item.label" v-for="(item, index) in close_goods" :key="index">
-                  <span>{{ item.value }}</span>
-                </el-radio>
-              </el-radio-group>
+              <el-switch
+                class="defineSwitch"
+                :active-value="1"
+                :inactive-value="0"
+                v-model="formValidate.close_goods"
+                size="large"
+                active-text="开启"
+                inactive-text="关闭"
+              >
+              </el-switch>
             </el-form-item>
           </el-col>
           <el-col :span="24">
             <el-form-item label="直播间评论：">
-              <el-radio-group v-model="formValidate.close_comment">
-                <el-radio :label="item.label" v-for="(item, index) in close_comment" :key="index">
-                  <span>{{ item.value }}</span>
-                </el-radio>
-              </el-radio-group>
+              <el-switch
+                class="defineSwitch"
+                :active-value="1"
+                :inactive-value="0"
+                v-model="formValidate.close_comment"
+                size="large"
+                active-text="开启"
+                inactive-text="关闭"
+              >
+              </el-switch>
             </el-form-item>
           </el-col>
         </el-row>
@@ -183,7 +190,13 @@
       </el-form>
     </el-card>
     <div>
-      <el-dialog :visible.sync="modalPic" width="1024px" title="上传商品图" :close-on-click-modal="false" :z-index="888">
+      <el-dialog
+        :visible.sync="modalPic"
+        width="1024px"
+        title="上传商品图"
+        :close-on-click-modal="false"
+        :z-index="888"
+      >
         <uploadPictures
           :isChoice="isChoice"
           @getPic="getPic"

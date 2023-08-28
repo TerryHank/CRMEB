@@ -1,7 +1,7 @@
 <template>
   <div class="layout-navbars-breadcrumb-user-news">
     <div class="head-box">
-      <div class="head-box-title">通知</div>
+      <div class="head-box-title">系统通知</div>
       <div class="head-box-btn" v-if="newsList.length > 0" @click="onAllReadClick">全部已读</div>
     </div>
     <div class="content-box">
@@ -20,7 +20,7 @@
       </template>
       <div class="content-box-empty" v-else>
         <div class="content-box-empty-margin">
-          <i class="el-icon-s-promotion"></i>
+          <img class="no-msg" src="@/assets/images/no-msg.png" alt="" />
           <div class="mt15">暂无通知</div>
         </div>
       </div>
@@ -179,7 +179,6 @@ export default {
 </script>
 
 <style scoped lang="scss">
-
 .layout-navbars-breadcrumb-user-news {
   width: 320px;
   padding: 8px 14px 14px;
@@ -245,14 +244,21 @@ export default {
     }
     .content-box-empty {
       width: 292px;
-      height: 200px;
+      // height: 200px;
       display: flex;
       align-items: center;
       justify-content: center;
       .content-box-empty-margin {
+        text-align: center;
+        font-size: 13px;
+        color: #999999;
         i {
           color: var(--prev-color-primary);
           font-size: 60px;
+        }
+        .no-msg {
+          width: 180px;
+          height: 138px;
         }
       }
     }

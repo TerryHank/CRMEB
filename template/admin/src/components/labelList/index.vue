@@ -20,8 +20,8 @@
       <div v-if="!isUser">暂无标签</div>
     </div>
     <div class="footer">
+      <el-button class="btns" ghost @click="cancel">取消</el-button>
       <el-button type="primary" class="btns" @click="subBtn">确定</el-button>
-      <el-button type="primary" class="btns" ghost @click="cancel">取消</el-button>
     </div>
   </div>
 </template>

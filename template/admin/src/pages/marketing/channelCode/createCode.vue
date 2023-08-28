@@ -532,7 +532,7 @@ textarea {
   display: inline-block;
   font-size: 13px;
   font-weight: 400;
-  color: #1890FF;
+  color: var(--prev-color-primary);
   margin-left: 14px;
   cursor: pointer;
   margin-left: 10px;

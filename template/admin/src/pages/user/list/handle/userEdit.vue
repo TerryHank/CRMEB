@@ -23,7 +23,7 @@
       </el-form-item>
       <el-form-item label="生日：">
         <el-date-picker
-            clearable
+          clearable
           class="form-sty"
           type="date"
           v-model="formItem.birthday"
@@ -99,10 +99,14 @@
           <div class="labelInput acea-row row-between-wrapper" @click="openLabel">
             <div style="width: 90%">
               <div v-if="dataLabel.length">
-                <el-tag closable
-                  v-for="(item, index) in dataLabel" :key="index"
+                <el-tag
+                  closable
+                  v-for="(item, index) in dataLabel"
+                  :key="index"
                   @close="closeLabel(item)"
-                  class="mr10">{{item.label_name}}</el-tag>
+                  class="mr10"
+                  >{{ item.label_name }}</el-tag
+                >
               </div>
               <span class="span" v-else>选择用户关联标签</span>
             </div>
@@ -122,8 +126,8 @@
         <el-radio-group v-model="formItem.is_promoter" class="form-sty">
           <el-radio :label="1">开启</el-radio>
           <el-radio :label="0">锁定</el-radio>
-          <div class="tip">指定分销模式下，开启或关闭用户的推广权限</div>
         </el-radio-group>
+        <div class="tip">指定分销模式下，开启或关闭用户的推广权限</div>
       </el-form-item>
       <el-form-item label="用户状态：">
         <el-radio-group v-model="formItem.status" class="form-sty">
@@ -133,7 +137,14 @@
       </el-form-item>
     </el-form>
 
-    <el-dialog :visible.sync="labelShow" scrollable title="请选择用户标签" :modal="false" :show-close="true" width="500px">
+    <el-dialog
+      :visible.sync="labelShow"
+      scrollable
+      title="请选择用户标签"
+      :modal="false"
+      :show-close="true"
+      width="500px"
+    >
       <userLabel
         v-if="labelShow"
         :only_get="true"
@@ -278,10 +289,11 @@ export default {
 .labelInput {
   border: 1px solid #dcdee2;
   width: 400px;
-  padding: 0 8px;
+  padding: 0 15px;
   border-radius: 5px;
   min-height: 30px;
   cursor: pointer;
+  font-size: 12px;
 
   .span {
     color: #c5c8ce;
@@ -304,7 +316,7 @@ export default {
   display: inline-block;
   font-size: 13px;
   font-weight: 400;
-  color: #1890FF;
+  color: var(--prev-color-primary);
   margin-left: 14px;
   cursor: pointer;
   margin-left: 10px;
@@ -316,5 +328,7 @@ export default {
 
 .tip {
   color: #bbb;
+  font-size: 12px;
+  line-height: 12px;
 }
 </style>

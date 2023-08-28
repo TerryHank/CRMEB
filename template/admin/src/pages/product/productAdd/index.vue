@@ -1413,7 +1413,7 @@
     </el-dialog>
     <!-- 用户标签 -->
     <el-dialog
-      v-model="labelShow"
+      :visible.sync="labelShow"
       title="请选择用户标签"
       :show-close="true"
       width="500px"
@@ -2978,7 +2978,10 @@ export default {
     // 打开选择用户标签
     openLabel(row) {
       this.labelShow = true;
-      this.$refs.userLabel.userLabel(JSON.parse(JSON.stringify(this.dataLabel)));
+      this.$nextTick((e) => {
+        console.log(this.$refs.userLabel);
+        // this.$refs.userLabel.userLabel(JSON.parse(JSON.stringify(this.dataLabel)));
+      });
     },
     uniques(songs) {
       let result = {};
@@ -3097,6 +3100,7 @@ export default {
 
 .color-list .tip {
   color: #c9c9c9;
+  font-size: 12px;
 }
 
 .color-list .color-item {
@@ -3105,6 +3109,8 @@ export default {
   padding: 0 10px;
   color: #fff;
   margin-right: 10px;
+  font-size: 12px;
+
 }
 
 .color-list .color-item.blue {
@@ -3211,7 +3217,9 @@ export default {
 .trip {
   color: #bbb;
   margin-bottom: 10px;
-}
+  font-size: 12px;
+}  
+
 
 .virtual-data {
   display: flex;
@@ -3299,7 +3307,7 @@ export default {
 }
 
 .virtual_boder {
-  border: 1px solid #1890FF;
+  border: 1px solid var(--prev-color-primary);
 }
 
 .virtual_boder2 {
@@ -3312,7 +3320,7 @@ export default {
   right: 0;
   width: 0;
   height: 0;
-  border-bottom: 26px solid #1890FF;
+  border-bottom: 26px solid var(--prev-color-primary);
   border-left: 26px solid transparent;
 }
 
@@ -3358,7 +3366,7 @@ export default {
   display: inline-block;
   font-size: 13px;
   font-weight: 400;
-  color: #1890FF;
+  color: var(--prev-color-primary);
   margin-left: 14px;
   cursor: pointer;
 }
@@ -3429,7 +3437,7 @@ export default {
   border-radius: 5px;
   min-height: 30px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 12px;
 
   .span {
     color: #c5c8ce;
@@ -3450,5 +3458,18 @@ export default {
 
 .progress {
   margin-top: 10px;
+}
+.labelInput /deep/ .el-tag{
+  color: #606266;
+  background-color: #F0F2F5;
+  border-color: #F0F2F5;
+  margin-right: 6px;
+}
+.labelInput /deep/ .el-tag .el-tag__close{
+  color: #909399;
+}
+.labelInput /deep/.el-tag .el-tag__close:hover{
+  color: #fff;
+  background-color: #909399;
 }
 </style>

@@ -13,17 +13,17 @@
         <el-form-item label="选择配色方案：">
           <div class="acea-row">
             <div
-                class="tab_color"
-                v-for="(item, index) in tabList"
-                :key="index"
-                :class="current === index + 1 ? 'active' : ''"
-                @click="selected(index)"
+              class="tab_color"
+              v-for="(item, index) in tabList"
+              :key="index"
+              :class="current === index + 1 ? 'active' : ''"
+              @click="selected(index)"
             >
               <div class="color_cont flex align-center">
                 <div class="main_c mr-2" :class="item.class">
                   <span class="iconfont iconxuanzhong6" v-show="current == index + 1"></span>
                 </div>
-                <div style="line-height: 24px;">{{ item.tit }}</div>
+                <div style="line-height: 24px">{{ item.tit }}</div>
               </div>
             </div>
           </div>
@@ -158,7 +158,7 @@ export default {
 };
 </script>
 
-<style scoped lang="stylus">
+<style scoped lang="scss">
 .box {
   width: 100px;
   text-align: center;
@@ -221,27 +221,27 @@ export default {
   border-top: 1px solid #fff;
   border-bottom: 1px solid #fff;
 }
-.blue{
+.blue {
   background-color: #1ca5e9;
 }
 
 .green {
-  background-color: #42CA4D;
+  background-color: #42ca4d;
 }
 
 .red {
-  background-color: #E93323;
+  background-color: #e93323;
 }
 
 .pink {
-  background-color: #FF448F;
+  background-color: #ff448f;
 }
 
 .orange {
-  background-color: #FE5C2D;
+  background-color: #fe5c2d;
 }
 .active {
-  border: 1px solid #1ca5e9;
+  border: 1px solid var(--prev-color-primary);
 }
 
 /deep/.ivu-radio-border {

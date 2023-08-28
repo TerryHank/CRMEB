@@ -387,5 +387,6 @@ export default {
 .tip {
   margin-top: 10px;
   color: #bbb;
+  font-size: 12px;
 }
 </style>

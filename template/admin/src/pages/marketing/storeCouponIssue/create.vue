@@ -483,5 +483,6 @@ export default {
 .tip {
   color: #888;
   font-size: 12px;
+  line-height: 12px;
 }
 </style>

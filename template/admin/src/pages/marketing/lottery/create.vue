@@ -1044,7 +1044,7 @@ export default {
   cursor: pointer;
 
   .span {
-    font-size:13px;
+    font-size:12px;
     color: #c5c8ce;
   }
 

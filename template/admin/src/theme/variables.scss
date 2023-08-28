@@ -10,7 +10,7 @@
     border-color: #19be6b;
   }
   .el-button--success:hover,
-  .el-button--primary:focus  {
+  .el-button--primary:focus {
     background-color: #1cc671;
     border-color: #1cc671;
   }
@@ -112,7 +112,7 @@
 ------------------------------- */
   .el-radio,
   .el-checkbox {
-    color: var(--prev-color-text-regular);
+    color: var(--prev-color-text-primary);
   }
   .el-radio-button .el-radio__input.is-checked + .el-radio__label,
   .el-radio-button .el-radio-button__inner:hover {
@@ -187,6 +187,10 @@
   /* el-input 输入框、InputNumber 计数器
 ------------------------------- */
   // input-number
+  .el-input__inner:focus {
+    border-color: #DCDFE6;
+    // border-color: var(--prev-color-primary-light-9) !important;
+  }
   .el-input__inner:focus,
   .el-input-number__decrease:hover:not(.is-disabled) ~ .el-input .el-input__inner:not(.is-disabled),
   .el-input-number__increase:hover:not(.is-disabled) ~ .el-input .el-input__inner:not(.is-disabled),

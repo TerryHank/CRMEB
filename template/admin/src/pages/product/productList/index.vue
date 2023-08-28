@@ -865,6 +865,7 @@ export default {
   border-radius: 5px;
   min-height: 30px;
   cursor: pointer;
+  font-size: 12px;
 
   .span {
     color: #c5c8ce;

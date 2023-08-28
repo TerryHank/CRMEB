@@ -357,7 +357,7 @@ class SystemConfig extends AuthController
             if (!ctype_digit($post['integral_max_num']) || $post['integral_max_num'] < 0) return app('json')->fail('积分抵扣上限请填写大于等于0的整数');
         }
         if (isset($post['customer_phone'])) {
-            if (!ctype_digit($post['customer_phone']) || strlen($post['integral_max_num']) > 11) return app('json')->fail('客服手机号为11位数字');
+            if (!ctype_digit($post['customer_phone']) || strlen($post['customer_phone']) > 11) return app('json')->fail('客服手机号为11位数字');
         }
 
         foreach ($post as $k => $v) {

@@ -14,7 +14,7 @@
         <i class="el-icon-close" @click="bindDelete(index)" style="font-size: 20px;"></i>
       </div>
       <div class="upload-box" @click="modals = true">
-        <i class="el-icon-camera" style="font-size: 24px"></i>
+        <i class="el-icon-picture-outline" style="font-size: 24px"></i>
       </div>
     </div>
     <el-button type="primary" style="width: 100%" @click="bindSub">提交</el-button>

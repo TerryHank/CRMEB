@@ -12,7 +12,7 @@
           <div class="img-box" @click="modalPicTap('单选', index)">
             <img :src="item.img" alt="" v-if="item.img" />
             <div class="upload-box" v-else>
-              <i class="el-icon-camera" style="font-size: 24px;"></i>
+              <i class="el-icon-picture-outline" style="font-size: 24px;"></i>
             </div>
             <div v-if="!datas[name].isDelete" class="delect-btn" @click.stop="bindDelete(item, index)">
               <i class="el-icon-circle-close" style="font-size: 24px;"></i>

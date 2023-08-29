@@ -31,7 +31,7 @@
                 placeholder="请选择图标，点击右面图标"
                 icon="ios-appstore"
               >
-                <el-button slot="append" icon="el-icon-upload2" @click="iconClick"></el-button>
+                <el-button slot="append" icon="el-icon-picture-outline" @click="iconClick"></el-button>
               </el-input>
             </el-form-item>
           </el-col>

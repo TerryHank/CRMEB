@@ -60,7 +60,7 @@
                 <div @click="modalPicTap(0)" class="box">
                   <img :src="formValidate.cover_img" alt="" v-if="formValidate.cover_img" />
                   <div class="upload-box acea-row row-center-wrapper" v-else>
-                    <i class="el-icon-camera" style="font-size: 24px"></i>
+                    <i class="el-icon-picture-outline" style="font-size: 24px"></i>
                   </div>
                 </div>
                 <div class="desc">尺寸：1080*1920px</div>
@@ -73,7 +73,7 @@
                 <div @click="modalPicTap(1)" class="box">
                   <img :src="formValidate.share_img" alt="" v-if="formValidate.share_img" />
                   <div class="upload-box acea-row row-center-wrapper" v-else>
-                    <i class="el-icon-camera" style="font-size: 24px"></i>
+                    <i class="el-icon-picture-outline" style="font-size: 24px"></i>
                   </div>
                 </div>
                 <div class="desc">尺寸：800*640px<</div>

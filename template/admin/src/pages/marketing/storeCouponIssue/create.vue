@@ -54,7 +54,7 @@
                 <i class="el-icon-error btndel" @click="remove(item.product_id)"></i>
               </div>
               <div class="upLoad acea-row row-center-wrapper" @click="modals = true">
-                <i class="el-icon-camera" style="font-size: 24px"></i>
+                <i class="el-icon-goods" style="font-size: 24px"></i>
               </div>
             </div>
           </template>

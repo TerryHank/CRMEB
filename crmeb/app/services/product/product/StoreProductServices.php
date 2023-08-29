@@ -76,7 +76,7 @@ class StoreProductServices extends BaseServices
         $onsale = $this->dao->getCount(['type' => 1]);
         //仓库中的商品
         $forsale = $this->dao->getCount(['type' => 2]);
-        //已经售馨商品
+        //已经售罄商品
         $outofstock = $this->dao->getCount(['type' => 4]);
         //警戒库存商品
         $policeforce = $this->dao->getCount(['type' => 5, 'store_stock' => sys_config('store_stock') > 0 ? sys_config('store_stock') : 2]);
@@ -85,7 +85,7 @@ class StoreProductServices extends BaseServices
         return [
             ['type' => 1, 'name' => '出售中的商品', 'count' => $onsale],
             ['type' => 2, 'name' => '仓库中的商品', 'count' => $forsale],
-            ['type' => 4, 'name' => '已经售馨商品', 'count' => $outofstock],
+            ['type' => 4, 'name' => '已经售罄商品', 'count' => $outofstock],
             ['type' => 5, 'name' => '警戒库存商品', 'count' => $policeforce],
             ['type' => 6, 'name' => '回收站的商品', 'count' => $recycle]
         ];

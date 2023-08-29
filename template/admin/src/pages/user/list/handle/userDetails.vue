@@ -20,17 +20,12 @@
       <el-row justify="space-between" class="mt14">
         <el-col :span="24">
           <el-tabs type="border-card" v-model="activeName" @tab-click="changeTab">
+            <el-tab-pane name="user" label="用户信息">
+              <userEditForm ref="editForm" :userId="userId" @success="getDetails(userId)" v-if="isEdit"></userEditForm>
+              <user-info :ps-info="psInfo" v-else></user-info>
+            </el-tab-pane>
             <el-tab-pane :name="item.val" v-for="(item, index) in list" :key="index" :label="item.label">
-              <template v-if="activeName === 'user'">
-                <userEditForm
-                  ref="editForm"
-                  :userId="userId"
-                  @success="getDetails(userId)"
-                  v-if="isEdit"
-                ></userEditForm>
-                <user-info :ps-info="psInfo" v-else></user-info>
-              </template>
-              <template v-else>
+              <template>
                 <el-table
                   class="mt20"
                   :data="userLists"
@@ -90,7 +85,6 @@ export default {
       isEdit: false,
       theme2: 'light',
       list: [
-        { val: 'user', label: '用户信息' },
         { val: 'order', label: '消费记录' },
         { val: 'integral', label: '积分明细' },
         { val: 'sign', label: '签到记录' },
@@ -122,6 +116,7 @@ export default {
       this.isEdit = !this.isEdit;
     },
     editSave() {
+      console.log(this.$refs.editForm);
       this.$refs.editForm.setUser();
     },
     draChange() {

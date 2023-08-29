@@ -645,7 +645,6 @@ export default {
         });
     },
     isSel(row) {
-      console.log(row);
       return !!!row.is_del;
     },
     // 分组列表

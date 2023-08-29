@@ -230,6 +230,9 @@ export default {
         this.checkedMenuId = id;
         this.parentMenuId = index;
         this.isTrue = true;
+      }else{
+        this.$message.warning('二级菜单最多只能添加5个!');
+        return false;
       }
     },
     // 增加一级
@@ -367,19 +370,21 @@ export default {
   width: 100%;
 }
 .active {
-  border: 1px solid #44b549 !important;
-  color: #44b549 !important;
+  border: 1px solid var(--prev-color-primary) !important;
+  color: var(--prev-color-primary) !important;
 }
 .li {
   float: left;
-  width: 93px;
+  width: 92px;
+  height: 48px;
   line-height: 48px;
-  border: 1px solid #e7e7eb;
+  border-left: 1px solid #e7e7eb;
   background: #fafafa;
   text-align: center;
   cursor: pointer;
   color: #999;
   position: relative;
+  
 }
 .text {
   height: 50px;
@@ -397,8 +402,8 @@ export default {
   position: absolute;
   bottom: 65px;
   width: 100%;
-  line-height: 48px;
-  border: 1px solid #e7e7eb;
+  line-height: 40px;
+  // border: 1px solid #e7e7eb;
   background: #fafafa;
 }
 .arrow {
@@ -410,21 +415,25 @@ export default {
   height: 0;
   font-size: 0;
   border: solid 8px;
-  border-color: #fff #f4f5f9 #f4f5f9 #f4f5f9;
+  border-color: #fafafa #f4f5f9 #f4f5f9 #f4f5f9;
 }
 .tianjia {
   position: absolute;
-  bottom: 115px;
+  bottom: 107px;
   width: 100%;
   line-height: 48px;
   background: #fafafa;
+  :first-child {
+    border:none
+  }
 }
 .addadd {
   width: 100%;
-  line-height: 48px;
-  border: 1px solid #e7e7eb;
+  line-height: 40px;
+  border-top: 1px solid #f0f0f0;
   background: #fafafa;
-  height: 48px;
+  height: 40px;
+  
 }
 .right {
   background: #fff;

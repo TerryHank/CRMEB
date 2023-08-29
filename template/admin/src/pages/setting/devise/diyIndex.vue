@@ -1114,7 +1114,9 @@ export default {
 .scroll-box .conter {
   display: none !important;
 }
-
+.conter{
+  margin-top: 3px;
+}
 .dragClass {
   background-color: #fff;
 }

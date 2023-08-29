@@ -4,9 +4,9 @@
       <div class="fl_header">
         <span class="ivu-page-header-title mr20" style="padding: 0" v-text="$route.meta.title"></span>
         <div class="rbtn">
-          <el-button class="bnt ml20" type="info" @click="preview" :loading="loading">预览</el-button>
-          <el-button class="bnt ml20" type="primary" @click="saveConfig(0)" :loading="loading">保存</el-button>
-          <el-button class="ml20" type="error" @click="closeWindow" :loading="loading">关闭</el-button>
+          <el-button class="ml20 header-btn look" @click="preview" :loading="loading">预览</el-button>
+          <el-button class="ml20 header-btn save" @click="saveConfig(0)" :loading="loading">保存</el-button>
+          <el-button class="ml20 header-btn close" @click="closeWindow" :loading="loading">关闭</el-button>
         </div>
       </div>
     </div>
@@ -122,7 +122,7 @@
                       (colorTxt ? colorPickerTxt : '') +
                       ';background-image: url(' +
                       (picTxt ? picUrlTxt : '') +
-                      ');height: calc(100vh - 245px);'
+                      ');height: calc(100vh - 155px);'
                     "
                     ref="imgContainer"
                   >
@@ -957,8 +957,51 @@ export default {
   },
 };
 </script>
+<style>
+.el-main {
+  padding: 0px !important;
+}
 
+.header-title {
+  background: var(--prev-color-primary);
+  border-radius: 0;
+  margin-bottom: 0;
+}
+.ivu-page-header-title {
+  color: #fff;
+}
+</style>
 <style scoped lang="scss">
+/deep/ .el-card__body {
+  padding: 0;
+}
+/deep/ .el-button--small {
+  border-radius: 0;
+}
+.look,
+.look:hover,
+.look:focus,
+.look:active {
+  background: #f7ba1e;
+  color: #fff;
+  border: none;
+}
+.save,
+.save:hover,
+.save:active,
+.save:focus {
+  background: #3491fa;
+  color: #fff;
+  border: none;
+}
+.close,
+.close:hover,
+.close:focus,
+.close:active {
+  background: #fff;
+  color: #333;
+  border: none;
+}
 .ysize {
   background-size: 100%;
 }
@@ -1092,7 +1135,7 @@ export default {
   min-width: 1100px;
   display: flex;
   justify-content: space-between;
-  height: calc(100vh - 100px);
+  height: calc(100vh - 48px);
   .left {
     min-width: 300px;
     max-width: 300px;

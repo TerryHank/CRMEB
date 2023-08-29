@@ -3232,7 +3232,7 @@ export default {
 }
 
 .virtual-title {
-  width: 50px;
+  width: 60px;
 }
 
 .scroll-virtual {

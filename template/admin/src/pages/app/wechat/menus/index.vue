@@ -346,6 +346,9 @@ export default {
   -khtml-user-select: none; /*早期浏览器*/
   user-select: none;
 }
+ /deep/ .el-card__body {
+  padding: 60px 20px;
+}
 .left {
   min-width: 390px;
   min-height: 550px;

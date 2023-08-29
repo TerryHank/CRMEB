@@ -249,7 +249,6 @@ export default {
   },
   created() {
     // 判断当前布局是否不相同，不相同则初始化当前布局的样式，防止监听窗口大小改变时，布局配置logo、菜单背景等部分布局失效问题
-    if (!Local.get('frequency')) this.initSetLayoutChange();
     Local.set('frequency', 1);
     // 监听窗口大小改变，非默认布局，设置成默认布局（适配移动端）
     this.bus.$on('layoutMobileResize', (res) => {
@@ -257,7 +256,6 @@ export default {
       this.$store.state.themeConfig.themeConfig.layout = res.layout;
       this.$store.state.themeConfig.themeConfig.isDrawer = false;
       this.$store.state.themeConfig.themeConfig.isCollapse = false;
-      this.initSetLayoutChange();
     });
     this.setLocalTheme(this.$store.state.themeConfig.themeConfig.themeStyle);
   },
@@ -267,7 +265,7 @@ export default {
   methods: {
     // 全局主题
     onColorPickerChange() {
-      if (!this.getThemeConfig.primary) return;
+      // if (!this.getThemeConfig.primary) return;
       // 颜色加深
       // document.documentElement.style.setProperty('--prev-color-primary', this.getThemeConfig.primary);
       // 颜色变浅
@@ -386,7 +384,9 @@ export default {
       for (let key in themeSelect) {
         document.documentElement.style.setProperty(key, themeSelect[key]);
       }
-      this.onColorPickerChange();
+      this.$nextTick((e) => {
+        this.onColorPickerChange();
+      });
     },
     onMenuBgColorChange() {
       if (!this.getThemeConfig.menuBgColor) return;
@@ -464,33 +464,7 @@ export default {
       this.$store.state.themeConfig.themeConfig.layout = layout;
       this.$store.state.themeConfig.themeConfig.isDrawer = false;
       this.$store.state.themeConfig.themeConfig.columnsAsideStyle = 'columns-card';
-      // this.initSetLayoutChange();
       this.setLocalTheme(this.$store.state.themeConfig.themeConfig.themeStyle);
-    },
-    // 设置布局切换，重置主题样式
-    initSetLayoutChange() {
-      // if (this.$store.state.themeConfig.themeConfig.layout === 'classic') {
-      //   this.onBgColorPickerChange('menuBar', '#282c34');
-      //   this.onBgColorPickerChange('menuBarColor', '#ffffff');
-      //   this.onBgColorPickerChange('topBar', '#282c34');
-      //   this.onBgColorPickerChange('topBarColor', '#ffffff');
-      // } else if (this.$store.state.themeConfig.themeConfig.layout === 'transverse') {
-      //   this.onBgColorPickerChange('menuBarColor', '#ffffff');
-      //   this.onBgColorPickerChange('topBar', '#282c34');
-      //   this.onBgColorPickerChange('topBarColor', '#fff');
-      //   // this.onBgColorPickerChange('bgTopBarColor', '#ccc');
-      // } else if (this.$store.state.themeConfig.themeConfig.layout === 'columns') {
-      //   this.onBgColorPickerChange('menuBar', '#282c34');
-      //   this.onBgColorPickerChange('menuBarColor', '#fff');
-      //   this.onBgColorPickerChange('topBar', '#ffffff');
-      //   this.onBgColorPickerChange('topBarColor', '#606266');
-      //   this.onBgColorPickerChange('columnsMenuBar', '#282c34');
-      // } else {
-      //   this.onBgColorPickerChange('menuBar', '#282c34');
-      //   this.onBgColorPickerChange('menuBarColor', '#ffffff');
-      //   this.onBgColorPickerChange('topBar', '#ffffff');
-      //   this.onBgColorPickerChange('topBarColor', '#606266');
-      // }
     },
     // 菜单 / 顶栏背景等
     onBgColorPickerChange(bg, rgb) {

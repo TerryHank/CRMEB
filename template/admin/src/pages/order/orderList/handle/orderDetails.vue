@@ -1,7 +1,7 @@
 <template>
   <div>
     <el-drawer title="订单详情" :size="1000" :visible.sync="modals" :before-close="handleClose">
-      <div>
+      <div v-if="orderDatalist">
         <div class="head">
           <div class="full">
             <img class="order_icon" :src="orderImg" alt="" />
@@ -297,7 +297,7 @@
       </div>
     </el-drawer>
     <el-drawer :visible.sync="modal2" scrollable title="物流查询" width="350px" class="order_box2">
-      <div class="logistics acea-row row-top">
+      <div class="logistics acea-row row-top" v-if="orderDatalist">
         <div class="logistics_img">
           <img src="../../../../assets/images/expressi.jpg" />
         </div>

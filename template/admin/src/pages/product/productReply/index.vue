@@ -122,7 +122,7 @@
             <span>{{ scope.row.add_time }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="操作" fixed="right" width="170">
+        <el-table-column label="操作" fixed="right" width="120">
           <template slot-scope="scope">
             <a @click="reply(scope.row)">回复</a>
             <el-divider direction="vertical"></el-divider>

@@ -197,7 +197,7 @@
             <el-row>
               <el-col :span="24">
                 <el-form-item label="规格选择：" prop="prize">
-                  <el-table :data="specsData" border :draggable="true" @on-drag-drop="onDragDrop">
+                  <el-table :data="specsData" :draggable="true" @on-drag-drop="onDragDrop">
                     <el-table-column label="序号" type="index" width="50"> </el-table-column>
                     <el-table-column label="图片" min-width="80">
                       <template slot-scope="scope">
@@ -258,9 +258,9 @@
                         <div>{{ scope.row.probability }}</div>
                       </template>
                     </el-table-column>
-                    <el-table-column label="操作" fixed="right" width="120">
+                    <el-table-column label="操作" fixed="right" width="80">
                       <template slot-scope="scope">
-                        <el-button class="submission mr15" @click="editGoods(scope.$index)">编辑</el-button>
+                        <a class="submission mr15" @click="editGoods(scope.$index)">编辑</a>
                       </template>
                     </el-table-column>
                   </el-table>

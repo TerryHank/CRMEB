@@ -566,7 +566,6 @@ export default {
       let expressItem = (this.formItem.express_record_type == '3' ? this.kuaidiExpress : this.express).find((item) => {
         return item.value === value;
       });
-      console.log(value, expressItem);
       if (expressItem === undefined) {
         return;
       }

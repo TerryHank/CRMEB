@@ -348,7 +348,7 @@ export default {
           themeSelect['--prev-MenuActiveColor'] = '#fff';
         } else if (val == 'theme-3') {
           themeSelect['--prev-bg-menuBar'] = '#282c34';
-          themeSelect['--prev-bg-menu-hover-ba-color'] = '#41b584';
+          themeSelect['--prev-bg-menu-hover-ba-color'] = '#ecf8f3';
           themeSelect['--prev-color-primary'] = '#41b584';
           themeSelect['--prev-bg-topBar'] = '#fff';
           themeSelect['--prev-bg-topBarColor'] = '#282c34';

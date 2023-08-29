@@ -42,7 +42,7 @@
             v-model="formItem.to_addr"
             placeholder="请输入寄件人地址"
             style="width: 60%"
-            @on-blur="watchPrice"
+            @blur="watchPrice"
           ></el-input>
         </el-form-item>
       </template>
@@ -103,7 +103,7 @@
           </el-form-item>
           <el-form-item label="预计寄件金额：" v-if="formItem.express_record_type == 3">
             <span class="red">{{ sendPrice }}</span>
-            <a class="ml10" @click="watchPrice">立即计算</a>
+            <a class="ml10 coumped" @click="watchPrice">立即计算</a>
           </el-form-item>
           <el-form-item label="取件日期：" v-if="formItem.express_record_type == 3">
             <el-radio-group v-model="formItem.day_type" type="button">
@@ -323,6 +323,7 @@ export default {
       });
     },
     watchPrice() {
+      if (this.formItem.express_record_type != 3) return;
       let data = {
         kuaidicom: this.formItem.delivery_code,
         send_address: this.formItem.to_addr,
@@ -371,6 +372,7 @@ export default {
       }
     },
     changeRadio(o) {
+      console.log(o);
       this.$refs.formItem.resetFields();
       this.deliveryErrorMsg = '';
       switch (o) {
@@ -404,6 +406,7 @@ export default {
       }
     },
     changeExpress(j) {
+      this.deliveryErrorMsg = '';
       switch (j) {
         case '1':
           this.formItem.delivery_name = '';
@@ -572,7 +575,7 @@ export default {
         this.formItem.service_type = expressItem.types.length ? expressItem.types[0] : '';
       }
       this.formItem.delivery_code = expressItem.code;
-      if (this.formItem.to_name && this.formItem.to_addr) this.watchPrice();
+      if (this.formItem.to_name && this.formItem.to_addr && this.formItem.express_record_type == 3) this.watchPrice();
       if (this.formItem.express_record_type === '2') {
         this.expressTemp = [];
         this.formItem.express_temp_id = '';
@@ -683,6 +686,7 @@ export default {
 }
 .trips {
   color: #ccc;
+  font-size: 12px;
 }
 .product-data {
   display: flex;
@@ -708,6 +712,9 @@ export default {
   bottom: -26px;
   left: 0;
   color: red;
+  font-size: 12px;
+}
+.coumped {
   font-size: 12px;
 }
 </style>

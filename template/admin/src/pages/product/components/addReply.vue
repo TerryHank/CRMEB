@@ -7,39 +7,39 @@
     @close="onCancel"
   >
     <el-form :model="formData" label-width="100px" label-position="right">
-      <el-form-item label="商品">
+      <el-form-item label="商品：">
         <div class="upload-box" @click="callGoods">
           <img v-if="goods.id" :src="goods.image" class="image" />
           <i v-else class="el-icon-goods"></i>
         </div>
       </el-form-item>
-      <el-form-item v-if="goods.id" label="商品规格">
+      <el-form-item v-if="goods.id" label="商品规格：">
         <div class="upload-box" @click="callAttr">
           <img v-if="attr.image" :src="attr.image" class="image" />
           <i v-else class="el-icon-plus" />
         </div>
         <div>{{ attr.suk }}</div>
       </el-form-item>
-      <el-form-item label="用户头像">
+      <el-form-item label="用户头像：">
         <div class="upload-box" @click="callPicture('单选')">
           <img v-if="avatar.att_dir" :src="avatar.att_dir" class="image" />
           <i v-if="avatar.att_dir" class="el-icon-error btn" @click.stop="removeUser"></i>
           <i v-else class="el-icon-user" />
         </div>
       </el-form-item>
-      <el-form-item label="用户名称">
+      <el-form-item label="用户名称：">
         <el-input v-model="formData.nickname" placeholder="请输入用户名称" class="w414"></el-input>
       </el-form-item>
-      <el-form-item label="评价文字">
+      <el-form-item label="评价文字：">
         <el-input v-model="formData.comment" type="textarea" placeholder="请输入评价文字" class="w414"></el-input>
       </el-form-item>
-      <el-form-item label="商品分数">
+      <el-form-item label="商品分数：">
         <el-rate v-model="product_score" />
       </el-form-item>
-      <el-form-item label="服务分数">
+      <el-form-item label="服务分数：">
         <el-rate v-model="service_score" />
       </el-form-item>
-      <el-form-item label="评价图片">
+      <el-form-item label="评价图片：">
         <div class="df-aic">
           <div v-for="item in picture" :key="item.att_id" class="upload-box">
             <img :src="item.att_dir" class="image" />
@@ -50,7 +50,7 @@
           </div>
         </div>
       </el-form-item>
-      <el-form-item label="评价时间">
+      <el-form-item label="评价时间：">
         <el-date-picker
           clearable
           v-model="add_time"

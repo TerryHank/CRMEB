@@ -174,6 +174,13 @@ export default {
               return this.$authLapse(res.data);
             }
             this.FromData = res.data;
+            // res.data.rules.forEach((e) => {
+            //   e.title += ':';
+            //   if (e.control) {
+            //   }
+            // });
+            console.log('111');
+            this.addColon(res.data.rules);
             this.rules = res.data.rules;
             this.title = res.data.title;
           })
@@ -182,6 +189,20 @@ export default {
             this.$message.error(res.msg);
           });
       });
+    },
+    addColon(arr) {
+      for (let i = 0; i < arr.length; i++) {
+        const c = arr[i];
+        c.title += ':';
+        if (c.control) {
+          for (let j = 0; j < c.control.length; j++) {
+            const e = c.control[j];
+            if (e.rule.length) {
+              this.addColon(e.rule);
+            }
+          }
+        }
+      }
     },
     async getAllData() {
       if (this.$route.query.from === 'download') {

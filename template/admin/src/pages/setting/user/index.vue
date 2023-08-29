@@ -8,25 +8,25 @@
         label-width="160px"
         label-position="right"
       >
-        <el-form-item label="头像">
+        <el-form-item label="头像：">
           <div class="avatar" @click="avatarMoadl = true">
             <img v-if="formValidate.head_pic" :src="formValidate.head_pic" alt="" />
             <img v-else src="../../../assets/images/f.png" alt="" />
           </div>
         </el-form-item>
-        <el-form-item label="账号" prop="">
+        <el-form-item label="账号：" prop="">
           <el-input type="text" v-model="account" :disabled="true" class="input"></el-input>
         </el-form-item>
-        <el-form-item label="姓名" prop="real_name">
+        <el-form-item label="姓名：" prop="real_name">
           <el-input type="text" v-model="formValidate.real_name" class="input"></el-input>
         </el-form-item>
-        <el-form-item label="原始密码">
+        <el-form-item label="原始密码：">
           <el-input type="password" v-model="formValidate.pwd" class="input"></el-input>
         </el-form-item>
-        <el-form-item label="新密码">
+        <el-form-item label="新密码：">
           <el-input type="password" v-model="formValidate.new_pwd" class="input"></el-input>
         </el-form-item>
-        <el-form-item label="确认新密码">
+        <el-form-item label="确认新密码：">
           <el-input type="password" v-model="formValidate.conf_pwd" class="input"></el-input>
         </el-form-item>
         <el-form-item>

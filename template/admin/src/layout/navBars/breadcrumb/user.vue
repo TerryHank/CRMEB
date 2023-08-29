@@ -62,7 +62,7 @@ export default {
   data() {
     return {
       isScreenfull: false,
-      isShowUserNewsPopover: true,
+      isShowUserNewsPopover: false,
       disabledI18n: 'zh-cn',
       disabledSize: '',
       isDot: false,

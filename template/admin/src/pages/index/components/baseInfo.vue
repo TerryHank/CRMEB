@@ -1,7 +1,7 @@
 <template>
-  <el-row :gutter="24">
+  <el-row :gutter="16">
     <el-col v-bind="grid" class="ivu-mb" v-for="(item, index) in infoList" :key="index">
-      <el-card shadow="never" :padding="12">
+      <el-card shadow="never" :padding="0">
         <p slot="header">
           <span v-text="item.title"></span>
           <el-tag style="float: right" type="success">{{ item.date }}</el-tag>
@@ -42,9 +42,9 @@ export default {
       grid: {
         xl: 6,
         lg: 6,
-        md: 12,
-        sm: 12,
-        xs: 12,
+        md: 14,
+        sm: 14,
+        xs: 14,
       },
       excessStyle: {
         color: '#f56a00',
@@ -72,6 +72,9 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+.ivu-mb{
+  margin-bottom: 14px;
+}
 .number {
   margin-bottom: 10px;
   font-size: 32px;

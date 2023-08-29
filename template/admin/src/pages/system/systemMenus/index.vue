@@ -68,7 +68,7 @@
           </template>
         </vxe-table-column>
         <vxe-table-column field="mark" title="备注" min-width="120"></vxe-table-column>
-        <vxe-table-column field="date" title="操作" align="right" width="250" fixed="right">
+        <vxe-table-column field="date" title="操作" width="230" fixed="right">
           <template v-slot="{ row }">
             <span>
               <a @click="addRoute(row)" v-if="row.auth_type === 1 || row.auth_type === 3">选择权限</a>

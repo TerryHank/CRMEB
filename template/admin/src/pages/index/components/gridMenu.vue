@@ -1,5 +1,5 @@
 <template>
-  <el-row :gutter="24" class="dashboard-console-grid">
+  <el-row :gutter="16" class="dashboard-console-grid">
     <el-col v-bind="grid" class="ivu-mb" v-auth="['admin-user-user-index']">
       <el-card shadow="never">
         <router-link :to="{ path: $routeProStr + '/user/list' }">

@@ -15,10 +15,10 @@
               </el-col>
               <el-col :span="16" class="ivu-text-right">
                 <el-radio-group v-model="visitDate" type="button" class="ivu-mr-8" @input="handleChangeVisitType">
-                  <el-radio label="thirtyday">30天</el-radio>
-                  <el-radio label="week">周</el-radio>
-                  <el-radio label="month">月</el-radio>
-                  <el-radio label="year">年</el-radio>
+                  <el-radio-button label="thirtyday">30天</el-radio-button>
+                  <el-radio-button label="week">周</el-radio-button>
+                  <el-radio-button label="month">月</el-radio-button>
+                  <el-radio-button label="year">年</el-radio-button>
                 </el-radio-group>
               </el-col>
             </el-row>

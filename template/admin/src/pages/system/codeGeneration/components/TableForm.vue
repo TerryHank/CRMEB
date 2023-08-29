@@ -190,15 +190,15 @@
       <div class="options-list">
         <el-form ref="form" :inline="true" label-width="80px">
           <div class="mb10">
-            <el-form-item label="字典名称">
+            <el-form-item label="字典名称：">
               <el-input class="mr10" v-model="dictionaryName" placeholder="字典名称" style="width: 310px" />
             </el-form-item>
           </div>
           <div class="item" v-for="(item, index) in optionsList" :key="index">
-            <el-form-item label="数据名称">
+            <el-form-item label="数据名称：">
               <el-input class="mr10" v-model="item.label" placeholder="label" style="width: 150px" />
             </el-form-item>
-            <el-form-item label="数据值">
+            <el-form-item label="数据值：">
               <el-input class="mr10" v-model="item.value" placeholder="value" style="width: 150px" />
             </el-form-item>
             <i v-if="index == optionsList.length - 1" class="el-icon-edit-outline add" @click="addOneOptions" />

@@ -12,14 +12,14 @@
             <el-tab-pane v-for="(item, index) in tabsList" :key="index" :name="item.slot" :label="item.title">
               <el-form class="form-sty" ref="formData" :model="formData" :rules="ruleValidate" label-width="85px">
                 <div v-if="item.slot === 'is_system' && !loading">
-                  <el-form-item label="通知标题">
+                  <el-form-item label="通知标题：">
                     <el-input
                       v-model="formData.system_title"
                       placeholder="请输入通知标题"
                       style="width: 500px"
                     ></el-input>
                   </el-form-item>
-                  <el-form-item label="通知内容">
+                  <el-form-item label="通知内容：">
                     <div class="content">
                       <el-input
                         v-model="formData.system_text"
@@ -36,7 +36,7 @@
                       </div>
                     </div>
                   </el-form-item>
-                  <el-form-item label="状态" prop="is_system">
+                  <el-form-item label="状态：" prop="is_system">
                     <el-radio-group v-model="formData.is_system">
                       <el-radio :label="1">开启</el-radio>
                       <el-radio :label="2">关闭</el-radio>
@@ -44,10 +44,10 @@
                   </el-form-item>
                 </div>
                 <div v-if="item.slot === 'is_sms' && !loading">
-                  <el-form-item label="短信模版ID">
+                  <el-form-item label="短信模版ID：">
                     <el-input v-model="formData.sms_id" placeholder="短信模版ID" style="width: 500px"></el-input>
                   </el-form-item>
-                  <el-form-item label="通知内容">
+                  <el-form-item label="通知内容：">
                     <div class="content">
                       <el-input
                         v-model="formData.content"
@@ -59,7 +59,7 @@
                       ></el-input>
                     </div>
                   </el-form-item>
-                  <el-form-item label="状态" prop="is_sms">
+                  <el-form-item label="状态：" prop="is_sms">
                     <el-radio-group v-model="formData.is_sms">
                       <el-radio :label="1">开启</el-radio>
                       <el-radio :label="2">关闭</el-radio>
@@ -67,7 +67,7 @@
                   </el-form-item>
                 </div>
                 <div v-else-if="item.slot === 'is_wechat' && !loading">
-                  <el-form-item label="模板编号">
+                  <el-form-item label="模板编号：">
                     <el-input
                       v-model="formData.tempkey"
                       disabled
@@ -75,7 +75,7 @@
                       style="width: 500px"
                     ></el-input>
                   </el-form-item>
-                  <el-form-item label="模板">
+                  <el-form-item label="模板：">
                     <el-input
                       disabled
                       v-model="formData.content"
@@ -85,10 +85,10 @@
                       style="width: 500px"
                     ></el-input>
                   </el-form-item>
-                  <el-form-item label="模板ID">
+                  <el-form-item label="模板ID：">
                     <el-input v-model="formData.tempid" placeholder="请输入模板ID" style="width: 500px"></el-input>
                   </el-form-item>
-                  <el-form-item label="状态" prop="is_wechat">
+                  <el-form-item label="状态：" prop="is_wechat">
                     <el-radio-group v-model="formData.is_wechat">
                       <el-radio :label="1">开启</el-radio>
                       <el-radio :label="2">关闭</el-radio>
@@ -96,7 +96,7 @@
                   </el-form-item>
                 </div>
                 <div v-else-if="item.slot === 'is_routine' && !loading">
-                  <el-form-item label="模板编号">
+                  <el-form-item label="模板编号：">
                     <el-input
                       v-model="formData.tempkey"
                       disabled
@@ -104,7 +104,7 @@
                       style="width: 500px"
                     ></el-input>
                   </el-form-item>
-                  <el-form-item label="模板">
+                  <el-form-item label="模板：">
                     <el-input
                       disabled
                       v-model="formData.content"
@@ -114,10 +114,10 @@
                       style="width: 500px"
                     ></el-input>
                   </el-form-item>
-                  <el-form-item label="模板ID">
+                  <el-form-item label="模板ID：">
                     <el-input v-model="formData.tempid" placeholder="请输入模板ID" style="width: 500px"></el-input>
                   </el-form-item>
-                  <el-form-item label="状态" prop="is_routine">
+                  <el-form-item label="状态：" prop="is_routine">
                     <el-radio-group v-model="formData.is_routine">
                       <el-radio :label="1">开启</el-radio>
                       <el-radio :label="2">关闭</el-radio>
@@ -126,7 +126,7 @@
                 </div>
 
                 <div v-else-if="item.slot === 'is_ent_wechat' && !loading">
-                  <el-form-item label="通知内容">
+                  <el-form-item label="通知内容：">
                     <div class="content">
                       <el-input
                         v-model="formData.ent_wechat_text"
@@ -143,13 +143,13 @@
                       </div>
                     </div>
                   </el-form-item>
-                  <el-form-item label="机器人链接">
+                  <el-form-item label="机器人链接：">
                     <div class="content">
                       <el-input v-model="formData.url" placeholder="请输入机器人链接" style="width: 500px"></el-input>
                       <div class="trip">企业微信群机器人链接</div>
                     </div>
                   </el-form-item>
-                  <el-form-item label="状态" prop="is_ent_wechat">
+                  <el-form-item label="状态：" prop="is_ent_wechat">
                     <el-radio-group v-model="formData.is_ent_wechat">
                       <el-radio :label="1">开启</el-radio>
                       <el-radio :label="2">关闭</el-radio>

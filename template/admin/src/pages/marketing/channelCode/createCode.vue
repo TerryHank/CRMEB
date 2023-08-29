@@ -7,10 +7,10 @@
     ></pages-header>
     <el-card :bordered="false" shadow="never" class="mt16">
       <el-form :model="formData" label-width="100px" :rules="ruleValidate">
-        <el-form-item label="二维码名称">
+        <el-form-item label="二维码名称：">
           <el-input clearable v-model="formData.name" placeholder="请输入二维码名称" class="content_width"></el-input>
         </el-form-item>
-        <el-form-item label="二维码分组">
+        <el-form-item label="二维码分组：">
           <el-select clearable v-model="formData.cate_id" class="content_width">
             <el-option
               :value="item.id"
@@ -20,7 +20,7 @@
             ></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="用户标签">
+        <el-form-item label="用户标签：">
           <div style="display: flex">
             <div class="labelInput acea-row row-between-wrapper" @click="openLabel">
               <div style="width: 90%">
@@ -36,7 +36,7 @@
             <span class="addfont" @click="addLabel">新增标签</span>
           </div>
         </el-form-item>
-        <el-form-item label="关联推广员">
+        <el-form-item label="关联推广员：">
           <div class="picBox" @click="customer">
             <div class="pictrue" v-if="formData.avatar">
               <img v-lazy="formData.avatar" />
@@ -47,7 +47,7 @@
           </div>
           <div class="trip">扫码注册的新用户,将自动成为此推广员的下级,与分销推广功能一致</div>
         </el-form-item>
-        <el-form-item label="有效期">
+        <el-form-item label="有效期：">
           <el-radio-group v-model="isReceiveTime">
             <el-radio :label="0">永久</el-radio>
             <el-radio :label="1">有效期</el-radio>
@@ -66,7 +66,7 @@
           </div>
           <div class="trip">临时码过期后不能再扫码,永久二维码最大创建数量为10万个</div>
         </el-form-item>
-        <el-form-item label="回复内容">
+        <el-form-item label="回复内容：">
           <el-radio-group v-model="formData.type">
             <el-radio label="text">文字内容</el-radio>
             <el-radio label="voice">声音消息</el-radio>

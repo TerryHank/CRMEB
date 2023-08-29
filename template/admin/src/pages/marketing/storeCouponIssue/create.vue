@@ -6,8 +6,8 @@
       :backUrl="$routeProStr + '/marketing/store_coupon_issue/index'"
     ></pages-header>
     <el-card :bordered="false" shadow="never" class="mt16">
-      <el-form :model="formData" label-width="150px">
-        <el-form-item label="优惠券名称">
+      <el-form :model="formData" label-width="160px">
+        <el-form-item label="优惠券名称：">
           <el-input
             v-model="formData.coupon_title"
             :maxlength="18"
@@ -15,7 +15,7 @@
             class="content_width"
           ></el-input>
         </el-form-item>
-        <el-form-item label="优惠券面值">
+        <el-form-item label="优惠券面值：">
           <el-input-number
             :controls="false"
             :min="1"
@@ -24,7 +24,7 @@
             class="content_width"
           ></el-input-number>
         </el-form-item>
-        <el-form-item label="发送方式">
+        <el-form-item label="发送方式：">
           <el-radio-group v-model="formData.receive_type">
             <el-radio :label="1">用户领取</el-radio>
             <el-radio :label="2">新用户自动发放</el-radio>
@@ -38,7 +38,7 @@
             付费会员专享：仅付费会员可以领取和使用
           </div>
         </el-form-item>
-        <el-form-item label="优惠劵类型">
+        <el-form-item label="优惠劵类型：">
           <el-radio-group v-model="formData.type">
             <el-radio :label="0">通用券</el-radio>
             <el-radio :label="1">品类券</el-radio>
@@ -70,7 +70,7 @@
           ></el-cascader>
           <div class="info">选择商品的品类</div>
         </el-form-item>
-        <el-form-item label="使用门槛">
+        <el-form-item label="使用门槛：">
           <el-radio-group v-model="isMinPrice">
             <el-radio :label="0">无门槛</el-radio>
             <el-radio :label="1">有门槛</el-radio>
@@ -86,7 +86,7 @@
           ></el-input-number>
           <div class="info">填写优惠券的最低消费金额</div>
         </el-form-item>
-        <el-form-item label="使用时间">
+        <el-form-item label="使用时间：">
           <el-radio-group v-model="isCouponTime">
             <el-radio :label="1">天数</el-radio>
             <el-radio :label="0">时间段</el-radio>
@@ -116,7 +116,7 @@
             @change="dateChange"
           ></el-date-picker>
         </el-form-item>
-        <el-form-item label="领取时间" v-if="formData.receive_type != 2 && formData.receive_type != 3">
+        <el-form-item label="领取时间：" v-if="formData.receive_type != 2 && formData.receive_type != 3">
           <el-radio-group v-model="isReceiveTime">
             <el-radio :label="1">限时</el-radio>
             <el-radio :label="0">不限时</el-radio>
@@ -135,7 +135,7 @@
             @change="timeChange"
           ></el-date-picker>
         </el-form-item>
-        <el-form-item label="优惠券发布数量" v-if="formData.receive_type != 2 && formData.receive_type != 3">
+        <el-form-item label="优惠券发布数量：" v-if="formData.receive_type != 2 && formData.receive_type != 3">
           <el-radio-group v-model="formData.is_permanent">
             <el-radio :label="0">限量</el-radio>
             <el-radio :label="1">不限量</el-radio>
@@ -156,7 +156,7 @@
           ></el-input-number>
           <div class="info">填写优惠券的发布数量</div>
         </el-form-item>
-        <el-form-item label="用户领取数量" v-if="formData.receive_type != 2 && formData.receive_type != 3">
+        <el-form-item label="用户领取数量：" v-if="formData.receive_type != 2 && formData.receive_type != 3">
           <el-input-number
             :controls="false"
             :min="1"
@@ -167,7 +167,7 @@
           ></el-input-number>
           <div class="info">填写每个用户可以领取多少张</div>
         </el-form-item>
-        <el-form-item label="状态">
+        <el-form-item label="状态：">
           <el-radio-group v-model="formData.status">
             <el-radio :label="1">开启</el-radio>
             <el-radio :label="0">关闭</el-radio>
@@ -483,6 +483,6 @@ export default {
 .tip {
   color: #888;
   font-size: 12px;
-  line-height: 12px;
+  line-height: 16px;
 }
 </style>

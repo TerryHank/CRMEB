@@ -101,26 +101,26 @@
         ref="modalsdate"
         :model="modalsdate"
         :rules="type == 0 ? ruleValidate : editValidate"
-        label-width="70px"
+        label-width="80px"
         label-position="right"
       >
-        <el-form-item label="账号" prop="appid">
+        <el-form-item label="账号：" prop="appid">
           <div style="display: flex">
             <el-input type="text" v-model="modalsdate.appid" :disabled="type != 0"></el-input>
           </div>
         </el-form-item>
-        <el-form-item label="密码" prop="appsecret">
+        <el-form-item label="密码：" prop="appsecret">
           <div style="display: flex">
             <el-input type="text" v-model="modalsdate.appsecret" class="input"></el-input>
             <el-button type="primary" @click="reset" class="reset">重置</el-button>
           </div>
         </el-form-item>
-        <el-form-item label="描述" prop="title">
+        <el-form-item label="描述：" prop="title">
           <div style="display: flex">
             <el-input type="textarea" v-model="modalsdate.title"></el-input>
           </div>
         </el-form-item>
-        <el-form-item label="接口权限" prop="title">
+        <el-form-item label="接口权限：" prop="title">
           <!-- <el-checkbox-group v-model="modalsdate.rules">
             <el-checkbox
               :disabled="[2, 3].includes(item.id)"
@@ -161,25 +161,25 @@
         ref="settingData"
         :model="settingData"
         :rules="type == 0 ? ruleValidate : editValidate"
-        label-width="140px"
+        label-width="155px"
         label-position="right"
       >
-        <el-form-item label="推送开关" prop="switch">
+        <el-form-item label="推送开关：" prop="switch">
           <el-switch v-model="settingData.push_open" :active-value="1" :inactive-value="0" />
         </el-form-item>
-        <el-form-item label="推送账号" prop="push_account">
+        <el-form-item label="推送账号：" prop="push_account">
           <div class="form-content">
             <el-input type="text" v-model="settingData.push_account" placeholder="请输入推送账号"></el-input>
             <span class="trip">接受推送方获取token的账号</span>
           </div>
         </el-form-item>
-        <el-form-item label="推送密码" prop="push_password">
+        <el-form-item label="推送密码：" prop="push_password">
           <div class="form-content">
             <el-input type="text" v-model="settingData.push_password" placeholder="请输入推送密码"></el-input>
             <span class="trip">接受推送方获取token的密码</span>
           </div>
         </el-form-item>
-        <el-form-item label="获取TOKEN接口" prop="push_token_url">
+        <el-form-item label="获取TOKEN接口：" prop="push_token_url">
           <div class="form-content">
             <div class="input-button">
               <el-input type="text" v-model="settingData.push_token_url" placeholder="请输入获取TOKEN接口"></el-input>
@@ -190,7 +190,7 @@
             >
           </div>
         </el-form-item>
-        <el-form-item label="用户数据修改推送接口" prop="user_update_push">
+        <el-form-item label="用户数据修改推送接口：" prop="user_update_push">
           <div class="form-content">
             <el-input
               type="text"
@@ -200,7 +200,7 @@
             <span class="trip">用户修改积分，余额，经验等将用户信息推送至该地址，POST方法</span>
           </div>
         </el-form-item>
-        <el-form-item label="订单创建推送接口" prop="order_create_push">
+        <el-form-item label="订单创建推送接口：" prop="order_create_push">
           <div class="form-content">
             <el-input
               type="text"
@@ -210,13 +210,13 @@
             <span class="trip">订单创建时推送订单信息至该地址，POST方法</span>
           </div>
         </el-form-item>
-        <el-form-item label="订单支付推送接口" prop="order_pay_push">
+        <el-form-item label="订单支付推送接口：" prop="order_pay_push">
           <div class="form-content">
             <el-input type="text" v-model="settingData.order_pay_push" placeholder="请输入订单支付推送接口"></el-input>
             <span class="trip">订单完成支付时推送订单已支付信息至该地址，POST方法</span>
           </div>
         </el-form-item>
-        <el-form-item label="售后订单创建推送接口" prop="refund_create_push">
+        <el-form-item label="售后订单创建推送接口：" prop="refund_create_push">
           <div class="form-content">
             <el-input
               type="text"
@@ -226,7 +226,7 @@
             <span class="trip">售后订单生成时推送售后单信息至该地址，POST方法</span>
           </div>
         </el-form-item>
-        <el-form-item label="售后订单取消推送接口" prop="refund_cancel_push">
+        <el-form-item label="售后订单取消推送接口：" prop="refund_cancel_push">
           <div class="form-content">
             <el-input
               type="text"

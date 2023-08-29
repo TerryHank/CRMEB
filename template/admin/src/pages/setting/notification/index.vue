@@ -130,9 +130,9 @@
             <div v-else>-</div>
           </template>
         </el-table-column>
-        <el-table-column label="操作" fixed="right" width="170">
+        <el-table-column label="操作" fixed="right" width="70">
           <template slot-scope="scope">
-            <span class="setting btn" @click="setting(item, scope.row)">设置</span>
+            <a class="setting btn" @click="setting(item, scope.row)">设置</a>
           </template>
         </el-table-column>
       </el-table>
@@ -243,9 +243,8 @@ export default {
   justify-content: center;
 }
 .btn {
-  padding: 6px 12px;
+  padding: 6px 0px;
   cursor: pointer;
-  color: #2d8cf0;
   font-size: 10px;
   border-radius: 3px;
 }

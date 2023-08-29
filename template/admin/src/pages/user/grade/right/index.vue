@@ -63,20 +63,20 @@
         <el-input v-model="form.id" style="display: none"></el-input>
         <el-input v-model="form.status" style="display: none"></el-input>
         <el-input v-model="form.right_type" style="display: none"></el-input>
-        <el-form-item label="权益名称" prop="title">
+        <el-form-item label="权益名称：" prop="title">
           <el-input v-model.trim="form.title" placeholder="请输入权益名称" disabled class="w414"></el-input>
         </el-form-item>
-        <el-form-item label="展示名称" prop="show_title">
+        <el-form-item label="展示名称：" prop="show_title">
           <el-input v-model.trim="form.show_title" placeholder="请输入展示名称" class="w414"></el-input>
         </el-form-item>
-        <el-form-item label="权益图标" prop="image">
+        <el-form-item label="权益图标：" prop="image">
           <div class="image-group" @click="callImage">
             <img v-if="form.image" v-lazy="form.image" />
             <i v-else class="el-icon-camera" style="font-size: 24px;"></i>
           </div>
           <el-input v-model="form.image" style="display: none"></el-input>
         </el-form-item>
-        <el-form-item label="权益简介" prop="show_title">
+        <el-form-item label="权益简介：" prop="show_title">
           <el-input
             v-model.trim="form.explain"
             type="textarea"
@@ -89,8 +89,8 @@
           v-show="form.right_type !== 'coupon' && form.right_type !== 'vip_price'"
           :label="
             form.right_type === 'offline' || form.right_type === 'express' || form.right_type === 'vip_price'
-              ? '折扣数(%)'
-              : '积分倍数'
+              ? '折扣数(%)：'
+              : '积分倍数：'
           "
           prop="number"
         >

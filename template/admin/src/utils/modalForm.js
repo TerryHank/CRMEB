@@ -43,6 +43,9 @@ export default function modalForm(formRequestPromise, config = {}) {
           },
         };
         data = Vue.observable(data);
+        data.rules.forEach((e) => {
+          e.title += '：';
+        });
         this.$msgbox({
           title: data.title,
           showCancelButton: true,

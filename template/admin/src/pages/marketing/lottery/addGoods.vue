@@ -1,7 +1,7 @@
 <template>
   <div>
     <el-form ref="formValidate" :model="formValidate" :rules="ruleValidate" label-width="90px">
-      <el-form-item label="奖品" prop="type">
+      <el-form-item label="奖品：" prop="type">
         <el-radio-group v-model="formValidate.type">
           <el-radio :label="1">未中奖</el-radio>
           <el-radio :label="5">优惠券</el-radio>
@@ -42,7 +42,7 @@
           }}
         </div>
       </el-form-item>
-      <el-form-item v-if="formValidate.type == 6" label="商品" prop="goods_image">
+      <el-form-item v-if="formValidate.type == 6" label="商品：" prop="goods_image">
         <template v-if="formValidate.goods_image">
           <div class="upload-list">
             <img :src="formValidate.goods_image" />
@@ -53,7 +53,7 @@
           <i class="el-icon-camera" style="font-size: 24px"></i>
         </div>
       </el-form-item>
-      <el-form-item label="奖品名称" prop="name">
+      <el-form-item label="奖品名称：" prop="name">
         <el-input
           v-model="formValidate.name"
           :maxlength="10"
@@ -61,7 +61,7 @@
           style="width: 300px"
         ></el-input>
       </el-form-item>
-      <el-form-item label="奖品图片" prop="image">
+      <el-form-item label="奖品图片：" prop="image">
         <template v-if="formValidate.image">
           <div class="upload-list">
             <img :src="formValidate.image" />
@@ -73,7 +73,7 @@
         </div>
         <!-- <div class="info">选择商品</div> -->
       </el-form-item>
-      <el-form-item label="奖品数量" prop="total">
+      <el-form-item label="奖品数量：" prop="total">
         <el-input-number
           :controls="false"
           v-model="formValidate.total"
@@ -84,7 +84,7 @@
           style="width: 300px"
         ></el-input-number>
       </el-form-item>
-      <el-form-item label="奖品权重" prop="chance">
+      <el-form-item label="奖品权重：" prop="chance">
         <el-input-number
           :controls="false"
           v-model="formValidate.chance"
@@ -95,7 +95,7 @@
           style="width: 300px"
         ></el-input-number>
       </el-form-item>
-      <el-form-item label="提示语" prop="prompt">
+      <el-form-item label="提示语：" prop="prompt">
         <el-input
           v-model="formValidate.prompt"
           :maxlength="15"

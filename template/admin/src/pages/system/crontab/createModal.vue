@@ -7,7 +7,7 @@
       @closed="initData"
     >
       <el-form ref="formValidate" :model="formValidate" label-width="97px" label-colon>
-        <el-form-item label="任务名称" required>
+        <el-form-item label="任务名称：" required>
           <el-row :gutter="16">
             <el-col :span="20">
               <el-select v-model="formValidate.mark" label-in-value @change="taskChange">
@@ -16,7 +16,7 @@
             </el-col>
           </el-row>
         </el-form-item>
-        <el-form-item label="执行周期" required>
+        <el-form-item label="执行周期：" required>
           <el-row :gutter="14">
             <el-col :span="4">
               <el-select v-model="formValidate.type">
@@ -82,7 +82,7 @@
             <div class="trip">{{ trip }}</div>
           </el-row>
         </el-form-item>
-        <el-form-item label="任务说明">
+        <el-form-item label="任务说明：">
           <el-row :gutter="10">
             <el-col :span="20">
               <el-input
@@ -94,7 +94,7 @@
             </el-col>
           </el-row>
         </el-form-item>
-        <el-form-item label="是否开启">
+        <el-form-item label="是否开启：">
           <el-row :gutter="10">
             <el-col :span="12">
               <el-switch :active-value="1" :inactive-value="0" v-model="formValidate.is_open" size="large">

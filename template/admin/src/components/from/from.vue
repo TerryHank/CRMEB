@@ -13,7 +13,7 @@
       </template>
       <form-create
         :option="config"
-        :rule="Array.from(FromData.rules)"
+        :rule="Array.from(this.FromData.rules)"
         v-model="fapi"
         @submit="onSubmit"
         class="formBox"
@@ -21,7 +21,7 @@
         handleIcon="false"
       ></form-create>
       <span slot="footer" class="dialog-footer">
-        <el-button @click="modals=false">取 消</el-button>
+        <el-button @click="modals = false">取 消</el-button>
         <el-button type="primary" @click="formSubmit">确 定</el-button>
       </span>
     </el-dialog>
@@ -50,12 +50,20 @@ export default {
       default: true,
     },
   },
+  watch: {
+    FromData() {
+      console.log(this.FromData, 'this.FromData');
+      this.FromData.rules.forEach((e) => {
+        e.title += '：';
+      });
+    },
+  },
   data() {
     return {
       modals: false,
       type: 0,
       loading: false,
-      fapi:null,
+      fapi: null,
       config: {
         form: {
           labelWidth: '100px',
@@ -82,7 +90,7 @@ export default {
     couponsType() {
       this.$parent.addType(this.type);
     },
-    formSubmit(){
+    formSubmit() {
       this.fapi.submit();
     },
     // 提交表单 group

@@ -5,7 +5,7 @@
     <div class="box" @click="modalPicTap('单选')">
       <img :src="configData.url" alt="" v-if="configData.url" />
       <div class="upload-box" v-else>
-        <i class="el-icon-camera" style="font-size: 24px;"></i>
+        <i class="el-icon-picture-outline" style="font-size: 24px;"></i>
       </div>
       <span class="iconfont-diy icondel_1" @click.stop="bindDelete" v-if="configData.url && configData.type"></span>
     </div>

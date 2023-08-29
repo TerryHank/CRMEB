@@ -9,7 +9,7 @@
           <div class="img-box" @click="modalPicTap('单选', index)">
             <img :src="item.pic" alt="" v-if="item.pic && item.pic != ''" />
             <div class="upload-box" v-else>
-              <i class="el-icon-camera" style="font-size: 24px"></i>
+              <i class="el-icon-picture-outline" style="font-size: 24px"></i>
             </div>
           </div>
           <div class="info">

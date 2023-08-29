@@ -12,7 +12,7 @@
           <div class="img-box" @click="modalPicTap('单选', index)">
             <img :src="item.img" alt="" v-if="item.img" />
             <div class="upload-box" v-else>
-              <i class="el-icon-camera" style="font-size: 24px;"></i>
+              <i class="el-icon-picture-outline" style="font-size: 24px;"></i>
             </div>
             <div class="delect-btn" @click.stop="bindDelete(item, index)" v-if="!configData.isCube">
               <span class="iconfont-diy icondel_1"></span>

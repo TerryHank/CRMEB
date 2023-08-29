@@ -22,7 +22,7 @@
                   <i class="el-icon-error" @click="bindDelete(index, item)" style="font-size: 16px;"></i>
                 </div>
                 <div class="upload-box acea-row row-center-wrapper" @click="selectGoods">
-                  <i class="el-icon-camera" style="font-size: 24px"></i>
+                  <i class="el-icon-goods" style="font-size: 24px"></i>
                 </div>
               </div>
             </el-form-item>

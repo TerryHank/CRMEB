@@ -38,7 +38,7 @@
           <div class="boxs" @click="modalPicTap('单选')">
             <img :src="bgPicUrl" alt="" v-if="bgPicUrl" />
             <div class="upload-box" v-else>
-              <i class="el-icon-camera" style="font-size: 24px"></i>
+              <i class="el-icon-picture-outline" style="font-size: 24px"></i>
             </div>
             <div class="replace" v-if="bgPicUrl">更换图片</div>
           </div>

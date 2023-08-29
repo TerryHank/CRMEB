@@ -88,7 +88,7 @@
                   class="upLoad acea-row row-center-wrapper"
                   @click="modalPicTap('duo')"
                 >
-                  <i class="el-icon-camera" style="font-size: 24px"></i>
+                  <i class="el-icon-picture-outline" style="font-size: 24px"></i>
                 </div>
                 <el-input v-model="formValidate.slider_image[0]" style="display: none"></el-input>
               </div>
@@ -321,7 +321,7 @@
                               <img v-lazy="oneFormBatch[0].pic" />
                             </div>
                             <div class="upLoad pictrueTab acea-row row-center-wrapper" v-else>
-                              <i class="el-icon-camera" style="font-size: 24px"></i>
+                              <i class="el-icon-picture-outline" style="font-size: 24px"></i>
                             </div>
                           </div>
                         </template>
@@ -443,7 +443,7 @@
                               <img v-lazy="manyFormValidate[scope.$index].pic" />
                             </div>
                             <div class="upLoad pictrueTab acea-row row-center-wrapper" v-else>
-                              <i class="el-icon-camera" style="font-size: 24px"></i>
+                              <i class="el-icon-picture-outline" style="font-size: 24px"></i>
                             </div>
                           </div>
                         </template>
@@ -551,7 +551,7 @@
                   </div>
                   <div class="upLoad acea-row row-center-wrapper" v-else>
                     <el-input v-model="oneFormValidate[0].pic" style="display: none"></el-input>
-                    <i class="el-icon-camera" style="font-size: 24px"></i>
+                    <i class="el-icon-picture-outline" style="font-size: 24px"></i>
                   </div>
                 </div>
               </el-form-item>
@@ -1195,7 +1195,7 @@
                   <i class="el-icon-error btndel" @click="handleRemoveRecommend(index)"></i>
                 </div>
                 <div class="upLoad acea-row row-center-wrapper" @click="changeGoods">
-                  <i class="el-icon-camera" style="font-size: 24px"></i>
+                  <i class="el-icon-picture-outline" style="font-size: 24px"></i>
                 </div>
               </div>
             </el-form-item>
@@ -1240,7 +1240,7 @@
                 </div>
                 <div class="upLoad acea-row row-center-wrapper" v-else>
                   <el-input v-model.trim="formValidate.recommend_image" style="display: none"></el-input>
-                  <i class="el-icon-camera" style="font-size: 24px"></i>
+                  <i class="el-icon-picture-outline" style="font-size: 24px"></i>
                 </div>
                 <div class="titTip">建议比例：5:2</div>
               </div>

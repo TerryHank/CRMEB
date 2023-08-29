@@ -90,7 +90,7 @@
                 <div class="picBox" @click="modalPicTap('单选')">
                   <div class="pictrue" v-if="formItem.image"><img v-lazy="formItem.image" /></div>
                   <div class="upLoad acea-row row-center-wrapper" v-else>
-                    <i class="el-icon-camera" style="font-size: 24px;"></i>
+                    <i class="el-icon-picture-outline" style="font-size: 24px;"></i>
                   </div>
                 </div>
               </el-form-item>

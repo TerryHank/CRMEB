@@ -33,7 +33,7 @@
                   <img v-lazy="formValidate.image" />
                 </div>
                 <div class="upLoad acea-row row-center-wrapper" v-else>
-                  <i class="el-icon-camera" style="font-size: 24px"></i>
+                  <i class="el-icon-goods" style="font-size: 24px"></i>
                 </div>
               </div>
             </el-form-item>
@@ -45,7 +45,7 @@
                       <img v-lazy="formValidate.image" />
                     </div>
                     <div class="upLoad acea-row row-center-wrapper" v-else>
-                      <i class="el-icon-camera" style="font-size: 24px"></i>
+                      <i class="el-icon-picture-outline" style="font-size: 24px"></i>
                     </div>
                   </div>
                 </el-form-item>
@@ -76,7 +76,7 @@
                       class="upLoad acea-row row-center-wrapper"
                       @click="modalPicTap('duo')"
                     >
-                      <i class="el-icon-camera" style="font-size: 24px"></i>
+                      <i class="el-icon-picture-outline" style="font-size: 24px"></i>
                     </div>
                   </div>
                 </el-form-item>
@@ -227,7 +227,7 @@
                             <img v-lazy="scope.row.pic" />
                           </div>
                           <div class="upLoad pictrueTab acea-row row-center-wrapper" v-else>
-                            <i class="el-icon-camera" style="font-size: 24px"></i>
+                            <i class="el-icon-picture-outline" style="font-size: 24px"></i>
                           </div>
                         </template>
                       </template>

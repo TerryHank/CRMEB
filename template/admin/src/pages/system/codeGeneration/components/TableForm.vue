@@ -215,8 +215,10 @@
             <el-form-item label="数据值：">
               <el-input class="mr10" v-model="item.value" placeholder="value" style="width: 150px" />
             </el-form-item>
-            <i v-if="index == optionsList.length - 1" class="el-icon-edit-outline add" @click="addOneOptions" />
-            <i v-if="index > 0" class="el-icon-remove-outline add" @click="delOneOptions(index)" />
+            <div style="display: inline-block;margin-bottom: 14px;">
+            <i v-if="index == optionsList.length - 1" class="el-icon-circle-plus-outline add" title="新增" @click="addOneOptions" />
+            <i v-if="index > 0" class="el-icon-remove-outline delete" title="删除" @click="delOneOptions(index)" />
+            </div>
           </div>
         </el-form>
       </div>
@@ -595,8 +597,15 @@ export default {
     display: flex;
     align-items: center;
     .add {
-      font-size: 24px;
-      color: #2d8cf0;
+      font-size: 18px;
+      cursor: pointer;
+      margin-right: 5px;
+      // color: #2d8cf0;
+    }
+    .delete {
+      font-size: 18px;
+      cursor: pointer;
+      color: #fb0144;
     }
   }
 }

@@ -215,7 +215,7 @@ class Controller extends Make
         }
         unset($item);
 
-        return $select ? '\'*\',\'' . implode('\',\'', $select) . '\'' : '*';
+        return $select ? '\'*\',\'' . implode('\',\'', $select) . '\'' : '\'*\'';
     }
 
     /**

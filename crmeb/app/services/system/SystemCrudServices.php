@@ -334,12 +334,12 @@ class SystemCrudServices extends BaseServices
         $data = [];
         foreach ($tableAll as $item) {
             $item['TABLE_NAME'] = str_replace(config('database.connections.mysql.prefix'), '', $item['TABLE_NAME']);
-            if (!in_array($item['TABLE_NAME'], self::NOT_CRUD_TABANAME)) {
+//            if (!in_array($item['TABLE_NAME'], self::NOT_CRUD_TABANAME)) {
                 $data[] = [
                     'value' => $item['TABLE_NAME'],
                     'label' => $item['TABLE_COMMENT'] ?: $item['TABLE_NAME'],
                 ];
-            }
+//            }
         }
 
         return $data;
@@ -559,7 +559,7 @@ class SystemCrudServices extends BaseServices
 
         //对比数据库字段
         foreach ($tableField as $i => $item) {
-            if ($item['primaryKey']) {
+            if ($item['primaryKey'] || $item['field'] == 'delete_time') {
                 continue;
             }
 

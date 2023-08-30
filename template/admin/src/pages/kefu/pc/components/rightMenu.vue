@@ -153,8 +153,7 @@
                   >
                   <el-button
                     class="btn"
-                    ghost
-                    style="color: var(--prev-color-primary); border-color: var(--prev-color-primary)"
+                    type="primary"
                     v-if="item.refund_status == 1"
                     @click.stop="orderRecord(item.id)"
                     >退款</el-button
@@ -162,7 +161,6 @@
                   <el-button
                     class="btn"
                     ghost
-                    style="color: var(--prev-color-primary); border-color: var(--prev-color-primary)"
                     @click.stop="orderEdit(item.id)"
                     v-if="item._status._type == 0"
                     >改价</el-button
@@ -170,7 +168,6 @@
                   <el-button
                     class="btn"
                     ghost
-                    style="color: var(--prev-color-primary); border-color: var(--prev-color-primary)"
                     @click.stop="bindRemark(item)"
                     >备注</el-button
                   >

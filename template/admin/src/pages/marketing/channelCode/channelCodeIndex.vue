@@ -84,7 +84,7 @@
             </el-table-column>
             <el-table-column label="用户标签" min-width="80">
               <template slot-scope="scope">
-                <el-tag class="mr5" v-for="(item, index) in scope.row.label_name" :key="index">{{ item }}</el-tag>
+                <el-tag class="label-name" v-for="(item, index) in scope.row.label_name" :key="index">{{ item }}</el-tag>
               </template>
             </el-table-column>
             <el-table-column label="时间" min-width="80">
@@ -535,7 +535,9 @@ export default {
     width: 100% !important;
   }
 }
-
+.label-name{
+  margin: 2px 2px;
+}
 .trees-coadd {
   width: 100%;
   height: 385px;

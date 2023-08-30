@@ -76,7 +76,7 @@
             <span> {{ scope.row.now_price }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="总砍价次数" min-width="60">
+        <el-table-column label="总砍价次数" min-width="70">
           <template slot-scope="scope">
             <span> {{ scope.row.people_num }}</span>
           </template>

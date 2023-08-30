@@ -9,7 +9,7 @@
     <!--        <span class="ivu-page-header-title mr20" style="padding: 0" v-text="$route.meta.title"></span>-->
     <!--      </div>-->
     <!--    </div>-->
-    <pages-header ref="pageHeader" :title="$route.meta.title"></pages-header>
+    <pages-header class="mb16" ref="pageHeader" :title="$route.meta.title"></pages-header>
     <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{ padding: 0 }">
       <div class="padding-add">
         <el-form
@@ -35,7 +35,7 @@
         </el-form>
       </div>
     </el-card>
-    <el-card :bordered="false" shadow="never" class="ivu-mt mt16">
+    <el-card :bordered="false" shadow="never" class="ivu-mt mt14">
       <el-button type="primary" @click="groupAdd('添加数据')" class="mr20">添加数据</el-button>
       <el-table
         :data="tabList"
@@ -372,5 +372,4 @@ export default {
     img
         width 100%
         height 100%
-
 </style>

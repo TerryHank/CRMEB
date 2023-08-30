@@ -119,7 +119,7 @@
                 </li>
               </ul>
             </div>
-            <div class="section">
+            <div class="section" v-if="orderDatalist.orderInfo.delivery_name">
               <div class="title">物流信息</div>
               <ul class="list">
                 <li class="item">

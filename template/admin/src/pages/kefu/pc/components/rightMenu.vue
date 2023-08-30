@@ -103,7 +103,7 @@
           />
         </div>
         <div v-if="orderList.length > 0">
-          <div v-infinite-scroll="orderReachBottom" height="650" class="right-scroll">
+          <div v-infinite-scroll="orderReachBottom"  class="right-scroll">
             <div class="order-list">
               <div class="order-item" v-for="(item, index) in orderList" :key="index">
                 <div class="head">
@@ -153,7 +153,6 @@
                   >
                   <el-button
                     class="btn"
-                    type="info"
                     ghost
                     style="color: var(--prev-color-primary); border-color: var(--prev-color-primary)"
                     v-if="item.refund_status == 1"
@@ -162,7 +161,6 @@
                   >
                   <el-button
                     class="btn"
-                    type="info"
                     ghost
                     style="color: var(--prev-color-primary); border-color: var(--prev-color-primary)"
                     @click.stop="orderEdit(item.id)"
@@ -171,7 +169,6 @@
                   >
                   <el-button
                     class="btn"
-                    type="info"
                     ghost
                     style="color: var(--prev-color-primary); border-color: var(--prev-color-primary)"
                     @click.stop="bindRemark(item)"
@@ -211,7 +208,7 @@
           />
         </div>
         <div class="list-wrapper" v-if="goodsConfig.buyList.length > 0">
-          <div v-infinite-scroll="goodsReachBottom" height="650" class="right-scroll">
+          <div v-infinite-scroll="goodsReachBottom" class="right-scroll">
             <div class="list-item" v-for="(item, index) in goodsConfig.buyList" :key="index">
               <div class="img-box">
                 <img :src="item.image" alt="" />
@@ -642,7 +639,10 @@ export default {
 /deep/.ivu-select .ivu-select-dropdown, /deep/.ivu-date-picker .ivu-select-dropdown {
   top: unset !important;
 }
-
+.right-scroll{
+  max-height: 650px;
+  overflow-y: scroll;
+}
 .right-wrapper {
   width: 280px;
 

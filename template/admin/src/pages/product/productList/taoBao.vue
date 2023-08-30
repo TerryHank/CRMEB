@@ -1,6 +1,6 @@
 <template>
   <div class="Box" v-loading="spinShow">
-    <el-card>
+    <div>
       <div>
         生成的商品默认是没有上架的，请手动上架商品！
         <a href="https://doc.crmeb.com/single/v5/7785" v-if="copyConfig.copy_type == 2" target="_blank"
@@ -11,7 +11,7 @@
         >
       </div>
       <div>商品采集设置：设置 > 系统设置 > 第三方接口设置 > 采集商品配置</div>
-    </el-card>
+    </div>
     <el-form
       class="formValidate mt20"
       ref="formValidate"

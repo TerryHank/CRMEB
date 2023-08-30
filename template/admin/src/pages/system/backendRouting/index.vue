@@ -96,7 +96,7 @@
                 {{ formValidate.name }}
               </div>
               <div>
-                <el-button type="info" class="submission" @click="debugging()">调试</el-button>
+                <el-button class="submission" @click="debugging()">调试</el-button>
                 <el-button v-if="formValidate.id" type="primary" class="submission" @click="isEdit = !isEdit">{{
                   isEdit ? '取消' : '编辑'
                 }}</el-button>

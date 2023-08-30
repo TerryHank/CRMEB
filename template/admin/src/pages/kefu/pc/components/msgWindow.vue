@@ -44,7 +44,7 @@
         </vue-scroll>
       </div>
       <div class="right-box">
-        <div v-infinite-scroll="handleReachBottom" class="right-scroll" height="360">
+        <div v-infinite-scroll="handleReachBottom" class="right-scroll">
           <div class="msg-item add-box" v-if="tabCur" style="margin-top: 0">
             <div class="box2">
               <el-input

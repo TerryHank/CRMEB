@@ -152,7 +152,6 @@
                   >驳回</el-button
                 >
                 <el-button
-                  type="info"
                   size="small"
                   class="item"
                   @click="adopt(scope.row, '审核通过', index)"

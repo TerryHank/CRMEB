@@ -276,7 +276,7 @@ class SystemMenusServices extends BaseServices
             if ($menu['pid'] == $pid) {
                 unset($menusList[$k]);
                 $menu['children'] = $this->tidyMenuTier($adminFilter, $menusList, $menu['id']);
-                if ($pid == 0 && !count($menu['children'])) continue;
+//                if ($pid == 0 && !count($menu['children'])) continue;
                 if ($menu['children']) $menu['expand'] = true;
                 $navList[] = $menu;
             }

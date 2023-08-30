@@ -1,17 +1,15 @@
 <template>
   <div class="Box" v-loading="spinShow">
-    <el-card>
+    <div>
       <div>
         生成的商品默认是没有上架的，请手动上架商品！
-        <a href="https://doc.crmeb.com/single/v5/7785" v-if="copyConfig.copy_type == 2" target="_blank"
-          >如何配置密钥</a
-        >
+        <a href="https://doc.crmeb.com/single/v5/7785" v-if="copyConfig.copy_type == 2" target="_blank">如何配置密钥</a>
         <span v-else
           >您当前剩余{{ copyConfig.copy_num }}条采集次数，<a class="add" @click="mealPay('copy')">增加采集次数</a></span
         >
       </div>
       <div>商品采集设置：设置 > 系统设置 > 第三方接口设置 > 采集商品配置</div>
-    </el-card>
+    </div>
     <el-form
       class="formValidate mt20"
       ref="formValidate"
@@ -97,7 +95,7 @@
             <el-col v-bind="grid">
               <el-form-item label="积分：" label-for="give_integral">
                 <el-input-number
-                    :controls="false"
+                  :controls="false"
                   class="perW100"
                   v-model="formValidate.give_integral"
                   placeholder="请输入积分"
@@ -178,13 +176,13 @@
                                 <img v-lazy="oneFormBatch[0].pic" />
                               </div>
                               <div class="upLoad pictrueTab acea-row row-center-wrapper" v-else>
-                                <i class="el-icon-picture-outline" style="font-size: 24px;"></i>
+                                <i class="el-icon-picture-outline" style="font-size: 24px"></i>
                               </div>
                             </div>
                           </template>
                           <template v-else-if="item.slot === 'price'">
                             <el-input-number
-                                :controls="false"
+                              :controls="false"
                               v-model="oneFormBatch[0].price"
                               :min="0"
                               class="priceBox"
@@ -192,21 +190,21 @@
                           </template>
                           <template v-else-if="item.slot === 'cost'">
                             <el-input-number
-                                :controls="false"
+                              :controls="false"
                               v-model="oneFormBatch[0].cost"
                               class="priceBox"
                             ></el-input-number>
                           </template>
                           <template v-else-if="item.slot === 'ot_price'">
                             <el-input-number
-                                :controls="false"
+                              :controls="false"
                               v-model="oneFormBatch[0].ot_price"
                               class="priceBox"
                             ></el-input-number>
                           </template>
                           <template v-else-if="item.slot === 'stock'">
                             <el-input-number
-                                :controls="false"
+                              :controls="false"
                               v-model="oneFormBatch[0].stock"
                               class="priceBox"
                             ></el-input-number>
@@ -216,7 +214,7 @@
                           </template>
                           <template v-else-if="item.slot === 'weight'">
                             <el-input-number
-                                :controls="false"
+                              :controls="false"
                               v-model="oneFormBatch[0].weight"
                               :min="0"
                               class="priceBox"
@@ -224,7 +222,7 @@
                           </template>
                           <template v-else-if="item.slot === 'volume'">
                             <el-input-number
-                                :controls="false"
+                              :controls="false"
                               v-model="oneFormBatch[0].volume"
                               :min="0"
                               class="priceBox"
@@ -271,27 +269,27 @@
                                 <img v-lazy="formValidate.attrs[scope.$index].pic" />
                               </div>
                               <div class="upLoad upLoadTab acea-row row-center-wrapper" v-else>
-                                <i class="el-icon-picture-outline" style="font-size: 24px;"></i>
+                                <i class="el-icon-picture-outline" style="font-size: 24px"></i>
                               </div>
                             </div>
                           </template>
                           <template v-else-if="item.slot === 'price'">
                             <el-input-number
-                                :controls="false"
+                              :controls="false"
                               v-model="formValidate.attrs[scope.$index].price"
                               class="priceBox"
                             ></el-input-number>
                           </template>
                           <template v-else-if="item.slot === 'cost'">
                             <el-input-number
-                                :controls="false"
+                              :controls="false"
                               v-model="formValidate.attrs[scope.$index].cost"
                               class="priceBox"
                             ></el-input-number>
                           </template>
                           <template v-else-if="item.slot === 'ot_price'">
                             <el-input-number
-                                :controls="false"
+                              :controls="false"
                               v-model="formValidate.attrs[scope.$index].ot_price"
                               class="priceBox"
                             ></el-input-number>

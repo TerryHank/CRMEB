@@ -877,7 +877,7 @@ export default {
   color: #515a6e;
   font-size: 14px;
   background-color: #fff;
-  margin-left: 20px;
+  margin-left: 14px;
 }
 
 .contents {

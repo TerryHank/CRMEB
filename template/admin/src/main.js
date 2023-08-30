@@ -23,7 +23,6 @@ import config from '@/config';
 import importDirective from '@/directive';
 import { directive as clickOutside } from 'v-click-outside-x';
 import installPlugin from '@/plugin';
-import './index.less';
 import '@/assets/icons/iconfont.css';
 import '@/assets/iconfont/iconfont.css';
 import '@/theme/index.scss';
@@ -89,10 +88,6 @@ moment.locale('zh-cn');
 // 全局过滤
 import * as filters from './filters'; // global filters modalTemplates
 
-const routerPush = Router.prototype.push;
-Router.prototype.push = function push(location) {
-  return routerPush.call(this, location).catch((error) => error);
-};
 import settings from '@/setting';
 
 Vue.prototype.$routeProStr = settings.routePre;

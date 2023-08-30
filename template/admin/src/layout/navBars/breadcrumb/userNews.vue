@@ -42,6 +42,7 @@ export default {
       messageList: [],
     };
   },
+  props: ['vm'],
   mounted() {
     this.getNotict();
     this.newOrderAudioLink = newOrderAudioLink;
@@ -168,8 +169,10 @@ export default {
         })
         .catch(() => {});
     },
-    jumpUrl(url) {
-      this.$router.push({ path: url });
+    jumpUrl(path) {
+      this.vm.$router.push({
+        path,
+      });
     },
     icon(type) {
       return require(`@/assets/images/news-${type}.png`);

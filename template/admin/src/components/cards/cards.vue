@@ -1,7 +1,7 @@
 <template>
   <div>
     <!--v-if="item.count && item.count!='0.00'"-->
-    <el-row  align="middle" :gutter="10" class="ivu-mt">
+    <el-row  align="middle" :gutter="16" class="ivu-mt">
       <el-col
         :xl="item.col"
         :lg="6"

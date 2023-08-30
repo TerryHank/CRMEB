@@ -382,8 +382,7 @@
             </div>
             <el-form-item>
               <el-button type="primary" class="submission" :loading="submitOpen" @click="next('formValidate')">
-                <div v-if="!submitOpen">提交</div>
-                <div v-else>提交中</div>
+                <div>提交</div>
               </el-button>
             </el-form-item>
           </el-form>

@@ -37,7 +37,7 @@
         </div>
       </div>
     </draggable>
-    <el-button class="add-btn" type="info" ghost @click="addMenu" v-if="footConfig.length < 5">添加图文导航</el-button>
+    <el-button class="add-btn" ghost @click="addMenu" v-if="footConfig.length < 5">添加图文导航</el-button>
     <div>
       <el-dialog
         :visible.sync="modalPic"

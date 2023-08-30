@@ -2,9 +2,14 @@
   <div class="agreemant">
     <el-card :bordered="false" shadow="never" class="ivu-mt" :body-style="{ padding: '0 20px' }">
       <div>
-          <el-tabs v-model="currentTab" @tab-click="changeTab">
-            <el-tab-pane :label="item.label" :name="item.value.toString()" v-for="(item, index) in headerList" :key="index" />
-          </el-tabs>
+        <el-tabs v-model="currentTab" @tab-click="changeTab">
+          <el-tab-pane
+            :label="item.label"
+            :name="item.value.toString()"
+            v-for="(item, index) in headerList"
+            :key="index"
+          />
+        </el-tabs>
       </div>
     </el-card>
 
@@ -24,12 +29,7 @@
       >
     </el-row> -->
 
-    <el-card
-      :bordered="false"
-      shadow="never"
-      class="fixed-card"
-      :style="{ left: `${!menuCollapse ? '240px' : isMobile ? '0' : '80px'}` }"
-    >
+    <el-card :bordered="false" shadow="never" class="fixed-card" :style="{ left: `${fixBottomWidth}` }">
       <div class="acea-row row-center">
         <el-button class="bnt" type="primary" @click="save" :loading="loadingExist">保存</el-button>
       </div>
@@ -72,8 +72,29 @@ export default {
     };
   },
   computed: {
-    ...mapState('layout', ['menuCollapse']),
-    ...mapState('admin/layout', ['isMobile']),
+    // 设置是否显示 tagsView
+    fixBottomWidth() {
+      let { layout, isCollapse } = this.$store.state.themeConfig.themeConfig;
+      let w;
+      if (['columns'].includes(layout)) {
+        w = '69px';
+      } else if (['classic'].includes(layout)) {
+        if (isCollapse) {
+          w = '69px';
+        } else {
+          w = '180px';
+        }
+      } else if (['defaults', 'classic'].includes(layout)) {
+        if (isCollapse) {
+          w = '64px';
+        } else {
+          w = '180px';
+        }
+      } else {
+        w = '0px';
+      }
+      return w;
+    },
   },
   created() {
     this.changeTab(this.currentTab);
@@ -155,8 +176,8 @@ export default {
   bottom: 0;
   left: 200px;
   z-index: 8;
-  box-shadow: 0 -1px 2px rgb(240, 240, 240);
-
+  // box-shadow: 0 -1px 2px rgb(240, 240, 240);
+  border:none;
   /deep/ .ivu-card-body {
     padding: 15px 16px 14px;
   }

@@ -984,12 +984,7 @@ export default {
 .look,
 .look:hover,
 .look:focus,
-.look:active {
-  background: var(--prev-color-primary);
-  color: #fff;
-  border-color: #fff;
-}
-
+.look:active,
 .close,
 .close:hover,
 .close:focus,

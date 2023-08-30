@@ -39,7 +39,7 @@
             <el-button type="primary" @click="handleSubmit('formInline')">查询</el-button>
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" @click="excel">导出</el-button>
+            <el-button @click="excel">导出</el-button>
           </el-form-item>
         </el-form>
       </div>

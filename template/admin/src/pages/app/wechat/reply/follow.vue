@@ -102,7 +102,7 @@
                       ></el-input>
                     </el-form-item>
                     <el-form-item label="选取图文：" v-if="formValidate.type === 'news'">
-                      <el-button type="info" @click="changePic">选择图文消息</el-button>
+                      <el-button @click="changePic">选择图文消息</el-button>
                     </el-form-item>
                     <el-form-item
                       :label="formValidate.type === 'image' ? '图片地址：' : '语音地址：'"

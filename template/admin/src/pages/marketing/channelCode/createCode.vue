@@ -85,7 +85,7 @@
           ></el-input>
         </el-form-item>
         <el-form-item label="选取图文：" v-if="formData.type === 'news'">
-          <el-button type="info" @click="modals = true">选择图文消息</el-button>
+          <el-button @click="modals = true">选择图文消息</el-button>
           <div class="news-box" v-if="formData.content.list.title">
             <img class="news_pic" :src="formData.content.list.image_input[0]" />
             <span>{{ formData.content.list.title }}</span>

@@ -85,11 +85,6 @@
           <span>{{ $tools.accMul(scope.row.changes, 100) + '%' }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="操作" fixed="right" width="80">
-        <template slot-scope="scope">
-          <a @click="look(scope.row)">查看</a>
-        </template>
-      </el-table-column>
     </el-table>
     <!-- 商品弹窗 -->
     <div v-if="isProductBox">

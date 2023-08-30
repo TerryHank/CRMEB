@@ -64,12 +64,12 @@ function _toLogin(push, pathLogin) {
 	// #ifdef H5
 	path = location.pathname + location.search;
 	// #endif
-
+	const BASIC_CONFIG = Cache.get('BASIC_CONFIG')
 	if (!pathLogin)
 		pathLogin = '/page/users/login/index'
 	Cache.set('login_back_url', path);
 	// #ifdef H5
-	if (isWeixin()) {
+	if (isWeixin() && BASIC_CONFIG.wechat_status) {
 		let urlData = location.pathname + location.search
 		if (urlData.indexOf('?') !== -1) {
 			urlData += '&go_longin=1';
@@ -89,7 +89,6 @@ function _toLogin(push, pathLogin) {
 
 	// #ifdef MP
 	let url
-	const BASIC_CONFIG = Cache.get('BASIC_CONFIG')
 	if (!BASIC_CONFIG.wechat_auth_switch) {
 		url = '/pages/users/binding_phone/index?pageType=0'
 	} else {

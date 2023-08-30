@@ -61,7 +61,7 @@ export default {
       },
     },
     {
-      text: '最近3个月',
+      text: '最近90天',
       onClick(picker) {
         const end = new Date();
         const start = new Date();

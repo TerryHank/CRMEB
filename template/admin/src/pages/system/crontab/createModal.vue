@@ -55,8 +55,8 @@
                 <span class="suffix">时</span>
               </div>
             </el-col>
-            <el-col :span="4" v-if="[2, 3, 4, 5, 6, 7].includes(formValidate.type)">
-              <div class="input-number-wrapper ml15">
+            <el-col v-if="[2, 3, 4, 5, 6, 7].includes(formValidate.type)" :span="4">
+              <div class="input-number-wrapper">
                 <el-input-number
                     controls-position="right"
                   v-model="formValidate.minute"
@@ -66,8 +66,8 @@
                 <span class="suffix">分</span>
               </div>
             </el-col>
-            <el-col :span="4" v-if="[1, 5, 6, 7].includes(formValidate.type)">
-              <div class="input-number-wrapper ml30">
+            <el-col v-if="[1, 5, 6, 7].includes(formValidate.type)" :span="4">
+              <div class="input-number-wrapper">
                 <el-input-number
                     controls-position="right"
                   v-model="formValidate.second"

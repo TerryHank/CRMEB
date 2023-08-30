@@ -23,6 +23,7 @@
           clearable
           @change="onchangeTime"
           v-model="timeVal"
+          :picker-options="pickerOptions"
           format="yyyy/MM/dd"
           type="daterange"
           value-format="yyyy/MM/dd"
@@ -50,6 +51,7 @@ export default {
   data() {
     return {
       timeVal: [],
+      pickerOptions:this.$timeOptions,
       style: { height: '400px' },
       infoList: {},
       infoList2: {},
@@ -99,8 +101,7 @@ export default {
         },
       ],
       optionData: {},
-      spinShow: false,
-      options: this.$timeOptions,
+      spinShow: false
     };
   },
   created() {

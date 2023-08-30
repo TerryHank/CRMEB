@@ -201,7 +201,7 @@
             <el-form-item label="数据值：">
               <el-input class="mr10" v-model="item.value" placeholder="value" style="width: 150px" />
             </el-form-item>
-            <div style="display: inline-block;margin-bottom: 16px;">
+            <div style="display: inline-block;margin-bottom: 14px;">
             <i v-if="index == optionsList.length - 1" class="el-icon-circle-plus-outline add" title="新增" @click="addOneOptions" />
             <i v-if="index > 0" class="el-icon-remove-outline delete" title="删除" @click="delOneOptions(index)" />
             </div>

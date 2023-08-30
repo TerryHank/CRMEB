@@ -155,7 +155,7 @@
                     class="btn"
                     type="info"
                     ghost
-                    style="color: #1890ff; border-color: #1890ff"
+                    style="color: var(--prev-color-primary); border-color: var(--prev-color-primary)"
                     v-if="item.refund_status == 1"
                     @click.stop="orderRecord(item.id)"
                     >退款</el-button
@@ -164,7 +164,7 @@
                     class="btn"
                     type="info"
                     ghost
-                    style="color: #1890ff; border-color: #1890ff"
+                    style="color: var(--prev-color-primary); border-color: var(--prev-color-primary)"
                     @click.stop="orderEdit(item.id)"
                     v-if="item._status._type == 0"
                     >改价</el-button
@@ -173,7 +173,7 @@
                     class="btn"
                     type="info"
                     ghost
-                    style="color: #1890ff; border-color: #1890ff"
+                    style="color: var(--prev-color-primary); border-color: var(--prev-color-primary)"
                     @click.stop="bindRemark(item)"
                     >备注</el-button
                   >
@@ -742,7 +742,7 @@ color #6440C2, &.routine {
         margin-right: 8px;
         margin-bottom: 8px;
         padding: 0 5px;
-        color: #1890FF;
+        color: var(--prev-color-primary);
         background: rgba(24, 144, 255, 0.1);
       }
     }
@@ -771,7 +771,7 @@ color #6440C2, &.routine {
       cursor: pointer;
 
       &.active {
-        color: #1890FF;
+        color: var(--prev-color-primary);
         font-size: 15px;
         font-weight: 600;
 
@@ -782,7 +782,7 @@ color #6440C2, &.routine {
           bottom: -12px;
           width: 100%;
           height: 2px;
-          background: #1890FF;
+          background: var(--prev-color-primary);
         }
       }
     }
@@ -817,7 +817,7 @@ color #6440C2, &.routine {
       .left {
         display: flex;
         align-items: center;
-        color: #1890FF;
+        color: var(--prev-color-primary);
 
         .font-box {
           margin-right: 5px;
@@ -872,7 +872,7 @@ color #6440C2, &.routine {
 
   .more-box {
     text-align: right;
-    color: #1890FF;
+    color: var(--prev-color-primary);
     font-size: 13px;
     padding-right: 10px;
 
@@ -925,7 +925,7 @@ color #6440C2, &.routine {
       cursor: pointer;
 
       &.active {
-        color: #1890FF;
+        color: var(--prev-color-primary);
 
         &::after {
           content: ' ';
@@ -934,7 +934,7 @@ color #6440C2, &.routine {
           bottom: 0;
           width: 100%;
           height: 2px;
-          background: #1890FF;
+          background: var(--prev-color-primary);
         }
       }
     }
@@ -991,7 +991,7 @@ color #6440C2, &.routine {
           color: #FF0000;
 
           .push {
-            color: #1890FF;
+            color: var(--prev-color-primary);
             cursor: pointer;
           }
         }

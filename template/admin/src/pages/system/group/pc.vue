@@ -108,7 +108,7 @@
                       <el-button
                         type="primary"
                         ghost
-                        style="width: 100px; height: 35px; background-color: #1890ff; color: #ffffff"
+                        style="width: 100px; height: 35px; background-color: var(--prev-color-primary); color: #ffffff"
                         @click="addBox"
                         >添加图片
                       </el-button>

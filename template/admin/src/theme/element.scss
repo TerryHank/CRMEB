@@ -23,8 +23,9 @@
 /* Button 按钮
 ------------------------------- */
 .el-button {
-  font-weight: 500 !important;
+  font-weight: 400 !important;
   padding: 10px 15px !important;
+  border-radius: 4px;
 }
 .el-button.is-loading {
   display: flex;

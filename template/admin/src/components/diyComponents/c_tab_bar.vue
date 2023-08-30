@@ -39,7 +39,7 @@
       <el-button
         type="primary"
         ghost
-        style="width: 100%; height: 40px; border-color: #1890ff; color: #1890ff"
+        style="width: 100%; height: 40px; border-color: var(--prev-color-primary); color: var(--prev-color-primary)"
         @click="addMenu"
         >添加图文导航
       </el-button>

@@ -605,7 +605,7 @@ li {
       height: 50px;
       padding-right: 15px;
       padding-left: 20px;
-      background: linear-gradient(270deg, #1890ff 0%, #3875ea 100%);
+      background: linear-gradient(270deg, var(--prev-color-primary) 0%, #3875ea 100%);
 
       .image {
         width: 36px;
@@ -811,7 +811,7 @@ li {
 
             a {
               font-size: 12px;
-              color: #1890ff;
+              color: var(--prev-color-primary);
             }
           }
         }
@@ -843,10 +843,10 @@ li {
           }
 
           &:hover {
-            color: #1890ff;
+            color: var(--prev-color-primary);
 
             .iconfont {
-              color: #1890ff;
+              color: var(--prev-color-primary);
             }
           }
         }

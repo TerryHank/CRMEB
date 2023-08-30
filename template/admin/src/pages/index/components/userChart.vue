@@ -7,7 +7,7 @@
             <el-avatar
               icon="el-icon-user-solid"
               size="small"
-              style="color: #1890ff; background-color: #e6f7ff"
+              style="color: var(--prev-color-primary); background-color: #e6f7ff"
             ></el-avatar>
             <h4 class="ivu-pl-8">用户</h4>
           </div>
@@ -26,7 +26,7 @@
             <el-avatar
               icon="el-icon-s-marketing"
               size="small"
-              style="color: #1890ff; background-color: #e6f7ff"
+              style="color: var(--prev-color-primary); background-color: #e6f7ff"
             ></el-avatar>
             <h4 class="ivu-pl-8">购买用户统计</h4>
           </div>

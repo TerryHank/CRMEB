@@ -5,8 +5,8 @@
         <span class="ivu-page-header-title mr20" style="padding: 0" v-text="$route.meta.title"></span>
         <div class="rbtn">
           <el-button class="ml20 header-btn look" @click="preview" :loading="loading">预览</el-button>
-          <el-button class="ml20 header-btn save" @click="saveConfig(0)" :loading="loading">保存</el-button>
           <el-button class="ml20 header-btn close" @click="closeWindow" :loading="loading">关闭</el-button>
+          <el-button class="ml20 header-btn save" @click="saveConfig(0)" :loading="loading">保存</el-button>
         </div>
       </div>
     </div>
@@ -966,9 +966,11 @@ export default {
   background: var(--prev-color-primary);
   border-radius: 0;
   margin-bottom: 0;
+  padding: 20px;
 }
 .ivu-page-header-title {
   color: #fff;
+  font-size: 16px;
 }
 </style>
 <style scoped lang="scss">
@@ -976,32 +978,36 @@ export default {
   padding: 0;
 }
 /deep/ .el-button--small {
-  border-radius: 0;
+  // border-radius: 0;
+  border-radius: 4px;
 }
 .look,
 .look:hover,
 .look:focus,
 .look:active {
-  background: #f7ba1e;
+  background: var(--prev-color-primary);
   color: #fff;
-  border: none;
+  border-color: #fff;
 }
-.save,
-.save:hover,
-.save:active,
-.save:focus {
-  background: #3491fa;
-  color: #fff;
-  border: none;
-}
+
 .close,
 .close:hover,
 .close:focus,
 .close:active {
-  background: #fff;
-  color: #333;
-  border: none;
+  background: var(--prev-color-primary);
+  color: #fff;
+  border-color: #fff;
 }
+
+.save,
+.save:hover,
+.save:active,
+.save:focus {
+  background: #fff;
+  color: var(--prev-color-primary);
+  border-color: var(--prev-color-primary);
+}
+
 .ysize {
   background-size: 100%;
 }
@@ -1114,7 +1120,7 @@ export default {
 .scroll-box .conter {
   display: none !important;
 }
-.conter{
+.conter {
   margin-top: 3px;
 }
 .dragClass {
@@ -1137,7 +1143,7 @@ export default {
   min-width: 1100px;
   display: flex;
   justify-content: space-between;
-  height: calc(100vh - 48px);
+  height: calc(100vh - 62px);
   .left {
     min-width: 300px;
     max-width: 300px;

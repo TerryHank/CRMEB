@@ -17,7 +17,7 @@
         </div>
       </draggable>
       <div class="add-btn" @click="addHotTxt">
-        <el-button type="primary" ghost style="width: 100%; height: 40px; border-color: #1890ff; color: #1890ff"
+        <el-button type="primary" ghost style="width: 100%; height: 40px; border-color: var(--prev-color-primary); color: var(--prev-color-primary)"
           >添加热词</el-button
         >
       </div>

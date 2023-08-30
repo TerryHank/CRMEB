@@ -9,7 +9,7 @@
                 <el-avatar
                   icon="el-icon-s-marketing"
                   size="small"
-                  style="color: #1890ff; background-color: #e6f7ff"
+                  style="color: var(--prev-color-primary); background-color: #e6f7ff"
                 ></el-avatar>
                 <h4 class="ivu-pl-8">订单</h4>
               </el-col>

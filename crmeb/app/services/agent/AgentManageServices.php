@@ -125,37 +125,37 @@ class AgentManageServices extends BaseServices
                 'name' => '分销员人数(人)',
                 'count' => $data['sum_count'],
                 'className' => 'iconfaqirenshu',
-                'col' => 6,
+                'col' => 4,
             ],
             [
                 'name' => '推广用户数量(人)',
                 'count' => $data['spread_sum'],
                 'className' => 'icontuiguangrenshu',
-                'col' => 6,
+                'col' => 4,
             ],
             [
                 'name' => '订单数(单)',
                 'count' => $data['order_count'],
                 'className' => 'icondingdanliang',
-                'col' => 6,
+                'col' => 4,
             ],
             [
                 'name' => '订单金额(元)',
                 'count' => $data['pay_price'],
                 'className' => 'icondingdanjine',
-                'col' => 6,
+                'col' => 4,
             ],
             [
                 'name' => '提现次数(次)',
                 'count' => $data['extract_count'],
                 'className' => 'iconzhichujine',
-                'col' => 6,
+                'col' => 4,
             ],
             [
                 'name' => '未提现金额(元)',
                 'count' => $data['extract_price'],
                 'className' => 'iconjiaoyijine',
-                'col' => 6,
+                'col' => 4,
             ],
         ];
     }

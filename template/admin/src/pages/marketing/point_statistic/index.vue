@@ -135,19 +135,19 @@ export default {
       },
       cardLists: [
         {
-          col: 6,
+          col: 8,
           count: 0,
           name: '当前积分',
           className: 'icondangqianjifen',
         },
         {
-          col: 6,
+          col: 8,
           count: 0,
           name: '累计总积分',
           className: 'iconleijijifen',
         },
         {
-          col: 6,
+          col: 8,
           count: 0,
           name: '累计消耗积分',
           className: 'iconxiaohaojifen',

@@ -135,10 +135,10 @@
             </el-switch>
           </template>
         </el-table-column>
-        <el-table-column label="操作" fixed="right" minWidth="150">
+        <el-table-column label="操作" fixed="right" minWidth="100">
           <template slot-scope="scope">
-            <a @click="look(scope.row)">查看</a>
-            <el-divider direction="vertical"></el-divider>
+            <!-- <a @click="look(scope.row)">查看</a>
+            <el-divider direction="vertical"></el-divider> -->
             <a @click="edit(scope.row)">编辑</a>
             <el-divider direction="vertical"></el-divider>
             <el-dropdown size="small">

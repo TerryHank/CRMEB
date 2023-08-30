@@ -81,9 +81,11 @@
               :disabled="disabledInput(scope.$index) || scope.row.default_type !== '1'"
             >
               <el-select
+                class="code-table-sel"
                 clearable
                 v-model="scope.row.default_type"
                 slot="prepend"
+                :disabled="disabledInput(scope.$index)"
                 placeholder="请选择"
                 style="width: 100px"
               >
@@ -109,7 +111,13 @@
         </el-table-column>
         <el-table-column label="查询方式" min-width="130">
           <template slot-scope="scope">
-            <el-select clearable v-model="scope.row.search" slot="prepend" placeholder="请选择">
+            <el-select
+              clearable
+              v-model="scope.row.search"
+              :disabled="disabledInput(scope.$index)"
+              slot="prepend"
+              placeholder="请选择"
+            >
               <el-option
                 :label="item.label"
                 :value="item.value"
@@ -169,7 +177,13 @@
         </el-table-column>
         <el-table-column label="关联表" min-width="130">
           <template slot-scope="scope">
-            <el-cascader clearable v-model="scope.row.hasOne" :options="associationTable" :props="props"></el-cascader>
+            <el-cascader
+              clearable
+              v-model="scope.row.hasOne"
+              :disabled="disabledInput(scope.$index)"
+              :options="associationTable"
+              :props="props"
+            ></el-cascader>
           </template>
         </el-table-column>
         <el-table-column label="操作" fixed="right" width="100">
@@ -253,6 +267,7 @@ export default {
       optionsList: [],
       index: 0,
       deleteField: [],
+      searchType: [],
       dictionaryName: '', // 字典名称
       defaultType: [], // 默认类型
       associationTable: [], // 关联表
@@ -508,7 +523,7 @@ export default {
       }
     },
     changeComment(e, index) {
-      this.tableField[index].table_name = e.target.value;
+      if (!this.tableField[index].table_name) this.tableField[index].table_name = e;
     },
     getCrudMenus() {
       crudMenus().then((res) => {
@@ -596,5 +611,17 @@ export default {
     width: 9px;
     height: 15px;
   }
+}
+.code-table-sel /deep/ .el-input__inner {
+  border: none;
+  border-color: transparent;
+  background-color: transparent;
+}
+/deep/ .el-input-group__prepend div.el-select .el-input__inner {
+  height: 28px !important;
+  line-height: 28px !important;
+}
+/deep/.el-input-group__prepend div.el-select .el-input--small .el-input__icon {
+  line-height: 28px;
 }
 </style>

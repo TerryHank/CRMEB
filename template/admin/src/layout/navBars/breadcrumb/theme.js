@@ -4,7 +4,7 @@ export const themeList = {
     '--prev-bg-menuBarColor': '#fff',
     '--prev-color-primary': '#1890ff',
     '--prev-color-text-white': '#fff',
-    '--prev-bg-menu-hover-ba-color': '#1890ff',
+    '--prev-bg-menu-hover-ba-color': '#0256FF',
     '--prev-bg-topBar': '#fff', //顶部菜单栏颜色
     '--prev-bg-topBarColor': '#282c34',
     '--prev-bg-columnsMenuBar': '#282c34',

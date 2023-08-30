@@ -553,13 +553,13 @@ export default {
       }
       &:hover {
         @extend .tags-style-five-svg;
-        background: var(--prev-bg-menu-hover-ba-color);
+        background: var(--prev-color-primary-light-9);
         color: unset;
       }
     }
     .is-active {
       @extend .tags-style-five-svg;
-      background: var(--prev-bg-menu-hover-ba-color) !important;
+      background: var(--prev-color-primary-light-9) !important;
       color: var(--prev-color-primary) !important;
       z-index: 1;
     }

@@ -338,7 +338,6 @@ export default {
       } else {
         if (val == 'theme-1') {
           themeSelect['--prev-bg-menuBar'] = '#282c34';
-          themeSelect['--prev-bg-menu-hover-ba-color'] = '#e8f4ff';
           themeSelect['--prev-color-primary'] = '#0256FF';
           themeSelect['--prev-bg-topBarColor'] = '#282c34';
           themeSelect['--prev-bg-topBar'] = '#fff';
@@ -346,7 +345,6 @@ export default {
           themeSelect['--prev-MenuActiveColor'] = '#fff';
         } else if (val == 'theme-3') {
           themeSelect['--prev-bg-menuBar'] = '#282c34';
-          themeSelect['--prev-bg-menu-hover-ba-color'] = '#ecf8f3';
           themeSelect['--prev-color-primary'] = '#41b584';
           themeSelect['--prev-bg-topBar'] = '#fff';
           themeSelect['--prev-bg-topBarColor'] = '#282c34';
@@ -354,7 +352,6 @@ export default {
           themeSelect['--prev-MenuActiveColor'] = '#fff';
         } else if (val == 'theme-5') {
           themeSelect['--prev-bg-menuBar'] = '#282c34';
-          themeSelect['--prev-bg-menu-hover-ba-color'] = '#e8f4ff';
           themeSelect['--prev-bg-topBarColor'] = '#282c34';
           themeSelect['--prev-color-primary'] = '#6954f0';
           themeSelect['--prev-bg-topBar'] = '#fff';
@@ -362,7 +359,6 @@ export default {
           themeSelect['--prev-MenuActiveColor'] = '#fff';
         } else if (val == 'theme-7') {
           themeSelect['--prev-bg-menuBar'] = '#282c34';
-          themeSelect['--prev-bg-menu-hover-ba-color'] = '#feedeb';
           themeSelect['--prev-bg-topBar'] = '#fff';
           themeSelect['--prev-bg-topBarColor'] = '#282c34';
           themeSelect['--prev-color-primary'] = '#f34d37';

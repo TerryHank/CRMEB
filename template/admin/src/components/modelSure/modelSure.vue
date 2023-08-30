@@ -9,8 +9,8 @@
       <p v-if="delfromData.info !== undefined">{{ `${delfromData.info}` }}</p>
     </div>
     <div slot="footer" class="acea-row row-right">
-      <el-button type="warning" :loading="modal_loading" @click="ok">确定</el-button>
       <el-button type="primary" @click="cancel">取消</el-button>
+      <el-button type="warning" @click="ok">确定</el-button>
     </div>
   </el-dialog>
 </template>

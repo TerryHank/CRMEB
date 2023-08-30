@@ -111,7 +111,7 @@
     <el-dialog :visible.sync="modals" title="备注" :close-on-click-modal="false" width="540px">
       <el-input v-model="mark_msg.mark" type="textarea" :rows="4" placeholder="请输入备注" />
       <span slot="footer" class="dialog-footer">
-        <el-button type="primary" :loading="modal_loading" @click.prevent="oks">确定</el-button>
+        <el-button type="primary" @click.prevent="oks">确定</el-button>
       </span>
     </el-dialog>
   </div>

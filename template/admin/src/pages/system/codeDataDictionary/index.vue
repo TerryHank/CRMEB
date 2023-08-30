@@ -80,9 +80,9 @@
           <el-form-item label="数据值：">
             <el-input class="mr10" v-model="item.value" placeholder="value" style="width: 150px" />
           </el-form-item>
-          <div style="display: inline-block;margin-top: 10px">
-            <i v-if="index == optionsList.length - 1" style="font-size: 16px;cursor: pointer" class="el-icon-circle-plus-outline add" @click="addOneOptions" />
-            <i v-if="index > 0" style="font-size: 16px;margin-left: 5px;cursor: pointer" class="el-icon-remove-outline add" @click="delOneOptions(index)" />
+          <div style="display: inline-block;margin-bottom: 16px">
+            <i v-if="index == optionsList.length - 1"  class="el-icon-circle-plus-outline add" title="新增" @click="addOneOptions" />
+            <i v-if="index > 0"  class="el-icon-remove-outline delete" title="删除" @click="delOneOptions(index)" />
           </div>
         </div>
         </el-form>
@@ -225,6 +225,22 @@ export default {
 };
 </script>
 
-<style scoped lang="stylus">
-
+<style lang="scss" scoped>
+.options-list {
+  .item {
+    display: flex;
+    align-items: center;
+    .add {
+      font-size: 18px;
+      cursor: pointer;
+      margin-right: 5px;
+      // color: #2d8cf0;
+    }
+    .delete {
+      font-size: 18px;
+      cursor: pointer;
+      color: #fb0144;
+    }
+  }
+}
 </style>

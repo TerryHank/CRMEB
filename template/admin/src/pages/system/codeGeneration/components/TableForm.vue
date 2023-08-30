@@ -33,7 +33,7 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column label="字段名称" min-width="100">
+        <el-table-column label="字段名称" min-width="120">
           <template slot-scope="scope">
             <el-input
               :disabled="disabledInput(scope.$index)"
@@ -54,7 +54,7 @@
             </el-select>
           </template>
         </el-table-column>
-        <el-table-column label="长度" min-width="130">
+        <el-table-column label="长度" min-width="80">
           <template slot-scope="scope">
             <el-input
               v-if="scope.row.field_type !== 'enum'"
@@ -127,17 +127,17 @@
             </el-select>
           </template>
         </el-table-column>
-        <el-table-column label="列表" width="60">
+        <el-table-column label="列表" width="50">
           <template slot-scope="scope">
             <el-checkbox v-model="scope.row.is_table" :disabled="disabledInput(scope.$index)"></el-checkbox>
           </template>
         </el-table-column>
-        <el-table-column label="必填" width="60">
+        <el-table-column label="必填" width="50">
           <template slot-scope="scope">
             <el-checkbox v-model="scope.row.required" :disabled="disabledInput(scope.$index)"></el-checkbox>
           </template>
         </el-table-column>
-        <el-table-column label="索引" width="60">
+        <el-table-column label="索引" width="50">
           <template slot-scope="scope">
             <el-checkbox v-model="scope.row.index" :disabled="disabledInput(scope.$index)"></el-checkbox>
           </template>
@@ -179,6 +179,7 @@
           <template slot-scope="scope">
             <el-cascader
               clearable
+              filterable
               v-model="scope.row.hasOne"
               :disabled="disabledInput(scope.$index)"
               :options="associationTable"

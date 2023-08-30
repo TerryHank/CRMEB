@@ -20,7 +20,7 @@
           <i class="el-icon-bell" :title="$t('message.user.title4')"></i>
         </el-badge>
         <transition name="el-zoom-in-top" slot="content">
-          <UserNews v-show="isShowUserNewsPopover" @haveNews="initIsDot" />
+          <UserNews :vm="this" v-show="isShowUserNewsPopover" @haveNews="initIsDot"></UserNews>
         </transition>
       </el-tooltip>
     </div>

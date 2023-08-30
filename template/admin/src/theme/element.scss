@@ -379,3 +379,8 @@ input::-webkit-outer-spin-button {
     border-color: var(--prev-color-primary-light-3) !important;
   }
 }
+
+// loading
+.vxe-loading > .vxe-loading--chunk {
+  color: var(--prev-color-primary) !important;
+}

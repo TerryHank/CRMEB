@@ -230,37 +230,37 @@ export default {
       ],
       cardLists: [
         {
-          col: 6,
+          col: 4,
           count: 0,
           name: '活动参与人数（人）',
           className: 'iconcanyurenshu',
         },
         {
-          col: 6,
+          col: 4,
           count: 0,
           name: '砍价人数（人）',
           className: 'iconxiadanrenshu',
         },
         {
-          col: 6,
+          col: 4,
           count: 0,
           name: '发起砍价数',
           className: 'icontuiguangrenshu',
         },
         {
-          col: 6,
+          col: 4,
           count: 0,
           name: '砍价成功数',
           className: 'iconkanjiachenggong',
         },
         {
-          col: 6,
+          col: 4,
           count: 0,
           name: '支付订单额（元）',
           className: 'iconzhifudingdan',
         },
         {
-          col: 6,
+          col: 4,
           count: 0,
           name: '支付人数（人）',
           className: 'iconzhifurenshu',

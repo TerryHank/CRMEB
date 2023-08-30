@@ -136,19 +136,19 @@ export default {
       },
       cardLists: [
         {
-          col: 6,
+          col: 8,
           count: 0,
           name: '当前余额',
           className: 'iconyuexiaohaojine',
         },
         {
-          col: 6,
+          col: 8,
           count: 0,
           name: '累计余额',
           className: 'iconyuechongzhi',
         },
         {
-          col: 6,
+          col: 8,
           count: 0,
           name: '累计消耗余额',
           className: 'iconyuexiaohaojine',

@@ -77,10 +77,15 @@
         no-userFrom-text="暂无数据"
         no-filtered-userFrom-text="暂无筛选结果"
       >
-        <el-table-column label="订单号" min-width="150">
+        <el-table-column label="退款订单号" min-width="150">
           <template slot-scope="scope">
             <span v-text="scope.row.order_id" style="display: block"></span>
             <span v-show="scope.row.is_del === 1" style="color: #ed4014; display: block">用户已删除</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="原订单号" min-width="150">
+          <template slot-scope="scope">
+            <span v-text="scope.row.store_order_order_id" style="display: block"></span>
           </template>
         </el-table-column>
         <el-table-column label="商品信息" min-width="250">
@@ -140,6 +145,11 @@
               <div>单号：{{ scope.row.refund_express }}</div>
             </div>
             <div v-else-if="scope.row.refund_type == 6">已退款</div>
+          </template>
+        </el-table-column>
+        <el-table-column label="订单状态" min-width="120">
+          <template slot-scope="scope">
+            <span>{{ scope.row.store_order_status }}</span>
           </template>
         </el-table-column>
         <el-table-column label="退款信息" min-width="120">

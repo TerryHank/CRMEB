@@ -33803,14 +33803,14 @@ CREATE TABLE IF NOT EXISTS `eb_system_config_tab` (
   `type` int(2) NOT NULL DEFAULT '0' COMMENT '配置类型',
   `sort` int(11) NOT NULL DEFAULT '0' COMMENT '排序',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=128 DEFAULT CHARSET=utf8 COMMENT='配置分类表';
+) ENGINE=InnoDB AUTO_INCREMENT=130 DEFAULT CHARSET=utf8 COMMENT='配置分类表';
 
 --
 -- 转存表中的数据 `eb_system_config_tab`
 --
 
 INSERT INTO `eb_system_config_tab` (`id`, `pid`, `title`, `eng_title`, `status`, `info`, `icon`, `type`, `sort`) VALUES
-(1, 0, '基础配置', 'basics', 1, 0, 'ios-settings', 0, 0),
+(1, 129, '基础配置', 'basics', 1, 0, 'ios-settings', 0, 0),
 (2, 78, '公众号配置(H5)', 'wechat', 1, 0, 'ios-chatbubbles', 3, 0),
 (4, 23, '微信支付配置', 'pay', 1, 0, 'ios-chatbubbles', 3, 0),
 (7, 78, '小程序配置', 'routine', 1, 0, 'logo-android', 3, 0),
@@ -33830,7 +33830,7 @@ INSERT INTO `eb_system_config_tab` (`id`, `pid`, `title`, `eng_title`, `status`,
 (66, 65, '电子面单配置', 'electronic_sheet', 1, 0, '', 3, 0),
 (67, 100, '付费会员配置', 'member_card', 2, 0, '', 3, 2),
 (69, 0, '客服配置', 'kefu_config', 1, 0, '', 3, 0),
-(70, 0, '分享配置', 'share_index_config', 1, 0, '', 0, 0),
+(70, 129, '分享配置', 'share_index_config', 1, 0, '', 0, 0),
 (71, 113, '售后退款配置', 'refund_config', 1, 0, '', 3, 0),
 (72, 9, '分销模式', 'brokerage_type', 1, 0, '', 3, 0),
 (73, 9, '返佣设置', 'brokerage_set', 1, 0, '', 3, 0),
@@ -33859,7 +33859,7 @@ INSERT INTO `eb_system_config_tab` (`id`, `pid`, `title`, `eng_title`, `status`,
 (103, 102, '基础配置', 'out_basic', 1, 0, '', 3, 0),
 (104, 102, '推送配置', 'out_push', 1, 0, '', 3, 0),
 (105, 100, '新用户设置', 'new_user_setting', 1, 0, '', 3, 0),
-(106, 0, '翻译配置', 'online_translation', 1, 0, '', 3, 0),
+(106, 129, '翻译配置', 'online_translation', 1, 0, '', 3, 0),
 (107, 21, '飞鹅云配置', 'fey_config', 1, 0, '', 3, 0),
 (108, 23, '通联支付', 'allinpay', 1, 0, '', 3, 0),
 (109, 23, '基础配置', 'pay_basic', 1, 0, '', 3, 100),
@@ -33873,12 +33873,13 @@ INSERT INTO `eb_system_config_tab` (`id`, `pid`, `title`, `eng_title`, `status`,
 (117, 113, '自动评价配置', 'auto_reviews_config', 1, 0, '', 3, 0),
 (119, 113, '到店自提配置', 'self_mention_config', 1, 0, '', 3, 0),
 (120, 113, '警戒库存配置', 'store_stock_config', 1, 0, '', 3, 0),
-(122, 0, 'LOGO配置', 'site_logo_config', 1, 0, '', 0, 0),
-(123, 0, '统计配置', 'statistics_config', 1, 0, '', 0, 0),
-(124, 0, '地图配置', 'map_config', 1, 0, '', 0, 0),
-(125, 0, '备案配置', 'beian_config', 1, 0, '', 0, 0),
+(122, 129, 'LOGO配置', 'site_logo_config', 1, 0, '', 0, 0),
+(123, 129, '统计配置', 'statistics_config', 1, 0, '', 0, 0),
+(124, 129, '地图配置', 'map_config', 1, 0, '', 0, 0),
+(125, 129, '备案配置', 'beian_config', 1, 0, '', 0, 0),
 (126, 100, '用户签到配置', 'user_sign_config', 0, 0, '', 3, 0),
-(128, 0, '登录配置', 'login_config', 1, 0, '', 0, 0);
+(128, 129, '登录配置', 'login_config', 1, 0, '', 0, 0),
+(129, 0, '系统配置', 'system_config', 1, 0, '', 0, 0);
 
 -- --------------------------------------------------------
 
@@ -47418,7 +47419,7 @@ INSERT INTO `eb_system_menus` (`id`, `pid`, `icon`, `menu_name`, `module`, `cont
 (19, 14, '', '角色管理', 'admin', 'setting.system_role', 'index', '', '', '[]', 1, 1, 1, 1, '/setting/system_role/index', '', 1, 'setting', 0, 'setting-system-role', 0, '角色管理'),
 (20, 14, '', '管理员列表', 'admin', 'setting.system_admin', 'index', '', '', '[]', 1, 1, 1, 1, '/setting/system_admin/index', '', 1, 'setting', 0, 'setting-system-list', 0, '管理员列表'),
 (21, 14, '', '权限设置', 'admin', 'setting.system_menus', 'index', '', '', '[]', 1, 1, 1, 1, '/setting/system_menus/index', '12/14', 1, 'setting', 1, 'setting-system-menus', 0, '菜单管理'),
-(23, 12, '', '系统设置', 'admin', 'setting.system_config', 'index', '', '', '[]', 10, 1, 1, 1, '/setting/system_config', '', 1, 'setting', 0, 'setting-system-config', 0, '系统设置'),
+(23, 12, '', '系统设置', 'admin', 'setting.system_config', 'index', '', '', '[]', 10, 1, 1, 1, '/setting/system_config/2/129', '12', 1, 'setting', 1, 'setting-system-config', 0, '系统设置'),
 (25, 0, 's-check', '维护', 'admin', 'system', '', '', '', '[]', 0, 1, 1, 1, '/system', '', 1, 'setting', 1, 'admin-system', 0, '维护'),
 (26, 0, 's-promotion', '分销', 'admin', 'agent', '', '', '', '[]', 104, 1, 1, 1, '/agent', '', 1, 'user', 1, 'admin-agent', 0, '分销'),
 (27, 0, 's-marketing', '营销', 'admin', 'marketing', '', '', '', '[]', 110, 1, 1, 1, '/marketing', '', 1, 'home', 1, 'admin-marketing', 0, '营销'),

@@ -78,7 +78,7 @@
     <el-dialog :visible.sync="modals3" title="聊天记录" width="720px">
       <div v-if="isChat" class="modelBox">
         <el-table
-          :loading="loading3"
+          v-loading="loading3"
           highlight-current-row
           no-userFrom-text="暂无数据"
           no-filtered-userFrom-text="暂无筛选结果"
@@ -115,7 +115,7 @@
       <div v-if="!isChat">
         <el-button type="primary" @click="isChat = true">返回聊天记录</el-button>
         <el-table
-          :loading="loading5"
+          v-loading="loading5"
           highlight-current-row
           no-userFrom-text="暂无数据"
           class="mt14"

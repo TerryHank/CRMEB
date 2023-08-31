@@ -45,7 +45,7 @@
       <el-table
         ref="table"
         :data="tabList"
-        :loading="loading"
+        v-loading="loading"
         empty-text="暂无数据"
         @on-sort-change="sortChanged"
         class="mt14"

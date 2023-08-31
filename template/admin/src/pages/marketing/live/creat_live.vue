@@ -176,8 +176,7 @@
         <el-row :gutter="24">
           <el-col v-bind="grid" :span="24">
             <el-button :loading="loading" type="primary" style="margin-left: 99px" @click="handleSubmit('formItem')">
-              <span v-if="!loading">提交</span>
-              <span v-else>提交中...</span>
+              提交
             </el-button>
             <!-- <el-button
               type="primary"

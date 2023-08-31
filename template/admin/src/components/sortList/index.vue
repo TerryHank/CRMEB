@@ -29,7 +29,7 @@
       
       max-height="400"
       :data="tableList"
-      :loading="loading"
+      v-loading="loading"
       @select="selectionGood"
     >
       <el-table-column type="selection" width="55"> </el-table-column>

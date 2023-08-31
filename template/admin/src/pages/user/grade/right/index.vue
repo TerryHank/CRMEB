@@ -6,7 +6,7 @@
     <el-card :bordered="false" shadow="never" class="ivu-mt">
       <el-table
         :data="tbody"
-        :loading="loading"
+        v-loading="loading"
         highlight-current-row
         no-userFrom-text="暂无数据"
         no-filtered-userFrom-text="暂无筛选结果"

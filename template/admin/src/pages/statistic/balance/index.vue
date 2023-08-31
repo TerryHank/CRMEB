@@ -36,7 +36,7 @@
             v-show="!echartLeft"
             ref="selection"
             :data="tabList"
-            :loading="loading"
+            v-loading="loading"
             empty-text="暂无数据"
             highlight-current-row
           >

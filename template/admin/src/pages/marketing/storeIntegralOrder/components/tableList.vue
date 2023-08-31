@@ -3,7 +3,7 @@
     <el-table
       :data="orderList"
       ref="table"
-      :loading="loading"
+      v-loading="loading"
       highlight-current-row
       empty-text="暂无数据"
       @select="selectAll"

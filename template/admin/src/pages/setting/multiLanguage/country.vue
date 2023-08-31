@@ -36,7 +36,7 @@
         ref="table"
         :data="tabList"
         class="ivu-mt mt14"
-        :loading="loading"
+        v-loading="loading"
         empty-text="暂无数据"
       >
         <el-table-column label="编号" min-width="100">

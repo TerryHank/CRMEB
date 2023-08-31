@@ -55,7 +55,7 @@
               :data="sginList.list"
               ref="table"
               class="mt14"
-              :loading="loading"
+              v-loading="loading"
               highlight-current-row
               no-userFrom-text="暂无数据"
               no-filtered-userFrom-text="暂无筛选结果"

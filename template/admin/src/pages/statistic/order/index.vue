@@ -76,7 +76,7 @@
             v-show="!echartRight"
             ref="selection"
             :data="tabList2"
-            :loading="loading2"
+            v-loading="loading2"
             empty-text="暂无数据"
             highlight-current-row
           >

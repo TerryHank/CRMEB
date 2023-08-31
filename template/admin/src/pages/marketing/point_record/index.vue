@@ -46,7 +46,7 @@
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never" class="mt16">
-      <el-table ref="table" :data="tabList" class="ivu-mt" :loading="loading" empty-text="暂无数据">
+      <el-table ref="table" :data="tabList" class="ivu-mt" v-loading="loading" empty-text="暂无数据">
         <el-table-column label="ID" min-width="50">
           <template slot-scope="scope">
             <div>{{ scope.row.id }}</div>

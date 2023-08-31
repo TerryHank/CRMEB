@@ -32,7 +32,7 @@
             :data="userLists"
             ref="table"
             class="mt14"
-            :loading="loading"
+            v-loading="loading"
             highlight-current-row
             no-formValidate-text="暂无数据"
             no-filtered-formValidate-text="暂无筛选结果"

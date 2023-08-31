@@ -54,7 +54,7 @@
         :data="tableList"
         ref="table"
         class="mt14"
-        :loading="loading"
+        v-loading="loading"
         highlight-current-row
         no-userFrom-text="暂无数据"
         no-filtered-userFrom-text="暂无筛选结果"
@@ -155,7 +155,7 @@
       <el-table
         :data="receiveList"
         ref="table"
-        :loading="loading2"
+        v-loading="loading2"
         highlight-current-row
         height="500"
         no-userFrom-text="暂无数据"

@@ -45,7 +45,7 @@
       </div>
     </el-card>
     <el-card :bordered="false" shadow="never">
-      <el-table ref="table" :data="tabList" :loading="loading" empty-text="暂无数据">
+      <el-table ref="table" :data="tabList" v-loading="loading" empty-text="暂无数据">
         <el-table-column label="ID" width="50">
           <template slot-scope="scope">
             <span>{{ scope.row.id }}</span>

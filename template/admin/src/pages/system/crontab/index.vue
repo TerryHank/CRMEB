@@ -10,7 +10,7 @@
       </template>
     </el-alert>
     <el-button type="primary" @click="addTask" class="mt14">添加定时任务</el-button>
-    <el-table :data="tableData" :loading="loading" class="ivu-mt">
+    <el-table :data="tableData" v-loading="loading" class="ivu-mt">
       <el-table-column label="标题" min-width="150">
         <template slot-scope="scope">
           <span>{{ scope.row.name }}</span>

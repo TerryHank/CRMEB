@@ -50,7 +50,7 @@
           <el-button type="primary" @click="add">添加语句</el-button>
         </el-col>
       </el-row>
-      <el-table ref="table" :data="tabList" class="ivu-mt" :loading="loading" empty-text="暂无数据">
+      <el-table ref="table" :data="tabList" class="ivu-mt" v-loading="loading" empty-text="暂无数据">
         <el-table-column label="编号" width="80">
           <template slot-scope="scope">
             <span>{{ scope.row.id }}</span>

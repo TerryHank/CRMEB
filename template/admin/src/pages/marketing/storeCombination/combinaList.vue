@@ -40,7 +40,7 @@
     <el-card :bordered="false" shadow="never" class="ivu-mt">
       <el-table
         :data="tableList"
-        :loading="loading"
+        v-loading="loading"
         highlight-current-row
         no-userFrom-text="暂无数据"
         no-filtered-userFrom-text="暂无筛选结果"
@@ -111,7 +111,7 @@
       <el-table
         ref="selection"
         :data="tabList3"
-        :loading="loading2"
+        v-loading="loading2"
         empty-text="暂无数据"
         highlight-current-row
         max-height="600"

@@ -975,6 +975,21 @@ class StoreOrderDao extends BaseDao
     }
 
     /**
+     * 砍价订单统计数量
+     * @param $id
+     * @param $where
+     * @return int
+     * @throws \ReflectionException
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/31
+     */
+    public function bargainStatisticsOrderCount($id, $where)
+    {
+        return $this->search($where)->where('bargain_id', $id)->count();
+    }
+
+    /**
      * 拼团订单统计
      * @param $id
      * @param $where
@@ -993,16 +1008,62 @@ class StoreOrderDao extends BaseDao
             })->field(['uid', 'order_id', 'real_name', 'status', 'pay_price', 'total_num', 'add_time', 'pay_time', 'paid'])->order('add_time desc')->select()->toArray();
     }
 
+    /**
+     * 拼团订单统计数量
+     * @param $id
+     * @param $where
+     * @param int $page
+     * @param int $limit
+     * @return int
+     * @throws \ReflectionException
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/31
+     */
+    public function combinationStatisticsCount($id, $where)
+    {
+        return $this->search($where)->where('combination_id', $id)->count();
+    }
+
+    /**
+     * 查找待收货的子订单
+     * @param int $pid
+     * @return array
+     * @throws \think\db\exception\DataNotFoundException
+     * @throws \think\db\exception\DbException
+     * @throws \think\db\exception\ModelNotFoundException
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/31
+     */
     public function getSubOrderNotSendList(int $pid)
     {
         return $this->getModel()->where('pid', $pid)->where('status', 1)->select()->toArray();
     }
 
+    /**
+     * 判断订单是否全部发货
+     * @param int $pid
+     * @param int $order_id
+     * @return int
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/31
+     */
     public function getSubOrderNotSend(int $pid, int $order_id)
     {
         return $this->getModel()->where('pid', $pid)->where('status', 0)->where('id', '<>', $order_id)->count();
     }
 
+    /**
+     * 判断是否存在子未收货子订单
+     * @param int $pid
+     * @param int $order_id
+     * @return int
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/31
+     */
     public function getSubOrderNotTake(int $pid, int $order_id)
     {
         return $this->getModel()->where('pid', $pid)->where('status', 1)->where('id', '<>', $order_id)->count();

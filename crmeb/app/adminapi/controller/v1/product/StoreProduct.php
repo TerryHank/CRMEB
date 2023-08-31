@@ -41,7 +41,11 @@ class StoreProduct extends AuthController
      */
     public function type_header()
     {
-        $list = $this->service->getHeader();
+        $where = $this->request->getMore([
+            ['store_name', ''],
+            ['cate_id', ''],
+        ]);
+        $list = $this->service->getHeader($where);
         return app('json')->success(compact('list'));
     }
 

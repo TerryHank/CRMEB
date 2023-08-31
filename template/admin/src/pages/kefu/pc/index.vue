@@ -146,7 +146,7 @@
         </div>
       </div>
       <!-- 用户标签 -->
-      <el-dialog :visible.sync="isMsg" class="none-radius isMsgbox" width="720px">
+      <el-dialog :visible.sync="isMsg" title="客服话术" class="none-radius isMsgbox" width="720px">
         <msgWindow v-if="isMsg" @close="msgClose" @activeTxt="activeTxt"></msgWindow>
       </el-dialog>
       <!-- 商品弹窗 -->
@@ -738,7 +738,7 @@ export default {
 
                   .more {
                     font-size: 12px;
-                    color: #1890FF;
+                    color: var(--prev-color-primary);
                   }
                 }
 

@@ -74,7 +74,7 @@ export default {
             content ' ';
             width 2px;
             height 14px;
-            background-color #1890FF;
+            background-color var(--prev-color-primary);
             left:0;
             top:3px;
         }
@@ -103,10 +103,10 @@ export default {
             }
             &.on{
                 .pictrue{
-                    border: 2px solid #1890FF;
+                    border: 2px solid var(--prev-color-primary);
                 }
                 .name{
-                    color #1890FF;
+                    color var(--prev-color-primary);
                 }
             }
         }

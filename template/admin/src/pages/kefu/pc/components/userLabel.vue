@@ -107,7 +107,7 @@ export default {
             font-size 12px
             &.on
                 color #fff
-                background #1890FF
+                background var(--prev-color-primary)
     .footer
         display flex
         justify-content flex-end

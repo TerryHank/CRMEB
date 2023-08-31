@@ -448,7 +448,7 @@ export default {
     margin-left 14px
     font-size: 12px;
     font-weight: 400;
-    color: #1890FF;
+    color: var(--prev-color-primary);
     cursor pointer
 }
 .uploadCont /deep/ .el-upload--picture-card, /deep/ .el-upload-list--picture-card .el-upload-list__item{

@@ -13,7 +13,7 @@
         >
       </div>
       <div class="search-box">
-        <el-input placeholder="搜索快捷回复" style="width: 100%" v-model="searchTxt"/>
+        <el-input placeholder="搜索快捷回复" style="width: 100%" v-model="searchTxt" />
       </div>
     </div>
     <div class="main">
@@ -477,7 +477,6 @@ export default {
 
 <style lang="stylus" scoped>
 .head {
-  padding: 15px 14px 0;
 
   .tab-bar {
     display: flex;
@@ -522,8 +521,8 @@ export default {
 
       &.on {
         background: #F0FAFE;
-        color: #1890FF;
-        border-right: 2px solid #1890FF;
+        color: var(--prev-color-primary);
+        border-right: 2px solid var(--prev-color-primary);
 
         .iconDot {
           z-index: 1;

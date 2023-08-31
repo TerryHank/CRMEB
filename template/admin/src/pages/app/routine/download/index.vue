@@ -199,7 +199,7 @@ export default {
 .line {
   width: 3px;
   height: 16px;
-  background-color: #1890FF;
+  background-color: var(--prev-color-primary);
   margin-right: 11px;
 }
 

@@ -274,7 +274,7 @@ export default {
 
   .add {
     font-size: 12px;
-    color: #1890ff;
+    color: var(--prev-color-primary);
     padding: 0 12px;
     cursor: pointer;
   }
@@ -412,7 +412,7 @@ export default {
   padding: 0 0 13px 0;
   font-weight: bold;
   font-size: 15px;
-  border-left: 2px solid #1890FF;
+  border-left: 2px solid var(--prev-color-primary);
   height: 23px;
   padding-left: 10px;
 }
@@ -431,7 +431,7 @@ export default {
   width: 100%;
 
   .save {
-    background-color: #1890FF;
+    background-color: var(--prev-color-primary);
     color: #FFFFFF;
     width: 71px;
     height: 30px;

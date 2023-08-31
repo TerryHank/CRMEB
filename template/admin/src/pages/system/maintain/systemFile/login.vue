@@ -126,13 +126,13 @@ export default {
 }
 .page-account-top-tit{
   font-size:30px;
-  color:#1890FF;
+  color:var(--prev-color-primary);
   font-weight:500;
 }
 
 .page-account-other{
   text-align:center;
-  color:#1890FF;
+  color:var(--prev-color-primary);
   font-size:12px;
   span{
     cursor: pointe;

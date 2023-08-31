@@ -811,7 +811,7 @@ export default {
 <style scoped lang="stylus">
 /deep/.ivu-tree-title-selected, /deep/.ivu-tree-title-selected:hover, /deep/.ivu-tree-title:hover {
   background-color: unset;
-  color: #1890FF;
+  color: var(--prev-color-primary);
 }
 
 /deep/.ivu-table-cell-tree {
@@ -990,7 +990,7 @@ export default {
     .ok {
       width: 70px;
       height: 32px;
-      background: #1890FF;
+      background: var(--prev-color-primary);
       border-radius: 2px;
       font-size: 14px;
       color: #FFFFFF;

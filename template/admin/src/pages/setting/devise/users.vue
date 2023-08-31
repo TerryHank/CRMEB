@@ -793,7 +793,7 @@ export default {
         position: absolute;
         width: 2px;
         height: 14px;
-        background: #1890FF;
+        background: var(--prev-color-primary);
         top: 50%;
         margin-top: -7px;
         left: -8px;

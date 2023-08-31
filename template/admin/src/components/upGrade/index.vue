@@ -55,11 +55,11 @@ export default {
     color: #000;
   }
   .upgrade .header .v{
-    color: #1890FF;
+    color: var(--prev-color-primary);
     margin-left: 10px;
   }
   .upgrade .header .num{
-    color: #1890FF;
+    color: var(--prev-color-primary);
     font-size: 24px;
   }
   .upgrade .header .info{
@@ -145,18 +145,18 @@ export default {
     color #DDDCDD;
   }
   .upgrade .contentTime .on .ivu-timeline-item-head-custom{
-    color #1890FF;
+    color var(--prev-color-primary);
     font-size 18px;
   }
   .upgrade .contentTime .on .ivu-collapse > .ivu-collapse-item > .ivu-collapse-header{
-    color #1890FF;
+    color var(--prev-color-primary);
   }
   .upgrade .contentTime .off .ivu-timeline-item-head-custom{
-    color #1890FF;
+    color var(--prev-color-primary);
     font-size 18px;
   }
   .upgrade .contentTime .off .time{
-    color #1890FF;
+    color var(--prev-color-primary);
   }
   /deep/.ivu-modal-header {
     padding: 0;

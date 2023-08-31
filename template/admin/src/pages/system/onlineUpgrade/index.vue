@@ -724,7 +724,7 @@ export default {
   flex-wrap: nowrap;
 }
 .upgrade .contentTime .on:first-child .ivu-timeline-item-head-custom {
-  color: #1890FF;
+  color: var(--prev-color-primary);
   font-size: 18px;
 }
 /deep/ .ivu-collapse > .ivu-collapse-item > .ivu-collapse-header{
@@ -732,24 +732,24 @@ export default {
 
 }
 .upgrade .contentTimed .on .ivu-collapse > .ivu-collapse-item > .ivu-collapse-header {
-  color: #1890FF;
+  color: var(--prev-color-primary);
 }
 
 .on:first-child .ivu-collapse-header {
-  color: #1890FF !important;
+  color: var(--prev-color-primary) !important;
 }
 
 .upgrade .contentTime .off:first-child .ivu-timeline-item-head-custom {
-  color: #1890FF;
+  color: var(--prev-color-primary);
   font-size: 18px;
 }
 
 .off:first-child .ivu-collapse-header {
-  color: #1890FF !important;
+  color: var(--prev-color-primary) !important;
 }
 
 .off:first-child .time {
-  color: #1890FF !important;
+  color: var(--prev-color-primary) !important;
 }
 
 .header-modal {

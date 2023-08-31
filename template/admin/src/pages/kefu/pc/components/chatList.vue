@@ -320,9 +320,9 @@ export default {
                 transform translateX(-50%)
                 height 2px
                 width 100%
-                background #1890FF
+                background var(--prev-color-primary)
             &.active
-                color #1890FF
+                color var(--prev-color-primary)
                 &:after
                     display block
 
@@ -341,7 +341,7 @@ export default {
         cursor pointer
         &.active
             background #EFF0F1
-            border-left 3px solid #1890FF
+            border-left 3px solid var(--prev-color-primary)
         .avatar
             position relative
             width 40px

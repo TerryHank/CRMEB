@@ -3405,7 +3405,7 @@ export default {
   margin-top: 12px;
   font-size: 13px;
   font-weight: 400;
-  color: #1890FF;
+  color: var(--prev-color-primary);
 
   .btn {
     cursor: pointer;

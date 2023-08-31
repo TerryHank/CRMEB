@@ -111,12 +111,12 @@ export default {
 
 .page-account-top-tit {
   font-size: 21px;
-  color: #1890FF;
+  color: var(--prev-color-primary);
 }
 
 .page-account-other {
   text-align: center;
-  color: #1890FF;
+  color: var(--prev-color-primary);
   font-size: 12px;
 
   span {

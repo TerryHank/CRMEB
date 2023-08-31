@@ -22,7 +22,6 @@
             @change="changeStatus"
             class="form_content_width"
           >
-            <el-option value="0" label="未支付"></el-option>
             <el-option value="1" label="待发货"></el-option>
             <el-option value="2" label="待收货"></el-option>
             <el-option value="3" label="待评价"></el-option>

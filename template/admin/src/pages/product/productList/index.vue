@@ -664,7 +664,7 @@ export default {
     },
     // 获取商品表单头数量
     goodHeade() {
-      getGoodHeade()
+      getGoodHeade({ cate_id: this.artFrom.cate_id, store_name: this.artFrom.store_name })
         .then((res) => {
           this.headeNum = res.data.list;
         })
@@ -720,6 +720,7 @@ export default {
     // 表格搜索
     userSearchs() {
       this.artFrom.page = 1;
+      this.goodHeade();
       this.getDataList();
     },
     // 上下架

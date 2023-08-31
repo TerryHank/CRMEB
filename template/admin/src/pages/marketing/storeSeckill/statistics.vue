@@ -14,7 +14,7 @@
         label-position="right"
         @submit.native.prevent
         inline
-        ><el-form-item v-if="type == 0" label="订单状态：" label-for="status">
+        ><el-form-item v-if="type == 1" label="订单状态：" label-for="status">
           <el-select
             v-model="pagination.status"
             clearable

@@ -195,7 +195,7 @@ CONTENT;
                             $tab = $this->tab(2);
                             foreach ($item['options'] as $option) {
                                 $optionContentVue[] = <<<CONTENT
-$tab<el-option value="$option[value]" label="$option[name]"></el-option>
+$tab<el-option value="$option[value]" label="$option[label]"></el-option>
 CONTENT;
                             }
                         }

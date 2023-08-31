@@ -11,14 +11,14 @@
             @submit.native.prevent
         >
           <template v-for="item in search">
-            <el-form-item :label="item.name" label-for="name" v-if="item.type =='input'">
+            <el-form-item :label="item.name" label-for="name" v-if="item.type === 'input'">
               <el-input
                   v-model="from[item.field]"
                   :placeholder="'请输入'+item.name"
                   class="form_content_width"
               />
             </el-form-item>
-            <el-form-item :label="item.name" v-else-if="item.type = 'date-picker'">
+            <el-form-item :label="item.name" v-else-if="item.type === 'date-picker'">
               <el-date-picker
                   :editable="false"
                   clearabl
@@ -32,7 +32,7 @@
                   style="width:250px;"
               ></el-date-picker>
             </el-form-item>
-            <el-form-item :label="item.name" :label-for="item.field" v-else-if="item.type = 'select'">
+            <el-form-item :label="item.name" :label-for="item.field" v-else-if="item.type === 'select'">
               <el-select
                   v-model="from[item.field]"
                   placeholder="请选择"

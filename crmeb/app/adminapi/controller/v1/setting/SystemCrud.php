@@ -332,6 +332,7 @@ class SystemCrud extends AuthController
             $item['default_comment'] = $item['comment'];
             $item['default_default'] = $item['default'];
             $item['default_default_type'] = $item['default_type'] ?? '1';
+            $item['default_type'] = $item['default_type'] ?? '1';
             $item['is_table'] = !!$item['is_table'];
             $item['required'] = !!$item['required'];
             $item['index'] = isset($item['index']) && !!$item['index'];

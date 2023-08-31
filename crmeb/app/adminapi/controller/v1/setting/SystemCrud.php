@@ -103,7 +103,7 @@ class SystemCrud extends AuthController
                 return app('json')->fail('数据类型为枚举时,长度为数组类型');
             }
             //收集列表展示数据
-            if ($item['is_table'] && !in_array($item['field_type'], ['primaryKey', 'addSoftDelete', 'addSoftDelete'])) {
+            if ($item['is_table'] && !in_array($item['field_type'], ['primaryKey', 'addSoftDelete'])) {
                 if (isset($item['primaryKey']) && !$item['primaryKey']) {
                     $columnField[] = [
                         'field' => $item['field'],
@@ -295,7 +295,7 @@ class SystemCrud extends AuthController
             }
             $item['name'] = $item['path'];
             try {
-//                $item['content'] = file_get_contents($path, LOCK_EX);
+                $item['content'] = file_get_contents($path, LOCK_EX);
                 $data[$key] = $item;
             } catch (\Throwable $e) {
 

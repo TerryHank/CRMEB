@@ -14,7 +14,7 @@
         label-position="right"
         @submit.native.prevent
         inline
-        ><el-form-item label="订单状态：" label-for="status">
+        ><el-form-item v-if="type == 1" label="订单状态：" label-for="status">
           <el-select
             v-model="pagination.status"
             clearable
@@ -29,7 +29,7 @@
             <el-option value="4" label="交易完成"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="搜索：" label-for="title">
+        <el-form-item label="订单搜索：" label-for="title">
           <el-input
             clearable
             v-model="pagination.real_name"
@@ -41,7 +41,7 @@
           <el-button type="primary" @click="changeStatus">查询</el-button>
         </el-form-item>
       </el-form>
-      <el-tabs v-model="currentTab" @tab-click="onClickTab">
+      <el-tabs v-model="type" @tab-click="onClickTab">
         <el-tab-pane v-for="(item, index) in tabs" :label="item.label" :name="item.type" :key="index" />
       </el-tabs>
       <el-table
@@ -100,15 +100,15 @@ export default {
       total: 0,
       tabs: [
         {
-          type: 0,
+          type: '0',
           label: '活动参与人',
         },
         {
-          type: 1,
+          type: '1',
           label: '活动订单',
         },
       ],
-      currentTab: 0,
+      type: 0,
       loading: false,
       thead: [
         {

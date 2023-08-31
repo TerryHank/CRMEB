@@ -15,7 +15,7 @@
         @submit.native.prevent
         inline
       >
-        <el-form-item label="订单状态：" label-for="status">
+        <el-form-item v-if="type == 1" label="订单状态：" label-for="status">
           <el-select
             v-model="pagination.status"
             placeholder="请选择订单状态"
@@ -30,7 +30,7 @@
             <el-option value="4" label="交易完成"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="搜索：" label-for="title">
+        <el-form-item label="订单搜索：" label-for="title">
           <el-input
             v-model="pagination.real_name"
             :placeholder="type == 1 ? '请输入用户姓名|订单号|UID' : '请输入用户UID'"

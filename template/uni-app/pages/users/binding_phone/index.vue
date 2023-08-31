@@ -24,10 +24,10 @@
 		<view class="page-form">
 			<view class="item">
 				<input type='number' :placeholder='$t(`填写手机号码`)' placeholder-class='placeholder'
-					v-model="phone"></input>
+					v-model="phone" :maxlength="11"></input>
 			</view>
 			<view class="item acea-row row-between-wrapper">
-				<input type='number' :placeholder='$t(`填写验证码`)' placeholder-class='placeholder' class="codeIput"
+				<input type='number' :placeholder='$t(`填写验证码`)' placeholder-class='placeholder' :maxlength="6" class="codeIput"
 					v-model="captcha"></input>
 				<view class="line">
 

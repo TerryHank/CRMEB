@@ -109,8 +109,8 @@ export default {
     .dot {
       width: 28px;
       height: 28px;
-      background: #0256ff;
-      border: 1px solid #0256ff;
+      background: var(--prev-color-primary);
+      border: 1px solid var(--prev-color-primary);
       color: #fff;
     }
   }

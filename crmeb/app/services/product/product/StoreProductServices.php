@@ -68,20 +68,25 @@ class StoreProductServices extends BaseServices
 
     /**
      * 获取顶部标签
+     * @param array $where
      * @return array[]
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/31
      */
-    public function getHeader()
+    public function getHeader($where = [])
     {
+        $where['cate_id'] = $where['cate_id'] != '' ? app()->make(StoreCategoryServices::class)->getColumn(['pid' => $where['cate_id']], 'id') : [];
         //出售中的商品
-        $onsale = $this->dao->getCount(['type' => 1]);
+        $onsale = $this->dao->getCount($where + ['type' => 1]);
         //仓库中的商品
-        $forsale = $this->dao->getCount(['type' => 2]);
+        $forsale = $this->dao->getCount($where + ['type' => 2]);
         //已经售罄商品
-        $outofstock = $this->dao->getCount(['type' => 4]);
+        $outofstock = $this->dao->getCount($where + ['type' => 4]);
         //警戒库存商品
-        $policeforce = $this->dao->getCount(['type' => 5, 'store_stock' => sys_config('store_stock') > 0 ? sys_config('store_stock') : 2]);
+        $policeforce = $this->dao->getCount($where + ['type' => 5, 'store_stock' => sys_config('store_stock') > 0 ? sys_config('store_stock') : 2]);
         //回收站的商品
-        $recycle = $this->dao->getCount(['type' => 6]);
+        $recycle = $this->dao->getCount($where + ['type' => 6]);
         return [
             ['type' => 1, 'name' => '出售中的商品', 'count' => $onsale],
             ['type' => 2, 'name' => '仓库中的商品', 'count' => $forsale],

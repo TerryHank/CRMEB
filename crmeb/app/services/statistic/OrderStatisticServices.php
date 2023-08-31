@@ -28,6 +28,8 @@ class OrderStatisticServices extends BaseServices
      */
     public function getBasic($where)
     {
+        $time = explode('-', $where['time']);
+        if (count($time) != 2) throw new AdminException('请选择时间');
         /** @var StoreOrderServices $orderService */
         $orderService = app()->make(StoreOrderServices::class);
         $data['pay_price'] = $orderService->sum(['paid' => 1, 'pid' => 0, 'time' => $where['time']], 'pay_price', true);
@@ -45,7 +47,7 @@ class OrderStatisticServices extends BaseServices
     public function getTrend($where)
     {
         $time = explode('-', $where['time']);
-        if (count($time) != 2) throw new AdminException(100100);
+        if (count($time) != 2) throw new AdminException('请选择时间');
         $dayCount = bcadd(bcdiv(bcsub(strtotime($time[1]), strtotime($time[0])), '86400'), '1');
         $data = [];
         if ($dayCount == 1) {

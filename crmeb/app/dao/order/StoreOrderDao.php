@@ -941,6 +941,21 @@ class StoreOrderDao extends BaseDao
     }
 
     /**
+     * 秒杀订单统计总数
+     * @param $id
+     * @param $where
+     * @return int
+     * @throws \ReflectionException
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/31
+     */
+    public function seckillCount($id, $where)
+    {
+        return $this->search($where)->where('seckill_id', $id)->count();
+    }
+
+    /**
      * 砍价订单统计
      * @param $id
      * @param $where

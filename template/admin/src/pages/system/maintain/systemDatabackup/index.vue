@@ -73,7 +73,7 @@
             <el-table
               ref="selection"
               :data="tabList3"
-              :loading="loading2"
+              v-loading="loading2"
               empty-text="暂无数据"
               max-height="600"
               size="small"
@@ -125,7 +125,7 @@
           <el-table
             ref="selection"
             :data="tabList"
-            :loading="loading3"
+            v-loading="loading3"
             empty-text="暂无数据"
             highlight-current-row
             size="small"

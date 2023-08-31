@@ -42,7 +42,7 @@
       >
       <el-table
         :data="tableList"
-        :loading="loading"
+        v-loading="loading"
         highlight-current-row
         no-userFrom-text="暂无数据"
         no-filtered-userFrom-text="暂无筛选结果"

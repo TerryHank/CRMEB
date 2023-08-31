@@ -77,7 +77,7 @@
       <router-link :to="$routeProStr + '/finance/finance/commission'">
         <el-button type="primary">佣金记录</el-button>
       </router-link>
-      <el-table ref="table" :data="tabList" :loading="loading" empty-text="暂无数据" class="mt14">
+      <el-table ref="table" :data="tabList" v-loading="loading" empty-text="暂无数据" class="mt14">
         <el-table-column label="ID" width="80">
           <template slot-scope="scope">
             <span>{{ scope.row.id }}</span>

@@ -31,7 +31,7 @@
       <el-table
         ref="table"
         :data="tableList"
-        :loading="loading"
+        v-loading="loading"
         highlight-current-row
         :row-key="getRowKey"
         @selection-change="handleSelectRow"

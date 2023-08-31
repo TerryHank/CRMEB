@@ -56,7 +56,7 @@
     <cards-data :cardLists="cardLists" v-if="cardLists.length >= 0"></cards-data>
     <el-card :bordered="false" shadow="never">
       <el-button v-auth="['export-userRecharge']" class="mr" @click="exports">导出</el-button>
-      <el-table ref="table" :data="tabList" class="mt14" :loading="loading" empty-text="暂无数据"
+      <el-table ref="table" :data="tabList" class="mt14" v-loading="loading" empty-text="暂无数据"
         ><el-table-column label="ID" width="80">
           <template slot-scope="scope">
             <span>{{ scope.row.id }}</span>

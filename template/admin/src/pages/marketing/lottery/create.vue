@@ -381,9 +381,7 @@
               </el-form-item>
             </div>
             <el-form-item>
-              <el-button type="primary" class="submission" :loading="submitOpen" @click="next('formValidate')">
-                <div>提交</div>
-              </el-button>
+              <el-button type="primary" :loading="submitOpen" @click="next('formValidate')">提交</el-button>
             </el-form-item>
           </el-form>
         </el-col>

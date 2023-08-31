@@ -156,7 +156,7 @@
                     row-id="id"
                     :print-config="{}"
                     :export-config="{}"
-                    :loading="loading"
+                    v-loading="loading"
                     :tree-config="{ transform: true, rowField: 'id', parentField: 'parentId' }"
                     :data="formValidate.request_params"
                   >

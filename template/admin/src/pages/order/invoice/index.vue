@@ -53,7 +53,7 @@
       <el-table
         :data="orderList"
         ref="table"
-        :loading="loading"
+        v-loading="loading"
         highlight-current-row
         no-userFrom-text="暂无数据"
         no-filtered-userFrom-text="暂无筛选结果"

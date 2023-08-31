@@ -9,7 +9,7 @@
           </div>
         </el-col>
       </el-row>
-      <el-row :gutter="24"  :loading="loading">
+      <el-row :gutter="24"  v-loading="loading">
         <el-col
           :xl="6"
           :lg="6"

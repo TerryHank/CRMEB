@@ -13,7 +13,6 @@
 
 namespace crmeb\services\crud;
 
-use crmeb\exceptions\CrudException;
 use think\App;
 use think\helper\Str;
 

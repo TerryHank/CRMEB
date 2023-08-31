@@ -568,7 +568,7 @@ export default {
     handleSelectAll(selection) {
       let ids = [];
       selection.map((e) => {
-        ids.push(e.uid);
+        ids.push(e.id);
       });
       this.selectedIds = ids;
       this.$nextTick(() => {
@@ -580,7 +580,7 @@ export default {
     handleSelectRow(selection, row) {
       let ids = [];
       selection.map((e) => {
-        ids.push(e.uid);
+        ids.push(e.id);
       });
       this.selectedIds = ids;
       this.$nextTick(() => {

@@ -49,7 +49,7 @@
           </div>
           <div class="right-box">
             <div class="time">{{ item.update_time | toDay }}</div>
-            <div class="num">
+            <div class="num" v-if="item.mssage_num > 0">
               <el-badge :value="item.mssage_num">
                 <a href="#" class="demo-badge"></a>
               </el-badge>

@@ -55,7 +55,7 @@
         <el-table-column
           :label="item.title"
           :min-width="item.minWidth || 100"
-          v-for="(item, index) in type == 1 ? thead2 : thead"
+          v-for="(item, index) in currentTab == 1 ? thead2 : thead"
           :key="index"
         >
           <template slot-scope="scope">
@@ -100,11 +100,11 @@ export default {
       total: 0,
       tabs: [
         {
-          type: 0,
+          type: '0',
           label: '活动参与人',
         },
         {
-          type: 1,
+          type: '1',
           label: '活动订单',
         },
       ],
@@ -219,7 +219,7 @@ export default {
     // 列表
     getList() {
       this.loading = true;
-      if (this.type == 0) {
+      if (this.currentTab == 0) {
         getseckillStatisticsPeople(this.id, this.pagination).then((res) => {
           this.loading = false;
           const { count, list } = res.data;
@@ -237,7 +237,7 @@ export default {
     },
     // 标签切换
     onClickTab(e) {
-      this.type = e.index;
+      this.currentTab = e.index;
       this.getList();
     },
     // 搜索

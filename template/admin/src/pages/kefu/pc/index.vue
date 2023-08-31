@@ -941,4 +941,8 @@ export default {
 .textarea-box /deep/ .ivu-input:focus{
   box-shadow: none;
 }
+.textarea-box /deep/ .el-textarea__inner{
+  border:none;
+  resize: none;
+}
 </style>

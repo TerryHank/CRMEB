@@ -129,27 +129,27 @@
         </el-table-column>
         <el-table-column label="列表" width="50">
           <template slot-scope="scope">
-            <el-checkbox v-model="scope.row.is_table" :disabled="disabledInput(scope.$index)"></el-checkbox>
+            <el-checkbox v-model="scope.row.is_table" :disabled="disabledInput(scope.$index) && scope.row.field == 'id'"></el-checkbox>
           </template>
         </el-table-column>
         <el-table-column label="必填" width="50">
           <template slot-scope="scope">
-            <el-checkbox v-model="scope.row.required" :disabled="disabledInput(scope.$index)"></el-checkbox>
+            <el-checkbox v-model="scope.row.required" :disabled="disabledInput(scope.$index) && scope.row.field == 'id'"></el-checkbox>
           </template>
         </el-table-column>
         <el-table-column label="索引" width="50">
           <template slot-scope="scope">
-            <el-checkbox v-model="scope.row.index" :disabled="disabledInput(scope.$index)"></el-checkbox>
+            <el-checkbox v-model="scope.row.index" :disabled="disabledInput(scope.$index) && scope.row.field == 'id'"></el-checkbox>
           </template>
         </el-table-column>
         <el-table-column label="列表名" min-width="130">
           <template slot-scope="scope">
-            <el-input v-model="scope.row.table_name" :disabled="disabledInput(scope.$index)"></el-input>
+            <el-input v-model="scope.row.table_name" :disabled="disabledInput(scope.$index) && scope.row.field == 'id'"></el-input>
           </template>
         </el-table-column>
         <el-table-column label="表单类型" min-width="130">
           <template slot-scope="scope">
-            <el-select clearable v-model="scope.row.from_type" :disabled="disabledInput(scope.$index)">
+            <el-select clearable v-model="scope.row.from_type" :disabled="disabledInput(scope.$index) && scope.row.field == 'id'">
               <el-option
                 v-for="item in fromTypeList"
                 :value="item.value"
@@ -181,7 +181,7 @@
               clearable
               filterable
               v-model="scope.row.hasOne"
-              :disabled="disabledInput(scope.$index)"
+              :disabled="disabledInput(scope.$index) && scope.row.field == 'id'"
               :options="associationTable"
               :props="props"
             ></el-cascader>
@@ -216,9 +216,14 @@
             <el-form-item label="数据值：">
               <el-input class="mr10" v-model="item.value" placeholder="value" style="width: 150px" />
             </el-form-item>
-            <div style="display: inline-block;margin-bottom: 14px;">
-            <i v-if="index == optionsList.length - 1" class="el-icon-circle-plus-outline add" title="新增" @click="addOneOptions" />
-            <i v-if="index > 0" class="el-icon-remove-outline delete" title="删除" @click="delOneOptions(index)" />
+            <div style="display: inline-block; margin-bottom: 14px">
+              <i
+                v-if="index == optionsList.length - 1"
+                class="el-icon-circle-plus-outline add"
+                title="新增"
+                @click="addOneOptions"
+              />
+              <i v-if="index > 0" class="el-icon-remove-outline delete" title="删除" @click="delOneOptions(index)" />
             </div>
           </div>
         </el-form>
@@ -446,11 +451,11 @@ export default {
             default_type: '-1',
             comment: '添加时间',
             required: false,
-            is_table: true,
+            is_table: false,
             table_name: '添加时间',
             limit: '',
             primaryKey: 0,
-            from_type: 'input',
+            from_type: '',
             search: '',
             dictionary_id: 0,
             hasOne: [],
@@ -463,11 +468,11 @@ export default {
             default: '',
             comment: '修改时间',
             required: false,
-            is_table: true,
+            is_table: false,
             table_name: '修改时间',
             limit: '',
             primaryKey: 0,
-            from_type: 'input',
+            from_type: '',
             search: '',
             dictionary_id: 0,
             hasOne: [],
@@ -499,7 +504,7 @@ export default {
             table_name: '伪删除',
             limit: '',
             primaryKey: 0,
-            from_type: 'input',
+            from_type: '',
             search: '',
             dictionary_id: 0,
             hasOne: [],

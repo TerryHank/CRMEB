@@ -273,7 +273,7 @@ class Controller extends Make
     /**
      * 获取控制器中搜索内容
      * @param array $fields
-     * @return array|string|string[]
+     * @return string
      * @author 等风来
      * @email 136327134@qq.com
      * @date 2023/8/3
@@ -293,7 +293,7 @@ class Controller extends Make
     /**
      * 返回模板路径
      * @param string $type
-     * @return mixed|string|string[]
+     * @return string|string[]
      * @author 等风来
      * @email 136327134@qq.com
      * @date 2023/3/13

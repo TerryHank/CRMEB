@@ -54,7 +54,7 @@
             </el-select>
           </template>
         </el-table-column>
-        <el-table-column label="长度" min-width="80">
+        <el-table-column label="长度" min-width="130">
           <template slot-scope="scope">
             <el-input
               v-if="scope.row.field_type !== 'enum'"

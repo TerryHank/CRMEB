@@ -797,19 +797,10 @@ class StoreOrderController
     public function callBack(Request $request)
     {
         $data = $request->postMore([
-            ['t', ''],
-            ['sign', ''],
             ['type', ''],
             ['data', ''],
         ]);
-
-        \think\facade\Log::error('回调:' . json_encode($data));
-
-        $data['data']['id'] = (int)$data['data']['id'];
-        if (md5(json_encode($data['data']) . $data['t']) != $data['sign']) {
-            return app('json')->fail('验签失败');
-        }
-
+        $data['data'] = $this->decrypt($data['data'], sys_config('sms_token'));
         switch ($data['type']) {
             case 'order_success'://下单成功
                 $update = [
@@ -881,5 +872,24 @@ class StoreOrderController
         }
 
         return app('json')->success();
+    }
+
+    /**
+     * 解密商家寄件回调
+     * @param string $encryptedData
+     * @param string $key
+     * @return false|string
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/8/31
+     */
+    function decrypt(string $encryptedData, string $key)
+    {
+        $key = substr($key, 0, 32);
+        $decodedData = base64_decode($encryptedData);
+        $iv = substr($decodedData, 0, 16);
+        $encrypted = substr($decodedData, 16);
+        $decrypted = openssl_decrypt($encrypted, 'AES-256-CBC', $key, OPENSSL_RAW_DATA, $iv);
+        return $decrypted;
     }
 }

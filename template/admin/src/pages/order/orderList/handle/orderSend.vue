@@ -632,7 +632,7 @@ export default {
           if (!this.export_open) {
             this.formItem.express_record_type = '1';
           }
-          // this.formItem.to_addr = data.to_add;
+          this.formItem.to_addr = data.to_add;
           this.isLoading = false;
         })
         .catch((err) => {

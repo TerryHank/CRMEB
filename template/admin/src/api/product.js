@@ -13,10 +13,11 @@ import request from '@/libs/request';
 /*
  * 获取商品表单头数量；
  * */
-export function getGoodHeade() {
+export function getGoodHeade(data) {
   return request({
     url: 'product/product/type_header',
     method: 'get',
+    params: data,
   });
 }
 

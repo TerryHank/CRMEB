@@ -257,13 +257,11 @@ class Controller extends Make
         $otherContent = '';
         foreach ($columnField as $item) {
             //处理查询字段
-            if (in_array($item['type'], [FormTypeEnum::RADIO, FormTypeEnum::SELECT, FormTypeEnum::CHECKBOX, FormTypeEnum::DATE_TIME_RANGE])) {
-                if (FormTypeEnum::CHECKBOX == $item['type']) {
-                    if (!$otherContent) {
-                        $otherContent .= "\n";
-                    }
-                    $otherContent .= $this->tab(2) . '$data[\'' . $item['field'] . '\'] = json_encode($data[\'' . $item['field'] . "']);\n";
+            if (in_array($item['type'], [FormTypeEnum::SELECT, FormTypeEnum::CHECKBOX, FormTypeEnum::DATE_TIME_RANGE])) {
+                if (!$otherContent) {
+                    $otherContent .= "\n";
                 }
+                $otherContent .= $this->tab(2) . '$data[\'' . $item['field'] . '\'] = json_encode($data[\'' . $item['field'] . "']);\n";
             }
         }
 

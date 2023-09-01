@@ -182,11 +182,11 @@ class Controller extends Make
             //搜索替换控制器中代码
             if ($item === ActionEnum::INDEX) {
                 $str = $this->getSearchPhpContent($searchField);
-                $stub = $str ? str_replace([
+                $stub = str_replace([
                     '{%FIELD_PHP%}'
                 ], [
                     $str
-                ], $stub) : '';
+                ], $stub);
                 $contentPhp .= $stub . "\r\n";
             } else {
                 $contentPhp .= $stub . "\r\n";
@@ -257,13 +257,11 @@ class Controller extends Make
         $otherContent = '';
         foreach ($columnField as $item) {
             //处理查询字段
-            if (in_array($item['type'], [FormTypeEnum::RADIO, FormTypeEnum::SELECT, FormTypeEnum::CHECKBOX])) {
-                if (FormTypeEnum::CHECKBOX == $item['type']) {
-                    if (!$otherContent) {
-                        $otherContent .= "\n";
-                    }
-                    $otherContent .= $this->tab(2) . '$data[\'' . $item['field'] . '\'] = json_encode($data[\'' . $item['field'] . "']);\n";
+            if (in_array($item['type'], [FormTypeEnum::SELECT, FormTypeEnum::CHECKBOX, FormTypeEnum::DATE_TIME_RANGE])) {
+                if (!$otherContent) {
+                    $otherContent .= "\n";
                 }
+                $otherContent .= $this->tab(2) . '$data[\'' . $item['field'] . '\'] = json_encode($data[\'' . $item['field'] . "']);\n";
             }
         }
 
@@ -273,7 +271,7 @@ class Controller extends Make
     /**
      * 获取控制器中搜索内容
      * @param array $fields
-     * @return array|string|string[]
+     * @return string
      * @author 等风来
      * @email 136327134@qq.com
      * @date 2023/8/3
@@ -293,7 +291,7 @@ class Controller extends Make
     /**
      * 返回模板路径
      * @param string $type
-     * @return mixed|string|string[]
+     * @return string|string[]
      * @author 等风来
      * @email 136327134@qq.com
      * @date 2023/3/13

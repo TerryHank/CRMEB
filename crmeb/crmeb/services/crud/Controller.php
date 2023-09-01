@@ -182,11 +182,11 @@ class Controller extends Make
             //搜索替换控制器中代码
             if ($item === ActionEnum::INDEX) {
                 $str = $this->getSearchPhpContent($searchField);
-                $stub = $str ? str_replace([
+                $stub = str_replace([
                     '{%FIELD_PHP%}'
                 ], [
                     $str
-                ], $stub) : '';
+                ], $stub);
                 $contentPhp .= $stub . "\r\n";
             } else {
                 $contentPhp .= $stub . "\r\n";

@@ -38,5 +38,13 @@ class ActionEnum
     //查看
     const READ = 'read';
     //所有方法名称
-    const ACTION_ALL = [self::INDEX, self::CREATE, self::SAVE, self::EDIT, self::UPDATE, self::DELETE, self::READ];
+    const ACTION_ALL = [
+        self::INDEX,
+        self::CREATE,
+        self::SAVE,
+        self::EDIT,
+        self::UPDATE,
+        self::DELETE,
+        self::READ
+    ];
 }

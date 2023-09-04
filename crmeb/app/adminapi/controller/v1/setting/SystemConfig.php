@@ -335,13 +335,13 @@ class SystemConfig extends AuthController
         }
 
         if (isset($post['sign_remind_time'])) {
-            if (!ctype_digit($post['sign_remind_time']) || $post['sign_remind_time'] > 23 || $post['sign_remind_time'] < 0) return app('json')->fail('请填写0-23的整数');
+            if (!is_int($post['sign_remind_time']) || $post['sign_remind_time'] > 23 || $post['sign_remind_time'] < 0) return app('json')->fail('请填写0-23的整数');
         }
         if (isset($post['sign_give_point'])) {
-            if (!ctype_digit($post['sign_give_point']) || $post['sign_give_point'] < 0) return app('json')->fail('签到赠送积分请填写大于等于0的整数');
+            if (!is_int($post['sign_give_point']) || $post['sign_give_point'] < 0) return app('json')->fail('签到赠送积分请填写大于等于0的整数');
         }
         if (isset($post['sign_give_exp'])) {
-            if (!ctype_digit($post['sign_give_exp']) || $post['sign_give_exp'] < 0) return app('json')->fail('签到赠送经验请填写大于等于0的整数');
+            if (!is_int($post['sign_give_exp']) || $post['sign_give_exp'] < 0) return app('json')->fail('签到赠送经验请填写大于等于0的整数');
         }
         if (isset($post['integral_frozen'])) {
             if (!ctype_digit($post['integral_frozen']) || $post['integral_frozen'] < 0) return app('json')->fail('积分冻结天数请填写大于等于0的整数');

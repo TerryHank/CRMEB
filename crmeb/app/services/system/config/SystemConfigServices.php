@@ -195,6 +195,12 @@ class SystemConfigServices extends BaseServices
                 'pay_new_weixin_mchid' => ''
             ],
             'show_value' => 1
+        ],
+        'mer_type' => [
+            'son_type' => [
+                'pay_sub_merchant_id' => ''
+            ],
+            'show_value' => 1
         ]
     ];
 

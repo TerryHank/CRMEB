@@ -47,7 +47,6 @@ export default {
   },
   methods: {
     onClickTab(e) {
-      console.log(e.index)
       this.configData.tabVal = e.index
     },
   },

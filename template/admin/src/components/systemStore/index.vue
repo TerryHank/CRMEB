@@ -392,7 +392,6 @@ export default {
       this.formItem.day_time = e;
     },
     onSearch() {
-      console.log('111');
       if (!this.keyUrl) {
         keyApi()
           .then(async (res) => {

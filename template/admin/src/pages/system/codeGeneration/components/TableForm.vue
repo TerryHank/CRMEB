@@ -318,7 +318,6 @@ export default {
         },
         // 监听拖拽事件结束时触发
         onEnd: (evt) => {
-          console.log(evt.oldIndex, evt.newIndex);
           this.elChangeExForArray(evt.oldIndex, evt.newIndex, this.tableField);
         },
       });
@@ -518,7 +517,6 @@ export default {
       }
     },
     changeField(index) {
-      console.log(this.tableField[index].field);
       if (this.tableField[index].field) {
         for (let i = 0; i < this.tableField.length; i++) {
           const e = this.tableField[i];
@@ -535,7 +533,6 @@ export default {
     },
     getCrudMenus() {
       crudMenus().then((res) => {
-        console.log(res);
         this.menusList = res.data;
       });
       crudColumnType().then((res) => {

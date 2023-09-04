@@ -146,7 +146,6 @@ export default {
       console.log(file);
     },
     async fileChange(file, fileList) {
-      console.log(file);
       if (file.size >= 2097152) {
         await this.comImg(file.raw).then((res) => {
           fileList.map((e) => {

@@ -116,7 +116,6 @@ export default {
       this.isEdit = !this.isEdit;
     },
     editSave() {
-      console.log(this.$refs.editForm);
       this.$refs.editForm.setUser();
     },
     draChange() {

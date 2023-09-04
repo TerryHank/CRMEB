@@ -132,11 +132,9 @@ export default {
       this.$store.commit('mobildConfig/UPTITLE', val);
     },
     changName(val) {
-      console.log(val);
       this.$store.commit('mobildConfig/UPNAME', val);
     },
     changeState(val) {
-      console.log(val)
       this.$store.commit('mobildConfig/UPSHOW', val);
     },
     bgColorTap(val) {

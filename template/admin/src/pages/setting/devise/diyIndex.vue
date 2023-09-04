@@ -718,7 +718,6 @@ export default {
     },
     // 点击显示相应的配置
     bindconfig(item, index) {
-      console.log(item, index);
       this.rConfig = [];
       let tempItem = JSON.parse(JSON.stringify(item));
       this.rConfig.push(tempItem);
@@ -802,7 +801,6 @@ export default {
     //     });
     // },
     diySaveDate(val, init, name) {
-      console.log(init, name);
       saveDiy(init ? 0 : this.pageId, {
         type: this.pageType,
         value: val,

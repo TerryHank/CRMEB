@@ -218,7 +218,6 @@ export default {
       let token = this.scanToken.split('token=')[1];
       scanUploadGet(token).then((res) => {
         this.ruleForm.imgList = res.data;
-        console.log(res);
       });
     },
 
@@ -322,7 +321,6 @@ export default {
       });
     },
     handleWebRemove(file) {
-      console.log(file);
       let index = this.ruleForm.imgList.findIndex((e) => {
         return e.url == file.url;
       });

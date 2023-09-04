@@ -2413,7 +2413,6 @@ export default {
       if (suffix.indexOf('.mp4') === -1) {
         return that.$message.error('只能上传MP4文件');
       }
-      console.log(evfile.target.files[0]);
       let types = {
         key: evfile.target.files[0].name,
         contentType: evfile.target.files[0].type,

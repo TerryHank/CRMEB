@@ -99,7 +99,6 @@ export default {
     },
     // 修改
     edit(id) {
-      console.log(id);
       this.$modalForm(liveAuchorAdd(id)).then(() => this.getList());
     },
     // 删除

@@ -313,7 +313,6 @@ export default {
   },
   methods: {
     handleChange(e, params, index) {
-      console.log(e, params, index);
       params.num = e || 1;
       this.manyFormValidate[index] = params;
       this.selectData.forEach((v, i) => {
@@ -339,7 +338,6 @@ export default {
       });
       orderPrice(data)
         .then((res) => {
-          console.log(res);
           this.sendPrice = res.data.price;
           this.deliveryErrorMsg = '';
         })
@@ -372,7 +370,6 @@ export default {
       }
     },
     changeRadio(o) {
-      console.log(o);
       this.$refs.formItem.resetFields();
       this.deliveryErrorMsg = '';
       switch (o) {
@@ -429,9 +426,7 @@ export default {
     },
     kuaidiComsList(status) {
       kuaidiComsList().then((res) => {
-        console.log(res);
         this.kuaidiExpress = res.data;
-        // this.isLoading = false;
         if (this.formItem.delivery_name) this.expressChange(this.formItem.delivery_name);
       });
     },

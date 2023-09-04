@@ -174,7 +174,6 @@ export default {
     changeTab() {
       getNotificationList(this.currentTab).then((res) => {
         this.levelLists = res.data;
-        console.log(this.levelLists);
       });
     },
     // 同步订阅消息

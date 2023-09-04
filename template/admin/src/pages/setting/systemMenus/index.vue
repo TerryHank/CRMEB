@@ -438,7 +438,6 @@ export default {
         });
     },
     changeMenu(data) {
-      console.log(data);
       this.changeData(this.tableData, data);
       this.getMenusUnique();
     },

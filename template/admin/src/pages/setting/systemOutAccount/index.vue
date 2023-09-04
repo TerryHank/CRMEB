@@ -379,7 +379,6 @@ export default {
       interfaceList().then((res) => {
         this.intList = res.data;
         if (!type) {
-          console.log('111');
           this.intList.map((item) => {
             if (item.id === 1) {
               item.checked = true;
@@ -396,7 +395,6 @@ export default {
           });
           this.$nextTick((e) => {
             this.selectIds = arr;
-            console.log(this.selectIds);
           });
         } else {
           list.map((item) => {

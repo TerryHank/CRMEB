@@ -330,7 +330,6 @@ export default {
           this.spinShow = false;
         })
         .catch((res) => {
-          console.log(res);
           this.spinShow = false;
           this.$message.error(res.msg);
         });
@@ -377,7 +376,6 @@ export default {
           this.$refs.tree.getCheckedNodes().map((node) => {
             this.formInline.checked_menus.push(node.id);
           });
-          console.log(this.formInline.checked_menus, 'this.formInline.checked_menus');
           if (this.formInline.checked_menus.length === 0) return this.$message.warning('请至少选择一个权限');
           roleCreatApi(this.formInline)
             .then(async (res) => {

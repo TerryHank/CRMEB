@@ -237,7 +237,6 @@ export default {
     },
     // 下拉树
     handleCheckChange(data) {
-      console.log(data);
       this.artFrom.pid = data ? data : 0;
       this.artFrom.page = 1;
       this.getList();

@@ -715,7 +715,6 @@ export default {
     ['formValidate.method']: {
       deep: true,
       handler(newVal, oldVal) {
-        console.log(newVal);
         if (newVal) {
           let method = newVal.toUpperCase();
           if (method == 'GET') {

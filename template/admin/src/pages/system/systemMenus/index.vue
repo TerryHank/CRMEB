@@ -349,7 +349,6 @@ export default {
         is_show: 0,
       };
       let pid = row.id.toString();
-      console.log(pid);
       if (pid) {
         menusDetailsApi(row.id)
           .then(async (res) => {

@@ -313,7 +313,6 @@ export default {
   methods: {
     // 添加虚拟评论；
     addRep() {
-      console.log('1sss');
       // this.$modalForm(fictitiousReply(this.formValidate.product_id)).then(() => this.getList());
       this.replyModal = true;
     },
@@ -321,7 +320,6 @@ export default {
       return row.unique;
     },
     getTemplateRow(row) {
-      console.log(row, 'row');
       this.attrData = row;
       this.attrModal = false;
     },

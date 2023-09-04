@@ -420,7 +420,6 @@ export default {
     },
     // 侧边栏异步加载
     loadData(item, callback) {
-      console.log(item);
       if (!item.data.isLeaf) {
         this.formItem = {
           dir: item.data.path,
@@ -430,7 +429,6 @@ export default {
         };
         opendirListApi(this.formItem)
           .then(async (res) => {
-            console.log(res);
             callback(res.data.navList);
           })
           .catch((res) => {
@@ -497,7 +495,6 @@ export default {
      * @param {Object} data
      */
     clickDir(data, root, node) {
-      console.log(data, root, node, 'data, root, node');
       let that = this;
       that.navItem = data;
       that.pathname = data.pathname;

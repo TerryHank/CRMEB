@@ -52,7 +52,6 @@ export default {
   },
   methods: {
     radioChange(e) {
-      console.log(e)
       if (this.defaults.picStyle) {
         this.defaults.picStyle.tabVal = 0;
       }

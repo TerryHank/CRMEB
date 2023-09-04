@@ -326,9 +326,7 @@ export default {
     // 3、关闭其它 tagsView：如果是设置了固定的（isAffix），不进行关闭
     closeOtherTagsView(path, query) {
       let tagsViewList = [];
-      console.log(path, 'path');
       this.tagsViewRoutesList.map((v) => {
-        console.log(v.path, 'v.path');
         if ((v.meta && v.meta.isAffix) || v.path === path) {
           tagsViewList.push({ ...v });
         }

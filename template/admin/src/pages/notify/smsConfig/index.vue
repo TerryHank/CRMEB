@@ -50,7 +50,6 @@ export default {
   },
   methods: {
     handleConfig(data) {
-      console.log(data)
       let IsSave = false;
       if (data.data.accessKey && data.data.secretKey && IsSave === false) {
         IsSave = true;

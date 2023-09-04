@@ -52,7 +52,6 @@ export default {
   },
   watch: {
     FromData() {
-      console.log(this.FromData, 'this.FromData');
       this.FromData.rules.forEach((e) => {
         e.title += '：';
       });

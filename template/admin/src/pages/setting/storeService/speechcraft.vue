@@ -293,7 +293,6 @@ export default {
     },
     // 点击菜单
     clickMenu(data, name) {
-      console.log(name, data);
       if (name == 1) {
         this.labelEdit(data);
       } else if (name == 2) {

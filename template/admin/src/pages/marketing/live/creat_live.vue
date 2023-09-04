@@ -342,7 +342,6 @@ export default {
       this.modal3 = false;
     },
     codeImg() {
-      console.log('111');
       this.modal3 = true;
     },
     anchorName(e) {

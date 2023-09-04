@@ -166,7 +166,6 @@ export default {
       return arr.filter((arr) => !res.has(arr.id) && res.set(arr.id, 1));
     },
     changeCheckbox(selection) {
-      console.log(selection);
       let uniqueArr = [];
       let cups = [];
       let ids = [];
@@ -183,7 +182,6 @@ export default {
           uniqueArr.push(item);
         }
       }
-      console.log(cups);
       this.selectedIds = ids;
       this.selectedNames = cups;
       this.multipleSelection = uniqueArr;

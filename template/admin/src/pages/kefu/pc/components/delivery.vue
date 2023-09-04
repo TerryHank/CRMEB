@@ -178,7 +178,6 @@ export default {
     },
     virtualType: {
       handler(nVal, oVal) {
-        console.log(nVal);
         if (nVal == 3) this.formValidate.gender = 3;
       },
       immediate: true,

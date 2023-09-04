@@ -359,7 +359,6 @@ export default {
     },
     // 点击菜单
     clickMenu(data, name) {
-      console.log(name, data);
       if (name == 1) {
         this.append(data);
       } else if (name == 2) {
@@ -536,8 +535,6 @@ export default {
           }
           res.data.list.unshift(data);
           this.treeData = res.data.list;
-          console.log(this.treeData);
-          // this.addFlag(this.treeData);
         })
         .catch((res) => {
           this.$message.error(res.msg);
@@ -627,7 +624,6 @@ export default {
     //  选中某一行
     handleSelectRow(selection) {
       let arr = this.unique(selection);
-      console.log(selection, arr);
       const uniqueArr = [];
       const ids = [];
       for (let i = 0; i < arr.length; i++) {

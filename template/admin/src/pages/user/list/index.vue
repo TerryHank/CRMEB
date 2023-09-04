@@ -748,7 +748,6 @@ export default {
     },
     // 选择地址
     handleChange(selectedData) {
-      console.log(selectedData);
       this.selectedData = selectedData.map((o) => o.label);
       this.userFrom.province = this.selectedData[0];
       this.userFrom.city = this.selectedData[1];
@@ -1059,7 +1058,6 @@ export default {
     },
     // 排序
     sortChanged(e, props, order) {
-      console.log(e, props, order);
       this.userFrom[e.prop] = e.order;
       this.getList();
     },
@@ -1077,7 +1075,6 @@ export default {
     },
     //  选中某一行
     handleSelectRow(selection, row) {
-      console.log(selection);
       let ids = [];
       selection.map((e) => {
         ids.push(e.uid);

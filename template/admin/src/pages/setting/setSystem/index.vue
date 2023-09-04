@@ -179,7 +179,6 @@ export default {
             //   if (e.control) {
             //   }
             // });
-            console.log('111');
             this.addColon(res.data.rules);
             this.rules = res.data.rules;
             this.title = res.data.title;
@@ -217,7 +216,6 @@ export default {
     },
     // 选择
     changeTab() {
-      console.log('11');
       this.childrenList();
     },
     // 提交表单 group

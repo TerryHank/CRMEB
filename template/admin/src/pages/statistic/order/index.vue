@@ -167,8 +167,6 @@ export default {
     };
   },
   created() {
-    console.log(this.$timeOptions);
-    // this.getTrend();
     const end = new Date();
     const start = new Date();
     start.setTime(start.setTime(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 29)));

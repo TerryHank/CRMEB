@@ -180,145 +180,145 @@
                   <el-form-item label="方法名：" prop="path">
                     <span>{{ formValidate.action || '' }}</span>
                   </el-form-item>
-									<el-form-item label="header参数：">
-									  <vxe-table
-									    resizable
-									    show-overflow
-									    keep-source
-									    ref="xTable"
-									    row-id="id"
-									    :print-config="{}"
-									    :export-config="{}"
-									    :loading="loading"
-									    :tree-config="{ transform: true, rowField: 'id', parentField: 'parentId' }"
-									    :data="formValidate.header"
-									  >
-									    <!-- <vxe-column type="checkbox" width="60"></vxe-column> -->
-									    <vxe-column field="attribute" width="300" title="属性" tree-node :edit-render="{}">
-									      <template #default="{ row }">
-									        <vxe-input v-if="isEdit" v-model="row.attribute" type="text"></vxe-input>
-									        <span v-else>{{ row.attribute || '' }}</span>
-									      </template>
-									    </vxe-column>
-									    <vxe-column field="type" title="类型" width="200" :edit-render="{}">
-									      <template #default="{ row }">
-									        <!-- <vxe-select v-if="isEdit" v-model="row.type" type="text" :optionGroups="typeList"></vxe-select> -->
-									        <vxe-select v-if="isEdit" v-model="row.type" transfer>
-									          <vxe-option
-									            v-for="item in typeList"
-									            :key="item.value"
-									            :value="item.value"
-									            :label="item.label"
-									          ></vxe-option>
-									        </vxe-select>
-									        <span v-else>{{ row.type || '' }}</span>
-									
-									        <!-- <vxe-select v-model="row.type">
+                  <el-form-item label="header参数：">
+                    <vxe-table
+                      resizable
+                      show-overflow
+                      keep-source
+                      ref="xTable"
+                      row-id="id"
+                      :print-config="{}"
+                      :export-config="{}"
+                      :loading="loading"
+                      :tree-config="{ transform: true, rowField: 'id', parentField: 'parentId' }"
+                      :data="formValidate.header"
+                    >
+                      <!-- <vxe-column type="checkbox" width="60"></vxe-column> -->
+                      <vxe-column field="attribute" width="300" title="属性" tree-node :edit-render="{}">
+                        <template #default="{ row }">
+                          <vxe-input v-if="isEdit" v-model="row.attribute" type="text"></vxe-input>
+                          <span v-else>{{ row.attribute || '' }}</span>
+                        </template>
+                      </vxe-column>
+                      <vxe-column field="type" title="类型" width="200" :edit-render="{}">
+                        <template #default="{ row }">
+                          <!-- <vxe-select v-if="isEdit" v-model="row.type" type="text" :optionGroups="typeList"></vxe-select> -->
+                          <vxe-select v-if="isEdit" v-model="row.type" transfer>
+                            <vxe-option
+                              v-for="item in typeList"
+                              :key="item.value"
+                              :value="item.value"
+                              :label="item.label"
+                            ></vxe-option>
+                          </vxe-select>
+                          <span v-else>{{ row.type || '' }}</span>
+
+                          <!-- <vxe-select v-model="row.type">
 									    <vxe-option v-for="num in 12" :key="num" :value="num" :label="num"></vxe-option>
 									  </vxe-select> -->
-									      </template>
-									    </vxe-column>
-									    <vxe-column field="must" title="必填" width="100" :edit-render="{}">
-									      <template #default="{ row }">
-									        <vxe-checkbox
-									          v-if="isEdit"
-									          v-model="row.must"
-									          :unchecked-value="'0'"
-									          :checked-value="'1'"
-									        ></vxe-checkbox>
-									        <span v-else>{{ row.must == '1' ? '是' : '否' }}</span>
-									      </template>
-									    </vxe-column>
-									    <vxe-column field="trip" title="说明" :edit-render="{}">
-									      <template #default="{ row }">
-									        <vxe-input v-if="isEdit" v-model="row.trip" type="text"></vxe-input>
-									        <span v-else>{{ row.trip || '' }}</span>
-									      </template>
-									    </vxe-column>
-									    <vxe-column title="操作" width="200" v-if="isEdit">
-									      <template #default="{ row }">
-									        <vxe-button
-									          type="text"
-									          v-if="row.type === 'array' || row.type === 'object'"
-									          status="primary"
-									          @click="insertRow(row, 'xTable')"
-									          >插入</vxe-button
-									        >
-									        <vxe-button type="text" status="primary" @click="removeRow(row, 'xTable')">删除</vxe-button>
-									      </template>
-									    </vxe-column>
-									  </vxe-table>
-									
-									  <el-button class="mt10" v-if="isEdit" type="primary" @click="insertEvent('xTable')"
-									    >添加参数</el-button
-									  >
-									</el-form-item>
-									<el-form-item label="query参数：">
-									  <vxe-table
-									    resizable
-									    show-overflow
-									    keep-source
-									    ref="xTable"
-									    row-id="id"
-									    :print-config="{}"
-									    :export-config="{}"
-									    :loading="loading"
-									    :tree-config="{ transform: true, rowField: 'id', parentField: 'parentId' }"
-									    :data="formValidate.query"
-									  >
-									    <vxe-column field="attribute" width="300" title="属性" tree-node :edit-render="{}">
-									      <template #default="{ row }">
-									        <vxe-input v-if="isEdit" v-model="row.attribute" type="text"></vxe-input>
-									        <span v-else>{{ row.attribute || '' }}</span>
-									      </template>
-									    </vxe-column>
-									    <vxe-column field="type" title="类型" width="200" :edit-render="{}">
-									      <template #default="{ row }">
-									        <vxe-select v-if="isEdit" v-model="row.type" transfer>
-									          <vxe-option
-									            v-for="item in typeList"
-									            :key="item.value"
-									            :value="item.value"
-									            :label="item.label"
-									          ></vxe-option>
-									        </vxe-select>
-									        <span v-else>{{ row.type || '' }}</span>
-									      </template>
-									    </vxe-column>
-									    <vxe-column field="must" title="必填" width="100" :edit-render="{}">
-									      <template #default="{ row }">
-									        <vxe-checkbox
-									          v-if="isEdit"
-									          v-model="row.must"
-									          :unchecked-value="'0'"
-									          :checked-value="'1'"
-									        ></vxe-checkbox>
-									        <span v-else>{{ row.must == '1' ? '是' : '否' }}</span>
-									      </template>
-									    </vxe-column>
-									    <vxe-column field="trip" title="说明" :edit-render="{}">
-									      <template #default="{ row }">
-									        <vxe-input v-if="isEdit" v-model="row.trip" type="text"></vxe-input>
-									        <span v-else>{{ row.trip || '' }}</span>
-									      </template>
-									    </vxe-column>
-									    <vxe-column title="操作" width="200" v-if="isEdit">
-									      <template #default="{ row }">
-									        <vxe-button
-									          type="text"
-									          v-if="row.type === 'array' || row.type === 'object'"
-									          status="primary"
-									          @click="insertRow(row, 'xTable')"
-									          >插入</vxe-button
-									        >
-									        <vxe-button type="text" status="primary" @click="removeRow(row, 'xTable')">删除</vxe-button>
-									      </template>
-									    </vxe-column>
-									  </vxe-table>
-									  <el-button class="mt10" v-if="isEdit" type="primary" @click="insertEvent('xTable')"
-									    >添加参数</el-button
-									  >
-									</el-form-item>
+                        </template>
+                      </vxe-column>
+                      <vxe-column field="must" title="必填" width="100" :edit-render="{}">
+                        <template #default="{ row }">
+                          <vxe-checkbox
+                            v-if="isEdit"
+                            v-model="row.must"
+                            :unchecked-value="'0'"
+                            :checked-value="'1'"
+                          ></vxe-checkbox>
+                          <span v-else>{{ row.must == '1' ? '是' : '否' }}</span>
+                        </template>
+                      </vxe-column>
+                      <vxe-column field="trip" title="说明" :edit-render="{}">
+                        <template #default="{ row }">
+                          <vxe-input v-if="isEdit" v-model="row.trip" type="text"></vxe-input>
+                          <span v-else>{{ row.trip || '' }}</span>
+                        </template>
+                      </vxe-column>
+                      <vxe-column title="操作" width="200" v-if="isEdit">
+                        <template #default="{ row }">
+                          <vxe-button
+                            type="text"
+                            v-if="row.type === 'array' || row.type === 'object'"
+                            status="primary"
+                            @click="insertRow(row, 'xTable')"
+                            >插入</vxe-button
+                          >
+                          <vxe-button type="text" status="primary" @click="removeRow(row, 'xTable')">删除</vxe-button>
+                        </template>
+                      </vxe-column>
+                    </vxe-table>
+
+                    <el-button class="mt10" v-if="isEdit" type="primary" @click="insertEvent('xTable')"
+                      >添加参数</el-button
+                    >
+                  </el-form-item>
+                  <el-form-item label="query参数：">
+                    <vxe-table
+                      resizable
+                      show-overflow
+                      keep-source
+                      ref="xTable"
+                      row-id="id"
+                      :print-config="{}"
+                      :export-config="{}"
+                      :loading="loading"
+                      :tree-config="{ transform: true, rowField: 'id', parentField: 'parentId' }"
+                      :data="formValidate.query"
+                    >
+                      <vxe-column field="attribute" width="300" title="属性" tree-node :edit-render="{}">
+                        <template #default="{ row }">
+                          <vxe-input v-if="isEdit" v-model="row.attribute" type="text"></vxe-input>
+                          <span v-else>{{ row.attribute || '' }}</span>
+                        </template>
+                      </vxe-column>
+                      <vxe-column field="type" title="类型" width="200" :edit-render="{}">
+                        <template #default="{ row }">
+                          <vxe-select v-if="isEdit" v-model="row.type" transfer>
+                            <vxe-option
+                              v-for="item in typeList"
+                              :key="item.value"
+                              :value="item.value"
+                              :label="item.label"
+                            ></vxe-option>
+                          </vxe-select>
+                          <span v-else>{{ row.type || '' }}</span>
+                        </template>
+                      </vxe-column>
+                      <vxe-column field="must" title="必填" width="100" :edit-render="{}">
+                        <template #default="{ row }">
+                          <vxe-checkbox
+                            v-if="isEdit"
+                            v-model="row.must"
+                            :unchecked-value="'0'"
+                            :checked-value="'1'"
+                          ></vxe-checkbox>
+                          <span v-else>{{ row.must == '1' ? '是' : '否' }}</span>
+                        </template>
+                      </vxe-column>
+                      <vxe-column field="trip" title="说明" :edit-render="{}">
+                        <template #default="{ row }">
+                          <vxe-input v-if="isEdit" v-model="row.trip" type="text"></vxe-input>
+                          <span v-else>{{ row.trip || '' }}</span>
+                        </template>
+                      </vxe-column>
+                      <vxe-column title="操作" width="200" v-if="isEdit">
+                        <template #default="{ row }">
+                          <vxe-button
+                            type="text"
+                            v-if="row.type === 'array' || row.type === 'object'"
+                            status="primary"
+                            @click="insertRow(row, 'xTable')"
+                            >插入</vxe-button
+                          >
+                          <vxe-button type="text" status="primary" @click="removeRow(row, 'xTable')">删除</vxe-button>
+                        </template>
+                      </vxe-column>
+                    </vxe-table>
+                    <el-button class="mt10" v-if="isEdit" type="primary" @click="insertEvent('xTable')"
+                      >添加参数</el-button
+                    >
+                  </el-form-item>
                   <el-form-item label="body参数：">
                     <vxe-table
                       resizable
@@ -471,22 +471,22 @@
                     <span v-else class="text-area">{{ formValidate.request_example || '' }}</span>
                   </el-form-item> -->
                   <el-form-item v-if="formValidate.response_example" label="返回数据示例：" prop="response_example">
-										<el-collapse v-for="(item,index) in formValidate.response_example" accordion>
-										  <el-collapse-item>
-										    <template slot="title">
-										      {{item.name || ''}}
-										    </template>
-										    <el-input
-										      v-if="isEdit"
-										      class="perW20"
-										      type="textarea"
-										      :rows="4"
-										      v-model.trim="item.data"
-										      placeholder="请输入"
-										    />
-										    <span v-else class="text-area">{{ item.data || '' }}</span>
-										  </el-collapse-item>
-										</el-collapse>
+                    <el-collapse v-for="(item, index) in formValidate.response_example" accordion :key="index">
+                      <el-collapse-item>
+                        <template slot="title">
+                          {{ item.name || '' }}
+                        </template>
+                        <el-input
+                          v-if="isEdit"
+                          class="perW20"
+                          type="textarea"
+                          :rows="4"
+                          v-model.trim="item.data"
+                          placeholder="请输入"
+                        />
+                        <span v-else class="text-area">{{ item.data || '' }}</span>
+                      </el-collapse-item>
+                    </el-collapse>
                   </el-form-item>
                   <el-form-item label="错误码：">
                     <vxe-table
@@ -569,7 +569,13 @@
         <el-button type="primary" @click="asyncOK">确 定</el-button>
       </span>
     </el-dialog>
-    <el-drawer :visible.sync="debuggingModal" :title="formValidate.name" size="70%"  :wrapperClosable="false" :loading="loading">
+    <el-drawer
+      :visible.sync="debuggingModal"
+      :title="formValidate.name"
+      size="70%"
+      :wrapperClosable="false"
+      :loading="loading"
+    >
       <debugging
         v-if="debuggingModal"
         :formValidate="formValidate"
@@ -597,7 +603,7 @@ import { VueTreeList, Tree, TreeNode } from 'vue-tree-list';
 import debugging from './debugging.vue';
 
 import { mapState } from 'vuex';
-import {interfaceDel} from "@api/systemOutAccount";
+import { interfaceDel } from '@api/systemOutAccount';
 export default {
   name: 'systemOutInterface',
   components: {
@@ -751,20 +757,20 @@ export default {
     syncRoute() {
       this.$msgbox({
         title: '立即同步',
-        message:'同步之后，路由文件中新增的接口添加到接口列表中，路由文件中删除的路由会同步的在接口列表中删除',
+        message: '同步之后，路由文件中新增的接口添加到接口列表中，路由文件中删除的路由会同步的在接口列表中删除',
         showCancelButton: true,
         cancelButtonText: '取消',
         confirmButtonText: '确定',
         iconClass: 'el-icon-warning',
-        confirmButtonClass: 'btn-custom-cancel'
-      }).then(() => {
-        syncRoute(this.apiType).then((res) => {
-          this.getInterfaceList('one');
-          this.$message.success(res.msg);
-        });
-      }).catch(() => {
-
+        confirmButtonClass: 'btn-custom-cancel',
       })
+        .then(() => {
+          syncRoute(this.apiType).then((res) => {
+            this.getInterfaceList('one');
+            this.$message.success(res.msg);
+          });
+        })
+        .catch(() => {});
     },
     debugging() {
       this.debuggingModal = true;
@@ -1073,24 +1079,24 @@ export default {
       let method = node.cate_id ? routeDel : routeCateDel;
       this.$msgbox({
         title: '提示',
-        message:'删除后无法恢复，请确认后删除！',
+        message: '删除后无法恢复，请确认后删除！',
         showCancelButton: true,
         cancelButtonText: '取消',
         confirmButtonText: '确定',
         iconClass: 'el-icon-warning',
-        confirmButtonClass: 'btn-custom-cancel'
-      }).then(() => {
-        method(node.id)
-          .then((res) => {
-            this.$message.success(res.msg);
-            node.remove();
-          })
-          .catch((err) => {
-            this.$message.error(err.msg);
-          });
-      }).catch(() => {
-
+        confirmButtonClass: 'btn-custom-cancel',
       })
+        .then(() => {
+          method(node.id)
+            .then((res) => {
+              this.$message.success(res.msg);
+              node.remove();
+            })
+            .catch((err) => {
+              this.$message.error(err.msg);
+            });
+        })
+        .catch(() => {});
     },
 
     onChangeName(params) {

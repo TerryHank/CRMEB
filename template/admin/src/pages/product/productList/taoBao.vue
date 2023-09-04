@@ -231,7 +231,7 @@
                         </template>
                       </el-table-column>
                       <el-table-column label="操作" fixed="right" width="170">
-                        <template slot-scope="scope">
+                        <template slot-scope="">
                           <a @click="batchAdd">添加</a>
                           <el-divider direction="vertical"></el-divider>
                           <a @click="batchDel">清空</a>

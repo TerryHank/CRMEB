@@ -222,7 +222,7 @@ export default {
 };
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 /deep/ .el-tabs__item {
   height: 54px !important;
   line-height: 54px !important;

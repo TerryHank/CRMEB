@@ -50,7 +50,7 @@
                     search: element.cname == '搜索框',
                     navbar: element.cname == '商品分类',
                   }"
-                  v-for="(element, index) in item.list"
+                  v-for="element in item.list"
                   :key="element.id"
                   @click="addDom(element, 1)"
                   v-show="item.isOpen"

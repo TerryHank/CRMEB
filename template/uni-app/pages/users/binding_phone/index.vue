@@ -23,12 +23,12 @@
 		</view>
 		<view class="page-form">
 			<view class="item">
-				<input type='number' :placeholder='$t(`填写手机号码`)' placeholder-class='placeholder'
-					v-model="phone" :maxlength="11"></input>
+				<input type='number' :placeholder='$t(`填写手机号码`)' placeholder-class='placeholder' v-model="phone"
+					:maxlength="11"></input>
 			</view>
 			<view class="item acea-row row-between-wrapper">
-				<input type='number' :placeholder='$t(`填写验证码`)' placeholder-class='placeholder' :maxlength="6" class="codeIput"
-					v-model="captcha"></input>
+				<input type='number' :placeholder='$t(`填写验证码`)' placeholder-class='placeholder' :maxlength="6"
+					class="codeIput" v-model="captcha"></input>
 				<view class="line">
 
 				</view>
@@ -43,8 +43,8 @@
 		<view class="protocol" v-if="pageType == 0">
 			<checkbox-group @click.stop='ChangeIsDefault'>
 				<checkbox :class="inAnimation?'trembling':''" @animationend='inAnimation=false'
-					:checked="protocol ? true : false" /> <text @click.stop='ChangeIsDefault'>{{$t(`已阅读并同意`)}}</text> <text
-					class="main-color" @click.stop="privacy(4)">{{$t(`《用户协议》`)}}</text>
+					:checked="protocol ? true : false" /> <text @click.stop='ChangeIsDefault'>{{$t(`已阅读并同意`)}}</text>
+				<text class="main-color" @click.stop="privacy(4)">{{$t(`《用户协议》`)}}</text>
 				{{$t(`与`)}}<text class="main-color" @click.stop="privacy(3)">{{$t(`《隐私协议》`)}}</text>
 			</checkbox-group>
 		</view>
@@ -79,6 +79,7 @@
 	} from '@/api/public.js'
 	import Routine from '@/libs/routine';
 	import Verify from '../components/verify/index.vue';
+	import Cache from '@/utils/cache';
 	export default {
 		mixins: [sendVerifyCode, colors],
 		components: {
@@ -98,7 +99,7 @@
 				authKey: "",
 				backUrl: "",
 				pageTitle: '绑定手机号',
-				configData: uni.getStorageSync('BASIC_CONFIG')
+				configData: Cache.get('BASIC_CONFIG')
 			}
 		},
 		onLoad(options) {

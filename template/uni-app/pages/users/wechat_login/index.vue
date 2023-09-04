@@ -102,6 +102,7 @@
 	import {
 		isWeixin
 	} from "@/utils";
+	import Cache from '@/utils/cache';
 	export default {
 		mixins: [colors],
 		data() {
@@ -126,7 +127,7 @@
 				inAnimation: false,
 				colorStatus: uni.getStorageSync('color_status'),
 				mp_is_new: this.$Cache.get('MP_VERSION_ISNEW') || false,
-				configData: uni.getStorageSync('BASIC_CONFIG'),
+				configData: Cache.get('BASIC_CONFIG'),
 				bindPhone: false
 			};
 		},

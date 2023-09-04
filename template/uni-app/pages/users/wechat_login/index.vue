@@ -382,7 +382,8 @@
 						iv: iv,
 						code: code,
 						spread_spid: app.globalData.spid,
-						spread_code: app.globalData.code
+						spread_code: app.globalData.code,
+						key: this.authKey
 					})
 					.then(res => {
 						let time = res.data.expires_time - this.$Cache.time();
@@ -586,7 +587,7 @@
 				}
 			},
 
-		
+
 			// 输入手机号后的回调
 			wechatPhone() {
 				this.$Cache.clear('snsapiKey');

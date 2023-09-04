@@ -448,7 +448,6 @@ export default {
           arrKey.map((el) => {
             e[el] = data[el];
           });
-          console.log(e);
         } else if (e.children) {
           this.changeData(e.children, data);
         }

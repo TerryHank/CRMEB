@@ -444,7 +444,6 @@ export default {
     },
     // 订单发货
     openDelivery(item) {
-      console.log(item);
       this.orderId = item.id;
       this.virtual_type = item.virtual_type;
       this.isDelivery = true;

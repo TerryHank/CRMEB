@@ -35,7 +35,7 @@
       <el-button v-auth="['cms-category-create']" type="primary" @click="add"
       >添加文章分类</el-button>
       <vxe-table
-        class="vxeTable mt16"
+        class="vxeTable mt14"
         highlight-hover-row
         :loading="loading"
         header-row-class-name="false"

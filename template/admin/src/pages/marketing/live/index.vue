@@ -334,7 +334,7 @@ export default {
 };
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 /deep/ .goodList .ivu-input-group {
   width: 200% !important;
 }

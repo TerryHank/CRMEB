@@ -35,7 +35,7 @@
       <el-button type="primary" @click="menusAdd('添加规则')">添加规则 </el-button>
       <vxe-table
         :border="false"
-        class="vxeTable mt16"
+        class="vxeTable mt14"
         highlight-hover-row
         highlight-current-row
         :loading="loading"

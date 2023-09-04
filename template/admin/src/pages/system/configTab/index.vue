@@ -34,7 +34,7 @@
       <el-button type="primary" @click="classAdd" class="mr20">添加配置分类</el-button>
       <vxe-table
         :border="false"
-        class="vxeTable mt16"
+        class="vxeTable mt14"
         highlight-hover-row
         highlight-current-row
         :loading="loading"

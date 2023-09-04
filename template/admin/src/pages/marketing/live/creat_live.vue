@@ -76,7 +76,7 @@
                     <i class="el-icon-picture-outline" style="font-size: 24px"></i>
                   </div>
                 </div>
-                <div class="desc">尺寸：800*640px<</div>
+                <div class="desc">尺寸：800*640px</div>
               </el-form-item>
             </div>
           </el-col>

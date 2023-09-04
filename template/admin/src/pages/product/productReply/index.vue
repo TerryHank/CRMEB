@@ -170,7 +170,7 @@
       <el-table ref="table" :row-key="getRowKey" :data="goodsData.attrs" height="500">
         <el-table-column label="" width="60">
           <template slot-scope="scope">
-            <el-radio v-model="templateRadio" :label="scope.row.id" @change.native="getTemplateRow(scope.row)"
+            <el-radio v-model="templateRadio" :label="scope.row.unique" @change.native="getTemplateRow(scope.row)"
               >&nbsp;</el-radio
             >
           </template>
@@ -318,9 +318,10 @@ export default {
       this.replyModal = true;
     },
     getRowKey(row) {
-      return row.id;
+      return row.unique;
     },
     getTemplateRow(row) {
+      console.log(row, 'row');
       this.attrData = row;
       this.attrModal = false;
     },
@@ -390,6 +391,8 @@ export default {
     },
     close(e) {
       this.replyModal = e;
+      this.attrData = {};
+      this.templateRadio = '';
     },
     // 选择时间
     selectChange(tab) {
@@ -431,6 +434,8 @@ export default {
       this.goodsData = goods;
       this.goodsModal = false;
       this.attrData.unique = '';
+      this.templateRadio = '';
+      this.attrData = {};
     },
     getPic(pc) {
       this.avatarData = pc;

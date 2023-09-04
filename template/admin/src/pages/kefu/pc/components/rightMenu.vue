@@ -701,7 +701,7 @@ color #6440C2, &.routine {
     display: flex;
     align-items: center;
     margin-bottom: 10px;
-    font-size: 14px;
+    font-size: 13px;
     color: #333;
 
     span {
@@ -732,6 +732,7 @@ color #6440C2, &.routine {
         padding: 0 5px;
         color: var(--prev-color-primary);
         background: rgba(24, 144, 255, 0.1);
+        font-size: 13px;
       }
     }
 

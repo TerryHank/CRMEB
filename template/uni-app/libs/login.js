@@ -68,14 +68,9 @@ function _toLogin(push, pathLogin) {
 	if (!pathLogin)
 		pathLogin = '/page/users/login/index'
 	Cache.set('login_back_url', path);
+	console.log(BASIC_CONFIG, 'BASIC_CONFIG.wechat_status')
 	// #ifdef H5
 	if (isWeixin() && BASIC_CONFIG.wechat_status) {
-		let urlData = location.pathname + location.search
-		if (urlData.indexOf('?') !== -1) {
-			urlData += '&go_longin=1';
-		} else {
-			urlData += '?go_longin=1';
-		}
 		uni.navigateTo({
 			url: '/pages/users/wechat_login/index',
 		});

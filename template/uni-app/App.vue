@@ -137,7 +137,7 @@
 			}
 			// #endif
 			basicConfig().then(res => {
-				Cache.set('BASIC_CONFIG', res.data)
+				uni.setStorageSync('BASIC_CONFIG', res.data);
 			})
 			colorChange('color_change').then(res => {
 				uni.setStorageSync('is_diy', res.data.is_diy)

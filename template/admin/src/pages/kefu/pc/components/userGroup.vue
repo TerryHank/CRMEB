@@ -43,7 +43,7 @@ export default {
   data() {
     return {
       activeIds: [],
-      labelLists,
+      labelLists: [],
     };
   },
   methods: {

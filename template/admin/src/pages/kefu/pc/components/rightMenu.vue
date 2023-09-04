@@ -39,7 +39,7 @@
               <div class="label-item">{{ activeUserInfo.group_name }}</div>
             </div>
             <div class="right-icon" @click.stop="isUserGroup = true">
-              <i class="el-icon-arrow-right" style="font-size: 14px;"></i>
+              <i class="el-icon-arrow-right" style="font-size: 14px"></i>
             </div>
           </div>
           <div class="label-list">
@@ -50,7 +50,7 @@
               </div>
             </div>
             <div class="right-icon" @click.stop="isUserLabel = true">
-              <i class="el-icon-arrow-right" style="font-size: 14px;"></i>
+              <i class="el-icon-arrow-right" style="font-size: 14px"></i>
             </div>
           </div>
         </div>
@@ -103,7 +103,7 @@
           />
         </div>
         <div v-if="orderList.length > 0">
-          <div v-infinite-scroll="orderReachBottom"  class="right-scroll">
+          <div v-infinite-scroll="orderReachBottom" class="right-scroll">
             <div class="order-list">
               <div class="order-item" v-for="(item, index) in orderList" :key="index">
                 <div class="head">
@@ -158,19 +158,10 @@
                     @click.stop="orderRecord(item.id)"
                     >退款</el-button
                   >
-                  <el-button
-                    class="btn"
-                    ghost
-                    @click.stop="orderEdit(item.id)"
-                    v-if="item._status._type == 0"
+                  <el-button class="btn" ghost @click.stop="orderEdit(item.id)" v-if="item._status._type == 0"
                     >改价</el-button
                   >
-                  <el-button
-                    class="btn"
-                    ghost
-                    @click.stop="bindRemark(item)"
-                    >备注</el-button
-                  >
+                  <el-button class="btn" ghost @click.stop="bindRemark(item)">备注</el-button>
                 </div>
               </div>
             </div>
@@ -238,18 +229,18 @@
       ></delivery>
     </el-dialog>
     <!-- 订单备注 -->
-    <el-dialog v-model="isRemarks" title="请修改内容" width="470px" :show-close="true" class="none-radius">
+    <el-dialog :visible.sync="isRemarks" title="请修改内容" width="470px" :show-close="true" class="none-radius">
       <remarks :remarkId="remarkId" v-if="isRemarks" @close="deliveryClose" @remarkSuccess="remarkSuccess"></remarks>
     </el-dialog>
     <!-- 用户标签 -->
-    <el-dialog v-model="isUserLabel" width="470px" class="label-box" :show-close="true">
+    <el-dialog title="选择用户标签" :visible.sync="isUserLabel" width="470px" class="label-box" :show-close="true">
       <p class="label-head" slot="header">
         <span>选择用户标签</span>
       </p>
       <userLabel v-if="isUserLabel" @close="deliveryClose" :uid="uid" @editLabel="editLabel"></userLabel>
     </el-dialog>
     <!-- 用户标签 -->
-    <el-dialog v-model="isUserGroup" width="470px" class="label-box" :show-close="true">
+    <el-dialog :visible.sync="isUserGroup" title="选择分组" width="470px" class="label-box" :show-close="true">
       <p class="label-head" slot="header">
         <span>选择分组</span>
       </p>

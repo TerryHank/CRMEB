@@ -468,18 +468,11 @@ a:link, a:visited, a:hover, a:active {
 .pull-right {
     float: right!important;
 }
-.footer{
-  position: fixed;
-  bottom: 0;
-  width: 100%;
-  left: 0;
-  margin: 0;
-  background: rgba(255,255,255,.8);
-  border-top: 1px solid #e7eaec;
-  overflow: hidden;
-  padding: 10px 20px;
-  height: 36px;
-  z-index: 999;
+/deep/ .el-button--primary{
+  border:none;
+}
+/deep/ .el-button{
+  padding: 13px 20px !important;
 }
 .pull-right {
     float: right!important;
@@ -500,5 +493,8 @@ a:link, a:visited, a:hover, a:active {
   overflow: hidden;
   padding: 10px 20px;
   height: 36px;
+  line-height: 18px;
+  z-index: 999;
+
 }
 </style>

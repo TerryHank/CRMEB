@@ -324,8 +324,11 @@ CONTENT;
     {
         $name = addslashes($name);
         $requiredText = $required ? '->required()' : '';
+        $tab = $this->tab(2);
         $content = <<<CONTENT
-\$rule[] = FormBuilder::frameImages('$field', '$name', url(config('app.admin_prefix', 'admin') . '/widget.images/index', ['fodder' => '$field', 'type' => 'many', 'maxLength' => $maxLength]), \$info['$fieldPre'] ?? [])->maxLength($maxLength)->icon('$icon')->width('$width')->height('$height')->Props(['footer' => false])$requiredText
+\$pics = is_array(\$info['$field']) ? \$info['$field'] : json_decode(\$info['$field'], true);
+{$tab}\$pics = is_array(\$pics) ? \$pics : [];
+{$tab}\$rule[] = FormBuilder::frameImages('$field', '$name', url(config('app.admin_prefix', 'admin') . '/widget.images/index', ['fodder' => '$field', 'type' => 'many', 'maxLength' => $maxLength]), \$pics)->maxLength($maxLength)->icon('$icon')->width('$width')->height('$height')->Props(['footer' => false])$requiredText
 CONTENT;
         return $content;
     }

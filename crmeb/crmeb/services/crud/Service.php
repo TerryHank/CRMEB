@@ -183,6 +183,17 @@ class Service extends Make
 
         $from = [];
         foreach ($field as $item) {
+
+            if (in_array($item['type'], [
+                FormTypeEnum::FRAME_IMAGES,
+                FormTypeEnum::DATE_TIME_RANGE,
+                FormTypeEnum::RADIO,
+                FormTypeEnum::SELECT,
+                FormTypeEnum::CHECKBOX
+            ])) {
+                $item['field'] = $item['field'] . ' as ' . $item['field'] . $this->attrPrefix;
+            }
+
             //处理表单信息
             switch ($item['type']) {
                 case FormTypeEnum::FRAME_IMAGE_ONE:

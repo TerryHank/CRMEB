@@ -728,7 +728,11 @@ class SystemCrud extends AuthController
 
             $prefix = app()->make(Service::class)->getAttrPrefix();
             $readFields['all'][] = [
-                'field' => in_array($item['from_type'], [FormTypeEnum::RADIO, FormTypeEnum::SELECT, FormTypeEnum::CHECKBOX]) ? $item['field'] . $prefix : $item['field'],
+                'field' => in_array($item['from_type'], [FormTypeEnum::FRAME_IMAGES,
+                    FormTypeEnum::DATE_TIME_RANGE,
+                    FormTypeEnum::RADIO,
+                    FormTypeEnum::SELECT,
+                    FormTypeEnum::CHECKBOX]) ? $item['field'] . $prefix : $item['field'],
                 'comment' => $item['comment']
             ];
 
@@ -736,7 +740,10 @@ class SystemCrud extends AuthController
                 $label = '';
                 if (in_array($item['from_type'], [FormTypeEnum::FRAME_IMAGE_ONE, FormTypeEnum::FRAME_IMAGES])) {
                     $keyName = 'slot';
-                } elseif (in_array($item['from_type'], [FormTypeEnum::RADIO, FormTypeEnum::SELECT, FormTypeEnum::CHECKBOX])) {
+                    if ($item['from_type'] == FormTypeEnum::FRAME_IMAGES) {
+                        $label = $prefix;
+                    }
+                } elseif (in_array($item['from_type'], [FormTypeEnum::DATE_TIME_RANGE, FormTypeEnum::RADIO, FormTypeEnum::SELECT, FormTypeEnum::CHECKBOX])) {
                     $label = $prefix;
                     $keyName = 'key';
                 } else {

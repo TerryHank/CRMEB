@@ -10,11 +10,11 @@
           inline
           @submit.native.prevent
         >
-          <template v-for="item in search">
-            <el-form-item :label="item.name" label-for="name" v-if="item.type === 'input'">
+          <template v-for="(item, index) in search">
+            <el-form-item :label="item.name" label-for="name" v-if="item.type === 'input'" :key="index">
               <el-input v-model="from[item.field]" :placeholder="'请输入' + item.name" class="form_content_width" />
             </el-form-item>
-            <el-form-item :label="item.name" v-else-if="item.type === 'date-picker'">
+            <el-form-item :label="item.name" v-else-if="item.type === 'date-picker'" :key="index">
               <el-date-picker
                 :editable="false"
                 clearabl
@@ -28,7 +28,7 @@
                 style="width: 250px"
               ></el-date-picker>
             </el-form-item>
-            <el-form-item :label="item.name" :label-for="item.field" v-else-if="item.type === 'select'">
+            <el-form-item :label="item.name" :label-for="item.field" v-else-if="item.type === 'select'" :key="index">
               <el-select
                 v-model="from[item.field]"
                 placeholder="请选择"
@@ -36,7 +36,7 @@
                 @change="searchs"
                 class="form_content_width"
               >
-                <el-option v-for="val in item.option" :value="val.value" :label="val.label"></el-option>
+                <el-option v-for="(val, i) in item.option" :value="val.value" :label="val.label" :key="i"></el-option>
               </el-select>
             </el-form-item>
           </template>
@@ -80,7 +80,7 @@
               </div>
             </template>
             <template v-else-if="item.from_type == 'dateTimeRange'">
-              <span>{{scope.row[item.slot][0]}}-- {{scope.row[item.slot][1]}}</span>
+              <span>{{ scope.row[item.slot][0] }}-- {{ scope.row[item.slot][1] }}</span>
             </template>
             <template v-else-if="item.slot === 'action'">
               <a @click="show(scope.row)">详情</a>

@@ -10,7 +10,7 @@
         <steps :stepList="headerList" :isActive="currentTab"></steps>
       </el-card>
     </div>
-    <div class="pt10 tab-1" v-show="currentTab == '0'">
+    <div class="pt10 tab-1" v-show="currentTab == '0'" v-loading="isLoading">
       <el-card :bordered="false" shadow="never" class="ivu-mt">
         <FoundationForm
           ref="Foundation"
@@ -81,6 +81,7 @@ export default {
       tableField: [],
       rowList: [],
       reqloading: false,
+      isLoading: false,
       id: '',
     };
   },
@@ -93,25 +94,31 @@ export default {
   mounted: function () {},
   methods: {
     getDetail(id) {
-      crudDet(id).then((res) => {
-        let data = res.data.crudInfo.field;
-        this.formItem.foundation.pid = Number(data.pid);
-        this.formItem.foundation.tableName = data.tableName;
-        this.formItem.foundation.modelName = data.modelName;
-        this.formItem.foundation.menuName = data.menuName;
-        this.$refs.TableForm.tableField = data.tableField;
-        this.formItem.storage = data.filePath;
-        let i = 0;
-        data.tableField.map((e) => {
-          if (e.field === 'create_time' || e.field === 'update_time') {
-            i++;
-            if (i == 2) this.$refs.TableForm.isCreate = true;
-          }
-          if (e.field === 'delete_time') {
-            this.$refs.TableForm.isDelete = true;
-          }
+      this.isLoading = true;
+      crudDet(id)
+        .then((res) => {
+          let data = res.data.crudInfo.field;
+          this.formItem.foundation.pid = Number(data.pid);
+          this.formItem.foundation.tableName = data.tableName;
+          this.formItem.foundation.modelName = data.modelName;
+          this.formItem.foundation.menuName = data.menuName;
+          this.$refs.TableForm.tableField = data.tableField;
+          this.formItem.storage = data.filePath;
+          let i = 0;
+          data.tableField.map((e) => {
+            if (e.field === 'create_time' || e.field === 'update_time') {
+              i++;
+              if (i == 2) this.$refs.TableForm.isCreate = true;
+            }
+            if (e.field === 'delete_time') {
+              this.$refs.TableForm.isDelete = true;
+            }
+          });
+          this.isLoading = false;
+        })
+        .catch((err) => {
+          this.$message.warning(err.msg);
         });
-      });
     },
     storageData(data) {
       this.formItem.storage = data;

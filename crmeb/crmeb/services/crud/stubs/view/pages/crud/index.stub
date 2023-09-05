@@ -30,7 +30,7 @@
       </div>
     </el-card>
 
-    <el-dialog title="查看详情" :visible.sync="dialogTableVisible">
+    <el-dialog title="查看详情" :visible.sync="dialogTableVisible" v-if='dialogTableVisible'>
         <el-descriptions title="{%MODEL_NAME%}">
 {%CONTENT_DESCRIPTIONS_VUE%}
         </el-descriptions>

@@ -312,8 +312,9 @@ export default {
 }
 .frame-images {
   display: flex;
+  flex-wrap: wrap;
   .tabBox_img {
-    margin-right: 3px;
+    margin: 1px;
   }
   img {
     width: 100%;

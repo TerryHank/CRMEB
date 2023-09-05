@@ -743,6 +743,8 @@ class SystemCrud extends AuthController
                     $keyName = 'slot';
                     if ($item['from_type'] == FormTypeEnum::FRAME_IMAGES) {
                         $label = $prefix;
+                    } else if ($item['from_type'] == FormTypeEnum::DATE_TIME_RANGE) {
+                        $label = $prefix;
                     }
                 } elseif (in_array($item['from_type'], [FormTypeEnum::RADIO, FormTypeEnum::SELECT, FormTypeEnum::CHECKBOX])) {
                     $label = $prefix;

@@ -57,7 +57,6 @@
         ref="table"
         class="mt14"
         v-loading="loading"
-        highlight-current-row
         no-userFrom-text="暂无数据"
         no-filtered-userFrom-text="暂无筛选结果"
       >
@@ -304,6 +303,7 @@ export default {
   height: 36px;
   border-radius: 4px;
   cursor: pointer;
+  margin: 1px;
 
   img {
     width: 100%;
@@ -313,12 +313,5 @@ export default {
 .frame-images {
   display: flex;
   flex-wrap: wrap;
-  .tabBox_img {
-    margin: 1px;
-  }
-  img {
-    width: 100%;
-    height: 100%;
-  }
 }
 </style>

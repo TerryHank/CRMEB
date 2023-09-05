@@ -281,6 +281,7 @@ export default {
   width: 88.7%;
   background-color: rgba(255, 255, 255, 0.6);
   backdrop-filter: blur(4px);
+  z-index: 2;
 }
 .tab-1 {
   padding-bottom: 100px;

@@ -1,6 +1,6 @@
 <template>
   <div class="main">
-    <el-alert closable class="mb20">
+    <el-alert closable class="mb14">
       <template v-slot:title>crud生成说明</template>
       <template>
         <p>
@@ -26,13 +26,13 @@
         max-height="600"
         size="small"
       >
-        <el-table-column label="" min-width="40">
+        <!-- <el-table-column label="" min-width="40">
           <template slot-scope="scope">
             <div class="drag" v-if="!disabledInput(scope.$index)">
               <img class="handle" src="@/assets/images/drag-icon.png" alt="" />
             </div>
           </template>
-        </el-table-column>
+        </el-table-column> -->
         <el-table-column label="表单名" min-width="130">
           <template slot-scope="scope">
             <el-input

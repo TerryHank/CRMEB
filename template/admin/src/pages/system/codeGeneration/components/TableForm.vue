@@ -33,6 +33,83 @@
             </div>
           </template>
         </el-table-column>
+        <el-table-column label="列表名" min-width="130">
+          <template slot-scope="scope">
+            <el-input
+              v-model="scope.row.table_name"
+              :disabled="disabledInput(scope.$index) && scope.row.field == 'id'"
+              @change="(e) => changeComment(e, scope.$index)"
+            ></el-input>
+          </template>
+        </el-table-column>
+        <el-table-column label="表单类型" min-width="130">
+          <template slot-scope="scope">
+            <el-select
+              clearable
+              v-model="scope.row.from_type"
+              :disabled="disabledInput(scope.$index) && scope.row.field == 'id'"
+              @change="(e) => fromTypeChange(e, scope.$index)"
+            >
+              <el-option
+                v-for="item in fromTypeList"
+                :value="item.value"
+                :key="item.value"
+                :label="item.label"
+              ></el-option>
+            </el-select>
+          </template>
+        </el-table-column>
+        <el-table-column label="数据字典" min-width="130">
+          <template slot-scope="scope">
+            <div class="table-options" v-if="['select', 'radio', 'checkbox'].includes(scope.row.from_type)">
+              <el-select clearable v-model="scope.row.dictionary_id">
+                <el-option
+                  v-for="item in dictionaryList"
+                  :value="item.id"
+                  :key="item.id"
+                  :label="item.name"
+                ></el-option>
+              </el-select>
+              <i class="el-icon-edit create" @click="eidtOptions(scope.$index)" />
+            </div>
+            <div v-else>--</div>
+          </template>
+        </el-table-column>
+        <el-table-column label="必填" width="50">
+          <template slot-scope="scope">
+            <el-checkbox
+              v-model="scope.row.required"
+              :disabled="disabledInput(scope.$index) && scope.row.field == 'id'"
+            ></el-checkbox>
+          </template>
+        </el-table-column>
+
+        <el-table-column label="查询方式" min-width="130">
+          <template slot-scope="scope">
+            <el-select
+              clearable
+              v-model="scope.row.search"
+              :disabled="disabledInput(scope.$index)"
+              slot="prepend"
+              placeholder="请选择"
+            >
+              <el-option
+                :label="item.label"
+                :value="item.value"
+                v-for="item in searchType"
+                :key="item.value"
+              ></el-option>
+            </el-select>
+          </template>
+        </el-table-column>
+        <el-table-column label="列表" width="50">
+          <template slot-scope="scope">
+            <el-checkbox
+              v-model="scope.row.is_table"
+              :disabled="disabledInput(scope.$index) && scope.row.field == 'id'"
+            ></el-checkbox>
+          </template>
+        </el-table-column>
         <el-table-column label="字段名称" min-width="120">
           <template slot-scope="scope">
             <el-input
@@ -102,79 +179,10 @@
         </el-table-column>
         <el-table-column label="字段描述" min-width="130">
           <template slot-scope="scope">
-            <el-input
-              v-model="scope.row.comment"
-              :disabled="disabledInput(scope.$index)"
-              @change="(e) => changeComment(e, scope.$index)"
-            ></el-input>
+            <el-input v-model="scope.row.comment" :disabled="disabledInput(scope.$index)"></el-input>
           </template>
         </el-table-column>
-        <el-table-column label="查询方式" min-width="130">
-          <template slot-scope="scope">
-            <el-select
-              clearable
-              v-model="scope.row.search"
-              :disabled="disabledInput(scope.$index)"
-              slot="prepend"
-              placeholder="请选择"
-            >
-              <el-option
-                :label="item.label"
-                :value="item.value"
-                v-for="item in searchType"
-                :key="item.value"
-              ></el-option>
-            </el-select>
-          </template>
-        </el-table-column>
-        <el-table-column label="列表" width="50">
-          <template slot-scope="scope">
-            <el-checkbox v-model="scope.row.is_table" :disabled="disabledInput(scope.$index) && scope.row.field == 'id'"></el-checkbox>
-          </template>
-        </el-table-column>
-        <el-table-column label="必填" width="50">
-          <template slot-scope="scope">
-            <el-checkbox v-model="scope.row.required" :disabled="disabledInput(scope.$index) && scope.row.field == 'id'"></el-checkbox>
-          </template>
-        </el-table-column>
-        <el-table-column label="索引" width="50">
-          <template slot-scope="scope">
-            <el-checkbox v-model="scope.row.index" :disabled="disabledInput(scope.$index) && scope.row.field == 'id'"></el-checkbox>
-          </template>
-        </el-table-column>
-        <el-table-column label="列表名" min-width="130">
-          <template slot-scope="scope">
-            <el-input v-model="scope.row.table_name" :disabled="disabledInput(scope.$index) && scope.row.field == 'id'"></el-input>
-          </template>
-        </el-table-column>
-        <el-table-column label="表单类型" min-width="130">
-          <template slot-scope="scope">
-            <el-select clearable v-model="scope.row.from_type" :disabled="disabledInput(scope.$index) && scope.row.field == 'id'">
-              <el-option
-                v-for="item in fromTypeList"
-                :value="item.value"
-                :key="item.value"
-                :label="item.label"
-              ></el-option>
-            </el-select>
-          </template>
-        </el-table-column>
-        <el-table-column label="数据字典" min-width="130">
-          <template slot-scope="scope">
-            <div class="table-options" v-if="['select', 'radio', 'checkbox'].includes(scope.row.from_type)">
-              <el-select clearable v-model="scope.row.dictionary_id">
-                <el-option
-                  v-for="item in dictionaryList"
-                  :value="item.id"
-                  :key="item.id"
-                  :label="item.name"
-                ></el-option>
-              </el-select>
-              <i class="el-icon-edit create" @click="eidtOptions(scope.$index)" />
-            </div>
-            <div v-else>--</div>
-          </template>
-        </el-table-column>
+
         <el-table-column label="关联表" min-width="130">
           <template slot-scope="scope">
             <el-cascader
@@ -185,6 +193,14 @@
               :options="associationTable"
               :props="props"
             ></el-cascader>
+          </template>
+        </el-table-column>
+        <el-table-column label="索引" width="50">
+          <template slot-scope="scope">
+            <el-checkbox
+              v-model="scope.row.index"
+              :disabled="disabledInput(scope.$index) && scope.row.field == 'id'"
+            ></el-checkbox>
           </template>
         </el-table-column>
         <el-table-column label="操作" fixed="right" width="100">
@@ -529,7 +545,16 @@ export default {
       }
     },
     changeComment(e, index) {
-      if (!this.tableField[index].table_name) this.tableField[index].table_name = e;
+      if (!this.tableField[index].comment) this.tableField[index].comment = e;
+    },
+    fromTypeChange(e, index) {
+      this.fromTypeList.map((item) => {
+        if (item.value == e) {
+          this.tableField[index].limit = item.limit || '';
+          this.tableField[index].field_type = item.field_type || '';
+        }
+      });
+      // if (!this.tableField[index].comment) this.tableField[index].comment = e;
     },
     getCrudMenus() {
       crudMenus().then((res) => {

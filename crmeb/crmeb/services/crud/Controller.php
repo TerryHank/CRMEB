@@ -210,7 +210,7 @@ class Controller extends Make
         foreach ($columnField as $item) {
             //处理查询字段
             if (in_array($item['type'], [FormTypeEnum::RADIO, FormTypeEnum::SELECT, FormTypeEnum::CHECKBOX])) {
-                $select[] = $item['field'] . ' as ' . $item['field'] . $this->attrPrefix;
+                $select[] = '`' . $item['field'] . '` as ' . $item['field'] . $this->attrPrefix;
             }
         }
         unset($item);

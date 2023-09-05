@@ -255,9 +255,10 @@ class Controller extends Make
     protected function getSearchListOtherContent(array $columnField)
     {
         $otherContent = '';
+
         foreach ($columnField as $item) {
             //处理查询字段
-            if (in_array($item['type'], [FormTypeEnum::SELECT, FormTypeEnum::CHECKBOX, FormTypeEnum::DATE_TIME_RANGE])) {
+            if (in_array($item['type'], [FormTypeEnum::FRAME_IMAGES, FormTypeEnum::SELECT, FormTypeEnum::CHECKBOX, FormTypeEnum::DATE_TIME_RANGE])) {
                 if (!$otherContent) {
                     $otherContent .= "\n";
                 }

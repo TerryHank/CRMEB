@@ -111,7 +111,13 @@ class Service extends Make
         $select = [];
         foreach ($columnField as $item) {
             //处理查询字段
-            if (in_array($item['type'], [FormTypeEnum::RADIO, FormTypeEnum::SELECT, FormTypeEnum::CHECKBOX])) {
+            if (in_array($item['type'], [
+                FormTypeEnum::FRAME_IMAGES,
+                FormTypeEnum::DATE_TIME_RANGE,
+                FormTypeEnum::RADIO,
+                FormTypeEnum::SELECT,
+                FormTypeEnum::CHECKBOX
+            ])) {
                 $select[] = $item['field'] . ' as ' . $item['field'] . $this->attrPrefix;
             } else {
                 $select[] = $item['field'];
@@ -177,17 +183,38 @@ class Service extends Make
 
         $from = [];
         foreach ($field as $item) {
+
+            if (in_array($item['type'], [
+                FormTypeEnum::FRAME_IMAGES,
+                FormTypeEnum::DATE_TIME_RANGE,
+                FormTypeEnum::RADIO,
+                FormTypeEnum::SELECT,
+                FormTypeEnum::CHECKBOX
+            ])) {
+                $fieldPre = $item['field'] . $this->attrPrefix;
+            } else {
+                $fieldPre = $item['field'];
+            }
+
             //处理表单信息
             switch ($item['type']) {
                 case FormTypeEnum::FRAME_IMAGE_ONE:
                     $from[] = $this->tab(2) . $this->getframeImageOnePhpContent($item['field'], $item['name']) . ';';
                     break;
                 case FormTypeEnum::FRAME_IMAGES:
-                    $from[] = $this->tab(2) . $this->getframeImagesPhpContent($item['field'], $item['name']) . ';';
+                    $from[] = $this->tab(2) . $this->getframeImagesPhpContent($item['field'], $item['name'], $fieldPre) . ';';
+                    break;
+                case FormTypeEnum::DATE_TIME_RANGE:
+                    $tab = $this->tab(2);
+                    $from[] = <<<CONTENT
+{$tab}\$statTime =  isset(\$info['$fieldPre']) && is_array(\$info['$fieldPre']) ? \$info['$fieldPre'][0] ?? '': '';
+{$tab}\$endTime =  isset(\$info['$fieldPre']) && is_array(\$info['$fieldPre']) ? \$info['$fieldPre'][1] ?? '': '';
+CONTENT;
+                    $from[] = $this->tab(2) . '$rule[] = FormBuilder::' . FormTypeEnum::DATE_TIME_RANGE . '("' . $item['field'] . '", "' . $item['name'] . '", $statTime, $endTime);';
                     break;
                 default:
                     $valueContent = "''";
-                    $input = '$info["' . $item['field'] . '"] ?? ';
+                    $input = '$info["' . $fieldPre . '"] ?? ';
                     if (in_array($item['type'], [FormTypeEnum::CHECKBOX])) {
                         $input = "is_string($input '[]') ? array_map('intval',(array)json_decode($input '', true)) : $input []";
                     } else if ($item['type'] == FormTypeEnum::RADIO) {
@@ -293,12 +320,12 @@ CONTENT;
      * @email 136327134@qq.com
      * @date 2023/4/14
      */
-    protected function getframeImagesPhpContent(string $field, string $name, bool $required = false, string $icon = 'el-icon-picture-outline', int $maxLength = 10, string $width = '950px', string $height = '560px')
+    protected function getframeImagesPhpContent(string $field, string $name, string $fieldPre, bool $required = false, string $icon = 'el-icon-picture-outline', int $maxLength = 10, string $width = '950px', string $height = '560px')
     {
         $name = addslashes($name);
         $requiredText = $required ? '->required()' : '';
         $content = <<<CONTENT
-\$rule[] = FormBuilder::frameImages('$field', '$name', url(config('app.admin_prefix', 'admin') . '/widget.images/index', ['fodder' => '$field', 'type' => 'many', 'maxLength' => $maxLength]), \$info['$field'] ?? [])->maxLength($maxLength)->icon('$icon')->width('$width')->height('$height')->Props(['footer' => false])$requiredText
+\$rule[] = FormBuilder::frameImages('$field', '$name', url(config('app.admin_prefix', 'admin') . '/widget.images/index', ['fodder' => '$field', 'type' => 'many', 'maxLength' => $maxLength]), \$info['$fieldPre'] ?? [])->maxLength($maxLength)->icon('$icon')->width('$width')->height('$height')->Props(['footer' => false])$requiredText
 CONTENT;
         return $content;
     }

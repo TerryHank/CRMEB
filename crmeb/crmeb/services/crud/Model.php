@@ -101,12 +101,13 @@ class Model extends Make
                 $attrFnContent[] = $this->getAttrFnContent($item['field'], $item['name'], $item['option']);
             } else if (FormTypeEnum::CHECKBOX == $item['type']) {
                 $attrFnContent[] = $this->getAttrFnCheckboxContent($item['field'], $item['name'], $item['option']);
+            } else if (in_array($item['type'], [FormTypeEnum::FRAME_IMAGES, FormTypeEnum::DATE_TIME_RANGE])) {
+                $attrFnContent[] = $this->getAttrJoinFnContent($item['field'], $item['name']);
             }
         }
         if ($attrFnContent) {
             $this->value['ATTR_PHP'] = "\n" . implode("\n", $attrFnContent);
         }
-
         return $this;
     }
 
@@ -126,6 +127,42 @@ class Model extends Make
         }
 
         return $this;
+    }
+
+    /**
+     * 转JSON数据获取器
+     * @param string $key
+     * @param string $name
+     * @return array|false|string|string[]
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/9/5
+     */
+    public function getAttrJoinFnContent(string $key, string $name)
+    {
+        $attrFnStub = file_get_contents($this->getStub('attr'));
+
+        $var = [
+            '{%FIELD%}',
+            '{%DATE%}',
+            '{%NAME%}',
+            '{%CONTENT_PHP%}'
+        ];
+
+        $tab = $this->tab(2);
+        $content = <<<CONTENT
+$tab\$value = \$value ? json_decode(\$value, true) : [];
+{$tab}return \$value;
+CONTENT;
+
+        $value = [
+            Str::studly($key . $this->attrPrefix),
+            date('Y-m-d'),
+            $name,
+            $content
+        ];
+
+        return str_replace($var, $value, $attrFnStub);
     }
 
     /**
@@ -165,7 +202,7 @@ $optionsStr
 {$tab2}\$var = [];
 {$tab2}\$value = \$value ? json_decode(\$value, true) : [];
 {$tab2}foreach(\$options as \$item) {
-{$tab2}   if (in_array(\$item['value'], \$value)) {
+{$tab2}   if (is_array(\$value) && in_array(\$item['value'], \$value)) {
 {$tab2}     \$var[] = \$item['label'];
 {$tab2}   }   
 {$tab2}}
@@ -193,8 +230,9 @@ CONTENT;
     }
 
     /**
-     *
+     * 获取获取器的方法内容
      * @param string $key
+     * @param string $comment
      * @param array $options
      * @return array|false|string|string[]
      * @author 等风来

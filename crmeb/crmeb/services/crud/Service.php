@@ -191,7 +191,9 @@ class Service extends Make
                 FormTypeEnum::SELECT,
                 FormTypeEnum::CHECKBOX
             ])) {
-                $item['field'] = $item['field'] . ' as ' . $item['field'] . $this->attrPrefix;
+                $fieldPre = $item['field'] . $this->attrPrefix;
+            } else {
+                $fieldPre = $item['field'];
             }
 
             //处理表单信息
@@ -200,11 +202,11 @@ class Service extends Make
                     $from[] = $this->tab(2) . $this->getframeImageOnePhpContent($item['field'], $item['name']) . ';';
                     break;
                 case FormTypeEnum::FRAME_IMAGES:
-                    $from[] = $this->tab(2) . $this->getframeImagesPhpContent($item['field'], $item['name']) . ';';
+                    $from[] = $this->tab(2) . $this->getframeImagesPhpContent($item['field'], $item['name'], $fieldPre) . ';';
                     break;
                 default:
                     $valueContent = "''";
-                    $input = '$info["' . $item['field'] . '"] ?? ';
+                    $input = '$info["' . $fieldPre . '"] ?? ';
                     if (in_array($item['type'], [FormTypeEnum::CHECKBOX])) {
                         $input = "is_string($input '[]') ? array_map('intval',(array)json_decode($input '', true)) : $input []";
                     } else if ($item['type'] == FormTypeEnum::RADIO) {
@@ -310,12 +312,12 @@ CONTENT;
      * @email 136327134@qq.com
      * @date 2023/4/14
      */
-    protected function getframeImagesPhpContent(string $field, string $name, bool $required = false, string $icon = 'el-icon-picture-outline', int $maxLength = 10, string $width = '950px', string $height = '560px')
+    protected function getframeImagesPhpContent(string $field, string $name, string $fieldPre, bool $required = false, string $icon = 'el-icon-picture-outline', int $maxLength = 10, string $width = '950px', string $height = '560px')
     {
         $name = addslashes($name);
         $requiredText = $required ? '->required()' : '';
         $content = <<<CONTENT
-\$rule[] = FormBuilder::frameImages('$field', '$name', url(config('app.admin_prefix', 'admin') . '/widget.images/index', ['fodder' => '$field', 'type' => 'many', 'maxLength' => $maxLength]), \$info['$field'] ?? [])->maxLength($maxLength)->icon('$icon')->width('$width')->height('$height')->Props(['footer' => false])$requiredText
+\$rule[] = FormBuilder::frameImages('$field', '$name', url(config('app.admin_prefix', 'admin') . '/widget.images/index', ['fodder' => '$field', 'type' => 'many', 'maxLength' => $maxLength]), \$info['$fieldPre'] ?? [])->maxLength($maxLength)->icon('$icon')->width('$width')->height('$height')->Props(['footer' => false])$requiredText
 CONTENT;
         return $content;
     }

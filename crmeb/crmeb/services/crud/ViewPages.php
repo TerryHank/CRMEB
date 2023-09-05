@@ -134,6 +134,18 @@ class ViewPages extends Make
                             $item['name']
                         ], $templateContent);
                         break;
+                    case FormTypeEnum::DATE_TIME_RANGE:
+                        $tab = $this->tab(2);
+                        $tab3 = $this->tab(3);
+                        $tab4 = $this->tab(4);
+                        $contentVue[] = <<<CONTENT
+$tab<el-table-column label="$item[name]">
+$tab3<template slot-scope="scope">
+$tab4<span>{{scope.row.{$fieldValue}[0]}}-- {{scope.row.{$fieldValue}[1]}}</span>
+$tab3</template>
+$tab</el-table-column>
+CONTENT;
+                        break;
                     default:
                         $tab = $this->tab(2);
                         $contentVue[] = <<<CONTENT

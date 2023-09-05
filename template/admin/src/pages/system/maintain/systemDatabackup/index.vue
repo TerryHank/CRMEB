@@ -6,10 +6,10 @@
           <!--          <el-card :bordered="false" shadow="never" class="tableBox">-->
           <div class="mb10">
             <!--              <span class="ivu-pl-8 mr10">数据库表列表</span>-->
-            <el-button type="primary" class="mr10" @click="getBackup">备份</el-button>
-            <el-button type="primary" class="mr10" @click="getOptimize">优化表</el-button>
-            <el-button type="primary" class="mr10" @click="getRepair">修复表</el-button>
-            <el-button type="primary" class="mr10" @click="exportData(1)">导出文件</el-button>
+            <el-button type="primary" @click="getBackup">备份</el-button>
+            <el-button type="primary" @click="getOptimize">优化表</el-button>
+            <el-button type="primary" @click="getRepair">修复表</el-button>
+            <el-button type="primary" @click="exportData(1)">导出文件</el-button>
           </div>
           <el-table
             ref="selection"

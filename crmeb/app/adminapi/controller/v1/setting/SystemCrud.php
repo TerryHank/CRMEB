@@ -733,7 +733,8 @@ class SystemCrud extends AuthController
                     FormTypeEnum::RADIO,
                     FormTypeEnum::SELECT,
                     FormTypeEnum::CHECKBOX]) ? $item['field'] . $prefix : $item['field'],
-                'comment' => $item['comment']
+                'comment' => $item['comment'],
+                'from_type' => $item['from_type'],
             ];
 
             if (isset($item['is_table']) && $item['is_table']) {

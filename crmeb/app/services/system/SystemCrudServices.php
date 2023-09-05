@@ -160,7 +160,7 @@ class SystemCrudServices extends BaseServices
                 [
                     'value' => FormTypeEnum::INPUT,
                     'label' => '输入框',
-                    'field_type' => 'varchat',
+                    'field_type' => 'varchar',
                     'limit' => 255
                 ],
                 [
@@ -178,20 +178,20 @@ class SystemCrudServices extends BaseServices
                 [
                     'value' => FormTypeEnum::DATE_TIME,
                     'label' => '单选日期时间',
-                    'field_type' => 'varchat',
+                    'field_type' => 'varchar',
                     'limit' => 200
                 ],
                 [
                     'value' => FormTypeEnum::DATE_TIME_RANGE,
                     'label' => '日期时间区间选择',
-                    'field_type' => 'varchat',
+                    'field_type' => 'varchar',
                     'limit' => 200
                 ],
                 [
                     'value' => FormTypeEnum::CHECKBOX,
                     'label' => '多选框',
-                    'field_type' => 'varchat',
-                    'limit' => 11
+                    'field_type' => 'varchar',
+                    'limit' => 200
                 ],
                 [
                     'value' => FormTypeEnum::RADIO,
@@ -208,13 +208,13 @@ class SystemCrudServices extends BaseServices
                 [
                     'value' => FormTypeEnum::FRAME_IMAGE_ONE,
                     'label' => '单图选择',
-                    'field_type' => 'varchat',
+                    'field_type' => 'varchar',
                     'limit' => 200
                 ],
                 [
                     'value' => FormTypeEnum::FRAME_IMAGES,
                     'label' => '多图选择',
-                    'field_type' => 'varchat',
+                    'field_type' => 'varchar',
                     'limit' => 200
                 ],
             ],

@@ -79,6 +79,9 @@
                 </div>
               </div>
             </template>
+            <template v-else-if="item.from_type == 'dateTimeRange'">
+              <span>{{scope.row[item.slot][0]}}-- {{scope.row[item.slot][1]}}</span>
+            </template>
             <template v-else-if="item.slot === 'action'">
               <a @click="show(scope.row)">详情</a>
               <el-divider direction="vertical" />

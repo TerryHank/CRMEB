@@ -202,7 +202,7 @@ $optionsStr
 {$tab2}\$var = [];
 {$tab2}\$value = \$value ? json_decode(\$value, true) : [];
 {$tab2}foreach(\$options as \$item) {
-{$tab2}   if (in_array(\$item['value'], \$value)) {
+{$tab2}   if (is_array(\$value) && in_array(\$item['value'], \$value)) {
 {$tab2}     \$var[] = \$item['label'];
 {$tab2}   }   
 {$tab2}}

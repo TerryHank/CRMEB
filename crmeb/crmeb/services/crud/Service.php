@@ -186,7 +186,6 @@ class Service extends Make
 
             if (in_array($item['type'], [
                 FormTypeEnum::FRAME_IMAGES,
-                FormTypeEnum::DATE_TIME_RANGE,
                 FormTypeEnum::RADIO,
                 FormTypeEnum::SELECT,
                 FormTypeEnum::CHECKBOX
@@ -207,7 +206,7 @@ class Service extends Make
                 case FormTypeEnum::DATE_TIME_RANGE:
                     $tab = $this->tab(2);
                     $from[] = <<<CONTENT
-{$tab}\$time = is_array(\$info['$field']) ? \$info['$field'] : json_decode(\$info['$field'], true);
+{$tab}\$time = is_array(\$info['$fieldPre']) ? \$info['$fieldPre'] : json_decode(\$info['$fieldPre'], true);
 {$tab}\$statTime = \$time[0] ?? '';
 {$tab}\$endTime =  \$time[1] ?? '';
 CONTENT;

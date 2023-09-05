@@ -297,7 +297,7 @@ CONTENT;
      * @email 136327134@qq.com
      * @date 2023/4/14
      */
-    protected function getframeImageOnePhpContent(string $field, string $name, bool $required = false, string $icon = 'ios-add', string $width = '950px', string $height = '560px')
+    protected function getframeImageOnePhpContent(string $field, string $name, bool $required = false, string $icon = 'el-icon-picture-outline', string $width = '950px', string $height = '560px')
     {
         $name = addslashes($name);
         $requiredText = $required ? '->required()' : '';

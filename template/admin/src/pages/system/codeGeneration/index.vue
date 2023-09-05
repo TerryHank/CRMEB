@@ -5,7 +5,7 @@
       :title="$route.meta.title"
       :backUrl="$routeProStr + '/system/code_generation_list'"
     ></pages-header>
-    <div class="message">
+    <div class="message mt10">
       <el-card :bordered="false" shadow="never" class="">
         <steps :stepList="headerList" :isActive="currentTab"></steps>
       </el-card>
@@ -141,10 +141,10 @@ export default {
               comment: '自增ID',
               required: false,
               is_table: true,
-              table_name: '',
+              table_name: 'ID',
               limit: '15',
               primaryKey: 1,
-              from_type: '0',
+              from_type: '',
             });
           }
           this.currentTab++;

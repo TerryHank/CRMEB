@@ -1,69 +1,69 @@
 <template>
   <div>
-    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{padding:0}">
+    <el-card :bordered="false" shadow="never" class="ivu-mb-16" :body-style="{ padding: 0 }">
       <div class="padding-add">
         <el-form
-            ref="formValidate"
-            :model="formValidate"
-            :label-width="labelWidth"
-            label-position="right"
-            inline
-            @submit.native.prevent
+          ref="formValidate"
+          :model="formValidate"
+          :label-width="labelWidth"
+          label-position="right"
+          inline
+          @submit.native.prevent
         >
           <el-form-item label="时间选择：">
             <el-date-picker
-                clearable
-                v-model="timeVal"
-                type="daterange"
-                :editable="false"
-                @change="onchangeTime"
-                format="yyyy/MM/dd"
-                value-format="yyyy/MM/dd"
-                start-placeholder="开始日期"
-                end-placeholder="结束日期"
-                :picker-options="pickerOptions"
-                style="width: 250px"
-                class="mr20"
+              clearable
+              v-model="timeVal"
+              type="daterange"
+              :editable="false"
+              @change="onchangeTime"
+              format="yyyy/MM/dd"
+              value-format="yyyy/MM/dd"
+              start-placeholder="开始日期"
+              end-placeholder="结束日期"
+              :picker-options="pickerOptions"
+              style="width: 250px"
+              class="mr20"
             ></el-date-picker>
           </el-form-item>
           <el-form-item label="提现状态：">
             <el-select
-                clearable
-                v-model="formValidate.status"
-                placeholder="请选择状态"
-                @change="selChange"
-                class="form_content_width"
+              clearable
+              v-model="formValidate.status"
+              placeholder="请选择状态"
+              @change="selChange"
+              class="form_content_width"
             >
               <el-option
-                  v-for="(item, index) in treeData.withdrawal"
-                  :key="index"
-                  :value="item.value"
-                  :label="item.title"
+                v-for="(item, index) in treeData.withdrawal"
+                :key="index"
+                :value="item.value"
+                :label="item.title"
               ></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="提现方式：">
             <el-select
-                clearable
-                v-model="formValidate.extract_type"
-                placeholder="请选择状态"
-                @change="selChange"
-                class="form_content_width"
+              clearable
+              v-model="formValidate.extract_type"
+              placeholder="请选择状态"
+              @change="selChange"
+              class="form_content_width"
             >
               <el-option
-                  v-for="(item, index) in treeData.payment"
-                  :key="index"
-                  :value="item.value"
-                  :label="item.title"
+                v-for="(item, index) in treeData.payment"
+                :key="index"
+                :value="item.value"
+                :label="item.title"
               ></el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="搜索：">
             <el-input
-                clearable
-                placeholder="微信昵称/姓名/支付宝账号/银行卡号"
-                v-model="formValidate.nireid"
-                class="form_content_width"
+              clearable
+              placeholder="微信昵称/姓名/支付宝账号/银行卡号"
+              v-model="formValidate.nireid"
+              class="form_content_width"
             />
           </el-form-item>
           <el-form-item>
@@ -148,15 +148,8 @@
             <div class="status" v-if="scope.row.status === 0">
               <div class="statusVal">申请中</div>
               <div>
-                <el-button type="error" size="small" class="item" @click="invalid(scope.row)"
-                  >驳回</el-button
-                >
-                <el-button
-                  size="small"
-                  class="item"
-                  @click="adopt(scope.row, '审核通过', index)"
-                  >通过</el-button
-                >
+                <a class="item" @click="invalid(scope.row)">驳回</a>
+                <a class="item" @click="adopt(scope.row, '审核通过', index)">通过</a>
               </div>
             </div>
             <div class="statusVal" v-if="scope.row.status === 1">提现通过</div>
@@ -371,10 +364,20 @@ export default {
           this.total = data.list.count;
           this.extractStatistics = data.extract_statistics;
           this.cardLists = [
-            { col: 6, count: this.extractStatistics.brokerage_count, name: '佣金总金额', className: 'iconyuezhifujine' },
+            {
+              col: 6,
+              count: this.extractStatistics.brokerage_count,
+              name: '佣金总金额',
+              className: 'iconyuezhifujine',
+            },
             { col: 6, count: this.extractStatistics.price, name: '待提现金额', className: 'iconfufeihuiyuanjine' },
             { col: 6, count: this.extractStatistics.priced, name: '已提现金额', className: 'iconzhifuyongjinjine' },
-            { col: 6, count: this.extractStatistics.brokerage_not, name: '未提现金额', className: 'iconshangpintuikuanjine' },
+            {
+              col: 6,
+              count: this.extractStatistics.brokerage_not,
+              name: '未提现金额',
+              className: 'iconshangpintuikuanjine',
+            },
           ];
           this.loading = false;
         })

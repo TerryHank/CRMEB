@@ -1,44 +1,40 @@
 <template>
   <div>
-    <el-card shadow="never" class="ivu-mt" :body-style="{padding:0}" v-if="search.length">
+    <el-card shadow="never" class="ivu-mt" :body-style="{ padding: 0 }" v-if="search.length">
       <div class="padding-add">
         <el-form
-            ref="curlFrom"
-            :model="from"
-            :label-width="labelWidth"
-            :label-position="labelPosition"
-            inline
-            @submit.native.prevent
+          ref="curlFrom"
+          :model="from"
+          :label-width="labelWidth"
+          :label-position="labelPosition"
+          inline
+          @submit.native.prevent
         >
           <template v-for="item in search">
             <el-form-item :label="item.name" label-for="name" v-if="item.type === 'input'">
-              <el-input
-                  v-model="from[item.field]"
-                  :placeholder="'请输入'+item.name"
-                  class="form_content_width"
-              />
+              <el-input v-model="from[item.field]" :placeholder="'请输入' + item.name" class="form_content_width" />
             </el-form-item>
             <el-form-item :label="item.name" v-else-if="item.type === 'date-picker'">
               <el-date-picker
-                  :editable="false"
-                  clearabl
-                  @change="searchs"
-                  v-model="from[item.field]"
-                  format="yyyy/MM/dd"
-                  type="daterange"
-                  value-format="yyyy/MM/dd"
-                  start-placeholder="开始日期"
-                  end-placeholder="结束日期"
-                  style="width:250px;"
+                :editable="false"
+                clearabl
+                @change="searchs"
+                v-model="from[item.field]"
+                format="yyyy/MM/dd"
+                type="daterange"
+                value-format="yyyy/MM/dd"
+                start-placeholder="开始日期"
+                end-placeholder="结束日期"
+                style="width: 250px"
               ></el-date-picker>
             </el-form-item>
             <el-form-item :label="item.name" :label-for="item.field" v-else-if="item.type === 'select'">
               <el-select
-                  v-model="from[item.field]"
-                  placeholder="请选择"
-                  clearable
-                  @change="searchs"
-                  class="form_content_width"
+                v-model="from[item.field]"
+                placeholder="请选择"
+                clearable
+                @change="searchs"
+                class="form_content_width"
               >
                 <el-option v-for="val in item.option" :value="val.value" :label="val.label"></el-option>
               </el-select>
@@ -50,20 +46,20 @@
         </el-form>
       </div>
     </el-card>
-    <el-card shadow="never" class="ivu-mt" :class="search.length ? 'mt16':''">
+    <el-card shadow="never" class="ivu-mt" :class="search.length ? 'mt16' : ''">
       <el-row>
         <el-col v-bind="grid">
           <el-button type="primary" @click="add">添加</el-button>
         </el-col>
       </el-row>
       <el-table
-          :data="dataList"
-          ref="table"
-          class="mt14"
-          v-loading="loading"
-          highlight-current-row
-          no-userFrom-text="暂无数据"
-          no-filtered-userFrom-text="暂无筛选结果"
+        :data="dataList"
+        ref="table"
+        class="mt14"
+        v-loading="loading"
+        highlight-current-row
+        no-userFrom-text="暂无数据"
+        no-filtered-userFrom-text="暂无筛选结果"
       >
         <el-table-column :label="item.title" :min-width="item.minWidth" v-for="(item, index) in columns" :key="index">
           <template slot-scope="scope">
@@ -72,9 +68,21 @@
                 <span>{{ scope.row[item.key] }}</span>
               </div>
             </template>
+            <template v-else-if="item.from_type == 'frameImageOne'">
+              <div class="tabBox_img" v-viewer>
+                <img v-lazy="scope.row[item.slot]" />
+              </div>
+            </template>
+            <template v-else-if="item.from_type == 'frameImages'">
+              <div class="frame-images">
+                <div class="tabBox_img" v-viewer v-for="(item, index) in scope.row[item.slot]" :key="index">
+                  <img v-lazy="item" />
+                </div>
+              </div>
+            </template>
             <template v-else-if="item.slot === 'action'">
               <a @click="show(scope.row)">详情</a>
-              <el-divider direction="vertical"/>
+              <el-divider direction="vertical" />
               <a @click="edit(scope.row)">修改</a>
               <el-divider direction="vertical"></el-divider>
               <a @click="del(scope.row, '删除', scope.$index)">删除</a>
@@ -83,15 +91,14 @@
         </el-table-column>
       </el-table>
       <div class="acea-row row-right page">
-        <pagination v-if="total" :total="total" :page.sync="from.page" :limit.sync="from.limit" @pagination="getList"/>
+        <pagination v-if="total" :total="total" :page.sync="from.page" :limit.sync="from.limit" @pagination="getList" />
       </div>
     </el-card>
 
     <el-dialog title="查看详情" :visible.sync="dialogTableVisible">
       <el-descriptions :title="readFields.name">
-        <el-descriptions-item :label="item.comment" v-for="item in readFields.all">{{
-            info[item.field]
-          }}
+        <el-descriptions-item :label="item.comment" v-for="(item, index) in readFields.all" :key="index"
+          >{{ info[item.field] }}
         </el-descriptions-item>
       </el-descriptions>
     </el-dialog>
@@ -99,8 +106,8 @@
 </template>
 
 <script>
-import {mapState} from 'vuex';
-import {crudApi, getList, getCreateApi, getEditApi} from '@/api/crud.js';
+import { mapState } from 'vuex';
+import { crudApi, getList, getCreateApi, getEditApi } from '@/api/crud.js';
 
 export default {
   name: 'crud_index',
@@ -151,14 +158,15 @@ export default {
   },
   methods: {
     show(row) {
-
-      let url = this.methodApi.read.replace('<id>',row.id);
-      getCreateApi(url).then(res => {
-        this.dialogTableVisible = true;
-        this.info = res.data;
-      }).catch(res => {
-        this.$Message.error(res.msg);
-      })
+      let url = this.methodApi.read.replace('<id>', row.id);
+      getCreateApi(url)
+        .then((res) => {
+          this.dialogTableVisible = true;
+          this.info = res.data;
+        })
+        .catch((res) => {
+          this.$Message.error(res.msg);
+        });
     },
     // 表格搜索
     searchs() {
@@ -170,9 +178,9 @@ export default {
         this.methodApi = res.data.route;
         this.curdKey = res.data.key;
         this.readFields = res.data.readFields;
-        res.data.search.map(item => {
+        res.data.search.map((item) => {
           this.from[item.field] = '';
-        })
+        });
         this.search = res.data.search;
         res.data.columns.push({
           title: '操作',
@@ -185,25 +193,25 @@ export default {
           if (item.from_type === 'frameImageOne') {
             item.render = (h, params) => {
               return h(
-                  'div',
-                  {
-                    class: 'tabBox_img',
+                'div',
+                {
+                  class: 'tabBox_img',
+                  directives: [
+                    {
+                      name: 'viewer',
+                    },
+                  ],
+                },
+                [
+                  h('img', {
                     directives: [
                       {
-                        name: 'viewer',
+                        name: 'lazy',
+                        value: params.row[item.slot],
                       },
                     ],
-                  },
-                  [
-                    h('img', {
-                      directives: [
-                        {
-                          name: 'lazy',
-                          value: params.row[item.slot],
-                        },
-                      ],
-                    }),
-                  ],
+                  }),
+                ],
               );
             };
           } else if (item.from_type === 'frameImages') {
@@ -212,27 +220,27 @@ export default {
               let imageH = [];
               image.map((item) => {
                 imageH.push(
-                    h('img', {
-                      directives: [
-                        {
-                          name: 'lazy',
-                          value: item,
-                        },
-                      ],
-                    }),
+                  h('img', {
+                    directives: [
+                      {
+                        name: 'lazy',
+                        value: item,
+                      },
+                    ],
+                  }),
                 );
               });
               return h(
-                  'div',
-                  {
-                    class: 'tabBox_img',
-                    directives: [
-                      {
-                        name: 'viewer',
-                      },
-                    ],
-                  },
-                  imageH,
+                'div',
+                {
+                  class: 'tabBox_img',
+                  directives: [
+                    {
+                      name: 'viewer',
+                    },
+                  ],
+                },
+                imageH,
               );
             };
           }
@@ -251,16 +259,16 @@ export default {
       this.loading = true;
       let url = this.methodApi.index;
       getList(url, this.from)
-          .then(async (res) => {
-            let data = res.data;
-            this.dataList = data.list;
-            this.total = data.count;
-            this.loading = false;
-          })
-          .catch((res) => {
-            this.loading = false;
-            this.$message.error(res.msg);
-          });
+        .then(async (res) => {
+          let data = res.data;
+          this.dataList = data.list;
+          this.total = data.count;
+          this.loading = false;
+        })
+        .catch((res) => {
+          this.loading = false;
+          this.$message.error(res.msg);
+        });
     },
     // 修改
     edit(row) {
@@ -278,16 +286,38 @@ export default {
         ids: '',
       };
       this.$modalSure(delfromData)
-          .then((res) => {
-            this.$message.success(res.msg);
-            this.getList();
-          })
-          .catch((res) => {
-            this.$message.error(res.msg);
-          });
+        .then((res) => {
+          this.$message.success(res.msg);
+          this.getList();
+        })
+        .catch((res) => {
+          this.$message.error(res.msg);
+        });
     },
   },
 };
 </script>
 
-<style scoped lang="stylus"></style>
+<style scoped lang="scss">
+.tabBox_img {
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  cursor: pointer;
+
+  img {
+    width: 100%;
+    height: 100%;
+  }
+}
+.frame-images {
+  display: flex;
+  .tabBox_img {
+    margin-right: 3px;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+  }
+}
+</style>

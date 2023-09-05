@@ -207,14 +207,15 @@ class Service extends Make
                 case FormTypeEnum::DATE_TIME_RANGE:
                     $tab = $this->tab(2);
                     $from[] = <<<CONTENT
-{$tab}\$statTime =  isset(\$info['$fieldPre']) && is_array(\$info['$fieldPre']) ? \$info['$fieldPre'][0] ?? '': '';
-{$tab}\$endTime =  isset(\$info['$fieldPre']) && is_array(\$info['$fieldPre']) ? \$info['$fieldPre'][1] ?? '': '';
+{$tab}\$time = is_array(\$info['$field']) ? \$info['$field'] : json_decode(\$info['$field'], true);
+{$tab}\$statTime = \$time[0] ?? '';
+{$tab}\$endTime =  \$time[1] ?? '';
 CONTENT;
                     $from[] = $this->tab(2) . '$rule[] = FormBuilder::' . FormTypeEnum::DATE_TIME_RANGE . '("' . $item['field'] . '", "' . $item['name'] . '", $statTime, $endTime);';
                     break;
                 default:
                     $valueContent = "''";
-                    $input = '$info["' . $fieldPre . '"] ?? ';
+                    $input = '$info["' . $item['field'] . '"] ?? ';
                     if (in_array($item['type'], [FormTypeEnum::CHECKBOX])) {
                         $input = "is_string($input '[]') ? array_map('intval',(array)json_decode($input '', true)) : $input []";
                     } else if ($item['type'] == FormTypeEnum::RADIO) {

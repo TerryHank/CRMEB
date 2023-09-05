@@ -160,42 +160,62 @@ class SystemCrudServices extends BaseServices
                 [
                     'value' => FormTypeEnum::INPUT,
                     'label' => '输入框',
+                    'field_type' => 'varchat',
+                    'limit' => 255
                 ],
                 [
                     'value' => FormTypeEnum::NUMBER,
                     'label' => '数字输入框',
+                    'field_type' => 'int',
+                    'limit' => 11
                 ],
                 [
                     'value' => FormTypeEnum::TEXTAREA,
                     'label' => '多行文本框',
+                    'field_type' => 'text',
+                    'limit' => null
                 ],
                 [
                     'value' => FormTypeEnum::DATE_TIME,
                     'label' => '单选日期时间',
+                    'field_type' => 'varchat',
+                    'limit' => 200
                 ],
                 [
                     'value' => FormTypeEnum::DATE_TIME_RANGE,
                     'label' => '日期时间区间选择',
+                    'field_type' => 'varchat',
+                    'limit' => 200
                 ],
                 [
                     'value' => FormTypeEnum::CHECKBOX,
                     'label' => '多选框',
+                    'field_type' => 'varchat',
+                    'limit' => 11
                 ],
                 [
                     'value' => FormTypeEnum::RADIO,
                     'label' => '单选框',
+                    'field_type' => 'int',
+                    'limit' => 11
                 ],
                 [
                     'value' => FormTypeEnum::SELECT,
                     'label' => '下拉框',
+                    'field_type' => 'int',
+                    'limit' => 11
                 ],
                 [
                     'value' => FormTypeEnum::FRAME_IMAGE_ONE,
-                    'label' => '单图选择'
+                    'label' => '单图选择',
+                    'field_type' => 'varchat',
+                    'limit' => 200
                 ],
                 [
                     'value' => FormTypeEnum::FRAME_IMAGES,
-                    'label' => '多图选择'
+                    'label' => '多图选择',
+                    'field_type' => 'varchat',
+                    'limit' => 200
                 ],
             ],
             'search_type' => [
@@ -335,10 +355,10 @@ class SystemCrudServices extends BaseServices
         foreach ($tableAll as $item) {
             $item['TABLE_NAME'] = str_replace(config('database.connections.mysql.prefix'), '', $item['TABLE_NAME']);
 //            if (!in_array($item['TABLE_NAME'], self::NOT_CRUD_TABANAME)) {
-                $data[] = [
-                    'value' => $item['TABLE_NAME'],
-                    'label' => $item['TABLE_COMMENT'] ?: $item['TABLE_NAME'],
-                ];
+            $data[] = [
+                'value' => $item['TABLE_NAME'],
+                'label' => $item['TABLE_COMMENT'] ?: $item['TABLE_NAME'],
+            ];
 //            }
         }
 

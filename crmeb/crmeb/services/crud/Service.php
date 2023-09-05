@@ -214,8 +214,13 @@ class Service extends Make
                     break;
                 case FormTypeEnum::DATE_TIME_RANGE:
                     $tab = $this->tab(2);
+                    $tab3 = $this->tab(3);
                     $from[] = <<<CONTENT
-{$tab}\$time = is_array(\$info['$fieldPre']) ? \$info['$fieldPre'] : json_decode(\$info['$fieldPre'], true);
+{$tab}if (isset(\$info['$fieldPre'])) {
+{$tab3}\$time = is_array(\$info['$fieldPre']) ? \$info['$fieldPre'] : json_decode(\$info['$fieldPre'], true);
+{$tab}} else {
+{$tab3}\$time = ['', ''];
+{$tab}}
 {$tab}\$statTime = \$time[0] ?? '';
 {$tab}\$endTime =  \$time[1] ?? '';
 CONTENT;
@@ -337,8 +342,13 @@ CONTENT;
         $name = addslashes($name);
         $requiredText = $required ? '->required()' : '';
         $tab = $this->tab(2);
+        $tab3 = $this->tab(3);
         $content = <<<CONTENT
-\$pics = is_array(\$info['$field']) ? \$info['$field'] : json_decode(\$info['$field'], true);
+if (isset(\$info['$field'])) {
+{$tab3}\$pics = is_array(\$info['$field']) ? \$info['$field'] : json_decode(\$info['$field'], true);
+{$tab}} else {
+{$tab3}\$pics = [];
+{$tab}}
 {$tab}\$pics = is_array(\$pics) ? \$pics : [];
 {$tab}\$rule[] = FormBuilder::frameImages('$field', '$name', url(config('app.admin_prefix', 'admin') . '/widget.images/index', ['fodder' => '$field', 'type' => 'many', 'maxLength' => $maxLength]), \$pics)->maxLength($maxLength)->icon('$icon')->width('$width')->height('$height')->Props(['footer' => false])$requiredText
 CONTENT;

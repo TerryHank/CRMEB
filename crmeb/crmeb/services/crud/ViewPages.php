@@ -267,9 +267,19 @@ CONTENT;
                 $fieldValue = $fieldValue . $this->attrPrefix;
             }
 
-            $descriptionContent .= <<<CONTENT
+            if (FormTypeEnum::FRAME_IMAGES === $item['from_type']) {
+                $descriptionContent .= <<<CONTENT
+$tab<el-descriptions-item label="$item[comment]"><el-image v-for="item in info.$fieldValue" :src="item" :preview-src-list="info.$fieldValue"></el-descriptions-item>\n
+CONTENT;
+            } else if (FormTypeEnum::FRAME_IMAGE_ONE === $item['from_type']) {
+                $descriptionContent .= <<<CONTENT
+$tab<el-descriptions-item label="$item[comment]"><el-image :src="info.$fieldValue" :preview-src-list="info.$fieldValue"></el-descriptions-item>\n
+CONTENT;
+            } else {
+                $descriptionContent .= <<<CONTENT
 $tab<el-descriptions-item label="$item[comment]">{{info.$fieldValue}}</el-descriptions-item>\n
 CONTENT;
+            }
         }
 
         $this->value['CONTENT_DESCRIPTIONS_VUE'] = $descriptionContent;

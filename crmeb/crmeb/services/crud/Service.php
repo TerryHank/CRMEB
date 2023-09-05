@@ -111,7 +111,13 @@ class Service extends Make
         $select = [];
         foreach ($columnField as $item) {
             //处理查询字段
-            if (in_array($item['type'], [FormTypeEnum::RADIO, FormTypeEnum::SELECT, FormTypeEnum::CHECKBOX])) {
+            if (in_array($item['type'], [
+                FormTypeEnum::FRAME_IMAGES,
+                FormTypeEnum::DATE_TIME_RANGE,
+                FormTypeEnum::RADIO,
+                FormTypeEnum::SELECT,
+                FormTypeEnum::CHECKBOX
+            ])) {
                 $select[] = $item['field'] . ' as ' . $item['field'] . $this->attrPrefix;
             } else {
                 $select[] = $item['field'];

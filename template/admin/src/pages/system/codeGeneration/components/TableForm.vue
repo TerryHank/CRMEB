@@ -26,13 +26,13 @@
         max-height="600"
         size="small"
       >
-        <!-- <el-table-column label="" min-width="40">
+        <el-table-column label="" min-width="40">
           <template slot-scope="scope">
             <div class="drag" v-if="!disabledInput(scope.$index)">
               <img class="handle" src="@/assets/images/drag-icon.png" alt="" />
             </div>
           </template>
-        </el-table-column> -->
+        </el-table-column>
         <el-table-column label="表单名" min-width="130">
           <template slot-scope="scope">
             <el-input
@@ -295,6 +295,7 @@ export default {
       dictionaryName: '', // 字典名称
       defaultType: [], // 默认类型
       associationTable: [], // 关联表
+      dictionaryList: [],
       props: {
         lazy: true,
         options: this.associationTable,
@@ -334,15 +335,32 @@ export default {
         },
         // 监听拖拽事件结束时触发
         onEnd: (evt) => {
-          this.elChangeExForArray(evt.oldIndex, evt.newIndex, this.tableField);
+          if (evt.newIndex === 0) {
+            setTimeout(() => {
+              this.elChangeExForArray(evt.oldIndex, evt.newIndex, this.tableField, true);
+            }, 100);
+          } else {
+            this.elChangeExForArray(evt.oldIndex, evt.newIndex, this.tableField);
+          }
         },
       });
     },
-    elChangeExForArray(index1, index2, array) {
+    elChangeExForArray(index1, index2, array, init) {
+      const arr = array;
       const temp = array[index1];
-      array[index1] = array[index2];
-      array[index2] = temp;
-      return array;
+      const tempt = array[index2];
+      if (init) {
+        arr[index2] = tempt;
+        arr[index1] = temp;
+      } else {
+        arr[index1] = tempt;
+        arr[index2] = temp;
+      }
+      this.tableField = [];
+      this.$nextTick((e) => {
+        console.log(arr);
+        this.tableField = arr;
+      });
     },
     disabledInput(index) {
       let fieldInfo = this.tableField[index];

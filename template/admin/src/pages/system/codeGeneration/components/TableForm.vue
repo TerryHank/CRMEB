@@ -33,7 +33,7 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column label="列表名" min-width="130">
+        <el-table-column label="表单名" min-width="130">
           <template slot-scope="scope">
             <el-input
               v-model="scope.row.table_name"
@@ -131,7 +131,7 @@
             </el-select>
           </template>
         </el-table-column>
-        <el-table-column label="长度" min-width="130">
+        <el-table-column label="长度" min-width="80">
           <template slot-scope="scope">
             <el-input
               v-if="scope.row.field_type !== 'enum'"

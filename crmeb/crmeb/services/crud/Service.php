@@ -126,7 +126,7 @@ class Service extends Make
                 FormTypeEnum::SELECT,
                 FormTypeEnum::CHECKBOX
             ])) {
-                $select[] = $item['field'] . ' as ' . $item['field'] . $this->attrPrefix;
+                $select[] = '`' . $item['field'] . '` as ' . $item['field'] . $this->attrPrefix;
             } else {
                 $select[] = $item['field'];
             }

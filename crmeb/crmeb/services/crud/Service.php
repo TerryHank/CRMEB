@@ -86,6 +86,14 @@ class Service extends Make
         return $this;
     }
 
+    /**
+     * 获取请求方法
+     * @param string $name
+     * @return string
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/9/5
+     */
     protected function getActionContent(string $name)
     {
         $contentAction = '';
@@ -135,6 +143,7 @@ class Service extends Make
      * @param string $name
      * @param array $columnField
      * @param array $hasOneFields
+     * @param array $options
      * @return Service
      * @author 等风来
      * @email 136327134@qq.com
@@ -217,7 +226,7 @@ CONTENT;
                     $input = '$info["' . $item['field'] . '"] ?? ';
                     if (in_array($item['type'], [FormTypeEnum::CHECKBOX])) {
                         $input = "is_string($input '[]') ? array_map('intval',(array)json_decode($input '', true)) : $input []";
-                    } else if ($item['type'] == FormTypeEnum::RADIO) {
+                    } else if (in_array($item['type'], [FormTypeEnum::RADIO, FormTypeEnum::SELECT])) {
                         $valueContent = '-1';
                         $input = '(int)(' . $input . $valueContent . ')';
                     } else {
@@ -258,6 +267,7 @@ CONTENT;
 
     /**
      * 获取选项内容
+     * @param bool $isOption
      * @param array $option
      * @return string
      * @author 等风来
@@ -289,6 +299,7 @@ CONTENT;
      * 单图获取formphp内容
      * @param string $field
      * @param string $name
+     * @param bool $required
      * @param string $icon
      * @param string $width
      * @param string $height
@@ -311,6 +322,7 @@ CONTENT;
      * 多图获取formphp内容
      * @param string $field
      * @param string $name
+     * @param bool $required
      * @param string $icon
      * @param int $maxLength
      * @param string $width
@@ -320,7 +332,7 @@ CONTENT;
      * @email 136327134@qq.com
      * @date 2023/4/14
      */
-    protected function getframeImagesPhpContent(string $field, string $name, string $fieldPre, bool $required = false, string $icon = 'el-icon-picture-outline', int $maxLength = 10, string $width = '950px', string $height = '560px')
+    protected function getframeImagesPhpContent(string $field, string $name, bool $required = false, string $icon = 'el-icon-picture-outline', int $maxLength = 10, string $width = '950px', string $height = '560px')
     {
         $name = addslashes($name);
         $requiredText = $required ? '->required()' : '';
@@ -351,7 +363,7 @@ CONTENT;
 
     /**
      * @param string $type
-     * @return mixed|string|string[]
+     * @return string|string[]
      * @author 等风来
      * @email 136327134@qq.com
      * @date 2023/3/13

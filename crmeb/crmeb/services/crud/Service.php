@@ -204,6 +204,13 @@ class Service extends Make
                 case FormTypeEnum::FRAME_IMAGES:
                     $from[] = $this->tab(2) . $this->getframeImagesPhpContent($item['field'], $item['name'], $fieldPre) . ';';
                     break;
+                case FormTypeEnum::DATE_TIME_RANGE:
+                    $tab = $this->tab(2);
+                    $from[] = <<<CONTENT
+{$tab}[\$statTime,\$endTime] = isset(\$info['$fieldPre']) && is_array(\$info['$fieldPre']) ? \$info['$fieldPre'] : ['', ''];
+CONTENT;
+                    $from[] = $this->tab(2) . '$rule[] = FormBuilder::' . FormTypeEnum::DATE_TIME_RANGE . '("' . $item['field'] . '", "' . $item['name'] . '", $statTime, $endTime)';
+                    break;
                 default:
                     $valueContent = "''";
                     $input = '$info["' . $fieldPre . '"] ?? ';

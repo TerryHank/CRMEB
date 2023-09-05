@@ -245,7 +245,7 @@ export default {
     handleSubmit() {
       if (!this.formValidate.mark) {
         return this.$message.error({
-          content: '请选择任务名称',
+          message: '请选择任务名称',
           onClose: () => {
             // this.loading = false;
           },
@@ -259,8 +259,9 @@ export default {
     saveTimer(data) {
       saveTimer(data)
         .then((res) => {
+          console.log(res);
           this.$message.success({
-            content: res.msg,
+            message: res.msg,
             onClose: () => {
               this.$emit('submitAsk');
             },

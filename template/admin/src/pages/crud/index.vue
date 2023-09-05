@@ -63,9 +63,7 @@
         <el-table-column :label="item.title" :min-width="item.minWidth" v-for="(item, index) in columns" :key="index">
           <template slot-scope="scope">
             <template v-if="item.key">
-              <div>
-                <span>{{ scope.row[item.key] }}</span>
-              </div>
+              <span>{{ scope.row[item.key] }}</span>
             </template>
             <template v-else-if="item.from_type == 'frameImageOne'">
               <div class="tabBox_img" v-viewer>
@@ -80,7 +78,7 @@
               </div>
             </template>
             <template v-else-if="item.from_type == 'dateTimeRange'">
-              <span>{{ scope.row[item.slot][0] }}-- {{ scope.row[item.slot][1] }}</span>
+              <span>{{ scope.row[item.slot][0] }}--{{ scope.row[item.slot][1] }}</span>
             </template>
             <template v-else-if="item.slot === 'action'">
               <a @click="show(scope.row)">详情</a>

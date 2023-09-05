@@ -11,10 +11,10 @@
           @submit.native.prevent
         >
           <template v-for="(item, index) in search">
-            <el-form-item :label="item.name" label-for="name" v-if="item.type === 'input'" :key="index">
+            <el-form-item :label="item.name + ':'" label-for="name" v-if="item.type === 'input'" :key="index">
               <el-input v-model="from[item.field]" :placeholder="'请输入' + item.name" class="form_content_width" />
             </el-form-item>
-            <el-form-item :label="item.name" v-else-if="item.type === 'date-picker'" :key="index">
+            <el-form-item :label="item.name + ':'" v-else-if="item.type === 'date-picker'" :key="index">
               <el-date-picker
                 :editable="false"
                 clearabl
@@ -28,7 +28,12 @@
                 style="width: 250px"
               ></el-date-picker>
             </el-form-item>
-            <el-form-item :label="item.name" :label-for="item.field" v-else-if="item.type === 'select'" :key="index">
+            <el-form-item
+              :label="item.name + ':'"
+              :label-for="item.field"
+              v-else-if="item.type === 'select'"
+              :key="index"
+            >
               <el-select
                 v-model="from[item.field]"
                 placeholder="请选择"
@@ -95,10 +100,25 @@
       </div>
     </el-card>
 
-    <el-dialog title="查看详情" :visible.sync="dialogTableVisible">
+    <el-dialog title="查看详情" :visible.sync="dialogTableVisible" v-if="dialogTableVisible">
       <el-descriptions :title="readFields.name">
-        <el-descriptions-item :label="item.comment" v-for="(item, index) in readFields.all" :key="index"
-          >{{ info[item.field] }}
+        <el-descriptions-item :label="item.comment" v-for="(item, index) in readFields.all" :key="index">
+          <div v-if="item.from_type == 'frameImageOne'">
+            <div class="tabBox_img" v-viewer>
+              <img v-lazy="info[item.field]" />
+            </div>
+          </div>
+          <div v-else-if="item.from_type == 'frameImages'">
+            <div class="frame-images">
+              <div class="tabBox_img" v-viewer v-for="(item, index) in info[item.field]" :key="index">
+                <img v-lazy="item" />
+              </div>
+            </div>
+          </div>
+          <div v-else-if="item.from_type == 'dateTimeRange'">
+            <span>{{ info[item.field][0] }}--{{ info[item.field][1] }}</span>
+          </div>
+          <div v-else>{{ info[item.field] }}</div>
         </el-descriptions-item>
       </el-descriptions>
     </el-dialog>

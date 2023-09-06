@@ -4,7 +4,7 @@
     <el-row  align="middle" :gutter="16" class="ivu-mt">
       <el-col
         :xl="item.col"
-        :lg="6"
+        :lg="8"
         :md="12"
         :sm="24"
         :xs="24"

@@ -312,7 +312,9 @@ class ChatHandle
         }
         if (!isset($this->service->kefuUser()[$uid])) {
             //判断是否有自动回复
-            $replyId = app()->make(WechatKeyServices::class)->value(['keys' => $msn, 'key_type' => 1], 'reply_id');
+            $wechatKeyServices = app()->make(WechatKeyServices::class);
+            $replyId = $wechatKeyServices->value(['keys' => $msn, 'key_type' => 1], 'reply_id');
+            if(!$replyId) $replyId = $wechatKeyServices->value(['keys_like' => $msn, 'key_type' => 1], 'reply_id');
             if ($replyId) {
                 //查询回复内容
                 $autoReplyData = app()->make(WechatReplyServices::class)->get($replyId)->toArray();

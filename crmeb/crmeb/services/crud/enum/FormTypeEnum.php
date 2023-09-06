@@ -37,6 +37,8 @@ class FormTypeEnum
     const DATE_TIME_RANGE = 'dateTimeRange';
     //多选框
     const  CHECKBOX = 'checkbox';
+    //开关
+    const SWITCH = 'switches';
     //单选框
     const  RADIO = 'radio';
     //单图选择

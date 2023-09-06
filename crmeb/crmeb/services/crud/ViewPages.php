@@ -146,6 +146,18 @@ $tab3</template>
 $tab</el-table-column>
 CONTENT;
                         break;
+                    case FormTypeEnum::SWITCH:
+                        $tab = $this->tab(2);
+                        $tab3 = $this->tab(3);
+                        $tab4 = $this->tab(4);
+                        $contentVue[] = <<<CONTENT
+$tab<el-table-column label="$item[name]">
+$tab3<template slot-scope="scope">
+$tab4<<el-switch  :active-value="1" :inactive-value="0" v-model="scope.row.{$fieldValue}" :value="scope.row.{$fieldValue}" size="large" @change="updateStatus(scope.row,'{$fieldValue}')" />
+$tab3</template>
+$tab</el-table-column>
+CONTENT;
+                        break;
                     default:
                         $tab = $this->tab(2);
                         $contentVue[] = <<<CONTENT

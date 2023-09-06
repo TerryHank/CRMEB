@@ -200,6 +200,12 @@ class SystemCrudServices extends BaseServices
                     'limit' => 11
                 ],
                 [
+                    'value' => FormTypeEnum::SWITCH,
+                    'label' => '开关',
+                    'field_type' => 'int',
+                    'limit' => 11
+                ],
+                [
                     'value' => FormTypeEnum::SELECT,
                     'label' => '下拉框',
                     'field_type' => 'int',
@@ -825,6 +831,15 @@ class SystemCrudServices extends BaseServices
                     'path' => $routeName . '/<id>',
                     'method' => 'PUT',
                     'name' => $modelName . '修改接口',
+                    'app_name' => 'adminapi',
+                    'cate_id' => $cateId,
+                    'unique_auth' => '',
+                    'add_time' => date('Y-m-d H:i:s')
+                ],
+                [
+                    'path' => $routeName . '/status/<id>',
+                    'method' => 'PUT',
+                    'name' => $modelName . '修改状态接口',
                     'app_name' => 'adminapi',
                     'cate_id' => $cateId,
                     'unique_auth' => '',

@@ -134,7 +134,7 @@ class Route extends Make
     /**
      * 设置模板
      * @param string $type
-     * @return mixed|string|string[]
+     * @return string|string[]
      * @author 等风来
      * @email 136327134@qq.com
      * @date 2023/3/14
@@ -149,6 +149,7 @@ class Route extends Make
             'save' => $routePath . 'save.stub',
             'edit' => $routePath . 'edit.stub',
             'update' => $routePath . 'update.stub',
+            'status' => $routePath . 'status.stub',
             'delete' => $routePath . 'delete.stub',
             'route' => $routePath . 'route.stub',
             'read' => $routePath . 'read.stub',

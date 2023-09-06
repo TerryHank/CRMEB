@@ -688,6 +688,8 @@ class SystemCrud extends AuthController
                     $newRoute['create'] = $item['api_url'];
                 } else if (strstr($item['api_url'], 'edit')) {
                     $newRoute['edit'] = $item['api_url'];
+                } else if (strstr($item['api_url'], 'status')) {
+                    $newRoute['status'] = $item['api_url'];
                 } else {
                     if (strstr($item['api_url'], '<id>')) {
                         $newRoute['read'] = $item['api_url'];
@@ -697,6 +699,8 @@ class SystemCrud extends AuthController
                 }
             } else if ($item['methods'] == 'DELETE') {
                 $newRoute['delete'] = $item['api_url'];
+            } else if ($item['methods'] == 'PUT' && strstr($item['api_url'], 'status')) {
+                $newRoute['status'] = $item['api_url'];
             }
         }
 
@@ -739,7 +743,7 @@ class SystemCrud extends AuthController
 
             if (isset($item['is_table']) && $item['is_table']) {
                 $label = '';
-                if (in_array($item['from_type'], [FormTypeEnum::DATE_TIME_RANGE, FormTypeEnum::FRAME_IMAGE_ONE, FormTypeEnum::FRAME_IMAGES])) {
+                if (in_array($item['from_type'], [FormTypeEnum::SWITCH, FormTypeEnum::DATE_TIME_RANGE, FormTypeEnum::FRAME_IMAGE_ONE, FormTypeEnum::FRAME_IMAGES])) {
                     $keyName = 'slot';
                     if ($item['from_type'] == FormTypeEnum::FRAME_IMAGES) {
                         $label = $prefix;

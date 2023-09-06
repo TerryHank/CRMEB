@@ -167,6 +167,7 @@ class ViewApi extends Make
             'index' => $servicePath . 'getCrudListApi.stub',
             'create' => $servicePath . 'getCrudCreateApi.stub',
             'save' => $servicePath . 'crudSaveApi.stub',
+            'status' => $servicePath . 'crudStatusApi.stub',
             'edit' => $servicePath . 'getCrudEditApi.stub',
             'read' => $servicePath . 'getCrudReadApi.stub',
             'delete' => $servicePath . 'crudDeleteApi.stub',

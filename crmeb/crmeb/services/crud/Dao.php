@@ -64,13 +64,14 @@ class Dao extends Make
         $templateContent = file_get_contents($this->getStub('search'));
         $contentSearchPhp = '';
         foreach ($fields as $item) {
+            $tab2 = $this->tab(2);
             $contentStr = <<<CONTENT
 ->when(!empty(\$where['$item[field]']), function(\$query) use (\$where) {
-    \$query->{%WHERE%}('$item[field]', '{%SEARCH%}', \$where['$item[field]']);
-})
+$tab2    \$query->{%WHERE%}('$item[field]', '{%SEARCH%}', \$where['$item[field]']);
+$tab2})
 CONTENT;
             if (isset($item['search']) && $item['search']) {
-                $tab2 = $this->tab(2);
+
                 switch ($item['search']) {
                     case SearchEnum::SEARCH_TYPE_EQ:
                     case SearchEnum::SEARCH_TYPE_GTEQ:

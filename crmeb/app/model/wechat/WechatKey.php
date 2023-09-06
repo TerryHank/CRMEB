@@ -40,4 +40,9 @@ class WechatKey extends BaseModel
     {
         if ($value) $query->where('keys', $value);
     }
+
+    public function searchKeysLikeAttr($query, $value)
+    {
+        if ($value) $query->where('keys', 'like', '%' . $value . '%');
+    }
 }

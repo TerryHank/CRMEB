@@ -75,7 +75,7 @@
                 </el-table>
                 <el-row class="addTop">
                   <el-col>
-                    <el-button type="primary" icon="md-add" @click="addCity(1)">单独添加配送区域</el-button>
+                    <el-button type="primary" icon="md-add" @click="addCity(1)">添加配送区域</el-button>
                   </el-col>
                 </el-row>
               </el-form-item>
@@ -91,12 +91,12 @@
                 <el-table
                   ref="table"
                   :data="appointList"
-                  class="addTop ivu-mt"
+                  class="addTop mt10"
                   empty-text="暂无数据"
                   border
                   v-if="formData.appoint_check === 1"
                 >
-                  <el-table-column label="选择地区" minWidth="100">
+                  <el-table-column label="选择区域" minWidth="100">
                     <template slot-scope="scope">
                       <el-input v-model="appointList[scope.$index].placeName" />
                     </template>
@@ -124,9 +124,10 @@
                     </template>
                   </el-table-column>
                 </el-table>
-                <el-row class="addTop" v-if="formData.appoint_check === 1">
+                <div v-if="formData.appoint_check === 1" class="free_tips">指定地区需同时满足包邮（件数/重量/体积）和包邮金额的条件，才可实现包邮</div>
+                <el-row class="addTop mt5" v-if="formData.appoint_check === 1">
                   <el-col>
-                    <el-button type="primary" icon="md-add" @click="addCity(2)">单独指定包邮</el-button>
+                    <el-button type="primary" icon="md-add" @click="addCity(2)">添加包邮区域</el-button>
                   </el-col>
                 </el-row>
               </el-form-item>
@@ -142,12 +143,12 @@
                 <el-table
                   ref="table"
                   :data="noDeliveryList"
-                  class="addTop ivu-mt"
+                  class="addTop mt10"
                   empty-text="暂无数据"
                   border
                   v-if="formData.no_delivery_check === 1"
                 >
-                  <el-table-column label="选择地区" minWidth="100">
+                  <el-table-column label="选择区域" minWidth="100">
                     <template slot-scope="scope">
                       <el-input v-model="noDeliveryList[scope.$index].placeName" />
                     </template>
@@ -164,7 +165,7 @@
                 </el-table>
                 <el-row class="addTop" v-if="formData.no_delivery_check === 1">
                   <el-col>
-                    <el-button type="primary" icon="md-add" @click="addCity(3)">单独指定不送达</el-button>
+                    <el-button type="primary" icon="md-add" @click="addCity(3)">添加不送达区域</el-button>
                   </el-col>
                 </el-row>
               </el-form-item>
@@ -479,5 +480,9 @@ export default {
 
 .ivu-input-number {
   width: 100%;
+}
+.free_tips {
+  font-size: 12px;
+  color: #ccc;
 }
 </style>

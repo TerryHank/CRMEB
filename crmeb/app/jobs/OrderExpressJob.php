@@ -34,7 +34,7 @@ class OrderExpressJob extends BaseJobs
             'service_type' => '',
         ];
         try {
-            app()->make(StoreOrderDeliveryServices::class)->splitDelivery($id, $data);
+            app()->make(StoreOrderDeliveryServices::class)->splitDelivery($id, $data, false);
         } catch (\Throwable $e) {
             Log::error('订单ID' . $id . '发货失败,失败原因:' . $e->getMessage());
         }

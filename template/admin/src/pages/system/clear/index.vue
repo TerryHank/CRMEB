@@ -40,7 +40,7 @@ export default {
         },
         {
           title: '清除日志',
-          tlt: '清除系统的所有日志',
+          tlt: '清除系统的所有日志文件',
           typeName: 'primary',
           type: 'temp',
         },

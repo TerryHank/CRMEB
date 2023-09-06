@@ -130,7 +130,9 @@ class Controller extends Make
             '{%FIELD_PHP%}',
             '{%FIELD%}',
             '{%WITH%}',
-            '{%OTHER_PHP%}'
+            '{%OTHER_PHP%}',
+            '{%FIELD_ALL_PHP%}',
+            '{%FIELD_SEARCH_PHP%}'
         ];
 
         $replace = [
@@ -140,9 +142,11 @@ class Controller extends Make
             $this->getSearchListFieldContent($columnField),
             $this->getSearchListWithContent($hasOneFields),
             $this->getSearchListOtherContent($columnField),
+            $this->getStatusUpdateContent($columnField),
+            $this->getSearchPhpContent($searchField)
         ];
 
-        $this->value['CONTENT_PHP'] = str_replace($var, $replace, $this->getStubControllerContent($name, $searchField));
+        $this->value['CONTENT_PHP'] = str_replace($var, $replace, $this->getStubControllerContent($name));
 
         return $this;
     }
@@ -168,29 +172,17 @@ class Controller extends Make
     /**
      * 提取控制器模板内容
      * @param string $name
-     * @param array $searchField
      * @return string
      * @author 等风来
      * @email 136327134@qq.com
      * @date 2023/8/12
      */
-    protected function getStubControllerContent(string $name, array $searchField)
+    protected function getStubControllerContent(string $name)
     {
         $contentPhp = '';
         foreach (ActionEnum::ACTION_ALL as $item) {
             [, $stub] = $this->getStubContent($name, $item);
-            //搜索替换控制器中代码
-            if ($item === ActionEnum::INDEX) {
-                $str = $this->getSearchPhpContent($searchField);
-                $stub = str_replace([
-                    '{%FIELD_PHP%}'
-                ], [
-                    $str
-                ], $stub);
-                $contentPhp .= $stub . "\r\n";
-            } else {
-                $contentPhp .= $stub . "\r\n";
-            }
+            $contentPhp .= $stub . "\r\n";
         }
 
         return $contentPhp;
@@ -247,6 +239,25 @@ class Controller extends Make
         unset($item);
 
         return $with ? implode(',', $with) : '[]';
+    }
+
+    /**
+     * 获取可以修改的字段内容
+     * @param array $columnField
+     * @return string
+     * @author 等风来
+     * @email 136327134@qq.com
+     * @date 2023/9/6
+     */
+    public function getStatusUpdateContent(array $columnField)
+    {
+        $fieldAll = [];
+        foreach ($columnField as $item) {
+            if ($item['type'] == FormTypeEnum::SWITCH) {
+                $fieldAll[] = $item['field'];
+            }
+        }
+        return $fieldAll ? "['" . implode("','", $fieldAll) . "']" : '[]';
     }
 
     /**
@@ -310,6 +321,7 @@ class Controller extends Make
             'index' => $controllerPath . 'index.stub',
             'create' => $controllerPath . 'create.stub',
             'save' => $controllerPath . 'save.stub',
+            'status' => $controllerPath . 'status.stub',
             'edit' => $controllerPath . 'edit.stub',
             'update' => $controllerPath . 'update.stub',
             'delete' => $controllerPath . 'delete.stub',

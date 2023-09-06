@@ -41,7 +41,7 @@
 
 <script>
 import { mapState } from 'vuex';
-import { {%NAME_CAMEL%}SaveApi, {%NAME_CAMEL%}DeleteApi, {%NAME_CAMEL%}UpdateApi, get{%NAME_STUDLY%}CreateApi, get{%NAME_STUDLY%}EditApi, get{%NAME_STUDLY%}ListApi, get{%NAME_STUDLY%}ReadApi} from '{%PATH_API_JS%}';
+import { {%NAME_CAMEL%}SaveApi, {%NAME_CAMEL%}StatusApi, {%NAME_CAMEL%}DeleteApi, {%NAME_CAMEL%}UpdateApi, get{%NAME_STUDLY%}CreateApi, get{%NAME_STUDLY%}EditApi, get{%NAME_STUDLY%}ListApi, get{%NAME_STUDLY%}ReadApi} from '{%PATH_API_JS%}';
 export default {
   name: '{%COMPONENT_NAME%}',
   data() {
@@ -84,6 +84,16 @@ export default {
         }).catch(res => {
           this.$Message.error(res.msg);
         })
+    },
+    //修改状态
+    updateStatus(row, field) {
+        {%NAME_CAMEL%}StatusApi(row.id, {field: field, value: row[field]})
+        .then(async (res) => {
+          this.$message.success(res.msg);
+        })
+        .catch((res) => {
+          this.$message.error(res.msg);
+        });
     },
     // 添加
     add() {

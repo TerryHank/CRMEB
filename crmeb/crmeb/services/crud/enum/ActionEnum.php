@@ -33,6 +33,8 @@ class ActionEnum
     const EDIT = 'edit';
     //修改
     const UPDATE = 'update';
+    //状态
+    const STATUS = 'status';
     //删除
     const DELETE = 'delete';
     //查看
@@ -44,6 +46,7 @@ class ActionEnum
         self::SAVE,
         self::EDIT,
         self::UPDATE,
+        self::STATUS,
         self::DELETE,
         self::READ
     ];

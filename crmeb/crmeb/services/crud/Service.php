@@ -230,10 +230,9 @@ CONTENT;
                     $valueContent = "''";
                     $input = '$info["' . $item['field'] . '"] ?? ';
                     if (in_array($item['type'], [FormTypeEnum::CHECKBOX])) {
-                        $input = "is_string($input '[]') ? array_map('intval',(array)json_decode($input '', true)) : $input []";
+                        $input = "is_string($input []) ? array_map('intval',(array)json_decode($input '', true)) : $input []";
                     } else if (in_array($item['type'], [FormTypeEnum::RADIO, FormTypeEnum::SELECT])) {
-                        $valueContent = '-1';
-                        $input = '(int)(' . $input . $valueContent . ')';
+                        $input = 'isset($info[\'' . $item['field'] . '\']) ? (int)$info[\'' . $item['field'] . '\'] : \'\'';
                     } else {
                         $input = $input . $valueContent;
                     }

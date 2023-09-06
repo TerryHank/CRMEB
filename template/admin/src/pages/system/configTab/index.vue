@@ -59,7 +59,7 @@
             </el-switch>
           </template>
         </vxe-table-column>
-        <vxe-table-column field="action" title="操作" min-width="150" fixed="right">
+        <vxe-table-column field="action" title="操作" width="160" fixed="right">
           <template v-slot="{ row, index }">
             <a @click="goList(row)">配置列表</a>
             <el-divider direction="vertical"></el-divider>

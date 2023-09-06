@@ -189,6 +189,13 @@
 
   /* el-input 输入框、InputNumber 计数器
 ------------------------------- */
+  .el-input-number--small .el-input-number__increase,
+  .el-input-number--small .el-input-number__decrease {
+    display: none;
+  }
+  .el-input-number--small .el-input__inner{
+    padding-left: 15px;
+  }
   .el-input--small .el-input__inner {
     height: 32px;
     line-height: 32px;

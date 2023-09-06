@@ -27,7 +27,8 @@
   padding: 9px 15px !important;
   border-radius: 4px;
 }
-.el-button.is-loading {}
+.el-button.is-loading {
+}
 .el-button + .el-button {
   margin-left: 14px !important;
 }
@@ -127,9 +128,9 @@
 ------------------------------- */
 .el-table__body tr.current-row > td.el-table__cell,
 .vxe-table--render-default .vxe-body--row.row--current {
-  background-color: var(--prev-color-primary-light-9) !important;
+  background-color: #f5f7fa !important;
 }
-.el-select-dropdown .el-scrollbar__wrap,
+.hover-row .el-select-dropdown .el-scrollbar__wrap,
 .el-picker-panel .el-scrollbar__wrap {
   overflow-x: scroll !important;
 }

@@ -1,8 +1,9 @@
 <template>
   <div>
-    <el-card shadow="never" class="ivu-mt" :body-style="{ padding: 0 }" v-if="search.length">
+    <el-card shadow="never" class="ivu-mt" :body-style="{ padding: 0 }">
       <div class="padding-add">
         <el-form
+          v-if="search.length"
           ref="curlFrom"
           :model="from"
           :label-width="labelWidth"
@@ -10,7 +11,39 @@
           inline
           @submit.native.prevent
         >
-          <template v-for="(item, index) in search">
+          <el-form-item :label="item.name + ':'" v-for="(item, index) in search" :key="index">
+            <el-input
+              v-if="item.type === 'input'"
+              v-model="from[item.field]"
+              :placeholder="'请输入' + item.name"
+              class="form_content_width"
+              @input="change($event)"
+            />
+            <el-date-picker
+              v-else-if="item.type === 'date-picker'"
+              :editable="false"
+              clearabl
+              @change="searchs"
+              v-model="from[item.field]"
+              format="yyyy/MM/dd"
+              type="daterange"
+              value-format="yyyy/MM/dd"
+              start-placeholder="开始日期"
+              end-placeholder="结束日期"
+              style="width: 250px"
+            ></el-date-picker>
+            <el-select
+              v-else-if="item.type === 'select'"
+              v-model="from[item.field]"
+              placeholder="请选择"
+              clearable
+              @change="searchs"
+              class="form_content_width"
+            >
+              <el-option v-for="(val, i) in item.option" :value="val.value" :label="val.label" :key="i"></el-option>
+            </el-select>
+          </el-form-item>
+          <!-- <template v-for="(item, index) in search">
             <el-form-item :label="item.name + ':'" label-for="name" v-if="item.type === 'input'" :key="index">
               <el-input v-model="from[item.field]" :placeholder="'请输入' + item.name" class="form_content_width" />
             </el-form-item>
@@ -44,7 +77,7 @@
                 <el-option v-for="(val, i) in item.option" :value="val.value" :label="val.label" :key="i"></el-option>
               </el-select>
             </el-form-item>
-          </template>
+          </template> -->
           <el-form-item>
             <el-button type="primary" @click="searchs">查询</el-button>
           </el-form-item>
@@ -192,6 +225,9 @@ export default {
     searchs() {
       this.from.page = 1;
       this.getList();
+    },
+    change(e) {
+      this.$forceUpdate();
     },
     getCrudApi(tableName) {
       crudApi(tableName).then((res) => {

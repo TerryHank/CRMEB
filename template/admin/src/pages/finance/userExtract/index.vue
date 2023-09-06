@@ -133,7 +133,7 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column label="添加时间" min-width="130">
+        <el-table-column label="申请时间" min-width="130">
           <template slot-scope="scope">
             <span>{{ scope.row.add_time | formatDate }}</span>
           </template>
@@ -147,10 +147,7 @@
           <template slot-scope="scope">
             <div class="status" v-if="scope.row.status === 0">
               <div class="statusVal">申请中</div>
-              <div>
-                <a class="item" @click="invalid(scope.row)">驳回</a>
-                <a class="item" @click="adopt(scope.row, '审核通过', index)">通过</a>
-              </div>
+              <div></div>
             </div>
             <div class="statusVal" v-if="scope.row.status === 1">提现通过</div>
             <div class="statusVal" v-if="scope.row.status === -1">
@@ -161,6 +158,10 @@
         <el-table-column label="操作" fixed="right" width="170">
           <template slot-scope="scope">
             <a href="javascript:void(0);" @click="edit(scope.row)">编辑</a>
+            <el-divider direction="vertical"></el-divider>
+            <a class="item" @click="adopt(scope.row, '审核通过', index)">通过</a>
+            <el-divider direction="vertical"></el-divider>
+            <a class="item" @click="invalid(scope.row)">驳回</a>
           </template>
         </el-table-column>
       </el-table>

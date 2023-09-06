@@ -1092,9 +1092,9 @@
             <el-form-item label="限购类型：" v-if="formValidate.is_limit">
               <el-radio-group v-model="formValidate.limit_type">
                 <el-radio :label="1">单次限购</el-radio>
-                <el-radio :label="2">永久限购</el-radio>
+                <el-radio :label="2">单人限购</el-radio>
               </el-radio-group>
-              <div class="titTip">单次限购是限制每次下单最多购买的数量，永久限购是限制一个用户总共可以购买的数量</div>
+              <div class="titTip">单次限购是限制每次下单最多购买的数量，单人限购是限制一个用户总共可以购买的数量</div>
             </el-form-item>
           </el-col>
           <el-col :span="24" v-if="formValidate.is_limit">

@@ -113,6 +113,9 @@
         <el-tab-pane label="文件上传" name="3"></el-tab-pane>
         <el-tab-pane label="多选框" name="4"></el-tab-pane>
         <el-tab-pane label="下拉框" name="5"></el-tab-pane>
+        <el-tab-pane label="日期" name="6"></el-tab-pane>
+        <el-tab-pane label="时间" name="7"></el-tab-pane>
+        <el-tab-pane label="开关" name="8"></el-tab-pane>
       </el-tabs>
       <form-create
         v-if="rules.length != 0"

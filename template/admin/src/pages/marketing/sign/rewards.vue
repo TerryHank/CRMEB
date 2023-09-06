@@ -5,7 +5,7 @@
         <el-tab-pane :label="item.name" :name="item.type" v-for="(item, index) in tabList" :key="index" />
       </el-tabs>
       <el-button @click="add" type="primary">{{
-        signFrom.type == 0 ? '添加连续签到奖励' : '添加累计签到奖励'
+        signFrom.type == 0 ? '添加连续签到奖励' : '添加累积签到奖励'
       }}</el-button>
       <el-table
         :data="tableData"
@@ -19,7 +19,7 @@
         <el-table-column label="类型" min-width="80">
           <template slot-scope="scope">
             <span>{{
-              scope.row.type == 0 ? `连续签到${scope.row.days}天奖励` : `累计签到${scope.row.days}天奖励`
+              scope.row.type == 0 ? `连续签到${scope.row.days}天奖励` : `累积签到${scope.row.days}天奖励`
             }}</span>
           </template>
         </el-table-column>
@@ -71,7 +71,7 @@ export default {
       },
       tabList: [
         { type: '0', name: '连续签到奖励' },
-        { type: '1', name: '累计签到奖励' },
+        { type: '1', name: '累积签到奖励' },
       ],
       total: 0,
       tableData: [],

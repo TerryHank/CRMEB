@@ -1,9 +1,10 @@
 <template>
   <div>
     <pages-header
-        ref="pageHeader"
-        title="配置列表"
-        :backUrl="$routeProStr + '/system/config/system_config_tab/index'"></pages-header>
+      ref="pageHeader"
+      title="配置列表"
+      :backUrl="$routeProStr + '/system/config/system_config_tab/index'"
+    ></pages-header>
     <el-card :bordered="false" shadow="never" class="mt16">
       <el-row>
         <el-col v-bind="grid">
@@ -120,11 +121,17 @@
       <form-create
         v-if="rules.length != 0"
         :rule="rules"
+        v-model="fapi"
+        :option="config"
         @submit="onSubmit"
         class="formBox"
         ref="fc"
         handleIcon="false"
       ></form-create>
+      <span slot="footer" class="dialog-footer">
+        <el-button @click="modals2 = false">取消</el-button>
+        <el-button type="primary" @click="submitForm">确定</el-button>
+      </span>
     </el-dialog>
     <!-- 编辑表单-->
     <edit-from ref="edits" :FromData="FromData" @submitFail="submitFail"></edit-from>
@@ -155,6 +162,26 @@ export default {
         page: 1,
         limit: 20,
       },
+      config: {
+        form: {
+          labelWidth: '100px',
+        },
+        resetBtn: false,
+        submitBtn: false,
+        global: {
+          upload: {
+            props: {
+              onSuccess(res, file) {
+                if (res.status === 200) {
+                  file.url = res.data.src;
+                } else {
+                  this.$message.error(res.msg);
+                }
+              },
+            },
+          },
+        },
+      },
       total: 0,
       FromData: null,
       FromRequestData: {},
@@ -166,6 +193,7 @@ export default {
         tab_id: this.$route.params.id,
       },
       rules: [],
+      fapi: null,
     };
   },
   watch: {
@@ -184,6 +212,9 @@ export default {
     // 点击tab
     onhangeTab() {
       this.classAdd();
+    },
+    submitForm() {
+      this.fapi.submit();
     },
     // 新增表单
     classAdd() {

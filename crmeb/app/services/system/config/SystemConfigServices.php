@@ -379,6 +379,22 @@ class SystemConfigServices extends BaseServices
                     'domProps' => ['innerHTML' => $data['desc']]
                 ]);
                 break;
+            case 'date':
+                $data['value'] = json_decode($data['value'], true) ?: '';
+                $formbuider[] = $this->builder->date($data['menu_name'], $data['info'], $data['value'])->appendRule('suffix', [
+                    'type' => 'div',
+                    'class' => 'tips-info',
+                    'domProps' => ['innerHTML' => $data['desc']]
+                ]);
+                break;
+            case 'time':
+                $data['value'] = json_decode($data['value'], true) ?: '';
+                $formbuider[] = $this->builder->time($data['menu_name'], $data['info'], $data['value'])->appendRule('suffix', [
+                    'type' => 'div',
+                    'class' => 'tips-info',
+                    'domProps' => ['innerHTML' => $data['desc']]
+                ]);
+                break;
             case 'color':
                 $data['value'] = isset($data['value']) ? json_decode($data['value'], true) : '';
                 $formbuider[] = $this->builder->color($data['menu_name'], $data['info'], $data['value'])->appendRule('suffix', [
@@ -584,44 +600,6 @@ class SystemConfigServices extends BaseServices
     }
 
     /**
-     * 日期选择
-     * @param $data
-     * @return array
-     * @author: 吴汐
-     * @email: 442384644@qq.com
-     * @date: 2023/9/6
-     */
-    public function createDateForm($data)
-    {
-        $data['value'] = json_decode($data['value'], true) ?: '';
-        $formbuider[] = $this->builder->date($data['menu_name'], $data['info'], $data['value'])->appendRule('suffix', [
-            'type' => 'div',
-            'class' => 'tips-info',
-            'domProps' => ['innerHTML' => $data['desc']]
-        ]);
-        return $formbuider;
-    }
-
-    /**
-     * 时间选择
-     * @param $data
-     * @return array
-     * @author: 吴汐
-     * @email: 442384644@qq.com
-     * @date: 2023/9/6
-     */
-    public function createTimeForm($data)
-    {
-        $data['value'] = json_decode($data['value'], true) ?: '';
-        $formbuider[] = $this->builder->time($data['menu_name'], $data['info'], $data['value'])->appendRule('suffix', [
-            'type' => 'div',
-            'class' => 'tips-info',
-            'domProps' => ['innerHTML' => $data['desc']]
-        ]);
-        return $formbuider;
-    }
-
-    /**
      * 创建颜色选择器
      * @param array $data
      * @return mixed
@@ -689,11 +667,6 @@ class SystemConfigServices extends BaseServices
                 return $this->createColorForm($data);
             case 'switch'://开关
                 return $this->createSwitchForm($data);
-            case 'date'://日期
-                return $this->createDateForm($data);
-            case 'time'://时间
-                return $this->createTimeForm($data);
-
         }
     }
 
@@ -803,12 +776,6 @@ class SystemConfigServices extends BaseServices
                 case 'switch'://开关
                     $formbuider = array_merge($formbuider, $this->createSwitchForm($data));
                     break;
-                case 'date'://日期
-                    $formbuider = array_merge($formbuider, $this->createDateForm($data));
-                    break;
-                case 'time'://时间
-                    $formbuider = array_merge($formbuider, $this->createTimeForm($data));
-                    break;
             }
         }
         return $formbuider;
@@ -849,12 +816,6 @@ class SystemConfigServices extends BaseServices
                     break;
                 case 'switch'://开关
                     $formbuider = array_merge($formbuider, $this->createSwitchForm($data));
-                    break;
-                case 'date'://日期
-                    $formbuider = array_merge($formbuider, $this->createDateForm($data));
-                    break;
-                case 'time'://时间
-                    $formbuider = array_merge($formbuider, $this->createTimeForm($data));
                     break;
             }
         }
@@ -918,12 +879,6 @@ class SystemConfigServices extends BaseServices
                         break;
                     case 'switch'://开关
                         $formbuider = array_merge($formbuider, $this->createSwitchForm($data));
-                        break;
-                    case 'date'://日期
-                        $formbuider = array_merge($formbuider, $this->createDateForm($data));
-                        break;
-                    case 'time'://时间
-                        $formbuider = array_merge($formbuider, $this->createTimeForm($data));
                         break;
                 }
             }
@@ -1014,13 +969,15 @@ class SystemConfigServices extends BaseServices
                 $formbuider[] = $this->builder->select('input_type', '类型', $menu['input_type'])->setOptions([
                     ['value' => 'input', 'label' => '文本框']
                     , ['value' => 'dateTime', 'label' => '日期时间']
+                    , ['value' => 'date', 'label' => '日期']
+                    , ['value' => 'time', 'label' => '时间']
                     , ['value' => 'color', 'label' => '颜色']
                     , ['value' => 'number', 'label' => '数字']
                 ]);
                 //输入框验证规则
                 $formbuider[] = $this->builder->input('value', '默认值', $menu['value']);
                 if (!empty($menu['required'])) {
-                    $formbuider[] = $this->builder->number('width', '文本框宽(%)', (int)$menu['width']);
+                    $formbuider[] = $this->builder->number('width', '文本框宽', (int)$menu['width']);
                     $formbuider[] = $this->builder->input('required', '验证规则', $menu['required'])->placeholder('多个请用,隔开例如：required:true,url:true');
                 }
                 break;
@@ -1029,8 +986,8 @@ class SystemConfigServices extends BaseServices
                 //多行文本
                 if (!empty($menu['high'])) {
                     $formbuider[] = $this->builder->textarea('value', '默认值', $menu['value'])->rows(5);
-                    $formbuider[] = $this->builder->number('width', '文本框宽(%)', (int)$menu['width']);
-                    $formbuider[] = $this->builder->number('high', '多行文本框高(%)', (int)$menu['high']);
+                    $formbuider[] = $this->builder->number('width', '文本框宽', (int)$menu['width']);
+                    $formbuider[] = $this->builder->number('high', '多行文本框高', (int)$menu['high']);
                 } else {
                     $formbuider[] = $this->builder->input('value', '默认值', $menu['value']);
                 }
@@ -1058,12 +1015,6 @@ class SystemConfigServices extends BaseServices
                 break;
             case 'switch':
                 $formbuider = array_merge($formbuider, $this->createSwitchForm($menu));
-                break;
-            case 'date'://日期
-                $formbuider = array_merge($formbuider, $this->createDateForm($menu));
-                break;
-            case 'time'://时间
-                $formbuider = array_merge($formbuider, $this->createTimeForm($menu));
                 break;
         }
         $formbuider[] = $this->builder->number('sort', '排序', (int)$menu['sort']);
@@ -1102,6 +1053,8 @@ class SystemConfigServices extends BaseServices
         return [
             ['value' => 'input', 'label' => '文本框']
             , ['value' => 'dateTime', 'label' => '日期时间']
+            , ['value' => 'date', 'label' => '日期']
+            , ['value' => 'time', 'label' => '时间']
             , ['value' => 'color', 'label' => '颜色']
             , ['value' => 'number', 'label' => '数字']
         ];
@@ -1130,14 +1083,14 @@ class SystemConfigServices extends BaseServices
                 $form_type = 'text';
                 $info_type = $this->builder->select('input_type', '类型')->setOptions($this->textType());
                 $parameter[] = $this->builder->input('value', '默认值');
-                $parameter[] = $this->builder->number('width', '文本框宽(%)', 100);
+                $parameter[] = $this->builder->number('width', '文本框宽', 100);
                 $parameter[] = $this->builder->input('required', '验证规则')->placeholder('多个请用,隔开例如：required:true,url:true');
                 break;
             case 1://多行文本框
                 $form_type = 'textarea';
                 $parameter[] = $this->builder->textarea('value', '默认值');
-                $parameter[] = $this->builder->number('width', '文本框宽(%)', 100);
-                $parameter[] = $this->builder->number('high', '多行文本框高(%)', 5);
+                $parameter[] = $this->builder->number('width', '文本框宽', 100);
+                $parameter[] = $this->builder->number('high', '多行文本框高', 5);
                 break;
             case 2://单选框
                 $form_type = 'radio';
@@ -1156,14 +1109,9 @@ class SystemConfigServices extends BaseServices
                 $form_type = 'select';
                 $parameter[] = $this->builder->textarea('parameter', '配置参数')->placeholder("参数方式例如:\n1=>白色\n2=>红色\n3=>黑色");
                 break;
-            case 6://日期
-                $form_type = 'date';
-                break;
-            case 7://时间
-                $form_type = 'time';
-                break;
             case 8://开关
                 $form_type = 'switch';
+                $parameter[] = $this->builder->switches('value', '默认');
                 break;
         }
         if ($form_type) {
@@ -1174,7 +1122,7 @@ class SystemConfigServices extends BaseServices
             }
             $formbuider[] = $this->builder->input('info', '配置名称')->autofocus(1);
             $formbuider[] = $this->builder->input('menu_name', '字段变量')->placeholder('例如：site_url');
-            $formbuider[] = $this->builder->input('desc', '配置简介');
+            $formbuider[] = $this->builder->input('desc', '表单说明');
             $formbuider = array_merge($formbuider, $parameter);
             $formbuider[] = $this->builder->number('sort', '排序', 0);
             $formbuider[] = $this->builder->radio('status', '状态', 1)->options($this->formStatus());

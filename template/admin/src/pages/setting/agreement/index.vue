@@ -77,10 +77,14 @@ export default {
       let { layout, isCollapse } = this.$store.state.themeConfig.themeConfig;
       let w;
       if (['columns'].includes(layout)) {
-        w = '69px';
+        if (isCollapse) {
+          w = '85px';
+        } else {
+          w = '265px';
+        }
       } else if (['classic'].includes(layout)) {
         if (isCollapse) {
-          w = '69px';
+          w = '85px';
         } else {
           w = '180px';
         }
@@ -170,25 +174,25 @@ export default {
   }
 }
 
-.fixed-card {
-  position: fixed;
-  right: 0;
-  bottom: 0;
-  left: 200px;
-  z-index: 8;
-  // box-shadow: 0 -1px 2px rgb(240, 240, 240);
-  border:none;
-  /deep/ .ivu-card-body {
-    padding: 15px 16px 14px;
-  }
+// .fixed-card {
+//   position: fixed;
+//   right: 0;
+//   bottom: 0;
+//   left: 200px;
+//   z-index: 8;
+//   // box-shadow: 0 -1px 2px rgb(240, 240, 240);
+//   border:none;
+//   /deep/ .ivu-card-body {
+//     padding: 15px 16px 14px;
+//   }
 
-  .ivu-form-item {
-    margin-bottom: 0;
-  }
+//   .ivu-form-item {
+//     margin-bottom: 0;
+//   }
 
-  /deep/ .ivu-form-item-content {
-    margin-right: 124px;
-    text-align: center;
-  }
-}
+//   /deep/ .ivu-form-item-content {
+//     margin-right: 124px;
+//     text-align: center;
+//   }
+// }
 </style>

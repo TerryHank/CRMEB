@@ -36,7 +36,7 @@
         <StorageLoc :storage="formItem.storage" />
       </el-card>
     </div>
-    <el-card :bordered="false" class="btn" shadow="never">
+    <el-card :bordered="false" class="fixed-card" :style="{ left: `${fixBottomWidth}` }" shadow="never">
       <el-button :disabled="!currentTab" class="mr20" @click="beforeTab">上一步</el-button>
       <el-button type="primary" @click="nextTab">{{ currentTab == 2 ? '提交' : '下一步' }}</el-button>
     </el-card>
@@ -84,6 +84,35 @@ export default {
       isLoading: false,
       id: '',
     };
+  },
+  computed: {
+    // 设置是否显示 tagsView
+    fixBottomWidth() {
+      let { layout, isCollapse } = this.$store.state.themeConfig.themeConfig;
+      let w;
+      if (['columns'].includes(layout)) {
+        if (isCollapse) {
+          w = '85px';
+        } else {
+          w = '265px';
+        }
+      } else if (['classic'].includes(layout)) {
+        if (isCollapse) {
+          w = '69px';
+        } else {
+          w = '190px';
+        }
+      } else if (['defaults', 'classic'].includes(layout)) {
+        if (isCollapse) {
+          w = '64px';
+        } else {
+          w = '180px';
+        }
+      } else {
+        w = '0px';
+      }
+      return w;
+    },
   },
   created() {
     if (this.$route.query.id) {
@@ -281,11 +310,11 @@ export default {
 .btn {
   position: fixed;
   bottom: 10px;
-  height: 80px;
+  // height: 80px;
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 88.7%;
+  width: 100%;
   background-color: rgba(255, 255, 255, 0.6);
   backdrop-filter: blur(4px);
   z-index: 2;
@@ -308,4 +337,5 @@ export default {
   padding-top: 5px;
   font-size: 12px;
 }
+
 </style>

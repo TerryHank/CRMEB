@@ -889,7 +889,7 @@ color #6440C2, &.routine {
 
     .btn {
       width: 59px;
-      margin-right: 5px;
+      // margin-right: 5px;
 
       &:last-child {
         margin-right: 0;

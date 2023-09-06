@@ -102,12 +102,12 @@
     <!-- 新建 表单-->
     <el-dialog
       :visible.sync="modals2"
-      title="添加配置字段"
+      :title="`${rowId ? '修改' : '添加'}配置字段`"
       :close-on-click-modal="false"
       :show-close="true"
       width="720px"
     >
-      <el-tabs v-model="typeFrom.type" @tab-click="onhangeTab" class="tabsName">
+      <el-tabs v-if="!rowId" v-model="typeFrom.type" @tab-click="onhangeTab" class="tabsName">
         <el-tab-pane label="文本框 " name="0"></el-tab-pane>
         <el-tab-pane label="多行文本框" name="1"></el-tab-pane>
         <el-tab-pane label="单选框" name="2"></el-tab-pane>
@@ -192,6 +192,7 @@ export default {
       },
       rules: [],
       fapi: null,
+      rowId: 0,
     };
   },
   watch: {
@@ -232,6 +233,7 @@ export default {
     },
     // 编辑表单
     edit(row) {
+      this.rowId = row.id;
       configTabEditApi(row.id)
         .then(async (res) => {
           if (res.data.status === false) {
@@ -280,6 +282,8 @@ export default {
     // 添加配置
     configureAdd() {
       // this.modals2 = true;
+      this.rowId = 0;
+      this.typeFrom.type = 0;
       this.classAdd();
     },
     // 列表

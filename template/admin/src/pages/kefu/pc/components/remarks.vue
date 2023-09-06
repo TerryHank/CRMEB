@@ -1,11 +1,11 @@
 <template>
   <div>
     <el-form ref="formValidate" :model="formValidate" :rules="ruleInline" inline>
-      <el-form-item label="备注：" prop="con" class="form-item" label-position="right" label-width="100px">
+      <el-form-item label="备注：" prop="con" class="form-item" label-position="right" label-width="60px">
         <el-input
           v-model="formValidate.con"
           placeholder="请输入备注"
-          style="width: 100%"
+          style="width: 360px"
           maxlength="200"
           type="textarea"
           :rows="5"
@@ -13,8 +13,8 @@
         ></el-input>
       </el-form-item>
       <div class="mask-footer">
-        <el-button type="primary" @click="handleSubmit('formValidate')">提交</el-button>
         <el-button @click="close">取消</el-button>
+        <el-button type="primary" @click="handleSubmit('formValidate')">提交</el-button>
       </div>
     </el-form>
   </div>

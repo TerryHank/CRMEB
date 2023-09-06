@@ -45,7 +45,7 @@
                 type="primary"
                 icon="md-add"
                 @click="groupAdd('添加数据')"
-                style="margin-left: 14px; margin-top: 30px"
+                style="margin-left: 14px; margin-top: 14px"
                 >添加数据</el-button
               >
             </div>
@@ -62,11 +62,11 @@
             >
               <el-table-column
                 :label="item.title"
-                :min-width="item.minWidth"
+                min-width="130"
                 v-for="(item, index) in columns1"
                 :key="index"
               >
-                <template slot-scope="scope">
+                <template slot-scope="scope" >
                   <template v-if="item.key">
                     <div>
                       <span>{{ scope.row[item.key] }}</span>

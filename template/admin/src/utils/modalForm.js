@@ -17,7 +17,7 @@ export default function modalForm(formRequestPromise, config = {}) {
         if (!data.config.form) data.config.form = {};
         if (!data.config.formData) data.config.formData = {};
         data.config.formData = { ...data.config.formData, ...config.formData };
-        data.config.form.labelWidth = '100px';
+        data.config.form.labelWidth = '105px';
         data.config.global = {
           upload: {
             props: {

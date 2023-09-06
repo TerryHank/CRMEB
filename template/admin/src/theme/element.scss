@@ -383,3 +383,7 @@ input::-webkit-outer-spin-button {
 .vxe-loading > .vxe-loading--chunk {
   color: var(--prev-color-primary) !important;
 }
+
+.el-form-item--small .el-form-item__label {
+  word-break: break-word;
+}

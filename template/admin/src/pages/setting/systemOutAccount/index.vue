@@ -10,9 +10,7 @@
       >
         <el-row>
           <el-col v-bind="grid">
-            <el-button v-auth="['setting-system_admin-add']" type="primary" @click="add"
-              >添加账号</el-button
-            >
+            <el-button v-auth="['setting-system_admin-add']" type="primary" @click="add">添加账号</el-button>
           </el-col>
         </el-row>
       </el-form>
@@ -112,7 +110,7 @@
         <el-form-item label="密码：" prop="appsecret">
           <div style="display: flex">
             <el-input type="text" v-model="modalsdate.appsecret" class="input"></el-input>
-            <el-button type="primary" @click="reset" class="reset">重置</el-button>
+            <el-button type="primary" @click="reset" class="reset">随机</el-button>
           </div>
         </el-form-item>
         <el-form-item label="描述：" prop="title">

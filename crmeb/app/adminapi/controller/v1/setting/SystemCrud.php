@@ -741,7 +741,7 @@ class SystemCrud extends AuthController
 
             if (isset($item['is_table']) && $item['is_table']) {
                 $label = '';
-                if (in_array($item['from_type'], [FormTypeEnum::DATE_TIME_RANGE, FormTypeEnum::FRAME_IMAGE_ONE, FormTypeEnum::FRAME_IMAGES])) {
+                if (in_array($item['from_type'], [FormTypeEnum::SWITCH, FormTypeEnum::DATE_TIME_RANGE, FormTypeEnum::FRAME_IMAGE_ONE, FormTypeEnum::FRAME_IMAGES])) {
                     $keyName = 'slot';
                     if ($item['from_type'] == FormTypeEnum::FRAME_IMAGES) {
                         $label = $prefix;

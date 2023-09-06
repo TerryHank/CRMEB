@@ -699,6 +699,8 @@ class SystemCrud extends AuthController
                 }
             } else if ($item['methods'] == 'DELETE') {
                 $newRoute['delete'] = $item['api_url'];
+            } else if ($item['methods'] == 'PUT' && strstr($item['api_url'], 'status')) {
+                $newRoute['status'] = $item['api_url'];
             }
         }
 

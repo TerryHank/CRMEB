@@ -92,7 +92,7 @@
               <el-divider direction="vertical"></el-divider>
               <a @click="del(scope.row, '删除', scope.$index)">删除</a>
             </template>
-            <template v-else-if="item.slot === 'switch'">
+            <template v-else-if="item.from_type === 'switch'">
               <el-switch
                   :active-value="1"
                   :inactive-value="0"

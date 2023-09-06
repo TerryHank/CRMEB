@@ -6,7 +6,7 @@
     public function index()
     {
         $where = $this->request->getMore([
-{%FIELD_PHP%}
+{%FIELD_SEARCH_PHP%}
         ]);
         return app('json')->success($this->service->getCrudListIndex($where));
     }

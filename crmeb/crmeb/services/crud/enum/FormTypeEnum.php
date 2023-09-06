@@ -38,7 +38,7 @@ class FormTypeEnum
     //多选框
     const  CHECKBOX = 'checkbox';
     //开关
-    const SWITCH = 'switch';
+    const SWITCH = 'switches';
     //单选框
     const  RADIO = 'radio';
     //单图选择

@@ -1109,7 +1109,7 @@ class SystemConfigServices extends BaseServices
                 $form_type = 'select';
                 $parameter[] = $this->builder->textarea('parameter', '配置参数')->placeholder("参数方式例如:\n1=>白色\n2=>红色\n3=>黑色");
                 break;
-            case 8://开关
+            case 6://开关
                 $form_type = 'switch';
                 $parameter[] = $this->builder->switches('value', '默认');
                 break;

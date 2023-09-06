@@ -930,22 +930,23 @@
             <!--多规格返佣-->
             <el-form-item label="批量设置：" v-if="formValidate.spec_type === 1">
               <span v-if="formValidate.is_sub.indexOf(1) > -1">
-                一级返佣：<el-input-number
+                <span class="brokerage">一级返佣：</span><el-input
+                  type="number"
                   :controls="false"
                   placeholder="请输入一级返佣"
-                  :min="0"
-                  :max="9999999999"
                   class="columnsBox content_width"
                   v-model="manyBrokerage"
-                ></el-input-number>
-                二级返佣：<el-input-number
+                >
+                  <template slot="append">%</template>
+                </el-input>
+                <span class="brokerage">二级返佣：</span><el-input
+                  type="number"
                   :controls="false"
                   placeholder="请输入二级返佣"
-                  :min="0"
-                  :max="9999999999"
                   class="columnsBox content_width"
                   v-model="manyBrokerageTwo"
-                ></el-input-number>
+                  ><template slot="append">%</template></el-input
+                >
               </span>
               <span v-if="formValidate.is_sub.indexOf(0) > -1">
                 会员价：<el-input-number
@@ -3130,6 +3131,7 @@ export default {
 
 .columnsBox {
   margin-right: 10px;
+  width: 200px;
 }
 
 .priceBox {
@@ -3217,7 +3219,7 @@ export default {
   color: #bbb;
   margin-bottom: 10px;
   font-size: 12px;
-}  
+}
 
 
 .virtual-data {
@@ -3470,5 +3472,8 @@ export default {
 .labelInput /deep/.el-tag .el-tag__close:hover{
   color: #fff;
   background-color: #909399;
+}
+.brokerage{
+  font-size: 12px;
 }
 </style>

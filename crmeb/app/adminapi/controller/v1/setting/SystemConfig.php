@@ -333,10 +333,7 @@ class SystemConfig extends AuthController
             if ($post['reward_money'] < 0) return app('json')->fail('赠送余额不能小于0元');
             if ($post['reward_integral'] < 0) return app('json')->fail('赠送积分不能小于0');
         }
-
-        if (isset($post['sign_remind_time'])) {
-            if (!is_int($post['sign_remind_time']) || $post['sign_remind_time'] > 23 || $post['sign_remind_time'] < 0) return app('json')->fail('请填写0-23的整数');
-        }
+        
         if (isset($post['sign_give_point'])) {
             if (!is_int($post['sign_give_point']) || $post['sign_give_point'] < 0) return app('json')->fail('签到赠送积分请填写大于等于0的整数');
         }

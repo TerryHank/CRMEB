@@ -321,6 +321,7 @@ class Controller extends Make
             'index' => $controllerPath . 'index.stub',
             'create' => $controllerPath . 'create.stub',
             'save' => $controllerPath . 'save.stub',
+            'status' => $controllerPath . 'status.stub',
             'edit' => $controllerPath . 'edit.stub',
             'update' => $controllerPath . 'update.stub',
             'delete' => $controllerPath . 'delete.stub',

@@ -74,8 +74,8 @@ class SystemStorageServices extends BaseServices
         $ruleConfig = [];
         if (!$config['accessKey']) {
             $ruleConfig = [
-                FormBuilder::input('accessKey', 'AccessKeyId：', $config['accessKey'] ?? '')->required(),
-                FormBuilder::input('secretKey', 'AccessKeySecret：：', $config['secretKey'] ?? '')->required(),
+                FormBuilder::input('accessKey', 'AccessKeyId', $config['accessKey'] ?? '')->required(),
+                FormBuilder::input('secretKey', 'AccessKeySecret', $config['secretKey'] ?? '')->required(),
             ];
         }
 
@@ -160,8 +160,8 @@ class SystemStorageServices extends BaseServices
         $config = $this->getStorageConfig($type);
         $rule = [
             FormBuilder::hidden('type', $type),
-            FormBuilder::input('accessKey', 'AccessKeyId:', $config['accessKey'] ?? '')->required(),
-            FormBuilder::input('secretKey', 'AccessKeySecret:', $config['secretKey'] ?? '')->required(),
+            FormBuilder::input('accessKey', 'AccessKeyId', $config['accessKey'] ?? '')->required(),
+            FormBuilder::input('secretKey', 'AccessKeySecret', $config['secretKey'] ?? '')->required(),
         ];
 
         if ($type === 4) {

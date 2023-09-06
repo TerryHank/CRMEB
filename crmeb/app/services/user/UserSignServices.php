@@ -167,7 +167,7 @@ class UserSignServices extends BaseServices
         if (!$this->getIsSign($uid, 'yesterday')) $user->sign_num = 0;
 
         //获取签到周期配置，如果周签到，每周一清空连续签到记录，如果月签到，每月一日清空连续签到记录
-        $sign_mode = sys_config('sign_mode', 1);
+        $sign_mode = sys_config('sign_mode', -1);
         if ($sign_mode == 1 && date('w') == 1) $user->sign_num = 0;
         if ($sign_mode == 0 && date('d') == 1) $user->sign_num = 0;
 

@@ -78,7 +78,7 @@ class UserSignDao extends BaseDao
         return $this->getModel()->where('uid', $uid)->where(function ($query) use ($type) {
             if ($type == 1) {
                 $query->whereWeek('add_time');
-            } else {
+            } elseif($type == 0) {
                 $query->whereMonth('add_time');
             }
         })->count();

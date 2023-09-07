@@ -1,11 +1,6 @@
 <template>
   <div>
-    <el-dialog :visible.sync="modals"
-      width="540px"
-      :title="titleFrom"
-      :close-on-click-modal="false"
-      @closed="visible"
-    >
+    <el-dialog :visible.sync="modals" width="540px" :title="titleFrom" :close-on-click-modal="false" @closed="visible">
       <el-form ref="formValidate" :model="formValidate" label-width="80px" @submit.native.prevent>
         <el-row :gutter="24">
           <el-col v-bind="grid">
@@ -21,16 +16,18 @@
           </el-col>
           <el-col v-bind="grid">
             <el-form-item label="父级分类：">
-              <el-cascader :options="menuList" change-on-select v-model="formValidate.path" filterable style="width: 100%;"></el-cascader>
+              <el-cascader
+                :options="menuList"
+                change-on-select
+                v-model="formValidate.path"
+                filterable
+                style="width: 100%"
+              ></el-cascader>
             </el-form-item>
           </el-col>
           <el-col v-bind="grid" v-if="authType">
             <el-form-item label="图标：">
-              <el-input
-                v-model="formValidate.icon"
-                placeholder="请选择图标，点击右面图标"
-                icon="ios-appstore"
-              >
+              <el-input v-model="formValidate.icon" placeholder="请选择图标，点击右面图标" icon="ios-appstore">
                 <el-button slot="append" icon="el-icon-picture-outline" @click="iconClick"></el-button>
               </el-input>
             </el-form-item>
@@ -51,7 +48,7 @@
           </el-col>
         </el-row>
       </el-form>
-       <span slot="footer" class="dialog-footer">
+      <span slot="footer" class="dialog-footer">
         <el-button @click="handleReset">取 消</el-button>
         <el-button type="primary" @click="handleSubmit('formValidate')" :disabled="valids">提 交</el-button>
       </span>
@@ -69,7 +66,7 @@
         <div class="scollhide">
           <div class="iconlist">
             <ul class="list-inline">
-              <li class="icons-item" v-for="(item, i) in iconVal ? searchData :list" :key="i" :title="item">
+              <li class="icons-item" v-for="(item, i) in iconVal ? searchData : list" :key="i" :title="item">
                 <i :class="'el-icon-' + item" class="f-s-24" @click="iconChange(item)"></i>
               </li>
             </ul>
@@ -77,7 +74,7 @@
         </div>
       </div>
     </el-dialog>
-    <el-dialog :visible.sync="ruleModal"  width="1100px" title="权限列表"  @closed="modalchange">
+    <el-dialog :visible.sync="ruleModal" width="1100px" title="权限列表" @closed="modalchange">
       <div class="search-rule">
         <el-input
           class="mr10"
@@ -146,7 +143,7 @@ export default {
       search: icon,
       ruleModal: false,
       ruleList: [],
-      searchData: []
+      searchData: [],
     };
   },
   watch: {
@@ -230,7 +227,7 @@ export default {
       let a = [];
       this.FromData.map((item) => {
         if ('menu_list' === item.field) {
-          a = item.props.data;
+          a = item.props.options;
         }
       });
       return a;
@@ -268,7 +265,7 @@ export default {
     },
     // 搜索
     upIcon(n) {
-      this.searchData = this.list.filter(item=> item.indexOf(this.iconVal) > -1);
+      this.searchData = this.list.filter((item) => item.indexOf(this.iconVal) > -1);
     },
     // 搜索规则
     searchRules() {

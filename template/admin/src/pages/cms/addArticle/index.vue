@@ -26,15 +26,14 @@
             <el-input v-model="formValidate.author" placeholder="请输入" class="content_width" />
           </el-form-item>
           <el-form-item label="文章分类：" label-for="cid" prop="cid">
-            <el-select v-model="formValidate.cid" class="content_width">
-              <el-option
-                v-for="item in treeData"
-                :value="item.id"
-                :disabled="item.disabled"
-                :key="item.id"
-                :label="item.html + item.title"
-              ></el-option>
-            </el-select>
+            <el-cascader
+              class="content_width"
+              v-model="formValidate.cid"
+              size="small"
+              :options="treeData"
+              :props="{ multiple: false, checkStrictly: true, emitPath: false }"
+              clearable
+            ></el-cascader>
           </el-form-item>
           <el-form-item label="文章简介：" prop="synopsis" label-for="synopsis">
             <el-input v-model="formValidate.synopsis" type="textarea" placeholder="请输入" class="content_width" />

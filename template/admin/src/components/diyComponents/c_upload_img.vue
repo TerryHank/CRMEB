@@ -10,7 +10,7 @@
     <div>
       <el-dialog
         :visible.sync="modalPic"
-        width="1024px"
+        width="950px"
         title="上传商品图"
         :mask-closable="false"
         :z-index="888"

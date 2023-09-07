@@ -964,7 +964,7 @@ export default {
   background: var(--prev-color-primary);
   border-radius: 0;
   margin-bottom: 0;
-  padding: 20px;
+  padding: 16px;
 }
 .ivu-page-header-title {
   color: #fff;

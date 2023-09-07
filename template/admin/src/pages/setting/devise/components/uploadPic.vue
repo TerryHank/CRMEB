@@ -196,7 +196,7 @@ export default {
     .item {
       position: relative;
       display: flex;
-      margin-top: 20px;
+      margin-top: 14px;
       border: 1px dashed rgba(0, 0, 0, 0.15);
       padding: 18px 10px 18px 0;
       border-radius: 6px;

@@ -354,7 +354,7 @@ export default {
   position: absolute;
   border-radius: 5px;
   height: 8px;
-  background-color: cornflowerblue;
+  background-color: var(--prev-color-primary);
   z-index: 9999;
 }
 .num {

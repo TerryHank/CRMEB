@@ -1561,10 +1561,11 @@ export default {
   }
 
   .list-box {
+    margin-top: 14px;
     .item {
       position: relative;
       display: flex;
-      margin-top: 20px;
+      margin-top: 14px;
 
       .move-icon {
         display: flex;
@@ -1622,7 +1623,7 @@ export default {
   }
 
   .add-btn {
-    margin-top: 20px;
+    margin-top: 14px;
   }
 }
 

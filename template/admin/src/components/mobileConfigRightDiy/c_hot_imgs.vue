@@ -198,7 +198,7 @@ export default {
     .list-box
         .item
             display flex
-            margin-top 20px
+            margin-top 14px
             .move-icon
                 display flex
                 align-items center

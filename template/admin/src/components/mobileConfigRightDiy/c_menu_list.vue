@@ -252,7 +252,7 @@ export default {
         .item
             position relative
             display flex
-            margin-top 20px
+            margin-top 14px
             border-bottom 1px solid #eee
             padding-bottom 10px
             .move-icon

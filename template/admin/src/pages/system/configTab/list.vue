@@ -108,7 +108,7 @@
       :show-close="true"
       width="720px"
     >
-      <el-tabs v-model="typeFrom.type" @tab-click="onhangeTab" class="tabsName">
+      <el-tabs v-if="!rowId" v-model="typeFrom.type" @tab-click="onhangeTab" class="tabsName">
         <el-tab-pane label="文本框 " name="0"></el-tab-pane>
         <el-tab-pane label="多行文本框" name="1"></el-tab-pane>
         <el-tab-pane label="单选框" name="2"></el-tab-pane>

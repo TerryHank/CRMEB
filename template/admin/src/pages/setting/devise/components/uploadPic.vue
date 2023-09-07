@@ -14,9 +14,9 @@
           </div>
           <div class="info">
             <div class="info-item" v-if="item.hasOwnProperty('name')">
-              <span>{{ type == 1 ? '管理名称：' : type == 2 ? '广告名称' : '服务名称：' }}</span>
+              <span>{{ type == 1 ? '管理名称：' : type == 5 ? '广告名称' : '服务名称：' }}</span>
               <div class="input-box">
-                <el-input v-model="item.name" :placeholder="type == 2 ? '请输入名称' : '服务中心'" :maxlength="4" />
+                <el-input v-model="item.name" :placeholder="type == 5 ? '请输入名称' : '服务中心'" :maxlength="4" />
               </div>
             </div>
             <div class="info-item">
@@ -44,9 +44,9 @@
       </div>
     </div>
     <template v-if="listData">
-      <div class="add-btn" v-if="(type != 1 && type != 2) || (type == 2 && listData.length < 5)">
+      <div class="add-btn" v-if="(type == 2) || (type == 5 && listData.length < 5)">
         <el-button type="primary" ghost style="width: 100px; color: #fff; font-size: 13px" @click="addBox"
-          >添加板块</el-button
+          >添加{{ type == 5 ? '广告' : '服务'}}</el-button
         >
       </div>
     </template>
@@ -196,9 +196,9 @@ export default {
     .item {
       position: relative;
       display: flex;
-      margin-top: 14px;
+      margin-top: 10px;
       border: 1px dashed rgba(0, 0, 0, 0.15);
-      padding: 18px 10px 18px 0;
+      padding-right: 10px;
       border-radius: 6px;
 
       .move-icon {
@@ -211,10 +211,10 @@ export default {
 
       .img-box {
         position: relative;
-        width: 70px;
-        height: 70px;
+        width: 50px;
+        height: 50px;
         cursor: pointer;
-
+        line-height: 130px;
         img {
           width: 100%;
           height: 100%;
@@ -224,7 +224,7 @@ export default {
       .info {
         flex: 1;
         margin-left: 16px;
-
+        padding-top: 10px;
         .info-item {
           display: flex;
           align-items: center;
@@ -251,8 +251,8 @@ export default {
 
       .delect-btn {
         position: absolute;
-        right: -11px;
-        top: -15px;
+        right: -13px;
+        top: -13px;
 
         .iconfont-diy {
           font-size: 25px;

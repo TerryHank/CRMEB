@@ -111,7 +111,7 @@ class ArticleCategoryServices extends BaseServices
         /** @var ArticleServices $articleService */
         $articleService = app()->make(ArticleServices::class);
         $pidCount = $this->dao->count(['pid' => $id]);
-        if($pidCount > 0) throw new AdminException(400454);
+        if ($pidCount > 0) throw new AdminException(400454);
         $count = $articleService->count(['cid' => $id]);
         if ($count > 0) {
             throw new AdminException(400455);
@@ -152,9 +152,16 @@ class ArticleCategoryServices extends BaseServices
      * 树形列表
      * @return array
      * @throws \ReflectionException
+     * @throws \think\db\exception\DataNotFoundException
+     * @throws \think\db\exception\DbException
+     * @throws \think\db\exception\ModelNotFoundException
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/9/7
      */
     public function getTreeList()
     {
-        return sort_list_tier($this->dao->getMenus([]));
+        return get_tree_children($this->dao->getTreeList(['is_del' => 0, 'status' => 1, 'hidden' => 0], ['id', 'id as value', 'title as label', 'title', 'pid']), 'children', 'id');
+//        return sort_list_tier($this->dao->getMenus([]));
     }
 }

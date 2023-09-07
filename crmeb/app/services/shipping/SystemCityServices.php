@@ -86,6 +86,7 @@ class SystemCityServices extends BaseServices
                 $data['parent_name'] = $parent_name;
                 if ($is_add) {
                     $data['children'] = [];
+                    $data['hasChildren'] = [];
                     $data['_loading'] = false;
                 }
                 $arr [] = $data;

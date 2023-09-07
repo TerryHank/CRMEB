@@ -71,6 +71,7 @@
                 </div>
               </div>
             </div>
+            <span v-if="scope.row.type === 'switch'">{{ scope.row.value == 1 ? '开启' : '关闭' }}</span>
           </template>
         </el-table-column>
         <el-table-column label="是否显示" min-width="130">
@@ -107,14 +108,14 @@
       :show-close="true"
       width="720px"
     >
-      <el-tabs v-if="!rowId" v-model="typeFrom.type" @tab-click="onhangeTab" class="tabsName">
+      <el-tabs v-model="typeFrom.type" @tab-click="onhangeTab" class="tabsName">
         <el-tab-pane label="文本框 " name="0"></el-tab-pane>
         <el-tab-pane label="多行文本框" name="1"></el-tab-pane>
         <el-tab-pane label="单选框" name="2"></el-tab-pane>
         <el-tab-pane label="文件上传" name="3"></el-tab-pane>
         <el-tab-pane label="多选框" name="4"></el-tab-pane>
         <el-tab-pane label="下拉框" name="5"></el-tab-pane>
-        <el-tab-pane label="开关" name="8"></el-tab-pane>
+        <el-tab-pane label="开关" name="6"></el-tab-pane>
       </el-tabs>
       <form-create
         v-if="rules.length != 0"

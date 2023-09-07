@@ -88,7 +88,8 @@
                 <i class="el-icon-menu"></i>
               </el-radio-button>
               <el-radio-button label="table">
-                <i class="el-icon-files"></i>
+                <!-- <i class="el-icon-files"></i> -->
+                <span class="iconfont iconliebiao"></span>
               </el-radio-button>
             </el-radio-group>
           </div>
@@ -99,7 +100,7 @@
               <i class="el-icon-picture" style="color: #dbdbdb; font-size: 60px"></i>
               <span class="imagesNo_sp">图片库为空</span>
             </div>
-            <div class="acea-row mb10">
+            <div ref="imgListBox" class="acea-row mb10">
               <div
                 class="pictrueList_pic mr10 mb10"
                 v-for="(item, index) in pictrueList"
@@ -301,6 +302,7 @@ export default {
     };
   },
   mounted() {
+    if (this.isPage) this.fileData.limit = parseInt(this.$refs.imgListBox.clientWidth / 165) * 3;
     this.getToken();
     this.getList();
     this.getFileList();
@@ -948,6 +950,9 @@ export default {
   width: 100%;
   height: 100%;
   margin-left: 20px !important;
+  .iconliebiao {
+    font-size: 12px;
+  }
 }
 
 .conter .bnt {

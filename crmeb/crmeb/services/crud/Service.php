@@ -233,6 +233,8 @@ CONTENT;
                         $input = "is_string($input []) ? array_map('intval',(array)json_decode($input '', true)) : $input []";
                     } else if (in_array($item['type'], [FormTypeEnum::RADIO, FormTypeEnum::SELECT])) {
                         $input = 'isset($info[\'' . $item['field'] . '\']) ? (int)$info[\'' . $item['field'] . '\'] : \'\'';
+                    } else if (FormTypeEnum::SWITCH === $item['type']) {
+                        $input = "isset(\$info['" . $item['field'] . "']) ? (string)\$info['" . $item['field'] . "'] : ''";
                     } else {
                         $input = $input . $valueContent;
                     }

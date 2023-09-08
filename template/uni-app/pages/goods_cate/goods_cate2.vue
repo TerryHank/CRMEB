@@ -97,7 +97,7 @@
 		cartDel
 	} from '@/api/order.js';
 	import productWindow from '@/components/productWindow';
-	import goodList from '@/components/d_goodList';
+	import goodList from '@/components/catGoodList';
 	import cartList from '@/components/cartList';
 	import {
 		mapGetters
@@ -634,7 +634,7 @@
 			},
 			getAllCategory: function(type) {
 				let that = this;
-				if (type|| !uni.getStorageSync('CAT2_DATA')) {
+				if (type || !uni.getStorageSync('CAT2_DATA')) {
 					getCategoryList().then(res => {
 						uni.setStorageSync('CAT2_DATA', res.data)
 						let data = res.data;

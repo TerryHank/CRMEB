@@ -47,7 +47,7 @@
 
 <script>
 	export default {
-		name: 'd_goodList',
+		name: 'catGoodList',
 		props: {
 			dataConfig: {
 				type: Object,

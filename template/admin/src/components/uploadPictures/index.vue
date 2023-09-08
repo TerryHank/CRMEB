@@ -691,8 +691,6 @@ export default {
     },
     // 选中图片
     changImage(item, index, row) {
-      //如果不是弹窗就不执行
-      if(this.isPage) return false;
       let activeIndex = 0;
       if (!item.isSelect) {
         item.isSelect = true;

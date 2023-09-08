@@ -127,7 +127,7 @@
                     {{ item.editName }}
                   </p>
                   <el-input size="small" type="text" v-model="item.real_name" v-else @blur="bindTxt(item)" />
-                  <div class="operate-item operate-height">
+                  <div class="operate-height">
                     <span class="operate mr10" @click="editPicList(item.att_id)" v-if="item.isShowEdit">删除</span>
                     <span class="operate mr10" @click="item.isEdit = !item.isEdit" v-if="item.isShowEdit">改名</span>
                     <span class="operate" @click="lookImg(item)" v-if="item.isShowEdit">查看</span>
@@ -699,8 +699,6 @@ export default {
     },
     // 选中图片
     changImage(item, index, row) {
-      //如果不是弹窗就不执行
-      if (this.isPage) return false;
       let activeIndex = 0;
       if (!item.isSelect) {
         item.isSelect = true;
@@ -987,7 +985,7 @@ export default {
   min-height: 463px;
 }
 .conter .pictrueList.is-modal {
-  max-height: 470px;
+  max-height: 480px;
 }
 .right-col {
   // flex: 1;
@@ -1052,9 +1050,13 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-direction: column;
   margin: 5px 0;
 }
 .operate-height {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   height: 16px;
 }
 .operate {

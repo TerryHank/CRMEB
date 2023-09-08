@@ -100,7 +100,7 @@
           </div>
         </div>
 
-        <div class="layout-breadcrumb-seting-bar-flex">
+        <div class="layout-breadcrumb-seting-bar-flex" v-if="getThemeConfig.layout === 'columns' || getThemeConfig.layout === 'defaults'">
           <div class="layout-breadcrumb-seting-bar-flex-label">{{ $t('message.layout.threeIsCollapse') }}</div>
           <div class="layout-breadcrumb-seting-bar-flex-value">
             <el-switch v-model="getThemeConfig.isCollapse" :width="35" @change="setLocalThemeConfig"> </el-switch>
@@ -289,8 +289,8 @@ export default {
       let themeSelect = themeList[val];
 
       themeSelect['--prev-border-color-lighter'] = '#ebeef5';
-
-      if (['classic', 'transverse'].includes(this.getThemeConfig.layout)) {
+      console.log(this.getThemeConfig.layout);
+      if (['classic', 'transverse'].includes(this.getThemeConfig.layout)) { //第三和第四种布局
         themeSelect['--prev-bg-topBar'] = '#282c34';
         themeSelect['--prev-bg-topBarColor'] = '#fff';
         themeSelect['--prev-bg-menuBarColor'] = '#fff';
@@ -319,7 +319,7 @@ export default {
           themeSelect['--prev-bg-menuBarColor'] = '#515a6e';
           themeSelect['--prev-MenuActiveColor'] = '#515a6e';
         }
-      } else if (this.getThemeConfig.layout === 'columns') {
+      } else if (this.getThemeConfig.layout === 'columns') { //第二种布局
         themeSelect['--prev-bg-topBar'] = '#fff';
         themeSelect['--prev-bg-topBarColor'] = '#515a6e';
         themeSelect['--prev-bg-menuBar'] = '#fff';
@@ -342,7 +342,7 @@ export default {
           themeSelect['--prev-color-primary'] = '#f34d37';
           themeSelect['--prev-MenuActiveColor'] = '#f34d37';
         }
-      } else {
+      } else { //默认布局
         if (val == 'theme-1') {
           themeSelect['--prev-bg-menuBar'] = '#282c34';
           themeSelect['--prev-color-primary'] = '#0256FF';
@@ -378,15 +378,15 @@ export default {
         }
       }
       if (['theme-1', 'theme-2'].includes(val)) {
-        this.$store.state.themeConfig.themeConfig.primary = '#0256FF';
+        this.$store.state.themeConfig.themeConfig.primary = '#0256FF'; //蓝黑蓝白
       } else if (['theme-3', 'theme-4'].includes(val)) {
-        this.$store.state.themeConfig.themeConfig.primary = '#41a584';
+        this.$store.state.themeConfig.themeConfig.primary = '#41a584'; //绿黑绿白
       } else if (['theme-5', 'theme-6'].includes(val)) {
-        this.$store.state.themeConfig.themeConfig.primary = '#6954f0';
+        this.$store.state.themeConfig.themeConfig.primary = '#6954f0'; //紫黑紫白
       } else if (['theme-7', 'theme-8'].includes(val)) {
-        this.$store.state.themeConfig.themeConfig.primary = '#f34d37';
+        this.$store.state.themeConfig.themeConfig.primary = '#f34d37'; //红黑红白
       } else {
-        this.$store.state.themeConfig.themeConfig.primary = '#0256FF';
+        this.$store.state.themeConfig.themeConfig.primary = '#0256FF'; //默认蓝
       }
       for (let key in themeSelect) {
         document.documentElement.style.setProperty(key, themeSelect[key]);

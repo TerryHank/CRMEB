@@ -102,9 +102,10 @@
             </div>
             <div ref="imgListBox" class="acea-row mb10">
               <div
-                class="pictrueList_pic mr10 mb10"
+                class="pictrueList_pic mb10"
                 v-for="(item, index) in pictrueList"
                 :key="index"
+                :style="{'margin': picmargin}"
                 @mouseenter="enterMouse(item)"
                 @mouseleave="enterMouse(item)"
               >
@@ -117,7 +118,7 @@
                   <img v-lazy="item.satt_dir" @click.stop="changImage(item, index, pictrueList)" />
                 </div>
 
-                <div style="operate-item " @mouseenter="enterLeave(item)" @mouseleave="enterLeave(item)">
+                <div class="operate-item " @mouseenter="enterLeave(item)" @mouseleave="enterLeave(item)">
                   <p v-if="!item.isEdit">
                     {{ item.editName }}
                   </p>
@@ -299,10 +300,16 @@ export default {
       imageUrl: '',
       loading: false,
       multipleSelection: [],
+      picmargin:'5px' //默认距离右边距离
     };
   },
   mounted() {
-    if (this.isPage) this.fileData.limit = parseInt(this.$refs.imgListBox.clientWidth / 165) * 3;
+    if (this.isPage) {
+      let hang = parseInt((document.body.clientHeight - this.$refs.imgListBox.clientHeight - 325) / 180); //计算行数
+      let col = parseInt(this.$refs.imgListBox.clientWidth / 156) //计算列数
+      this.fileData.limit = col * hang; //计算分页数量
+      this.picmargin = parseInt(this.$refs.imgListBox.clientWidth - (col * 146)) / ( 2 * col) + 'px' //平均分布计算margin距离
+    }
     this.getToken();
     this.getList();
     this.getFileList();
@@ -684,6 +691,8 @@ export default {
     },
     // 选中图片
     changImage(item, index, row) {
+      //如果不是弹窗就不执行
+      if(this.isPage) return false;
       let activeIndex = 0;
       if (!item.isSelect) {
         item.isSelect = true;
@@ -783,7 +792,7 @@ export default {
 }
 .is-modal .pictrueList_pic {
   width: 100px;
-  margin-right: 10px !important;
+  margin: 5px !important;
   .img {
     display: flex;
     align-items: center;
@@ -791,10 +800,10 @@ export default {
     width: 100px;
     height: 100px;
     background-color: rgb(248, 248, 248);
-
+    padding: 2px;
     img {
-      max-width: 100%;
-      max-height: 100px;
+      max-width: 96px;
+      max-height: 96px;
       // object-fit: cover;
     }
   }
@@ -803,7 +812,7 @@ export default {
   position: relative;
   width: 146px;
   cursor: pointer;
-  margin-right: 19px !important;
+  // margin-right: 20px !important;
   .img {
     display: flex;
     align-items: center;
@@ -811,10 +820,10 @@ export default {
     width: 146px;
     height: 146px;
     background-color: rgb(248, 248, 248);
-
+    padding: 3px;
     img {
-      max-width: 146px;
-      max-height: 146px;
+      max-width: 140px;
+      max-height: 140px;
       // object-fit: cover;
     }
   }
@@ -1033,6 +1042,7 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
+  margin: 5px 0;
 }
 .operate-height {
   height: 16px;

@@ -203,7 +203,7 @@
             v-loading="loading"
             :max-height="
               currenType == 'product_category'
-                ? '410'
+                ? '460'
                 : currenType == 'product' ||
                   currenType == 'seckill' ||
                   currenType == 'bargain' ||
@@ -211,12 +211,12 @@
                   currenType == 'combination' ||
                   currenType == 'news' ||
                   currenType == 'integral'
-                ? '400'
+                ? '428'
                 : ''
             "
           >
             <el-table-column
-              width="50"
+              :width="currenType != 'product_category' ? 50 : 80 "
               v-if="
                 [
                   'special',
@@ -458,7 +458,7 @@ export default {
       ],
       formValidate: {
         page: 1,
-        limit: 15,
+        limit: 10,
         cate_id: '',
         store_name: '',
       },
@@ -817,10 +817,15 @@ export default {
 };
 </script>
 
-<style scoped lang="scss">
-/deep/.ivu-tree-title-selected,
-/deep/.ivu-tree-title-selected:hover,
-/deep/.ivu-tree-title:hover {
+<style scoped lang="stylus">
+/deep/ .el-dialog__body {
+  //padding: 20px 10px 10px 10px !important;
+}
+/deep/ .el-tree-node__content {
+  height: 30px;
+}
+
+/deep/.ivu-tree-title-selected, /deep/.ivu-tree-title-selected:hover, /deep/.ivu-tree-title:hover {
   background-color: unset;
   color: var(--prev-color-primary);
 }
@@ -902,7 +907,6 @@ export default {
   }
 }
 .table_box {
-  margin-top: 14px;
   display: flex;
   position: relative;
 
@@ -935,7 +939,7 @@ export default {
     }
 
     .Box {
-      margin-top: 19px;
+      margin-top: 14px;
       display: flex;
       flex-wrap: wrap;
 
@@ -947,7 +951,7 @@ export default {
         text-align: center;
         padding: 7px 30px;
         margin-right: 10px;
-        margin-bottom: 18px;
+        margin-bottom: 10px;
         cursor: pointer;
 
         &:hover {
@@ -978,6 +982,12 @@ export default {
         color: #333;
       }
     }
+  }
+  /deep/ .el-table .cell {
+    padding-right:0;
+  }
+  /deep/ .page {
+    margin-top:10px;
   }
 
   .Button {

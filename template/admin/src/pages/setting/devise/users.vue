@@ -82,7 +82,7 @@
               </div>
             </div>
           </div>
-          <div class="carousel dotted" :class="current == 1 ? 'solid' : ''" @click="currentShow(1)">
+          <div class="carousel dotted" :class="current == 5 ? 'solid' : ''" @click="currentShow(5)">
             <swiper :options="swiperOption" class="swiperimg" v-if="userData.routine_my_banner.length">
               <swiper-slide class="swiperimg" v-for="(item, index) in userData.routine_my_banner" :key="index">
                 <img :src="item.pic" />
@@ -159,19 +159,19 @@
               </el-radio-group>
             </el-col>
           </div>
-          <div class="c_row-item acea-row row-top" v-if="current == 1">
+          <div class="c_row-item acea-row row-top" v-if="current == 5">
             <el-col class="label" :span="4"> 广告位： </el-col>
             <el-col :span="20" class="slider-box">
               <el-switch :active-value="1"  :inactive-value="0" v-model="userData.my_banner_status" style="margin-bottom: 12px" />
               <div class="info">建议尺寸：690 * 240px，拖拽图片可调整图片显示顺序哦，最多添加五张</div>
-              <uploadPic :listData="userData.routine_my_banner" :type="2"></uploadPic>
+              <uploadPic :listData="userData.routine_my_banner" :type="5"></uploadPic>
             </el-col>
           </div>
           <div class="c_row-item acea-row row-top" v-if="current == 2">
             <el-col class="label" :span="4"> 我的服务： </el-col>
             <el-col :span="20" class="slider-box">
               <div class="info">建议尺寸：86 * 86px，拖拽图片可调整图片显示顺序哦</div>
-              <uploadPic :listData="MyMenus"></uploadPic>
+              <uploadPic :listData="MyMenus" :type="2"></uploadPic>
             </el-col>
           </div>
           <div class="c_row-item acea-row row-top" v-if="current == 3">
@@ -554,7 +554,7 @@ export default {
   .left {
     background: #F7F7F7;
     width: 310px;
-    height: 550px;
+    height: 690px;
     overflow-x: hidden;
     overflow-y: auto;
     padding-bottom: 1px;

@@ -295,7 +295,7 @@ export default {
   },
 };
 </script>
-<style scoped>
+<style scoped lang="scss">
 .grid_box {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

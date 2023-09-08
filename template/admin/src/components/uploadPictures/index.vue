@@ -4,7 +4,7 @@
       <div class="Nav">
         <div class="trees-coadd">
           <div class="scollhide">
-            <div class="tree">
+            <div :class="isPage ? 'tree' : 'isTree'">
               <el-tree
                 :data="treeData"
                 node-key="id"
@@ -861,7 +861,7 @@ export default {
     padding: 0px 0 10px 0;
     box-sizing: border-box;
 
-    .tree {
+    .isTree {
       min-height: 374px;
       max-height: 550px;
       /deep/ .file-name {

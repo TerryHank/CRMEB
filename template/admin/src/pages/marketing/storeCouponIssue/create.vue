@@ -187,7 +187,7 @@
 <script>
 import { mapState } from 'vuex';
 import goodsList from '@/components/goodsList/index';
-import { couponCategoryApi, couponSaveApi, couponDetailApi } from '@/api/marketing';
+import {  couponSaveApi, couponDetailApi } from '@/api/marketing';
 import { cascaderListApi } from '@/api/product';
 export default {
   name: 'storeCouponCreate',

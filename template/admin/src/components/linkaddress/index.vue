@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-dialog :visible.sync="modals" title="选择链接" :close-on-click-modal="false" width="860px">
+    <el-dialog :visible.sync="modals" title="选择链接" :close-on-click-modal="false" width="1000px">
       <div class="table_box">
         <div class="left_box">
           <el-tree
@@ -161,7 +161,7 @@
             <el-row :gutter="24">
               <el-col :span="8">
                 <el-form-item label="" label-for="pid">
-                  <el-select v-model="formValidate.cate_id" style="width: 180px" clearable @change="userSearchs">
+                  <!-- <el-select v-model="formValidate.cate_id" style="width: 180px" clearable @change="userSearchs">
                     <el-option
                       v-for="item in treeSelect"
                       :value="item.id"
@@ -169,7 +169,16 @@
                       :label="item.html + item.cate_name"
                     >
                     </el-option>
-                  </el-select>
+                  </el-select> -->
+                  <el-cascader
+                    style="width: 180px"
+                    v-model="formValidate.cate_id"
+                    size="small"
+                    :options="treeSelect"
+                    :props="{ multiple: false, checkStrictly: true, emitPath: false }"
+                    clearable
+                     @change="userSearchs"
+                  ></el-cascader>
                 </el-form-item>
               </el-col>
               <el-col :span="12">
@@ -346,7 +355,7 @@
 
 <script>
 import { pageCategory, pageLink, saveLink } from '@/api/diy';
-import { treeListApi, changeListApi } from '@/api/product';
+import { cascaderListApi, changeListApi } from '@/api/product';
 import {
   seckillListApi,
   combinationListApi,
@@ -479,7 +488,7 @@ export default {
         url: [{ required: true, message: '请输入跳转路径', trigger: 'blur' }],
         appid: [{ required: true, message: '请输入APPID', trigger: 'blur' }],
       },
-      treeId:0
+      treeId: 0,
     };
   },
   computed: {},
@@ -562,7 +571,7 @@ export default {
     },
     // 商品分类；
     goodsCategory() {
-      treeListApi(1)
+      cascaderListApi(1)
         .then((res) => {
           this.treeSelect = res.data;
         })
@@ -808,8 +817,10 @@ export default {
 };
 </script>
 
-<style scoped lang="stylus">
-/deep/.ivu-tree-title-selected, /deep/.ivu-tree-title-selected:hover, /deep/.ivu-tree-title:hover {
+<style scoped lang="scss">
+/deep/.ivu-tree-title-selected,
+/deep/.ivu-tree-title-selected:hover,
+/deep/.ivu-tree-title:hover {
   background-color: unset;
   color: var(--prev-color-primary);
 }
@@ -819,7 +830,10 @@ export default {
   font-size: 15px;
   background-color: unset;
 }
-
+/deep/ .el-table .cell {
+  display: flex;
+  align-items: center;
+}
 /deep/.ivu-table-cell-tree .ivu-icon-ios-add:before {
   content: '\F11F';
 }
@@ -882,9 +896,9 @@ export default {
     min-width: 121px;
   }
 }
-.radioGroup{
-  /deep/.ivu-radio-wrapper{
-    margin-right 30px;
+.radioGroup {
+  /deep/.ivu-radio-wrapper {
+    margin-right: 30px;
   }
 }
 .table_box {
@@ -895,7 +909,7 @@ export default {
   .left_box {
     width: 171px;
     height: 470px;
-    border-right: 1px solid #EEEEEE;
+    border-right: 1px solid #eeeeee;
     overflow-x: hidden;
     overflow-y: auto;
 
@@ -909,7 +923,7 @@ export default {
     margin-left: 23px;
     font-size: 13px;
     font-family: PingFang SC;
-    flex:1;
+    flex: 1;
     height: 470px;
     overflow-x: hidden;
     overflow-y: auto;
@@ -928,7 +942,7 @@ export default {
       .cont_box {
         font-weight: 400;
         color: rgba(0, 0, 0, 0.85);
-        background: #FAFAFA;
+        background: #fafafa;
         border-radius: 3px;
         text-align: center;
         padding: 7px 30px;
@@ -976,7 +990,7 @@ export default {
     .cancel {
       width: 70px;
       height: 32px;
-      background: #FFFFFF;
+      background: #ffffff;
       border: 1px solid rgba(0, 0, 0, 0.14901960784313725);
       border-radius: 2px;
       font-size: 14px;
@@ -993,7 +1007,7 @@ export default {
       background: var(--prev-color-primary);
       border-radius: 2px;
       font-size: 14px;
-      color: #FFFFFF;
+      color: #ffffff;
       line-height: 32px;
       float: left;
       cursor: pointer;

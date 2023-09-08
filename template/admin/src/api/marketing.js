@@ -101,17 +101,6 @@ export function couponStatusApi(data) {
 }
 
 /**
- * @description 优惠券制作--品类
- * @param {*} type 默认 1
- */
-export function couponCategoryApi(type) {
-  return request({
-    url: `product/category/tree/${type}`,
-    method: 'get',
-  });
-}
-
-/**
  * @description 优惠券制作--保存
  */
 export function couponSaveApi(data) {

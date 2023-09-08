@@ -11,7 +11,9 @@
               clearable
               class="form_content_width"
             >
-              <el-option v-for="item in treeSelect" :value="item.id" :key="item.id">{{ item.cate_name }}</el-option>
+              <el-option v-for="item in treeSelect" :value="item.id" :label="item.cate_name" :key="item.id">{{
+                item.cate_name
+              }}</el-option>
             </el-select>
           </el-form-item>
           <el-form-item label="分类状态：" label-for="is_show">

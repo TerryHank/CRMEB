@@ -3,6 +3,10 @@
     <div class="colLeft">
       <div class="Nav">
         <div class="trees-coadd">
+          <div v-if="isPage" class="tree_tit" @click="addSort">
+            <i class="el-icon-circle-plus"></i>
+            添加分类
+          </div>
           <div class="scollhide">
             <div :class="isPage ? 'tree' : 'isTree'">
               <el-tree
@@ -105,7 +109,7 @@
                 class="pictrueList_pic mb10"
                 v-for="(item, index) in pictrueList"
                 :key="index"
-                :style="{'margin': picmargin}"
+                :style="{ margin: picmargin }"
                 @mouseenter="enterMouse(item)"
                 @mouseleave="enterMouse(item)"
               >
@@ -118,7 +122,7 @@
                   <img v-lazy="item.satt_dir" @click.stop="changImage(item, index, pictrueList)" />
                 </div>
 
-                <div class="operate-item " @mouseenter="enterLeave(item)" @mouseleave="enterLeave(item)">
+                <div class="operate-item" @mouseenter="enterLeave(item)" @mouseleave="enterLeave(item)">
                   <p v-if="!item.isEdit">
                     {{ item.editName }}
                   </p>
@@ -300,15 +304,15 @@ export default {
       imageUrl: '',
       loading: false,
       multipleSelection: [],
-      picmargin:'5px' //默认距离右边距离
+      picmargin: '5px', //默认距离右边距离
     };
   },
   mounted() {
     if (this.isPage) {
       let hang = parseInt((document.body.clientHeight - this.$refs.imgListBox.clientHeight - 325) / 180); //计算行数
-      let col = parseInt(this.$refs.imgListBox.clientWidth / 156) //计算列数
+      let col = parseInt(this.$refs.imgListBox.clientWidth / 156); //计算列数
       this.fileData.limit = col * hang; //计算分页数量
-      this.picmargin = parseInt(this.$refs.imgListBox.clientWidth - (col * 146)) / ( 2 * col) + 'px' //平均分布计算margin距离
+      this.picmargin = parseInt(this.$refs.imgListBox.clientWidth - col * 146) / (2 * col) + 'px'; //平均分布计算margin距离
     }
     this.getToken();
     this.getList();
@@ -365,6 +369,10 @@ export default {
             this.$message.error(err);
           });
       }
+    },
+    // 添加分类
+    addSort() {
+      this.append({ id: this.treeId || 0 });
     },
     // 点击菜单
     clickMenu(data, name) {
@@ -692,7 +700,7 @@ export default {
     // 选中图片
     changImage(item, index, row) {
       //如果不是弹窗就不执行
-      if(this.isPage) return false;
+      if (this.isPage) return false;
       let activeIndex = 0;
       if (!item.isSelect) {
         item.isSelect = true;
@@ -784,7 +792,9 @@ export default {
 .selectTreeClass {
   background: #d5e8fc;
 }
-
+.tree_tit {
+  padding-top: 7px;
+}
 .treeBox {
   width: 100%;
   height: 100%;

@@ -50,8 +50,9 @@ export default {
   height 100%
   background: #fff;
 }
-/deep/ .ivu-card-body{
+/deep/ .el-card__body{
   min-height: 700px;
+  padding 16px 16px 16px 0
 }
 /deep/ .conter .pictrueList{
   max-width 100%

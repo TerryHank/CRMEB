@@ -94,7 +94,7 @@
 				<a href="https://www.crmeb.com">www.crmeb.com</a>
 			</view>
 		</view>
-		<Verify @success="success" :captchaType="'blockPuzzle'" :imgSize="{ width: '330px', height: '155px' }"
+		<Verify @success="success" :captchaType="captchaType" :imgSize="{ width: '330px', height: '155px' }"
 			ref="verify"></Verify>
 	</view>
 </template>
@@ -559,7 +559,7 @@
 						phone: that.account,
 						type: that.type,
 						key: that.keyCode,
-						captchaType: 'blockPuzzle',
+						captchaType: this.captchaType,
 						captchaVerification: data.captchaVerification
 					})
 					.then(res => {

@@ -48,7 +48,7 @@
 				{{$t(`与`)}}<text class="main-color" @click.stop="privacy(3)">{{$t(`《隐私协议》`)}}</text>
 			</checkbox-group>
 		</view>
-		<Verify @success="success" :captchaType="'blockPuzzle'" :imgSize="{ width: '330px', height: '155px' }"
+		<Verify @success="success" :captchaType="'clickWord'" :imgSize="{ width: '330px', height: '155px' }"
 			ref="verify"></Verify>
 		<editUserModal :isShow="isShow" @closeEdit="closeEdit" @editSuccess="editSuccess">
 		</editUserModal>
@@ -267,7 +267,7 @@
 				this.$refs.verify.hide()
 				let that = this;
 				verifyCode().then(res => {
-					registerVerify(that.phone, 'reset', res.data.key, 'blockPuzzle', data.captchaVerification)
+					registerVerify(that.phone, 'reset', res.data.key, this.captchaType, data.captchaVerification)
 						.then(res => {
 							that.$util.Tips({
 								title: res.msg

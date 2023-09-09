@@ -43,7 +43,7 @@
 					<view class="title">{{$t(`数量`)}}</view>
 					<view class="carnum acea-row row-left">
 						<text class='stock' v-if="limitNum && !type">{{$t(`限购`)}}{{limitNum + unitName}}</text>
-						<text class='stock line' v-if='minQty > 1'> | </text>
+						<text class='stock line' v-if='limitNum && !type && minQty > 1'> | </text>
 						<text class="stock" v-if='minQty > 1'>{{$t(`起购`)}}{{ minQty + unitName }}</text>
 						<view class="item reduce acea-row row-center-wrapper"
 							:class="attr.productSelect.cart_num <= minQty ? 'on' : ''"

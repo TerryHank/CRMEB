@@ -70,7 +70,7 @@
 							<view class="introduce" v-text="storeInfo.store_name || ''"></view>
 							<view class="limit_good" v-if="storeInfo.limit_type > 0">
 								{{storeInfo.limit_type == 1 ? $t(`单次限购`) : $t(`永久限购`)}}{{storeInfo.limit_num}}{{$t(storeInfo.unit_name)}}
-								<text class='line' v-if='storeInfo.min_qty > 1'> | </text>
+								<text class='line' v-if='storeInfo.limit_type > 0 && storeInfo.min_qty > 1'> | </text>
 								<text v-if='storeInfo.min_qty > 1'>{{$t(`起购`)}}{{ storeInfo.min_qty + storeInfo.unit_name }}</text>
 							</view>
 							<view class="label acea-row row-between-wrapper" style="padding-bottom: 20rpx">

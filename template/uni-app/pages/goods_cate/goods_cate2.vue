@@ -76,9 +76,9 @@
 		</view>
 		<cartList :cartData="cartData" @closeList="closeList" @ChangeCartNumDan="ChangeCartList"
 			@ChangeSubDel="ChangeSubDel" @ChangeOneDel="ChangeOneDel"></cartList>
-		<productWindow :attr="attr" :isShow='1' :iSplus='1' :iScart='1' @myevent="onMyEvent" @ChangeAttr="ChangeAttr"
-			@ChangeCartNum="ChangeCartNumDuo" @attrVal="attrVal" @iptCartNum="iptCartNum" @goCat="goCatNum"
-			id='product-window' :is_vip="is_vip"></productWindow>
+		<productWindow :attr="attr" :isShow='1' :iSplus='1' :iScart='1' :minQty="storeInfo.min_qty" @myevent="onMyEvent"
+			@ChangeAttr="ChangeAttr" @ChangeCartNum="ChangeCartNumDuo" @attrVal="attrVal" @iptCartNum="iptCartNum"
+			@goCat="goCatNum" id='product-window' :is_vip="is_vip"></productWindow>
 		<!-- </scroll-view>
 		</view> -->
 	</view>
@@ -303,7 +303,7 @@
 					this.$set(this.attr.productSelect, "price", productSelect.price);
 					this.$set(this.attr.productSelect, "stock", productSelect.stock);
 					this.$set(this.attr.productSelect, "unique", productSelect.unique);
-					this.$set(this.attr.productSelect, "cart_num", 1);
+					this.$set(this.attr.productSelect, "cart_num", this.storeInfo.min_qty);
 					this.$set(this.attr.productSelect, 'vip_price', productSelect.vip_price);
 					this.$set(this, "attrValue", value.join(","));
 				} else if (!productSelect && productAttr.length) {
@@ -333,7 +333,7 @@
 						"unique",
 						this.storeInfo.unique || ""
 					);
-					this.$set(this.attr.productSelect, "cart_num", 1);
+					this.$set(this.attr.productSelect, "cart_num", this.storeInfo.min_qty);
 					this.$set(this, "attrValue", "");
 					this.$set(this.attr.productSelect, 'vip_price', this.storeInfo.vip_price);
 				}
@@ -350,7 +350,7 @@
 					this.$set(this.attr.productSelect, "stock", productSelect.stock);
 					this.$set(this.attr.productSelect, "unique", productSelect.unique);
 					this.$set(this.attr.productSelect, 'vip_price', productSelect.vip_price);
-					this.$set(this.attr.productSelect, "cart_num", 1);
+					this.$set(this.attr.productSelect, "cart_num", this.storeInfo.min_qty);
 					this.$set(this, "attrValue", res);
 				} else if (productSelect && productSelect.stock == 0) {
 					this.$set(this.attr.productSelect, "image", productSelect.image);
@@ -379,7 +379,17 @@
 			 * 
 			 */
 			iptCartNum: function(e) {
-				this.$set(this.attr.productSelect, 'cart_num', e);
+				// this.$set(this.attr.productSelect, 'cart_num', e);
+				if (e) {
+					let number = this.storeInfo.min_qty;
+					if (Number.isInteger(parseInt(e)) && parseInt(e) >= this.storeInfo.min_qty) {
+						number = parseInt(e);
+					}
+					this.$nextTick(e => {
+						this.$set(this.attr.productSelect, "cart_num", e < 0 ? this.storeInfo.min_qty :
+						number);
+					})
+				}
 			},
 			onLoadFun() {},
 			// 产品列表
@@ -476,8 +486,8 @@
 					}
 					if (num.cart_num < 0) {
 						if (isDuo) {
-							this.$set(this.attr.productSelect, "cart_num", 1);
-							this.$set(this, "cart_num", 1);
+							this.$set(this.attr.productSelect, "cart_num", this.storeInfo.min_qty);
+							this.$set(this, "cart_num", this.storeInfo.min_qty);
 						} else {
 							num.cart_num = 0;
 							this.$set(this, 'tempArr', this.tempArr);
@@ -524,7 +534,7 @@
 				}
 				let q = {
 					product_id: id,
-					num: duo ? that.attr.productSelect.cart_num : 1,
+					num: duo ? that.attr.productSelect.cart_num : this.storeInfo.min_qty,
 					type: type,
 					unique: duo ? that.attr.productSelect.unique : cart ? unique : ""
 				};
@@ -571,7 +581,7 @@
 						});
 						return
 					}
-					this.tempArr[index].cart_num = 1;
+					this.tempArr[index].cart_num = this.storeInfo.min_qty;
 					this.$set(this, 'tempArr', this.tempArr);
 					this.goCat(0, item.id, 1);
 				}

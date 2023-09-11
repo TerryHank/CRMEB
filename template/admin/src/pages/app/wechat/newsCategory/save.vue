@@ -1,9 +1,10 @@
 <template>
   <div class="newsBox">
     <pages-header
-        ref="pageHeader"
-        :title="$route.meta.title"
-        :backUrl="$routeProStr + '/app/wechat/news_category/index'"></pages-header>
+      ref="pageHeader"
+      :title="$route.meta.title"
+      :backUrl="$routeProStr + '/app/wechat/news_category/index'"
+    ></pages-header>
     <el-card :bordered="false" shadow="never" class="save_from mt16">
       <el-row :gutter="24">
         <el-col :xl="6" :lg="6" :md="12" :sm="24" :xs="24">
@@ -23,7 +24,7 @@
                   backgroundSize: '100% 100%',
                 }"
               >
-                <el-button type="error" icon="el-icon-delete"  @click="del(i)" v-show="isDel"></el-button>
+                <el-button type="error" icon="el-icon-delete" @click="del(i)" v-show="isDel"></el-button>
               </div>
               <span class="news_sp">{{ item.title }}</span>
             </div>
@@ -32,16 +33,11 @@
               <div class="news_cent_img ivu-mr-8">
                 <img :src="item.image_input ? item.image_input : baseImg" />
               </div>
-              <el-button type="error" shape="circle" @click="del(i)"></el-button>
+              <el-button type="error" icon="el-icon-delete" @click="del(i)"></el-button>
             </div>
           </div>
           <!-- <div class="acea-row row-center-wrapper">
-            <el-button
-              class="mt20"
-              type="primary"
-              @click="handleAdd"
-              >添加图文</el-button
-            >
+            <el-button class="mt20" type="primary" @click="handleAdd">添加图文</el-button>
           </div> -->
         </el-col>
         <el-col :xl="18" :lg="18" :md="12" :sm="24" :xs="24">
@@ -77,7 +73,7 @@
                       <img :src="saveForm.image_input" />
                     </div>
                     <div class="upLoad acea-row row-center-wrapper" v-else>
-                      <i class="el-icon-picture-outline" style="font-size: 24px;"></i>
+                      <i class="el-icon-picture-outline" style="font-size: 24px"></i>
                     </div>
                   </div>
                 </el-form-item>
@@ -250,6 +246,7 @@ export default {
         /* eslint-disable */
         if (index === this.current) return (this.saveForm = this.list[this.current]);
       });
+      this.content = this.saveForm.content;
     },
     // 删除
     del(i) {

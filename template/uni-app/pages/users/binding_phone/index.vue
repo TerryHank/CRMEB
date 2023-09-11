@@ -40,7 +40,7 @@
 				{{$t(`${pageType == 1 ? '绑定手机号' : '立即登录'}`)}}
 			</view>
 		</view>
-		<view class="protocol" v-if="pageType == 0">
+		<view class="protocol" v-if="pageType == 0 && !canGetPrivacySetting">
 			<checkbox-group @click.stop='ChangeIsDefault'>
 				<checkbox :class="inAnimation?'trembling':''" @animationend='inAnimation=false'
 					:checked="protocol ? true : false" /> <text @click.stop='ChangeIsDefault'>{{$t(`已阅读并同意`)}}</text>
@@ -52,6 +52,11 @@
 			ref="verify"></Verify>
 		<editUserModal :isShow="isShow" @closeEdit="closeEdit" @editSuccess="editSuccess">
 		</editUserModal>
+		<!-- #ifdef APP -->
+		<privacyAgreementPopup v-if="pageType == 0 &&  canGetPrivacySetting" @onReject="onReject" @onAgree="onAgree">
+		</privacyAgreementPopup>
+		<!-- #endif -->
+
 	</view>
 </template>
 
@@ -61,6 +66,7 @@
 	import sendVerifyCode from "@/mixins/SendVerifyCode";
 	import colors from '@/mixins/color.js';
 	import editUserModal from '@/components/eidtUserModal/index.vue'
+	import privacyAgreementPopup from '@/components/privacyAgreementPopup/index.vue'
 	import {
 		bindingUserPhone,
 		verifyCode,
@@ -84,7 +90,8 @@
 		mixins: [sendVerifyCode, colors],
 		components: {
 			Verify,
-			editUserModal
+			editUserModal,
+			privacyAgreementPopup
 		},
 		data() {
 			return {
@@ -99,13 +106,20 @@
 				authKey: "",
 				backUrl: "",
 				pageTitle: '绑定手机号',
-				configData: Cache.get('BASIC_CONFIG')
+				configData: Cache.get('BASIC_CONFIG'),
+				canGetPrivacySetting: false,
 			}
 		},
 		onLoad(options) {
 			if (options.authKey) {
 				this.authKey = options.authKey
 			}
+			// #ifdef MP
+			if (wx.getPrivacySetting) {
+				this.canGetPrivacySetting = true
+			}
+			// #endif
+
 			this.backUrl = options.backUrl || ''
 			if (options.pageType) {
 				this.pageType = options.pageType || 1

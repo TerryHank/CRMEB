@@ -45,7 +45,7 @@
 				<!-- #endif -->
 			</view>
 		</view>
-		<view class="protocol">
+		<view class="protocol" v-if="!canGetPrivacySetting">
 			<checkbox-group @click.stop='ChangeIsDefault'>
 				<checkbox :class="inAnimation?'trembling':''" @animationend='inAnimation=false'
 					:checked="protocol ? true : false" /> <text @click.stop='ChangeIsDefault'>{{$t(`已阅读并同意`)}}</text>
@@ -65,6 +65,10 @@
 			<editUserModal :isShow="isShow" @closeEdit="closeEdit" @editSuccess="editSuccess">
 			</editUserModal>
 		</block>
+		<!-- #ifdef MP -->
+		<privacyAgreementPopup v-if="canGetPrivacySetting" @onReject="onReject" @onAgree="onAgree">
+		</privacyAgreementPopup>
+		<!-- #endif -->
 	</view>
 </template>
 
@@ -74,6 +78,7 @@
 	import mobileLogin from '../components/login_mobile/index.vue';
 	import routinePhone from '../components/login_mobile/routine_phone.vue';
 	import editUserModal from '@/components/eidtUserModal/index.vue'
+	import privacyAgreementPopup from '@/components/privacyAgreementPopup/index.vue'
 	import {
 		getLogo,
 		silenceAuth,
@@ -124,6 +129,7 @@
 				userInfo: {},
 				codeNum: 0,
 				canUseGetUserProfile: false,
+				canGetPrivacySetting: false,
 				inAnimation: false,
 				colorStatus: uni.getStorageSync('color_status'),
 				mp_is_new: this.$Cache.get('MP_VERSION_ISNEW') || false,
@@ -134,16 +140,18 @@
 		components: {
 			mobileLogin,
 			routinePhone,
-			editUserModal
+			editUserModal,
+			privacyAgreementPopup
 		},
 		onLoad(options) {
 			if (uni.getUserProfile) {
 				this.canUseGetUserProfile = true
 			}
-			// getLogo().then(res => {
-			// 	this.logoUrl = res.data.logo_url;
-			// });
-
+			// #ifdef MP
+			if (wx.getPrivacySetting) {
+				this.canGetPrivacySetting = true
+			}
+			// #endif
 			let that = this;
 			// #ifdef MP
 			Routine.getCode()
@@ -202,6 +210,9 @@
 						duration: 2000
 					});
 				});
+			},
+			onAgree() {
+				this.protocol = true
 			},
 			// 小程序 22.11.8日删除getUserProfile 接口获取用户昵称头像
 			userLogin() {
@@ -303,6 +314,9 @@
 				}, {
 					tab: 3
 				});
+			},
+			onReject() {
+				uni.navigateBack();
 			},
 			// #ifdef MP
 			back() {

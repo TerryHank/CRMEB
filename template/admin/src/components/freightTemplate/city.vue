@@ -306,5 +306,7 @@ export default {
 
 .empty {
   cursor: pointer;
+  font-size: 12px;
+  margin-left: 10px;
 }
 </style>

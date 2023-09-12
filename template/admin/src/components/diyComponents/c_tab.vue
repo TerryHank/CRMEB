@@ -4,7 +4,7 @@
       <span>选择模板</span>{{ datas[name].tabList[datas[name].tabVal].name }}
     </div>
     <div class="radio-box" :class="{ on: datas[name].type == 1 }">
-      <el-radio-group v-model="datas[name].tabVal" type="button" size="large" @input="radioChange()">
+      <el-radio-group v-model="datas[name].tabVal" type="button" @input="radioChange()">
         <el-radio-button :label="index" v-for="(item, index) in datas[name].tabList" :key="index">
           <span class="iconfont" :class="item.icon" v-if="item.icon"></span>
           <span v-else>{{ item.name }}</span>

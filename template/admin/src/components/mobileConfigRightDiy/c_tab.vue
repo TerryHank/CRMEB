@@ -1,11 +1,11 @@
 <template>
-  <div style="margin-bottom: 20px">
+  <div>
     <div class="title-tips" v-if="configData.tabList">
       <span>{{ configData.title }}</span
       >{{ configData.tabList[configData.tabVal].name }}
     </div>
     <div class="radio-box" :class="{ on: configData.type == 1 }">
-      <el-radio-group v-model="configData.tabVal" type="button" size="large" @input="radioChange()">
+      <el-radio-group v-model="configData.tabVal" type="button" @input="radioChange()">
         <el-radio-button :label="index" v-for="(item, index) in configData.tabList" :key="index">
           <span class="iconfont-diy" :class="item.icon" v-if="item.icon"></span>
           <span v-else>{{ item.name }}</span>
@@ -71,23 +71,23 @@ export default {
 .ivu-radio-group-button .ivu-radio-wrapper:nth-of-type(2){
     border-left 1px solid #dcdee2
 }
-.radio-box
-    /deep/.ivu-radio-group-button
-        display flex
-        width 100%
-        flex-wrap: wrap
-        .ivu-radio-wrapper
-            flex 1
-            display flex
-            align-items center
-            justify-content center
-    &.on
-        /deep/.ivu-radio-group-button
-            .ivu-radio-wrapper
-                flex unset
-                width 67px
-                margin-right 20px
-                border-radius 4px
+// .radio-box
+//     /deep/.ivu-radio-group-button
+//         display flex
+//         width 100%
+//         flex-wrap: wrap
+//         .ivu-radio-wrapper
+//             flex 1
+//             display flex
+//             align-items center
+//             justify-content center
+//     &.on
+//         /deep/.ivu-radio-group-button
+//             .ivu-radio-wrapper
+//                 flex unset
+//                 width 67px
+//                 margin-right 20px
+//                 border-radius 4px
 
 
 .title-tips

@@ -1,12 +1,5 @@
 <template>
   <div class="setUp">
-    <!-- <template>
-      <el-tabs v-model="tabVal" @tab-click="onClickTab">
-        <el-tab-pane label="内容设置" name="0"></el-tab-pane>
-        <el-tab-pane label="样式设置" name="1"></el-tab-pane>
-      </el-tabs>
-    </template> -->
-    {{ configObj.tabVal }}
     <div class="tab">
       <div class="item" :class="{ on: tabVal == 0 }" @click="onClickTab(0)">内容</div>
       <div class="item" :class="{ on: tabVal == 1 }" @click="onClickTab(1)">样式</div>

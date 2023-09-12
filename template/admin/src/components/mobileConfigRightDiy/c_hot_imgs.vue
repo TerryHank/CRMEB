@@ -5,15 +5,16 @@
       <draggable class="dragArea list-group" :list="defaults.menu" group="people" handle=".move-icon">
         <div class="item" v-for="(item, index) in defaults.menu" :key="index">
           <div class="move-icon">
-            <i class="el-icon-s-grid" style="font-size: 22px;" />
+            <i class="el-icon-s-grid" style="font-size: 22px" />
           </div>
           <div class="img-box" @click="modalPicTap('单选', index)">
             <img :src="item.img" alt="" v-if="item.img" />
             <div class="upload-box" v-else>
-              <i class="el-icon-picture-outline" style="font-size: 24px;" />
+              <i class="el-icon-picture-outline" style="font-size: 24px" />
             </div>
             <div>
-              <el-dialog :visible.sync="modalPic"
+              <el-dialog
+                :visible.sync="modalPic"
                 width="1024px"
                 title="上传图片"
                 :close-on-click-modal="false"
@@ -191,7 +192,7 @@ export default {
 .hot_imgs
     border-top 1px solid rgba(0,0,0,0.05)
     .title
-        padding 13px 0
+        padding: 0 0 13px 0;
         color #999
         font-size 12px
         border-bottom 1px solid rgba(0,0,0,0.05)

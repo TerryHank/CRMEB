@@ -61,9 +61,9 @@ export default {
   justify-content: center;
   margin: 0 auto;
   background: #f2f2f2;
-  font-size: 14px;
+  font-size: 12px;
   border-radius: 20px;
-  height: 26px;
+  height: 30px;
   width: 100%;
   .item {
     display: flex;
@@ -71,15 +71,13 @@ export default {
     justify-content: center;
     width: 50%;
     padding: 5px 10px;
-    height: 26px;
-
+    height: 30px;
     cursor: pointer;
   }
   .item.on {
     background-color: var(--prev-color-primary);
     color: #fff;
     border-radius: 20px;
-    font-weight: 500;
   }
 }
 .setUp /deep/.ivu-tabs-nav-scroll {

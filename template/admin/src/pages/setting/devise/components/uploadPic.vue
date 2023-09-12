@@ -186,7 +186,7 @@ export default {
 
   // border-top 1px solid rgba(0,0,0,0.05)
   .title {
-    padding: 13px 0;
+    padding: 0 0 13px 0;
     color: #999;
     font-size: 12px;
     border-bottom: 1px solid rgba(0, 0, 0, 0.05);

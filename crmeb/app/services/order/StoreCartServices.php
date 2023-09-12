@@ -468,6 +468,9 @@ class StoreCartServices extends BaseServices
                 $cart->cart_num = $num;
             } elseif ($type == 0) {
                 $cart->cart_num = $cart->cart_num - $num;
+                if ($cart->cart_num < $productServices->value(['id' => $productId], 'min_qty')) {
+                    throw new ApiException('不能小于起购数量');
+                }
             } elseif ($type == 1) {
                 $cart->cart_num = $cart->cart_num + $num;
             }

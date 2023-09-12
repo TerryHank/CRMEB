@@ -4,6 +4,7 @@
 		<view class="product-window" :class="{'on':isShow}">
 			<!-- <view class="iconfont icon-guanbi" @click="closeAttr"></view> -->
 			<view class="mp-data">
+				<image :src="mpData.siteLogo" mode=""></image>
 				<text class="mp-name">{{$t(`用户隐私保护提示`)}}</text>
 			</view>
 			<view class="trip-msg">
@@ -41,17 +42,20 @@
 		data() {
 			return {
 				isShow: false,
-				agreementName: ''
+				agreementName: '',
+				mpData: uni.getStorageSync('copyRight'),
 			};
 		},
 		mounted() {
 			wx.getPrivacySetting({
 				success: res => {
+					console.log(res.needAuthorization)
 					if (res.needAuthorization) {
 						// 需要弹出隐私协议
 						this.isShow = true
 						this.agreementName = res.privacyContractName
 					} else {
+						this.$emit('onAgree');
 						// 用户已经同意过隐私协议，所以不需要再弹出隐私协议，也能调用已声明过的隐私接口
 						// wx.getUserProfile()
 						// wx.chooseMedia()
@@ -72,6 +76,9 @@
 			// 拒绝
 			rejectAgreement() {
 				this.isShow = false
+				uni.switchTab({
+					url: '/pages/index/index'
+				})
 				this.$emit('onReject');
 			},
 			closeAttr() {

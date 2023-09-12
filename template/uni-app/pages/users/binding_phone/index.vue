@@ -52,8 +52,8 @@
 			ref="verify"></Verify>
 		<editUserModal :isShow="isShow" @closeEdit="closeEdit" @editSuccess="editSuccess">
 		</editUserModal>
-		<!-- #ifdef APP -->
-		<privacyAgreementPopup v-if="pageType == 0 &&  canGetPrivacySetting" @onReject="onReject" @onAgree="onAgree">
+		<!-- #ifdef MP -->
+		<privacyAgreementPopup v-if="canGetPrivacySetting" @onReject="onReject" @onAgree="onAgree">
 		</privacyAgreementPopup>
 		<!-- #endif -->
 
@@ -134,6 +134,9 @@
 			}
 		},
 		methods: {
+			onAgree() {
+				this.protocol = true
+			},
 			submitData() {
 				let that = this;
 				if (this.pageType == 0) {

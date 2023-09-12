@@ -27,7 +27,7 @@
                     v-model="infos.value"
                     :placeholder="infos.tips"
                     :maxlength="infos.maxlength"
-                    icon="ios-arrow-forward"
+                    suffix-icon="el-icon-arrow-right"
                     readonly
                   />
                 </div>

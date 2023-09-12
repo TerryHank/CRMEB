@@ -7,7 +7,7 @@
       <el-col :span="19" class="slider-box">
         <div @click="getLink(configData.title)">
           <el-input
-            :icon="configData.title == '链接' ? 'ios-arrow-forward' : ''"
+            :suffix-icon="configData.title == '链接' ? 'el-icon-arrow-right' : ''"
             :readonly="configData.title == '链接' ? true : false"
             v-model="configData.value"
             :placeholder="configData.place"

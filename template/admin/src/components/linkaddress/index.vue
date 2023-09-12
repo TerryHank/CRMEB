@@ -824,7 +824,10 @@ export default {
 /deep/ .el-tree-node__content {
   height: 30px;
 }
-
+/deep/.el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content {
+  background-color: var(--prev-bg-menu-hover-ba-color) !important;
+  border-right: 2px solid var(--prev-color-primary);
+}
 /deep/.ivu-tree-title-selected, /deep/.ivu-tree-title-selected:hover, /deep/.ivu-tree-title:hover {
   background-color: unset;
   color: var(--prev-color-primary);
@@ -869,7 +872,7 @@ export default {
 }
 
 .on {
-  background-color: #2d8cf0 !important;
+  background-color: var(--prev-color-primary) !important;
   color: #fff !important;
 }
 
@@ -955,7 +958,7 @@ export default {
         cursor: pointer;
 
         &:hover {
-          background-color: #eee;
+          background-color: var(--prev-bg-menu-hover-ba-color);
           color: #333;
         }
       }

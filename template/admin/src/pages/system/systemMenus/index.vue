@@ -539,7 +539,7 @@ export default {
 }
 
 .rule-list:hover {
-  background-color: #badbfb;
+  background-color: var(--prev-bg-menu-hover-ba-color);
 }
 
 .rule-list div {
@@ -547,7 +547,7 @@ export default {
 }
 
 .select-rule {
-  background-color: #badbfb;
+  background-color: var(--prev-bg-menu-hover-ba-color);
 }
 .route-list {
   display: flex;

@@ -19,7 +19,7 @@
                       v-model="list.val"
                       :placeholder="list.pla"
                       :maxlength="list.max"
-                      icon="ios-arrow-forward"
+                      suffix-icon="el-icon-arrow-right"
                       readonly
                     />
                   </div>

@@ -22,7 +22,7 @@
             <div class="info-item">
               <span>链接地址：</span>
               <div class="input-box" @click="getLink(index)">
-                <el-input v-model="item.url" readonly placeholder="选择链接" />
+                <el-input v-model="item.url" readonly placeholder="选择链接" suffix-icon="el-icon-arrow-right" />
               </div>
             </div>
           </div>

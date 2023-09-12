@@ -98,6 +98,7 @@ class SystemConfig extends AuthController
             ['sort', 0],
             ['status', 0]
         ]);
+        if (is_array($data['config_tab_id'])) $data['config_tab_id'] = end($data['config_tab_id']);
         if (!$data['info']) return app('json')->fail(400274);
         if (!$data['menu_name']) return app('json')->fail(400275);
         if (!$data['desc']) return app('json')->fail(400276);
@@ -186,6 +187,7 @@ class SystemConfig extends AuthController
             ['sort', 0],
             ['status', 0]
         ]);
+        if (is_array($data['config_tab_id'])) $data['config_tab_id'] = end($data['config_tab_id']);
         if (!$this->services->get($id)) {
             return app('json')->fail(100026);
         }

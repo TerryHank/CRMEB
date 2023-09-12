@@ -71,6 +71,8 @@ export default {
     justify-content: center;
     width: 50%;
     padding: 5px 10px;
+    height: 26px;
+
     cursor: pointer;
   }
   .item.on {

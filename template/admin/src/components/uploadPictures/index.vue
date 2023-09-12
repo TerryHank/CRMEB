@@ -106,7 +106,7 @@
             </div>
             <div ref="imgListBox" class="acea-row mb10">
               <div
-                class="pictrueList_pic mb10"
+                class="pictrueList_pic mb10 mt10"
                 v-for="(item, index) in pictrueList"
                 :key="index"
                 :style="{ margin: picmargin }"
@@ -800,7 +800,7 @@ export default {
 }
 .is-modal .pictrueList_pic {
   width: 100px;
-  margin: 5px !important;
+  margin: 10px 5px !important;
   .img {
     display: flex;
     align-items: center;
@@ -813,6 +813,9 @@ export default {
       max-width: 96px;
       max-height: 96px;
       // object-fit: cover;
+    }
+    .operate-height {
+      bottom: -8px;
     }
   }
 }
@@ -1058,6 +1061,8 @@ export default {
   align-items: center;
   justify-content: center;
   height: 16px;
+  position: absolute;
+  bottom: -10px;
 }
 .operate {
   color: var(--prev-color-primary);

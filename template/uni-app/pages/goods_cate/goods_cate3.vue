@@ -460,6 +460,7 @@
 
 			// 改变单属性购物车
 			ChangeCartNumDan(changeValue, index, item) {
+				console.log(item,'111')
 				let num = this.tempArr[index];
 				let stock = this.tempArr[index].stock;
 				this.ChangeCartNum(changeValue, num, stock, 0, item.id);
@@ -583,10 +584,10 @@
 				}
 				let q = {
 					product_id: id,
-					num: duo ? that.attr.productSelect.cart_num : this.storeInfo.min_qty,
 					type: type,
 					unique: duo ? that.attr.productSelect.unique : cart ? unique : ""
 				};
+				if (!that.cartData.iScart) q.num = duo ? that.attr.productSelect.cart_num : this.storeInfo.min_qty
 				postCartNum(q)
 					.then(function(res) {
 						if (duo) {

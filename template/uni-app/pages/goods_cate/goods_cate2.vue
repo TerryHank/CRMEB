@@ -387,7 +387,7 @@
 					}
 					this.$nextTick(e => {
 						this.$set(this.attr.productSelect, "cart_num", e < 0 ? this.storeInfo.min_qty :
-						number);
+							number);
 					})
 				}
 			},
@@ -422,6 +422,7 @@
 
 			// 改变单属性购物车
 			ChangeCartNumDan(changeValue, index, item) {
+				console.log(item, 'item')
 				let num = this.tempArr[index];
 				let stock = this.tempArr[index].stock;
 				this.ChangeCartNum(changeValue, num, stock, 0, item.id);
@@ -440,7 +441,7 @@
 				this.ChangeCartNum(changeValue, num, stock, 1, this.id);
 			},
 			// 已经加入购物车时的购物加减；
-			ChangeCartList(changeValue, index) {
+			ChangeCartList(changeValue, index, isCartPop) {
 				let list = this.cartData.cartList;
 				let num = list[index];
 				let stock = list[index].trueStock;
@@ -534,10 +535,10 @@
 				}
 				let q = {
 					product_id: id,
-					num: duo ? that.attr.productSelect.cart_num : this.storeInfo.min_qty,
 					type: type,
 					unique: duo ? that.attr.productSelect.unique : cart ? unique : ""
 				};
+				if (!that.cartData.iScart) q.num = duo ? that.attr.productSelect.cart_num : this.storeInfo.min_qty
 				postCartNum(q)
 					.then(function(res) {
 						if (duo) {

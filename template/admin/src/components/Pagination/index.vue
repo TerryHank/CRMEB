@@ -95,10 +95,7 @@ export default {
 };
 </script>
 
-<style scoped lang="scss">
-.i-layout-page-header {
-  height: 50px;
-}
+<style scoped>
 .pagination-container {
   background: #fff;
 }

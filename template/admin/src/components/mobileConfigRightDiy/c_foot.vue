@@ -27,7 +27,7 @@
             <el-col class="label" :span="4"> 链接 </el-col>
             <el-col :span="19" class="slider-box">
               <div @click="getLink(index)">
-                <el-input icon="ios-arrow-forward" v-model="item.link" readonly placeholder="选填不超过10个字" />
+                <el-input suffix-icon="el-icon-arrow-right" v-model="item.link" readonly placeholder="请选择链接" />
               </div>
             </el-col>
           </div>

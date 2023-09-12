@@ -23,7 +23,7 @@
               <span>{{ infos.title }}</span>
               <div class="input-box" @click="getLink(index, key, item.info)">
                 <el-input
-                  :icon="key == item.info.length - 1 ? 'ios-arrow-forward' : ''"
+                  :suffix-icon="key == item.info.length - 1 ? 'el-icon-arrow-right' : ''"
                   v-model="infos.value"
                   :readonly="key == item.info.length - 1 ? true : false"
                   :placeholder="infos.tips"
@@ -32,7 +32,7 @@
                   @blur="onBlur"
                 />
                 <el-input
-                  :icon="key == item.info.length - 1 ? 'ios-arrow-forward' : ''"
+                  :suffix-icon="key == item.info.length - 1 ? 'el-icon-arrow-right' : ''"
                   v-model="infos.value"
                   :readonly="key == item.info.length - 1 ? true : false"
                   :placeholder="infos.tips"

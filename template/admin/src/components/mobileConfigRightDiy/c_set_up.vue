@@ -1,8 +1,9 @@
 <template>
   <div class="setUp">
     <div class="tab">
-      <div class="item" :class="{ on: tabVal == 0 }" @click="onClickTab(0)">内容</div>
-      <div class="item" :class="{ on: tabVal == 1 }" @click="onClickTab(1)">样式</div>
+      <div class="item" :class="{ on: tabVal == 0 }" @click="onClickTab(0)"><span class="text">内容</span></div>
+      <div class="item" :class="{ on: tabVal == 1 }" @click="onClickTab(1)"><span class="text">样式</span></div>
+      <div :class="tabVal == 0 ? 'bg-left' : 'bg-right'"></div>
     </div>
   </div>
 </template>
@@ -65,6 +66,8 @@ export default {
   border-radius: 20px;
   height: 30px;
   width: 100%;
+  position: relative;
+
   .item {
     display: flex;
     align-items: center;
@@ -73,11 +76,33 @@ export default {
     padding: 5px 10px;
     height: 30px;
     cursor: pointer;
+    transition: all 0.3s;
+    .text {
+      z-index: 2;
+    }
   }
   .item.on {
-    background-color: var(--prev-color-primary);
     color: #fff;
     border-radius: 20px;
+  }
+  .bg-left,
+  .bg-right {
+    position: absolute;
+    left: 0;
+    width: 50%;
+    padding: 5px 10px;
+    height: 30px;
+    background-color: var(--prev-color-primary);
+    z-index: 1;
+    transition: 0.3s ease-in-out;
+  }
+  .bg-left {
+    border-radius: 20px 0 0 20px;
+    transform: translateX(0%);
+  }
+  .bg-right {
+    border-radius: 0 20px 20px 0;
+    transform: translateX(100%);
   }
 }
 .setUp /deep/.ivu-tabs-nav-scroll {

@@ -49,7 +49,7 @@
         <el-table-column :label="item.title" :min-width="item.minWidth" v-for="(item, index) in columns1" :key="index">
           <template slot-scope="scope">
             <template v-if="item.key">
-              <div v-if="item.key !== 'slide'">
+              <div v-if="item.type !== 'img'">
                 <span>{{ scope.row[item.key] }}</span>
               </div>
               <div v-else>

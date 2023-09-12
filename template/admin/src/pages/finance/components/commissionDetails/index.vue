@@ -58,12 +58,12 @@
       </el-table-column>
       <el-table-column label="交易类型" min-width="130">
         <template slot-scope="scope">
-          <span>{{ scope.row.pay_type_name }}</span>
+          <span>{{ scope.row.trading_type }}</span>
         </template>
       </el-table-column>
       <el-table-column label="支付方式" min-width="130">
         <template slot-scope="scope">
-          <span>{{ scope.row.order_id }}</span>
+          <span>{{ scope.row.pay_type_name }}</span>
         </template>
       </el-table-column>
       <el-table-column label="备注" min-width="130">

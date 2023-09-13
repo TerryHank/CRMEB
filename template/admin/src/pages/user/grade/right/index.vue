@@ -59,7 +59,7 @@
       </div>
     </el-card>
     <el-dialog :visible.sync="modal1" title="编辑会员权益" width="540px">
-      <el-form ref="form" :model="form" :rules="rules" label-width="80px">
+      <el-form ref="form" :model="form" :rules="rules" label-width="90px">
         <el-input v-model="form.id" style="display: none"></el-input>
         <el-input v-model="form.status" style="display: none"></el-input>
         <el-input v-model="form.right_type" style="display: none"></el-input>

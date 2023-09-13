@@ -1,8 +1,8 @@
 <template>
   <div>
-    <!-- <div class="open-image" @click="clear" v-if="openImage">
+    <div class="open-image" @click="clear" v-if="openImage">
       <img src="@/assets/images/wechat_demo.png" alt="" />
-    </div> -->
+    </div>
     <!--头部-->
     <base-info ref="baseInfo" />
     <!--小方块-->
@@ -12,7 +12,7 @@
     <!--用户-->
     <user-chart ref="userChart" />
     <!--版本升级-->
-    <upgrade v-if="force_reminder == 1" />
+    <!-- <upgrade v-if="force_reminder == 1" /> -->
   </div>
 </template>
 

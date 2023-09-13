@@ -64,10 +64,10 @@
         <el-input v-model="form.status" style="display: none"></el-input>
         <el-input v-model="form.right_type" style="display: none"></el-input>
         <el-form-item label="权益名称：" prop="title">
-          <el-input v-model.trim="form.title" placeholder="请输入权益名称" disabled class="w414"></el-input>
+          <el-input v-model.trim="form.title" placeholder="请输入权益名称" disabled class="w100"></el-input>
         </el-form-item>
         <el-form-item label="展示名称：" prop="show_title">
-          <el-input v-model.trim="form.show_title" placeholder="请输入展示名称" class="w414"></el-input>
+          <el-input v-model.trim="form.show_title" placeholder="请输入展示名称" class="w100"></el-input>
         </el-form-item>
         <el-form-item label="权益图标：" prop="image">
           <div class="image-group" @click="callImage">
@@ -82,7 +82,7 @@
             type="textarea"
             :autosize="{ minRows: 2, maxRows: 10 }"
             placeholder="请输入权益简介"
-            class="w414"
+            class="w100"
           ></el-input>
         </el-form-item>
         <el-form-item

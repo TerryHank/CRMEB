@@ -109,10 +109,10 @@
       <!-- <form-create v-model="fapi" :rule="rule" @submit="onSubmit"></form-create> -->
       <el-form ref="formValidate" :model="formValidate" label-width="80px" @submit.native.prevent>
         <el-form-item label="批次名称：">
-          <el-input placeholder="请输入批次名称" element-id="unit_name" v-model="formValidate.title" class="w414" />
+          <el-input placeholder="请输入批次名称" element-id="unit_name" v-model="formValidate.title" class="w100" />
         </el-form-item>
         <el-form-item label="备注：" v-if="formValidate.id">
-          <el-input type="textarea" placeholder="请输入备注" v-model="formValidate.remark" class="w414" />
+          <el-input type="textarea" placeholder="请输入备注" v-model="formValidate.remark" class="w100" />
         </el-form-item>
         <template v-if="!formValidate.id">
           <el-form-item label="制卡数量：">
@@ -146,7 +146,7 @@
             </el-radio-group>
           </el-form-item>
           <el-form-item label="备注：">
-            <el-input type="textarea" placeholder="请输入备注" v-model="formValidate.remark" class="w414" />
+            <el-input type="textarea" placeholder="请输入备注" v-model="formValidate.remark" class="w100" />
           </el-form-item>
         </template>
       </el-form>

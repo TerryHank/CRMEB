@@ -28,10 +28,10 @@
         </div>
       </el-form-item>
       <el-form-item label="用户名称：">
-        <el-input v-model="formData.nickname" placeholder="请输入用户名称" class="w414"></el-input>
+        <el-input v-model="formData.nickname" placeholder="请输入用户名称" class="w100"></el-input>
       </el-form-item>
       <el-form-item label="评价文字：">
-        <el-input v-model="formData.comment" type="textarea" placeholder="请输入评价文字" class="w414"></el-input>
+        <el-input v-model="formData.comment" type="textarea" placeholder="请输入评价文字" class="w100"></el-input>
       </el-form-item>
       <el-form-item label="商品分数：">
         <el-rate v-model="product_score" />

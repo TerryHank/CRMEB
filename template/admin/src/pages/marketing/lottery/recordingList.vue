@@ -132,19 +132,19 @@
         label-width="90px"
       >
         <el-form-item v-if="modelType === 1" label="快递公司：" prop="deliver_name">
-          <el-select v-model="shipForm.deliver_name" class="w414">
+          <el-select v-model="shipForm.deliver_name" class="w100">
             <el-option v-for="item in locationList" :value="item.value" :key="item.id" :label="item.value"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item v-if="modelType === 1" label="快递单号：" prop="deliver_number">
-          <el-input v-model="shipForm.deliver_number" placeholder="请输入快递单号" class="w414"></el-input>
+          <el-input v-model="shipForm.deliver_number" placeholder="请输入快递单号" class="w100"></el-input>
           <div class="tips-info" v-if="shipForm.deliver_name == '顺丰速运'">
             <p>顺丰请输入单号 :收件人或寄件人手机号后四位</p>
             <p>例如：SF000000000000:3941</p>
           </div>
         </el-form-item>
         <el-form-item v-if="modelType === 2" label="备注：">
-          <el-input v-model="markForm.mark" placeholder="请输入备注" class="w414"></el-input>
+          <el-input v-model="markForm.mark" placeholder="请输入备注" class="w100"></el-input>
         </el-form-item>
         <el-form-item>
           <div class="acea-row row-right">

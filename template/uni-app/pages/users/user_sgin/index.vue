@@ -25,7 +25,7 @@
 					</view>
 				</view>
 				<view class='list acea-row row-between-wrapper'>
-					<template v-if="signMode == 0">
+					<template v-if="signMode == 0 || signMode == -1">
 						<view class='mot-item' v-for="(item,index) in signSystemList" :key="index">
 							<view class="row" :class="{'sgin-day':e.sign_day,'last-day':e.is_sign}"
 								v-for="(e,i) in item" :key="i">

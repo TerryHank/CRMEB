@@ -2,7 +2,8 @@
   <div id="app">
     <router-view />
     <Setings ref="setingsRef" />
-    <Upgrade v-if="isVersion" />
+    <!-- 检测版本更新 -->
+    <!-- <Upgrade v-if="isVersion" /> -->
   </div>
 </template>
 

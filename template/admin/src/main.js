@@ -67,12 +67,10 @@ import * as tools from '@/libs/tools';
 import VueTreeList from 'vue-tree-list';
 import Pagination from '@/components/Pagination';
 import pagesHeader from '@/components/pagesHeader';
-import upgrade from '@/components/upGrade/index.vue';
 
 // 全局组件挂载
 Vue.component('Pagination', Pagination);
 Vue.component('pagesHeader', pagesHeader);
-Vue.component('upgrade', upgrade);
 // 复制到粘贴板插件
 import VueClipboard from 'vue-clipboard2';
 

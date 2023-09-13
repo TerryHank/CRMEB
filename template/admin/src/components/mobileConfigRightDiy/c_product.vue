@@ -18,7 +18,7 @@
               <span>{{ list.title }}</span>
               <div style="width: 100%" @click="getLink(index, key, item)">
                 <el-input
-                  :icon="key && !item.link ? 'ios-arrow-forward' : ''"
+                  :suffix-icon="key && !item.link ? 'el-icon-arrow-right' : ''"
                   :readonly="key && !item.link ? true : false"
                   v-model="list.val"
                   :placeholder="list.pla"

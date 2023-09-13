@@ -534,7 +534,7 @@ class StoreOrderServices extends BaseServices
             if ($item['paid'] == 0 && $item['status'] == 0) {
                 $status_name['status_name'] = '未支付';
             } else if ($item['paid'] == 1 && $item['status'] == 0 && $item['shipping_type'] == 1 && $item['refund_status'] == 0) {
-                $status_name['status_name'] = $item['combination_id'] && $item['pinkStatus'] == 1 ? '未发货(拼团中)' : '未发货';
+                $status_name['status_name'] = $item['combination_id'] && isset($item['pinkStatus']) && $item['pinkStatus'] == 1 ? '未发货(拼团中)' : '未发货';
             } else if ($item['paid'] == 1 && $item['status'] == 4 && $item['shipping_type'] == 1 && $item['refund_status'] == 0) {
                 $status_name['status_name'] = '部分发货';
             } else if ($item['paid'] == 1 && $item['status'] == 0 && $item['shipping_type'] == 2 && $item['refund_status'] == 0) {

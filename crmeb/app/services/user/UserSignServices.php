@@ -338,14 +338,14 @@ class UserSignServices extends BaseServices
         $nextContinuousDays = 0;
         foreach ($nextContinuousSignRewardList as $continuousNext) {
             if ($continuousSignDays < $continuousNext['days']) {
-                $nextContinuousDays = $continuousNext['days'] - $continuousSignDays;
+                $nextContinuousDays = $continuousNext['days'] - $continuousSignDays > 0 ?: 1;
                 break;
             }
         }
         $nextCumulativeDays = 0;
         foreach ($nextCumulativeSignRewardList as $cumulativeNext) {
             if ($cumulativeSignDays < $cumulativeNext['days']) {
-                $nextCumulativeDays = $cumulativeNext['days'] - $cumulativeSignDays;
+                $nextCumulativeDays = $cumulativeNext['days'] - $cumulativeSignDays > 0 ?: 1;
                 break;
             }
         }

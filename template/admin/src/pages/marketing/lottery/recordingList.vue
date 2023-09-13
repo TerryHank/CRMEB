@@ -129,7 +129,7 @@
         :ref="modelType === 1 ? 'shipForm' : 'markForm'"
         :model="modelType === 1 ? shipForm : markForm"
         :rules="modelType === 1 ? ruleShip : ruleMark"
-        label-width="80px"
+        label-width="90px"
       >
         <el-form-item v-if="modelType === 1" label="快递公司：" prop="deliver_name">
           <el-select v-model="shipForm.deliver_name" class="w414">
@@ -138,7 +138,7 @@
         </el-form-item>
         <el-form-item v-if="modelType === 1" label="快递单号：" prop="deliver_number">
           <el-input v-model="shipForm.deliver_number" placeholder="请输入快递单号" class="w414"></el-input>
-          <div class="trips" v-if="shipForm.deliver_name == '顺丰速运'">
+          <div class="tips-info" v-if="shipForm.deliver_name == '顺丰速运'">
             <p>顺丰请输入单号 :收件人或寄件人手机号后四位</p>
             <p>例如：SF000000000000:3941</p>
           </div>
@@ -148,8 +148,8 @@
         </el-form-item>
         <el-form-item>
           <div class="acea-row row-right">
+            <el-button @click="cancel('formValidate')">关闭</el-button>
             <el-button type="primary" @click="ok(modelType === 1 ? 'shipForm' : 'markForm')">提交</el-button>
-            <el-button @click="cancel('formValidate')" style="margin-left: 8px">关闭</el-button>
           </div>
         </el-form-item>
       </el-form>

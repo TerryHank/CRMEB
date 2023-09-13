@@ -2,8 +2,6 @@
   <div>
     <el-dialog
       title="上传图片"
-      :append-to-body="false"
-      :modal-append-to-body="true"
       :visible.sync="uploadModal"
       :width="isIframe ? '100%' : '1024px'"
       :fullscreen="isIframe"

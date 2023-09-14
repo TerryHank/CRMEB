@@ -2,6 +2,7 @@
 	<view :style="colorStyle">
 		<view class="mask" @touchmove.prevent :hidden="isShow === false"></view>
 		<view class="product-window" :class="{'on':isShow}">
+			<!-- 关闭 icon -->
 			<!-- <view class="iconfont icon-guanbi" @click="closeAttr"></view> -->
 			<view class="mp-data">
 				<text class="mp-name">{{mpData.siteName}}{{$t(`服务与隐私协议`)}}</text>
@@ -34,7 +35,6 @@
 
 <script>
 	import colors from "@/mixins/color";
-	import Cache from '@/utils/cache';
 	import {
 		userEdit,
 	} from '@/api/user.js';
@@ -58,10 +58,6 @@
 					} else {
 						this.$emit('onAgree');
 						// 用户已经同意过隐私协议，所以不需要再弹出隐私协议，也能调用已声明过的隐私接口
-						// wx.getUserProfile()
-						// wx.chooseMedia()
-						// wx.getClipboardData()
-						// wx.startRecord()
 					}
 				},
 				fail: () => {},

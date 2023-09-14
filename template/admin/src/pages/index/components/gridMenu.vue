@@ -90,8 +90,8 @@ export default {
         xl: 3,
         lg: 3,
         md: 6,
-        sm: 8,
-        xs: 8,
+        sm: 6,
+        xs: 12,
       },
     };
   },
@@ -134,6 +134,7 @@ export default {
     font-weight: 400;
     color: #333333;
     line-height: 22px;
+    white-space: nowrap;
   }
 }
 </style>

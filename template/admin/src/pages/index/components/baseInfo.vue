@@ -42,9 +42,9 @@ export default {
       grid: {
         xl: 6,
         lg: 6,
-        md: 14,
-        sm: 14,
-        xs: 14,
+        md: 12,
+        sm: 12,
+        xs: 24,
       },
       excessStyle: {
         color: '#f56a00',

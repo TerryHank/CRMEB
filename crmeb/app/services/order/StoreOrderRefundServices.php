@@ -1069,7 +1069,7 @@ class StoreOrderRefundServices extends BaseServices
         $list = $this->dao->getList($where, $page, $limit);
         $count = $this->dao->count($where);
         $orderInfoList = $this->storeOrderServices->getColumn([['id', 'in', array_column($list, 'store_order_id')]], 'order_id,status', 'id');
-        $store_order_status = ['未发货', '待收货', '待评价', '已完成'];
+        $store_order_status = [-2 => '已退款', -1 => '退款中', '未发货', '待收货', '待评价', '已完成'];
         if ($list) {
             foreach ($list as &$item) {
                 $item['paid'] = 1;

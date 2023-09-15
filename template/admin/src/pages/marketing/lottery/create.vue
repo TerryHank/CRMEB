@@ -197,7 +197,14 @@
             <el-row>
               <el-col :span="24">
                 <el-form-item label="规格选择：" prop="prize">
-                  <el-table :data="specsData" :draggable="true" @on-drag-drop="onDragDrop">
+                  <el-table ref="selection" :data="specsData">
+                    <el-table-column label="" min-width="40">
+                      <template slot-scope="scope">
+                        <div class="drag" @on-drag-drop="onDragDrop">
+                          <img class="handle" src="@/assets/images/drag-icon.png" alt="" />
+                        </div>
+                      </template>
+                    </el-table-column>
                     <el-table-column label="序号" type="index" width="50"> </el-table-column>
                     <el-table-column label="图片" min-width="80">
                       <template slot-scope="scope">
@@ -250,6 +257,7 @@
                           :min="0"
                           :precision="0"
                           class="priceBox"
+                          @blur="(e) => changeChance(e, scope.$index)"
                         ></el-input-number>
                       </template>
                     </el-table-column>
@@ -433,6 +441,7 @@ import WangEditor from '@/components/wangEditor/index.vue';
 
 import { formatDate } from '@/utils/validate';
 import { formatRichText } from '@/utils/editorImg';
+import Sortable from 'sortablejs';
 
 export default {
   name: 'lotteryCreate',
@@ -624,6 +633,9 @@ export default {
     this.getInfo();
     this.labelListApi();
     this.levelListApi();
+    this.$nextTick((e) => {
+      this.setSort();
+    });
   },
   methods: {
     changeUsers(e) {
@@ -914,8 +926,9 @@ export default {
       this.addGoodsModel = false;
       this.editIndex = null;
     },
-    changeChance(data, index) {
-      this.$set(this.specsData[index], 'chance', data);
+    changeChance(e, index) {
+      let value = e.target.value;
+      this.$set(this.specsData[index], 'chance', value);
       this.$nextTick((e) => {
         this.getProbability();
       });
@@ -938,6 +951,38 @@ export default {
     //修改排序
     onDragDrop(a, b) {
       this.specsData.splice(b, 1, ...this.specsData.splice(a, 1, this.specsData[b]));
+    },
+    setSort() {
+      // ref一定跟table上面的ref一致
+      const el = this.$refs.selection.$el.querySelectorAll('.el-table__body-wrapper > table > tbody')[0];
+      this.sortable = Sortable.create(el, {
+        ghostClass: 'sortable-ghost',
+        handle: '.handle',
+        setData: function (dataTransfer) {
+          dataTransfer.setData('Text', '');
+        },
+        // 监听拖拽事件结束时触发
+        onEnd: (evt) => {
+          this.elChangeExForArray(evt.oldIndex, evt.newIndex, this.specsData);
+        },
+      });
+    },
+    elChangeExForArray(index1, index2, array, init) {
+      const arr = array;
+      const temp = array[index1];
+      const tempt = array[index2];
+      if (init) {
+        arr[index2] = tempt;
+        arr[index1] = temp;
+      } else {
+        arr[index1] = tempt;
+        arr[index2] = temp;
+      }
+      this.specsData = [];
+      this.$nextTick((e) => {
+        console.log(arr);
+        this.specsData = arr;
+      });
     },
     //时间格式转换
     formatDate(time) {

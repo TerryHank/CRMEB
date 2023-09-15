@@ -29,7 +29,8 @@
 				<!-- down -->
 				<view class='item' :class='nows ? "font-color":""' @click='set_where(4)'>{{$t(`新品`)}}</view>
 			</view>
-			<scroll-view :scroll-top="scrollTop" scroll-y="true" class="scroll-Y" @scroll="scroll">
+			<scroll-view :scroll-top="scrollTop" scroll-y="true" class="scroll-Y" @scroll="scroll"
+				@scrolltolower="scrolltolower">
 				<view class='list acea-row row-between-wrapper' :class='is_switch==true?"":"on"'>
 					<view class='item' :class='is_switch==true?"":"on"' hover-class='none'
 						v-for="(item,index) in productList" :key="index" @click="godDetail(item)">
@@ -262,16 +263,22 @@
 					that.loadTitle = that.$t(`加载更多`);
 				});
 			},
+			scrolltolower() {
+				if (this.productList.length > 0) {
+					this.get_product_list();
+					uni.$emit('scroll');
+				} else {
+					this.get_host_product();
+					uni.$emit('scroll');
+				}
+			}
 		},
 		onPullDownRefresh() {
 
 		},
 		onReachBottom() {
-			if (this.productList.length > 0) {
-				this.get_product_list();
-			} else {
-				this.get_host_product();
-			}
+			console.log('11')
+
 
 		},
 		// 滚动监听

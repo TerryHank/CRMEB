@@ -994,7 +994,7 @@ export default {
   // flex: 1;
 }
 .conter .pictrueList img {
-  width: 100%;
+  max-width: 100%;
 }
 .conter .pictrueList .img.on {
   border: 2px solid #5fb878;

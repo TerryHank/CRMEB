@@ -47,15 +47,20 @@
             <a
               v-if="scope.row.type !== 'free' && scope.row.type !== 'ever'"
               href="javascript:"
-              @click="del(scope.row, '删除类型', index)"
+              @click="del(scope.row, '删除类型', scope.$index)"
               >删除</a
             >
           </template>
         </el-table-column>
       </el-table>
     </el-card>
-    <el-dialog :visible.sync="modal" :title="`${rowModelType}${rowEdit && rowEdit.title}会员`" width="540px" @closed="cancel">
-      <form-create v-model="fapi" :rule="rule" :option="options" @submit="onSubmit"></form-create>
+    <el-dialog
+      :visible.sync="modal"
+      :title="`${rowModelType}${rowEdit && rowEdit.title}会员`"
+      width="540px"
+      @closed="cancel"
+    >
+      <form-create v-if="modal" v-model="fapi" :rule="rule" :option="options" @submit="onSubmit"></form-create>
     </el-dialog>
   </div>
 </template>
@@ -74,8 +79,8 @@ export default {
       rowModelType: '编辑',
       options: {
         form: {
-          labelWidth: '100px'
-        }
+          labelWidth: '100px',
+        },
       },
       rule: [
         {
@@ -117,10 +122,10 @@ export default {
             disabled: false,
             type: 'text',
             placeholder: '输入有限期',
-            controls: false
+            controls: false,
           },
-          style:{
-            width:'100%'
+          style: {
+            width: '100%',
           },
           validate: [
             {
@@ -141,10 +146,10 @@ export default {
             min: 0,
             disabled: false,
             placeholder: '输入原价',
-            controls: false
+            controls: false,
           },
-          style:{
-            width:'100%'
+          style: {
+            width: '100%',
           },
           validate: [
             {
@@ -165,10 +170,10 @@ export default {
             min: 0,
             disabled: false,
             placeholder: '输入优惠价',
-            controls: false
+            controls: false,
           },
-          style:{
-            width:'100%'
+          style: {
+            width: '100%',
           },
           validate: [
             {
@@ -190,10 +195,10 @@ export default {
             max: 1000000,
             disabled: false,
             placeholder: '请输入排序',
-            controls: false
+            controls: false,
           },
-          style:{
-            width:'100%'
+          style: {
+            width: '100%',
           },
           validate: [
             {
@@ -237,7 +242,18 @@ export default {
         });
     },
     cancel() {
-      this.fapi.resetFields();
+      this.fapi = {
+        id: '',
+        pre_price: null,
+        price: null,
+        sort: null,
+        title: '',
+        type: 'owner',
+        vip_day: null,
+      };
+      this.rule.forEach((e) => {
+        e.value = null;
+      });
     },
     getMemberShip() {
       this.loading = true;
@@ -260,7 +276,6 @@ export default {
       this.rule[3].props.disabled = false;
       this.rule[5].props.disabled = false;
       this.rowEdit.title = '';
-      // this.cancel();
       this.modal = true;
     },
     del(row, tit, num) {
@@ -340,6 +355,4 @@ export default {
   },
 };
 </script>
-<style scoped lang="stylus">
-
-</style>
+<style scoped lang="stylus"></style>

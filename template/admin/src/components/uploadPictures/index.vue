@@ -997,10 +997,7 @@ export default {
   max-width: 100%;
 }
 .conter .pictrueList .img.on {
-  border: 2px solid #5fb878;
-}
-.conter .pictrueList img.on {
-  border: 2px solid #5fb878;
+  border: 2px solid var(--prev-color-primary);
 }
 
 .conter .footer {

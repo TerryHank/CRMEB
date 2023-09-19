@@ -227,7 +227,7 @@
                       <i size="14" class="curs el-icon-error" @click="handleRemoveRole(index)" />
                     </div>
                     <div class="rulesBox">
-                      <draggable :list="item.detail" handle=".drag">
+                      <draggable class="item" :list="item.detail" handle=".drag">
                         <el-tag
                           closable
                           color="primary"
@@ -930,7 +930,8 @@
             <!--多规格返佣-->
             <el-form-item label="批量设置：" v-if="formValidate.spec_type === 1">
               <span v-if="formValidate.is_sub.indexOf(1) > -1">
-                <span class="brokerage">一级返佣：</span><el-input
+                <span class="brokerage">一级返佣：</span
+                ><el-input
                   type="number"
                   :controls="false"
                   placeholder="请输入一级返佣"
@@ -939,7 +940,8 @@
                 >
                   <template slot="append">%</template>
                 </el-input>
-                <span class="brokerage">二级返佣：</span><el-input
+                <span class="brokerage">二级返佣：</span
+                ><el-input
                   type="number"
                   :controls="false"
                   placeholder="请输入二级返佣"
@@ -3025,6 +3027,7 @@ export default {
 
 .drag {
   cursor: move;
+  margin: 3px 0
 }
 
 .move-icon {
@@ -3144,6 +3147,10 @@ export default {
 .rulesBox {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  .item{
+    display:flex;
+  }
 }
 
 .pictrueBox {

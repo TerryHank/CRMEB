@@ -354,6 +354,7 @@ export default {
     },
     // 编辑ß
     edit(row) {
+      console.log(row, 'row');
       this.navItem = row;
       this.spinShow = true;
       this.pathname = row.pathname;
@@ -385,12 +386,14 @@ export default {
      * @param {Object} type    // true 不更新当前本地数据，false或者为空 更新当前数据
      */
     savefile(index, type) {
+      console.log(this.editorList, index);
       let code = this.editorList[index].editor.getValue();
       let data = {
         comment: code,
         filepath: this.editorList[index].path,
         fileToken: this.fileToken,
       };
+      console.log(this.pathname, 'pathname');
       let that = this;
       savefileApi(data)
         .then(async (res) => {
@@ -579,11 +582,13 @@ export default {
     },
     //打开文件
     openfile(path, is_edit) {
+      console.log(path, 'path', this.indexEditor, this.editorList);
       let that = this;
       let params = {
         filepath: path,
         fileToken: this.fileToken,
       };
+
       openfileApi(params)
         .then(async (res) => {
           if (!is_edit) {
@@ -594,8 +599,12 @@ export default {
           let data = res.data;
           that.code = data.content;
           // 保存相对信息
-          that.editorList[that.indexEditor].path = path;
+
           that.editorList[that.indexEditor].oldCode = that.code;
+          this.$nextTick((e) => {
+            that.editorList[that.indexEditor || 0].path = path;
+            that.editorList[that.indexEditor || 0].pathname = path;
+          });
           //改变属性
           that.changeModel(data.mode, that.code);
         })
@@ -641,7 +650,7 @@ export default {
         that.editorList.push({
           editor: that.editor,
           oldCode: that.code,
-          path: '',
+          path: this.pathname,
           isSave: true,
           index: that.indexEditor,
         });
@@ -1142,6 +1151,7 @@ export default {
   .diy-button {
     width: 50%;
     height: 25px;
+    line-height: 8px;
   }
 
   .diy-button-list {

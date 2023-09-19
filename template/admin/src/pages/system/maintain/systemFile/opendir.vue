@@ -354,7 +354,6 @@ export default {
     },
     // 编辑ß
     edit(row) {
-      console.log(row, 'row');
       this.navItem = row;
       this.spinShow = true;
       this.pathname = row.pathname;
@@ -386,14 +385,12 @@ export default {
      * @param {Object} type    // true 不更新当前本地数据，false或者为空 更新当前数据
      */
     savefile(index, type) {
-      console.log(this.editorList, index);
       let code = this.editorList[index].editor.getValue();
       let data = {
         comment: code,
         filepath: this.editorList[index].path,
         fileToken: this.fileToken,
       };
-      console.log(this.pathname, 'pathname');
       let that = this;
       savefileApi(data)
         .then(async (res) => {
@@ -582,7 +579,6 @@ export default {
     },
     //打开文件
     openfile(path, is_edit) {
-      console.log(path, 'path', this.indexEditor, this.editorList);
       let that = this;
       let params = {
         filepath: path,

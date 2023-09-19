@@ -994,13 +994,10 @@ export default {
   // flex: 1;
 }
 .conter .pictrueList img {
-  width: 100%;
+  max-width: 100%;
 }
 .conter .pictrueList .img.on {
-  border: 2px solid #5fb878;
-}
-.conter .pictrueList img.on {
-  border: 2px solid #5fb878;
+  border: 2px solid var(--prev-color-primary);
 }
 
 .conter .footer {

@@ -91,12 +91,34 @@ class Request extends \think\Request
             foreach ($str as &$v) {
                 if (is_array($v)) {
                     foreach ($v as &$vv) {
-                        if (!is_array($vv)) $vv = preg_replace($farr, '', $vv);
+                        if (!is_array($vv)) {
+                            $vv = $this->replaceWord($farr, $vv);
+                        }
                     }
                 } else {
-                    $v = preg_replace($farr, '', $v);
+                    $v = $this->replaceWord($farr, $v);
                 }
             }
+        } else {
+            $str = $this->replaceWord($farr, $str);
+        }
+        return $str;
+    }
+
+    /**
+     * 替换
+     * @param $farr
+     * @param $str
+     * @return array|string|string[]|null
+     * @author: 吴汐
+     * @email: 442384644@qq.com
+     * @date: 2023/9/19
+     */
+    public function replaceWord($farr, $str)
+    {
+        if (parse_url($str, PHP_URL_HOST)) {
+            $url = parse_url($str);
+            $str = $url['scheme'] . '://' . $url['host'] . preg_replace($farr, '', $url['path']);
         } else {
             $str = preg_replace($farr, '', $str);
         }

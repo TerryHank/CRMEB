@@ -3,6 +3,7 @@
     <el-dialog
       title="上传图片"
       :visible.sync="uploadModal"
+      :append-to-body="true"
       :width="isIframe ? '100%' : '1024px'"
       :fullscreen="isIframe"
       @close="closed"

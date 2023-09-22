@@ -235,10 +235,6 @@ export default {
     addLabel() {
       this.$modalForm(userLabelAddApi(0)).then(() => {});
     },
-    closeLabel(label) {
-      let index = this.dataLabel.indexOf(this.dataLabel.filter((d) => d.id == label.id)[0]);
-      this.dataLabel.splice(index, 1);
-    },
     changeModal(status) {
       if (!status) {
         this.cancel();

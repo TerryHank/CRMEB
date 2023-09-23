@@ -212,6 +212,28 @@
                 </li>
               </ul>
             </div>
+            <div class="section" v-if="orderDatalist.orderInfo.custom_form.length">
+              <div class="title">表单信息</div>
+              <ul class="list">
+                <li
+                  class="item"
+                  :class="{ pic: item.label == 'img' }"
+                  :span="item.label !== 'text' ? 12 : 24"
+                  v-for="(item, index) in orderDatalist.orderInfo.custom_form"
+                  :key="index"
+                >
+                  <template v-if="item.label !== 'img'">
+                    <div>{{ item.title }}：{{ item.value }}</div>
+                  </template>
+                  <template v-else>
+                    <div>{{ item.title }}：</div>
+                    <div v-for="(img, i) in item.value" :key="i" class="img">
+                      <img v-viewer :src="img" alt="" />
+                    </div>
+                  </template>
+                </li>
+              </ul>
+            </div>
             <div class="section">
               <div class="title">订单备注</div>
               <ul class="list">
@@ -547,6 +569,13 @@ export default {
       height: 40px;
       margin: 0 12px 12px 0;
       vertical-align: middle;
+    }
+  }
+  .item.pic {
+    display: flex;
+    img {
+      width: 80px;
+      height: 80px;
     }
   }
 }

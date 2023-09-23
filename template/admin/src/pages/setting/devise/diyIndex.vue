@@ -839,6 +839,7 @@ export default {
         this.footActive = true;
       }
       this.$nextTick(() => {
+        this.nameModal = false;
         this.diySaveDate(val, init, name);
       });
     },

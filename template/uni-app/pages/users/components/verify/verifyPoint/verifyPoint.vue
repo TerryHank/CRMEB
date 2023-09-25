@@ -144,19 +144,19 @@
                             ajcaptchaCheck(data).then(result => {
                                 let res = result.data
                                 this.barAreaColor = '#4cae4c'
-								this.barAreaBorderColor = '#5cb85c'
+																this.barAreaBorderColor = '#5cb85c'
                                 this.text = '验证成功'
                                 this.bindingClick = false
-								setTimeout(()=>{
-										this.$emit('success', {
-											captchaVerification
-										})
+																setTimeout(()=>{
+																this.$emit('success', {
+																	captchaVerification
+																})
 									if (this.mode=='pop') {
 										this.$parent.clickShow = false;
 									}
 									this.refresh();
 								},1500)
-                                this.$parent.$emit('success', {captchaVerification})
+                                // this.$parent.$emit('success', {captchaVerification})
                             }).catch(res=>{
 								this.$parent.$emit('error', this)
 								this.barAreaColor = '#d9534f'

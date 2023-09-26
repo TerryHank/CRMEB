@@ -99,7 +99,7 @@ networks: #网络配置
   app_net: #网络名称
     driver: bridge
     ipam: #网络配置
+      driver: default
       config:
-        - subnet: 192.168.0.0/16 #IP区间
-          gateway: 192.168.10.100
+        - subnet: 192.168.10.0/24 #IP区间
 
